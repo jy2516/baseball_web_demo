@@ -150,8 +150,6 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .tp-item img{width:60px;height:44px;object-fit:contain}
 .tp-item em{font-style:normal;font-size:11px;color:#999}
 .tp-item.off{color:#aaa}.tp-item.off img{filter:grayscale(1);opacity:.5}
-.tp-up{margin-top:14px;padding:12px 4px}
-.tp-up:after{content:"›";color:#bbb;font-size:18px}
 
 /* 관심 설정: 누르면 구단 상징색 */
 .chip.tc.on,body.team .chip.tc.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -167,3 +165,15 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 /* 순위표 팀 이름 옆 작은 로고 */
 .tn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .tlogo{width:22px;height:16px;object-fit:contain;flex:none}
+
+/* 기록 탭 첫 화면: 선수 검색 + 다가오는 기록 버튼(색 대신 테두리·그림자 도형으로 강조) */
+.rec-search{margin:4px 0 14px}
+.rec-search input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #111;border-radius:10px;outline:none}
+#presults-rec{max-height:50vh;overflow-y:auto}
+.up-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 3px 18px 0;border:2px solid #111;border-radius:14px;background:#fff;box-shadow:3px 3px 0 #111}
+.up-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.up-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border:2px solid #111;border-radius:50%}
+.up-btn span{flex:1;display:flex;flex-direction:column;gap:2px}
+.up-btn b{font-size:15px}
+.up-btn small{font-size:12px;color:#777}
+.up-btn em{font-style:normal;font-size:22px;line-height:1}
