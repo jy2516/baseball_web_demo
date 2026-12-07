@@ -38,9 +38,11 @@ function home(){ // [HOME-01]
       return `<a class="row" href="#/records/team/${c}"><span class="fav-l"><img class="fav-logo" src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><span><b>${team(c).full}</b> <span class="muted">${s+1}위 · ${st.w}승 ${st.l}패</span></span></span></a>`}).join('')+
     f.players.map(id=>{const p=findPlayer(id);if(!p)return'';const l=p.seasons.at(-1)||{};
       return `<a class="row" href="#/records/player/${id}"><span class="fav-l"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b> <span class="muted">${p.pos==='투수'?'ERA '+fx(l.era,2):'타율 '+fx(l.avg,3)}</span></span></span></a>`}).join('')
-    :`<p class="muted">아직 관심 구단·선수가 없어요.</p><a class="btn" href="#/more/fav">더보기에서 설정하기</a>`;
+    :'';
+  const empty=!(f.teams.length||f.players.length);
   page('홈',`
-    <h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>
+    ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수를 골라보세요</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 볼 수 있어요.</span><em>관심 구단·선수 설정하기 ›</em></a>`
+      :`<h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>`}
     <h2>KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr${f.teams.includes(s.code)?' class="me"':''}><td>${i+1}</td><td><span class="tn">${tlogo(s.code)}${team(s.code).name}</span></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
@@ -186,6 +188,10 @@ function teamDetail(code){
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
       <div class="card">${graph}</div>
     </section>
+    ${(()=>{const ups=upSorted().filter(u=>findPlayer(u.player)?.team===code).slice(0,3); // [REC-11] 팀별 다가오는 기록 3개
+      return ups.length?`<h2>다가오는 기록</h2><div class="card list">${ups.map(u=>{const p=findPlayer(u.player);
+        return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+        <a class="more-link" href="#/records/upcoming">전체 구단 다가오는 기록 보기 ›</a>`:''})()}
     <h2>1군 선수 <span class="muted">${s.year} 시즌</span></h2>${grid('1군')} <!-- [REC-03] -->
     <h2>2군 선수 <span class="muted">${s.year} 퓨처스</span></h2>${grid('2군')} <!-- [REC-04] -->
   `,{tab:'records',menu:true,teamCode:code});
@@ -251,8 +257,9 @@ function playerDetail(id,sub='basic'){
   if(window.pctMount) pctMount(p);
 }
 
+const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
 function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
-  const list=[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
+  const list=upSorted();
   page('다가오는 기록',`<div class="card list">${list.map(u=>{const p=findPlayer(u.player);if(!p)return'';
     return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
     <div class="note">남은 수가 적은 순이에요. 남은 수가 같으면 목표에 더 가까운(남은 비율이 작은) 기록이 먼저예요.</div>`,{tab:'records',back:true});
