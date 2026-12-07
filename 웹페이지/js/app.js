@@ -121,7 +121,7 @@ function searchPlayers(q){
   const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q);
   const hits=searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
-  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
+  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
     :'<div class="ps-more">찾는 선수가 없어요.</div>';
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
