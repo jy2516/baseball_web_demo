@@ -40,6 +40,8 @@ TEAMS = {
     "kt": ("KT", "KT"), "kiwoom": ("WO", "키움"),
 }
 NAME_TO_CODE = {name: code for code, (_, name) in TEAMS.items()}
+# 같은 구단의 옛 이름 (KBO 공식 기록에는 그 시즌 이름 그대로 나와요): SK → SSG(2021~), 넥센·히어로즈·우리 → 키움(2019~)
+NAME_TO_CODE.update({"SK": "ssg", "넥센": "kiwoom", "히어로즈": "kiwoom", "우리": "kiwoom"})
 YEARS_OF_RANK = 10   # 비시즌 그래프: 최근 10년 순위
 
 
@@ -126,6 +128,7 @@ def parse_rank_table(html):
     for r in table_rows(table):
         code = NAME_TO_CODE.get(r["팀명"])
         if not code:
+            print(f"  ! 모르는 팀 이름: {r['팀명']!r}")
             continue
         out.append({"rank": num(r["순위"]), "team": code, "g": num(r["경기"]), "w": num(r["승"]),
                     "l": num(r["패"]), "d": num(r["무"]), "pct": num(r["승률"]), "gb": num(r["게임차"])})
@@ -141,8 +144,8 @@ def collect_standings(k, old):
     standings = dict(old.get("standings", {}))
     standings[str(this_year)] = parse_rank_table(first)
     for y in range(this_year - YEARS_OF_RANK + 1, this_year):
-        if str(y) in standings:
-            continue
+        if str(y) in standings and (y < 2015 or len(standings[str(y)]) >= 10):
+            continue  # 10개 구단 체제(2015~)인데 팀이 빠진 해는 다시 받아요
         html = k.postback(RANK_PAGE, first, {P + "ddlYear": str(y), "__EVENTTARGET": P + "ddlYear"})
         standings[str(y)] = parse_rank_table(html)
         print(f"  {y} 순위 완료")
