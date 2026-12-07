@@ -45,15 +45,15 @@ function home(){ // [HOME-01]
       :`<h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>`}
     <h2>KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
-      ${STANDINGS.map((s,i)=>`<tr${f.teams.includes(s.code)?' class="me"':''}><td>${i+1}</td><td><span class="tn">${tlogo(s.code)}${team(s.code).name}</span></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
+      ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}</a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>
     <h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
     ${TOP?`<h2>선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
-    <h2>주요 뉴스·기록</h2>
-    <div class="card">${NEWS.map(n=>`<div class="row"><span>${n.title}</span><span class="muted">${n.tag}</span></div>`).join('')}</div>
+    <h2>야구 커뮤니티·뉴스 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2> <!-- [HOME-05] -->
+    <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
 }
 
@@ -90,7 +90,7 @@ function scheduleHtml(){
   const d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
   const games=gamesOn(schedDate), rows=[];
   for(let i=0;i<5;i++){const g=games[i];
-    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
+    rows.push(g?`<div class="game"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`
                :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
   return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
@@ -174,8 +174,8 @@ function teamDetail(code){
   const isP=p=>p.pos==='투수';
   const load=(p,sq)=>{const c=cur(p,sq);return isP(p)?[c.ip||0,c.G||0]:sq==='1군'?[c.PA||0,c.G||0]:[c.G||0,c.AB||0]};
   const order=sq=>(a,b)=>{const x=load(a,sq),y=load(b,sq);return y[0]-x[0]||y[1]-x[1]||a.name.localeCompare(b.name,'ko')};
-  const cell=(p,sq)=>{const c=cur(p,sq);const n=isP(p)?(c.IP?c.IP+'이닝':''):sq==='1군'?(c.PA?c.PA+'타석':''):(c.G?c.G+'경기':'');
-    return `<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small>${n?`<small>${n}</small>`:''}</a>`};
+  const cell=(p,sq)=>{ // 사진 아래 이름과 등번호만 (정렬은 출장량 순 그대로)
+    return `<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small></a>`};
   const grid=sq=>{const ps=d.players.filter(p=>p.squad===sq);
     const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
     return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
@@ -273,7 +273,7 @@ function more(sub){
       <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
       <a class="row" href="#/more/fav"><span>관심 구단·선수 설정</span></a></div>
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
-      <div class="card list"><a class="row" href="#/more/homepages"><span>구단 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
+      <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기"></iframe>`,{tab:'more',back:true});
   }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로. 관심 선수는 구단을 먼저 고르면 그 구단 1군 선수만 보여줌
@@ -287,9 +287,10 @@ function more(sub){
       <div class="fav-tabs">${codes.map(c=>`<button class="${c===favPick?'on':''}" style="--c:${team(c).color}" onclick="favPick='${c}';more('fav')">${team(c).name}${cnt(c)?` <i>${cnt(c)}</i>`:''}</button>`).join('')}</div>
       <div class="fav-pl"><div class="plsub">투수</div><div class="chips">${ps.filter(p=>p.pos==='투수').map(chip).join('')}</div>
       <div class="plsub">야수</div><div class="chips">${ps.filter(p=>p.pos!=='투수').map(chip).join('')}</div></div>
+      <a class="btn-ok" href="#/home">확인</a>
       <div class="note">이 브라우저에만 저장돼요(로그인 없음). 홈 화면 맨 위에 표시돼요.</div>`,{tab:'more',back:true});
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
-    page('구단 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
+    page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열려요.</div>`,{tab:'more',back:true});
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
