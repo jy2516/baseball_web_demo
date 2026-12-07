@@ -1,0 +1,447 @@
+{
+ "season": 2026,
+ "final": true,
+ "pitcher": {
+  "W": [
+   {
+    "rank": 1,
+    "id": "61101",
+    "name": "임찬규",
+    "team": "lg",
+    "value": 15
+   },
+   {
+    "rank": 1,
+    "id": "64001",
+    "name": "고영표",
+    "team": "kt",
+    "value": 15
+   },
+   {
+    "rank": 3,
+    "id": "55268",
+    "name": "최민석",
+    "team": "doosan",
+    "value": 14
+   },
+   {
+    "rank": 4,
+    "id": "54640",
+    "name": "네일",
+    "team": "kia",
+    "value": 13
+   },
+   {
+    "rank": 5,
+    "id": "55130",
+    "name": "톨허스트",
+    "team": "lg",
+    "value": 12
+   },
+   {
+    "rank": 5,
+    "id": "65933",
+    "name": "구창모",
+    "team": "nc",
+    "value": 12
+   },
+   {
+    "rank": 5,
+    "id": "77637",
+    "name": "양현종",
+    "team": "kia",
+    "value": 12
+   },
+   {
+    "rank": 8,
+    "id": "56719",
+    "name": "왕옌청",
+    "team": "hanwha",
+    "value": 11
+   },
+   {
+    "rank": 8,
+    "id": "55633",
+    "name": "올러",
+    "team": "kia",
+    "value": 11
+   },
+   {
+    "rank": 8,
+    "id": "68220",
+    "name": "곽빈",
+    "team": "doosan",
+    "value": 11
+   }
+  ],
+  "K9": [
+   {
+    "rank": 1,
+    "id": "68220",
+    "name": "곽빈",
+    "team": "doosan",
+    "value": 11.01
+   },
+   {
+    "rank": 2,
+    "id": "56531",
+    "name": "로드리게스",
+    "team": "lotte",
+    "value": 10.48
+   },
+   {
+    "rank": 3,
+    "id": "56523",
+    "name": "비슬리",
+    "team": "lotte",
+    "value": 9.73
+   },
+   {
+    "rank": 4,
+    "id": "64001",
+    "name": "고영표",
+    "team": "kt",
+    "value": 9.54
+   },
+   {
+    "rank": 5,
+    "id": "55633",
+    "name": "올러",
+    "team": "kia",
+    "value": 9.1
+   },
+   {
+    "rank": 6,
+    "id": "55268",
+    "name": "최민석",
+    "team": "doosan",
+    "value": 7.93
+   },
+   {
+    "rank": 7,
+    "id": "69045",
+    "name": "알칸타라",
+    "team": "kiwoom",
+    "value": 7.92
+   },
+   {
+    "rank": 8,
+    "id": "64021",
+    "name": "박세웅",
+    "team": "lotte",
+    "value": 7.76
+   },
+   {
+    "rank": 9,
+    "id": "67539",
+    "name": "나균안",
+    "team": "lotte",
+    "value": 7.7
+   },
+   {
+    "rank": 10,
+    "id": "54640",
+    "name": "네일",
+    "team": "kia",
+    "value": 7.67
+   },
+   {
+    "rank": 10,
+    "id": "51516",
+    "name": "김진욱",
+    "team": "lotte",
+    "value": 7.67
+   }
+  ],
+  "ERA": [
+   {
+    "rank": 1,
+    "id": "68220",
+    "name": "곽빈",
+    "team": "doosan",
+    "value": 2.24
+   },
+   {
+    "rank": 2,
+    "id": "55633",
+    "name": "올러",
+    "team": "kia",
+    "value": 3.13
+   },
+   {
+    "rank": 3,
+    "id": "55268",
+    "name": "최민석",
+    "team": "doosan",
+    "value": 3.2
+   },
+   {
+    "rank": 4,
+    "id": "64001",
+    "name": "고영표",
+    "team": "kt",
+    "value": 3.28
+   },
+   {
+    "rank": 5,
+    "id": "54640",
+    "name": "네일",
+    "team": "kia",
+    "value": 3.49
+   },
+   {
+    "rank": 6,
+    "id": "53375",
+    "name": "후라도",
+    "team": "samsung",
+    "value": 3.54
+   },
+   {
+    "rank": 7,
+    "id": "69045",
+    "name": "알칸타라",
+    "team": "kiwoom",
+    "value": 3.87
+   },
+   {
+    "rank": 8,
+    "id": "65933",
+    "name": "구창모",
+    "team": "nc",
+    "value": 4.03
+   },
+   {
+    "rank": 9,
+    "id": "51516",
+    "name": "김진욱",
+    "team": "lotte",
+    "value": 4.12
+   },
+   {
+    "rank": 10,
+    "id": "55130",
+    "name": "톨허스트",
+    "team": "lg",
+    "value": 4.24
+   }
+  ]
+ },
+ "hitter": {
+  "HR": [
+   {
+    "rank": 1,
+    "id": "52605",
+    "name": "김도영",
+    "team": "kia",
+    "value": 45
+   },
+   {
+    "rank": 2,
+    "id": "56034",
+    "name": "힐리어드",
+    "team": "kt",
+    "value": 44
+   },
+   {
+    "rank": 3,
+    "id": "53123",
+    "name": "오스틴",
+    "team": "lg",
+    "value": 41
+   },
+   {
+    "rank": 4,
+    "id": "68050",
+    "name": "강백호",
+    "team": "hanwha",
+    "value": 34
+   },
+   {
+    "rank": 5,
+    "id": "62947",
+    "name": "나성범",
+    "team": "kia",
+    "value": 31
+   },
+   {
+    "rank": 6,
+    "id": "69737",
+    "name": "노시환",
+    "team": "hanwha",
+    "value": 29
+   },
+   {
+    "rank": 7,
+    "id": "54944",
+    "name": "데이비슨",
+    "team": "kiwoom",
+    "value": 28
+   },
+   {
+    "rank": 8,
+    "id": "54400",
+    "name": "디아즈",
+    "team": "samsung",
+    "value": 26
+   },
+   {
+    "rank": 9,
+    "id": "68525",
+    "name": "한동희",
+    "team": "lotte",
+    "value": 25
+   },
+   {
+    "rank": 10,
+    "id": "78224",
+    "name": "김재환",
+    "team": "ssg",
+    "value": 24
+   }
+  ],
+  "SB": [
+   {
+    "rank": 1,
+    "id": "50500",
+    "name": "황성빈",
+    "team": "lotte",
+    "value": 55
+   },
+   {
+    "rank": 2,
+    "id": "62907",
+    "name": "박민우",
+    "team": "nc",
+    "value": 50
+   },
+   {
+    "rank": 3,
+    "id": "62415",
+    "name": "박해민",
+    "team": "lg",
+    "value": 42
+   },
+   {
+    "rank": 4,
+    "id": "64646",
+    "name": "박찬호",
+    "team": "doosan",
+    "value": 33
+   },
+   {
+    "rank": 5,
+    "id": "51907",
+    "name": "김주원",
+    "team": "nc",
+    "value": 30
+   },
+   {
+    "rank": 6,
+    "id": "62234",
+    "name": "류지혁",
+    "team": "samsung",
+    "value": 29
+   },
+   {
+    "rank": 7,
+    "id": "66606",
+    "name": "최원준",
+    "team": "kt",
+    "value": 28
+   },
+   {
+    "rank": 8,
+    "id": "69992",
+    "name": "최정원",
+    "team": "nc",
+    "value": 25
+   },
+   {
+    "rank": 9,
+    "id": "64006",
+    "name": "심우준",
+    "team": "hanwha",
+    "value": 23
+   },
+   {
+    "rank": 10,
+    "id": "50458",
+    "name": "김지찬",
+    "team": "samsung",
+    "value": 22
+   }
+  ],
+  "OPS": [
+   {
+    "rank": 1,
+    "id": "53123",
+    "name": "오스틴",
+    "team": "lg",
+    "value": 1.062
+   },
+   {
+    "rank": 2,
+    "id": "52605",
+    "name": "김도영",
+    "team": "kia",
+    "value": 1.06
+   },
+   {
+    "rank": 3,
+    "id": "62404",
+    "name": "구자욱",
+    "team": "samsung",
+    "value": 1.039
+   },
+   {
+    "rank": 4,
+    "id": "56034",
+    "name": "힐리어드",
+    "team": "kt",
+    "value": 0.967
+   },
+   {
+    "rank": 5,
+    "id": "54529",
+    "name": "레이예스",
+    "team": "lotte",
+    "value": 0.937
+   },
+   {
+    "rank": 6,
+    "id": "62947",
+    "name": "나성범",
+    "team": "kia",
+    "value": 0.92
+   },
+   {
+    "rank": 7,
+    "id": "66606",
+    "name": "최원준",
+    "team": "kt",
+    "value": 0.919
+   },
+   {
+    "rank": 8,
+    "id": "68525",
+    "name": "한동희",
+    "team": "lotte",
+    "value": 0.915
+   },
+   {
+    "rank": 9,
+    "id": "54944",
+    "name": "데이비슨",
+    "team": "kiwoom",
+    "value": 0.908
+   },
+   {
+    "rank": 10,
+    "id": "54730",
+    "name": "페라자",
+    "team": "hanwha",
+    "value": 0.901
+   }
+  ]
+ }
+}

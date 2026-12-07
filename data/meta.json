@@ -1,12 +1,13 @@
 {
- "checked_at": "2026-12-07T16:53:05+09:00",
- "updated_at": "2026-12-07T16:53:05+09:00",
+ "checked_at": "2026-12-07T17:47:16+09:00",
+ "updated_at": "2026-12-07T17:47:16+09:00",
  "changed": [
-  "schedule.json",
   "leaders.json",
-  "teams/lg/players.json",
-  "teams/doosan/players.json",
-  "teams/doosan/team.json",
+  "top.json",
+  "teams/kia/players.json",
+  "teams/kia/team.json",
+  "teams/samsung/players.json",
+  "teams/samsung/team.json",
   "index.json"
  ]
 }
