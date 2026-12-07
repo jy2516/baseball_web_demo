@@ -133,5 +133,4 @@ const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.
   kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
-  {name:'티켓 예매 (구단 공식)', url:'https://www.lgtwins.com/'},
 ];
