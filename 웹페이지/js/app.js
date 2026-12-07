@@ -117,9 +117,11 @@ function playbook(sec,item){
 const teamOrder=()=>[...TEAMS].sort((a,b)=>{const h=t=>/^[가-힣]/.test(t.name)?0:1;return h(a)-h(b)||a.name.localeCompare(b.name,'ko')});
 function recordsHome(){
   const favs=fav.get().teams;
-  page('기록',`<h2>구단 선택</h2><div class="tp-grid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}${favs.includes(t.code)?' ★':''}</b>${t.active?'':'<em>준비 중</em>'}`;
+  page('기록',`<div class="rec-search"><input type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value,'presults-rec')"><div id="presults-rec" role="listbox"></div></div>
+    <a class="up-btn" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>달성이 코앞인 통산 기록 ${UPCOMING.length}개</small></span><em aria-hidden="true">›</em></a>
+    <h2>구단 선택</h2><div class="tp-grid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}${favs.includes(t.code)?' ★':''}</b>${t.active?'':'<em>준비 중</em>'}`;
     return t.active?`<a class="tp-item" href="#/records/team/${t.code}">${inner}</a>`:`<div class="tp-item off">${inner}</div>`}).join('')}</div>
-    <a class="row tp-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`,{tab:'records',menu:true});
+`,{tab:'records',menu:true});
 }
 
 let drawerTeam=null;
@@ -142,8 +144,8 @@ function searchList(){
   for(const code in TEAM_DATA) for(const p of TEAM_DATA[code].players||[]) if(!seen.has(p.id)&&!(typeof INDEX!=='undefined'&&INDEX&&INDEX.teams.includes(code))) list.push(p);
   return list;
 }
-function searchPlayers(q){
-  const box=document.getElementById('presults'); q=q.trim().replace(/\s+/g,'');
+function searchPlayers(q,boxId='presults'){
+  const box=document.getElementById(boxId); q=q.trim().replace(/\s+/g,'');
   if(!q){box.innerHTML='';return}
   const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q);
   const hits=searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
