@@ -22,7 +22,8 @@ async function loadReal(){
   STANDINGS.splice(0,STANDINGS.length,...st.map(s=>({code:s.team,g:s.g,w:s.w,d:s.d,l:s.l,pct:s.pct,gb:s.gb})));
 
   // 경기 일정: 공식 일정·결과·구장 (하루 최대 5경기)
-  gamesOn=dateStr=>(schedule.games[dateStr]||[]).slice(0,5).map(g=>({...g,score:g.score}));
+  gamesOn=dateStr=>(schedule.games[dateStr]||[]).slice(0,5);
+  schedDate=null; // 실제 일정 기준으로 '경기가 있는 첫날'을 다시 고르도록
 
   for(const code of REAL_TEAMS){
     const {t,p}=teams[code];

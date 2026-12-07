@@ -51,19 +51,27 @@ function home(){ // [HOME-01]
 /* [HOME-03] 경기 일정: ‹ 날짜 › + 달력, 항상 5행 */
 let schedDate=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* 경기가 있는 날 찾기: dir=1 다음, -1 이전. from 당일 포함 여부는 incl. 1년 안에 없으면 null */
+function findGameDay(from,dir,incl){
+  const d=new Date(from+'T00:00:00'); if(!incl) d.setDate(d.getDate()+dir);
+  for(let i=0;i<400;i++,d.setDate(d.getDate()+dir)) if(gamesOn(ymd(d)).length) return ymd(d);
+  return null;
+}
+/* 홈 접속 시: 오늘부터 경기가 있는 첫날. 남은 경기가 없으면(비시즌) 마지막 경기일 */
+function defaultSchedDate(){const t=ymd(new Date());return findGameDay(t,1,true)||findGameDay(t,-1,true)||t}
 function scheduleHtml(){
-  if(!schedDate) schedDate=ymd(new Date());
+  if(!schedDate) schedDate=defaultSchedDate();
   const d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
   const games=gamesOn(schedDate), rows=[];
   for(let i=0;i<5;i++){const g=games[i];
-    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
+    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
                :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
-  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="전날">‹</button>
+  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=this.value;refreshSched()"></label>
-      <button onclick="moveDate(1)" aria-label="다음날">›</button></div>
+      <button onclick="moveDate(1)" aria-label="다음 경기일">›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
-function moveDate(n){const d=new Date(schedDate+'T00:00:00');d.setDate(d.getDate()+n);schedDate=ymd(d);refreshSched()}
+function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}} // 경기 없는 날은 건너뜀
 function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
 
 /* ---------- 플레이북 ---------- */
@@ -119,7 +127,6 @@ function teamDetail(code){
         <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">비시즌</button>
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
       <div class="card">${graph}</div>
-      <div class="scrollhint">▼ 선수 보기</div>
     </section>
     ${favHint}
     <h2>1군 선수</h2><div class="players">${grid('1군')}</div> <!-- [REC-03] -->
@@ -134,15 +141,15 @@ function playerDetail(id,sub='basic'){
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
-      ${p.seasons.map(s=>`<tr><td>${s.y}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${cols.map(c=>`<td>${c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록이 없어요.</td></tr>`}</table></div>`;
+      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${s.team&&s.team!==t.name&&s.level!=='퓨처스'?' <small class="muted">'+s.team+'</small>':''}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${cols.map(c=>`<td>${c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록이 없어요.</td></tr>`}</table></div>`;
     const calcCols=isP?[['whip','WHIP',2],['k9','K/9',2],['bb9','BB/9',2],['h9','H/9',2],['hr9','HR/9',2],['kbb','K/BB',2]]:[['ops','OPS',3],['iso','ISO',3],['bbk','BB/K',2],['babip','BABIP',3]];
     if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) body+=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
-      ${p.seasons.map(s=>`<tr><td>${s.y}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${calcCols.map(c=>`<td>${fx(s[c[0]],c[2])}</td>`).join('')}</tr>`).join('')}</table></div>
+      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${s.team&&s.team!==t.name&&s.level!=='퓨처스'?' <small class="muted">'+s.team+'</small>':''}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${calcCols.map(c=>`<td>${fx(s[c[0]],c[2])}</td>`).join('')}</tr>`).join('')}</table></div>
       <div class="note">KBO 공식 기록으로 계산한 값이에요.${isP?'':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 나와요.'}</div>`;
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
   }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개
-    const S=p.seasons.filter(s=>s.level!=='퓨처스').map(s=>({...s,x:String(s.y)}));
+    const cy=TEAM_DATA[p.team]?.season?.year||Math.max(...p.seasons.map(s=>s.y)), S=p.seasons.filter(s=>s.level!=='퓨처스'&&s.y>cy-5).map(s=>({...s,x:String(s.y)}));
     const charts=isP?[['era','평균자책점 (ERA)',{invert:true,fmt:v=>v.toFixed(2)}],['k9','9이닝당 탈삼진 (K/9)',{fmt:v=>v.toFixed(1)}],['ip','이닝',{bar:true,min:0,fmt:v=>Math.round(v)}]]
                     :[['avg','타율',{fmt:v=>v.toFixed(3).slice(1)}],['ops','OPS',{fmt:v=>v.toFixed(3)}],['hr','홈런',{bar:true,min:0,fmt:v=>v}]];
     body=charts.map(([k,label,o])=>`<div class="chartbox"><h3>${term(k,label)}</h3>${S.some(s=>typeof s[k]==='number')?lineChart(S.filter(s=>typeof s[k]==='number').map(s=>({x:s.x,v:s[k]})),o):'<p class="muted">1군 기록이 없어요.</p>'}</div>`).join('')+
@@ -167,7 +174,7 @@ function playerDetail(id,sub='basic'){
       </div>
       <div class="muted" style="font-size:11px;margin-top:6px">※ 특징 항목은 추후 결정 예정이에요 (자리만 잡아 둔 샘플).</div>
     </section>
-    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}">${l}</a>`).join('')}</div></div>
+    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
 }

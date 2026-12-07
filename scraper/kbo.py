@@ -7,7 +7,7 @@
   data/league.json          10개 구단 연도별 최종 순위(최근 10년)  ← 팀 순위(연도별)
   data/schedule.json        올해 경기 일정·결과·구장              ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
-  data/teams/<팀>/players.json  1군·2군 선수 명단 + 최근 5년 기록 + 사진 주소
+  data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
   data/meta.json            마지막 확인 시각, 마지막 변경 시각
 
 사용법:
@@ -41,7 +41,6 @@ TEAMS = {
 }
 NAME_TO_CODE = {name: code for code, (_, name) in TEAMS.items()}
 YEARS_OF_RANK = 10   # 비시즌 그래프: 최근 10년 순위
-YEARS_OF_PLAYER = 5  # 선수 추세: 최근 5년
 
 
 # ---------- 공통 도구 ----------
@@ -319,7 +318,7 @@ def collect_players(k, team_code, kbo_code, this_year):
         try:
             if p["link"].startswith("/Record/"):
                 photo, seasons, career = first_team_seasons(k, pid, is_pitcher)
-                seasons = [s for s in seasons if isinstance(s["y"], int) and s["y"] > this_year - YEARS_OF_PLAYER]
+                seasons = [s for s in seasons if isinstance(s["y"], int)]  # 데뷔 이후 1군 기록 전부
                 now = [s for s in seasons if s["y"] == this_year]
                 if now and not is_pitcher:
                     extra = hitter_basic_this_year(k, pid)
