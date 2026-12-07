@@ -107,12 +107,18 @@ const PLAYBOOK = {
     {id:'curve',     name:'커브', body:'크게 위에서 아래로 떨어지는 느린 공. 직구와 속도 차이로 타이밍을 뺏어요.'},
     {id:'changeup',  name:'체인지업', body:'직구처럼 던지지만 느리게 가라앉는 공. 반대 손 타자에게 많이 써요.'},
     {id:'fork',      name:'포크볼 (스플리터)', body:'검지·중지를 벌려 잡아 홈플레이트 앞에서 뚝 떨어지는 공.'},
+  ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
+    {name:'Baseball Savant 일러스트레이터', url:'https://baseballsavant.mlb.com/illustrator', desc:'MLB 공식 데이터로 구종별 공 궤적을 겹쳐 보는 도구 (영문)'},
+    {name:'공이 휘는 이유 (Why pitches curve)', url:'https://skill-vis.github.io/MyTrajectorySimulator/article/why-pitches-curve-en.html', desc:'회전을 바꾸면 궤적이 바뀌는 인터랙티브 글 (영문)'},
+    {name:'ESPN 투구 해부 (Anatomy of a Pitch)', url:'https://www.viget.com/work/anatomy-of-a-pitch', desc:'투구 한 개를 단계별로 쪼개 보여준 ESPN 인터랙티브 소개 (영문)'},
   ]},
   tactic: {title:'작전 분석', items:[
     {id:'bunt',     name:'희생번트', body:'타자가 아웃되는 대신 주자를 한 베이스 보내는 작전.'},
     {id:'hitrun',   name:'히트앤런', body:'투구와 동시에 주자가 뛰고 타자는 무조건 쳐서 병살을 피하는 작전.'},
     {id:'steal',    name:'도루', body:'투수가 던지는 사이 다음 베이스를 훔치는 플레이.'},
     {id:'shift',    name:'수비 시프트', body:'타자의 타구 방향에 맞춰 수비 위치를 옮기는 전략.'},
+  ], links:[
+    {name:'Baseball Savant 피치 플링코 (Pitch Plinko)', url:'https://baseballsavant.mlb.com/visuals/pitch-plinko', desc:'볼카운트마다 결과가 어떻게 갈라지는지 눌러 보는 도구 (영문)'},
   ]},
   concept: {title:'야구 사전', items:[
     {id:'era',  name:'평균자책점 (ERA)', body:'9이닝 동안 투수가 내준 평균 자책점. 낮을수록 좋아요.'},
@@ -133,5 +139,4 @@ const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.
   kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
-  {name:'티켓 예매 (구단 공식)', url:'https://www.lgtwins.com/'},
 ];

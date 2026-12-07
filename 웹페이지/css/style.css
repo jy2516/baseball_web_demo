@@ -125,7 +125,7 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .rk-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:8px 2px;font-size:13px;color:#777;cursor:pointer;min-height:40px}
 .rk-tabs button.on{color:#111;font-weight:700;border-bottom-color:#111}
 .rk-table{width:100%;table-layout:fixed}
-.rk-table td:nth-child(3){width:56px}.rk-table td:nth-child(4){width:64px}
+.rk-table td:nth-child(3){width:76px}.rk-table td:nth-child(4){width:64px}
 .rk-table td{padding:6px 4px;border-bottom:1px solid #f0f0f0;font-size:14px}
 .rk-n{width:30px;text-align:center;color:#555}.rk-p a{text-decoration:underline}.rk-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .rk-note{font-size:11px;margin-top:6px}
@@ -163,3 +163,7 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 
 /* 다가오는 기록: 남은 수를 오른쪽에 붙여 세로로 맞춤 */
 .up-left{margin-left:auto;padding:0 10px 0 12px;min-width:4.5em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 순위표 팀 이름 옆 작은 로고 */
+.tn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tlogo{width:22px;height:16px;object-fit:contain;flex:none}
