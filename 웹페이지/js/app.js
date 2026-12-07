@@ -67,7 +67,7 @@ function scheduleHtml(){
     rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
                :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
   return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
-      <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=this.value;refreshSched()"></label>
+      <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
       <button onclick="moveDate(1)" aria-label="다음 경기일">›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
@@ -134,8 +134,26 @@ function teamDetail(code){
   `,{tab:'records',menu:true,teamCode:code});
 }
 
+/* [REC-05] 선수 특징 3칸. 실제 데이터(features)가 없으면 샘플 */
+function featureHtml(p,isP){
+  const f=p.features;
+  if(!f) return `<div class="feat-grid">
+        <div class="feat"><small>리그 상위 기록</small><b>${isP?'탈삼진 리그 3위':'타율 리그 5위'}</b></div>
+        <div class="feat"><small>최근 10경기</small><b>${isP?'ERA 1.80':'타율 .380'}</b></div>
+        <div class="feat"><small>특이사항</small><b>없음</b></div></div>
+      <div class="muted" style="font-size:11px;margin-top:6px">※ 샘플이에요.</div>`;
+  const r=f.recent, lv=r&&r.level==='퓨처스'?' <span class="muted">퓨처스</span>':'';
+  const recent=!r?'기록 없음':isP?`ERA ${fx(r.era,2)} · ${r.so}탈삼진${lv}`:`타율 ${fx(r.avg,3).replace(/^0/,'')} · ${r.hr}홈런 ${r.rbi}타점${lv}`;
+  return `<div class="feat-grid">
+        <div class="feat"><small>${f.top?.scope==='팀'?'팀 내 상위 기록':'리그 상위 기록'}</small><b>${f.top?`${f.top.text} (${f.top.value})`:'-'}</b></div>
+        <div class="feat"><small>최근 10경기${r&&r.games<10?` (${r.games}경기)`:''}</small><b>${recent}</b></div>
+        <div class="feat"><small>특이사항</small><b>${f.note||'없음'}</b></div></div>
+      <div class="muted" style="font-size:11px;margin-top:6px">※ KBO 공식 기록 기준${r?` · 최근 경기 ${r.from}~${r.to}`:''}. 리그 순위는 규정타석·규정이닝을 채운 선수 중 순위예요.</div>`;
+}
 function playerDetail(id,sub='basic'){
-  const p=findPlayer(id); const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
+  const p=findPlayer(id);
+  if(!p){page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
+  const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['upcoming','다가오는 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
@@ -165,14 +183,9 @@ function playerDetail(id,sub='basic'){
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div></div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
-    <section class="feature"> <!-- [REC-05] 선수 특징: 자세한 항목은 추후 결정 -->
+    <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
       <h2 style="margin-top:0">선수 특징</h2>
-      <div class="feat-grid">
-        <div class="feat"><small>리그 상위 기록</small><b>${isP?'탈삼진 리그 3위':'타율 리그 5위'}</b></div>
-        <div class="feat"><small>최근 좋은 점</small><b>${isP?'최근 10경기 ERA 1.80':'최근 10경기 타율 .380'}</b></div>
-        <div class="feat"><small>특이사항</small><b>없음</b></div>
-      </div>
-      <div class="muted" style="font-size:11px;margin-top:6px">※ 특징 항목은 추후 결정 예정이에요 (자리만 잡아 둔 샘플).</div>
+      ${featureHtml(p,isP)}
     </section>
     <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div style="margin-top:12px">${body}</div>

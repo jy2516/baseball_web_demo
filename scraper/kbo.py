@@ -150,20 +150,31 @@ def collect_standings(k, old):
     return this_year, {y: v for y, v in sorted(standings.items()) if y in keep}
 
 
-def collect_monthly(k, year, today):
-    """시즌 중 월별 순위·승률: KBO 일자별 순위의 각 월 마지막 날 값(누적, 공식)."""
-    first = k.get(DAILY_PAGE)
+def collect_monthly(k, year, today, old):
+    """시즌 중 월별 순위·승률: KBO 일자별 순위의 각 월 마지막 날 값(누적, 공식).
+    이미 끝난 달은 저장해 둔 값을 그대로 쓰고 다시 받지 않아요."""
+    first = None
     months = {}
     for m in range(3, 11):
         last = date(year, m, monthrange(year, m)[1])
         if date(year, m, 1) > today:
             break
+        if last < today and f"{m}월" in old:
+            months[f"{m}월"] = old[f"{m}월"]
+            continue
+        if last < today and old.get("_checked_after_end", {}).get(f"{m}월"):
+            continue  # 끝난 달인데 경기가 없었던 달
+        first = first or k.get(DAILY_PAGE)
         day = min(last, today)
         html = k.postback(DAILY_PAGE, first, {P + "hfSearchDate": day.strftime("%Y%m%d"), P + "btnCalendarSelect": ""})
         shown = soup(html).select_one("[id$=hfSearchDate]")
         if shown and not shown.get("value", "").startswith(f"{year}{m:02d}"):
+            if last < today:
+                months.setdefault("_checked_after_end", {})[f"{m}월"] = True
             continue  # 그 달에 경기가 없었으면(예: 개막 전) 건너뛰어요
         months[f"{m}월"] = parse_rank_table(html)
+    if old.get("_checked_after_end"):
+        months.setdefault("_checked_after_end", {}).update(old["_checked_after_end"])
     return months
 
 
@@ -200,13 +211,24 @@ def parse_schedule(year, rows):
     return games
 
 
-def collect_schedule(k, year):
-    games = {}
+def collect_schedule(k, year, today, old):
+    """끝난 달(모든 경기에 결과나 취소 표시가 있는 달)은 다시 받지 않아요."""
+    games, final = {}, set(old.get("final_months", []))
+    old_games = old.get("games", {})
     for m in range(3, 12):
+        key = f"{year}-{m:02d}"
+        month_end = date(year, m, monthrange(year, m)[1])
+        if key in final:
+            games.update({d: g for d, g in old_games.items() if d.startswith(key)})
+            continue
         res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": "0,9,6,3,4,5,7", "seasonId": str(year),
                                  "gameMonth": f"{m:02d}", "teamId": ""})
-        games.update(parse_schedule(year, res.get("rows", [])))
-    return dict(sorted(games.items()))
+        got = parse_schedule(year, res.get("rows", []))
+        games.update(got)
+        done = all(g["score"] or g["note"] for day in got.values() for g in day)
+        if month_end < today - timedelta(days=1) and done and res.get("rows") is not None:
+            final.add(key)
+    return dict(sorted(games.items())), sorted(final)
 
 
 # ---------- 선수 ----------
@@ -230,6 +252,8 @@ def collect_roster(k, kbo_code):
                 continue
             href = a["href"]
             pid = re.search(r"playerId=(\d+)", href).group(1)
+            if not c[3]:
+                continue  # 포지션이 비어 있는 항목(예: 이정준, 1977년생·등번호 없음)은 KBO 쪽 옛 등록 정보라 빼요
             players[pid] = {"id": pid, "no": c[0] or None, "name": c[1], "pos": POS.get(c[3], c[3]),
                             "birthday": c[4], "body": c[5], "school": c[6], "link": href}
         page += 1
@@ -295,6 +319,34 @@ def hitter_basic_this_year(k, pid):
     return merged
 
 
+def parse_game_rows(doc, futures=False):
+    """일자별 기록 표들 → 경기별 기록 목록(날짜순). 1군은 월별 표 여러 개, 퓨처스는 '일자' 표 하나."""
+    games = []
+    for t in doc.find_all("table"):
+        thead = t.find("thead")
+        if not thead:
+            continue
+        head = [th.get_text(strip=True) for th in thead.find_all("th")]
+        if not head:
+            continue
+        if futures and head[0] != "일자":
+            continue
+        if not futures and not head[0].endswith("월"):
+            continue
+        for r in table_rows(t):
+            first = r[head[0]]
+            if not re.match(r"\d+\.\d+", first):
+                continue
+            games.append({"date": first, **{h: (num(v) if h != "IP" else v) for h, v in r.items() if h != head[0]}})
+    return sorted(games, key=lambda g: tuple(int(x) for x in g["date"].split(".")))
+
+
+def daily_games(k, pid, is_pitcher):
+    """1군 일자별 기록(올해). 최근 10경기 계산에 써요."""
+    kind = "PitcherDetail" if is_pitcher else "HitterDetail"
+    return parse_game_rows(soup(k.get(f"/Record/Player/{kind}/Daily.aspx?playerId={pid}")))
+
+
 def futures_season(k, pid, is_pitcher):
     """퓨처스 선수 페이지: 올해 퓨처스 기록만 있어요."""
     kind = "PitcherDetail" if is_pitcher else "HitterDetail"
@@ -304,50 +356,110 @@ def futures_season(k, pid, is_pitcher):
         if t.find("thead") and "팀명" in t.find("thead").get_text():
             rows = table_rows(t)
             break
-    return photo_of(doc), [{"team": r.get("팀명"), "level": "퓨처스",
-                            **{h: num(v) if h != "IP" else v for h, v in r.items() if h != "팀명"}} for r in rows]
+    season = [{"team": r.get("팀명"), "level": "퓨처스",
+               **{h: num(v) if h != "IP" else v for h, v in r.items() if h != "팀명"}} for r in rows]
+    return photo_of(doc), season, parse_game_rows(doc, futures=True)
 
 
-def collect_players(k, team_code, kbo_code, this_year):
+def collect_players(k, team_code, kbo_code, this_year, old, season_over, now):
+    """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
+    - 처음 보는 선수: 받음
+    - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
+    - 비시즌(남은 경기 없음): 끝난 기록이라 다시 받지 않음
+    - 매달 1일: 사진·프로필이 바뀌었을 수 있어 전체를 한 번 새로"""
     roster = collect_roster(k, kbo_code)
     as_of, first = collect_first_squad(k, kbo_code)
     print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
-    out = []
+    cached = {p["id"]: p for p in old}
+    out, fetched = [], 0
     for i, (pid, p) in enumerate(sorted(roster.items(), key=lambda x: (x[1]["pos"], x[1]["name"]))):
         is_pitcher = p["pos"] == "투수"
+        c = cached.get(pid)
+        fresh = (c is None or now.day == 1 or c.get("pos") != p["pos"]
+                 or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
+                 or (not season_over and (pid in first or now.weekday() == 0)))
+        if not fresh:
+            out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
+                        "body": p["body"], "school": p["school"], "source": BASE + p["link"]})
+            continue
+        fetched += 1
         try:
             if p["link"].startswith("/Record/"):
                 photo, seasons, career = first_team_seasons(k, pid, is_pitcher)
                 seasons = [s for s in seasons if isinstance(s["y"], int)]  # 데뷔 이후 1군 기록 전부
-                now = [s for s in seasons if s["y"] == this_year]
-                if now and not is_pitcher:
+                cur = [s for s in seasons if s["y"] == this_year]
+                if cur and not is_pitcher:
                     extra = hitter_basic_this_year(k, pid)
                     for key in ("SAC", "SF", "IBB"):
-                        if key in extra and len(now) == 1:
-                            now[0][key] = extra[key]
+                        if key in extra and len(cur) == 1:
+                            cur[0][key] = extra[key]
+                recent = daily_games(k, pid, is_pitcher) if cur else []
+                recent_level = "1군"
                 if pid not in first:  # 2군 선수는 올해 퓨처스 기록도 함께
-                    _, fut = futures_season(k, pid, is_pitcher)
+                    _, fut, fut_games = futures_season(k, pid, is_pitcher)
+                    md = lambda g: tuple(int(x) for x in g["date"].split("."))
+                    if fut_games and (not recent or md(fut_games[-1]) > md(recent[-1])):  # 더 최근에 뛴 쪽
+                        recent, recent_level = fut_games, "퓨처스"
                     for s in fut:
                         s["y"] = this_year
                     seasons += fut
             else:
-                photo, seasons = futures_season(k, pid, is_pitcher)
+                photo, seasons, recent = futures_season(k, pid, is_pitcher)
+                recent_level = "퓨처스"
                 for s in seasons:
                     s["y"] = this_year
                 career = None
         except Exception as e:  # 한 선수 페이지가 이상해도 전체는 계속
             print(f"  ! {p['name']}({pid}) 기록 실패: {e}")
-            photo, seasons, career = None, [], None
+            photo, seasons, career, recent, recent_level = None, [], None, [], None
         for s in seasons:
             calc.add_season_values(s, is_pitcher)
         out.append({"id": pid, "team": team_code, "squad": "1군" if pid in first else "2군",
                     "pos": p["pos"], "no": p["no"], "name": p["name"], "birthday": p["birthday"],
                     "body": p["body"], "school": p["school"], "photo": photo,
                     "seasons": seasons, "career": career,
+                    "recent10": calc.recent10(recent[-10:], is_pitcher, recent_level) if recent else None,
                     "source": BASE + p["link"]})
-        if (i + 1) % 20 == 0:
-            print(f"  선수 {i + 1}/{len(roster)}")
+        if fetched % 20 == 0:
+            print(f"  선수 기록 {fetched}명 받음")
+    print(f"  선수 기록 새로 받은 선수 {fetched}명, 저장해 둔 기록 쓴 선수 {len(roster) - fetched}명")
     return as_of, out
+
+
+# ---------- 리그 기록순위 (규정타석·규정이닝을 채운 선수, 공식) ----------
+
+LEADER_PAGES = {
+    "hitter": ["/Record/Player/HitterBasic/Basic1.aspx", "/Record/Player/HitterBasic/Basic2.aspx"],
+    "pitcher": ["/Record/Player/PitcherBasic/Basic1.aspx"],
+}
+
+
+def collect_leaders(k):
+    """KBO 기록순위 페이지(올해, 규정 충족 선수 전체)를 모든 쪽 넘기며 모아요. 선수 id → 기록."""
+    out = {"hitter": {}, "pitcher": {}}
+    for kind, pages in LEADER_PAGES.items():
+        for path in pages:
+            html, page = k.get(path), 1
+            while True:
+                doc = soup(html)
+                for tr in doc.select("table tbody tr"):
+                    a = tr.find("a")
+                    if not a:
+                        continue
+                    m = re.search(r"playerId=(\d+)", a.get("href", ""))
+                    head = [th.get_text(strip=True) for th in doc.find("table").find("thead").find_all("th")]
+                    row = cells(tr)
+                    if m and len(row) == len(head):
+                        rec = out[kind].setdefault(m.group(1), {})
+                        rec.update({h: num(v) for h, v in zip(head, row) if h not in ("순위", "선수명", "팀명")})
+                        rec["name"], rec["team"] = row[1], row[2]
+                page += 1
+                btn = doc.find("a", href=re.compile(rf"ucPager\$btnNo{page}'"))
+                if not btn:
+                    break
+                html = k.postback(path, html, {"__EVENTTARGET": P + f"ucPager$btnNo{page}"})
+    print(f"  규정 충족 타자 {len(out['hitter'])}명, 투수 {len(out['pitcher'])}명")
+    return out
 
 
 # ---------- 저장 ----------
@@ -368,6 +480,25 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def build_index(out):
+    """처음 접속할 때 읽는 작은 목록: 실제 데이터가 있는 구단, 선수 id → 구단·이름, 다가오는 기록 전체.
+    선수 상세 기록(players.json)은 그 구단 화면을 열 때만 불러와요."""
+    index = {"teams": [], "players": {}, "upcoming": []}
+    for d in sorted((out / "teams").iterdir() if (out / "teams").exists() else []):
+        pf, tf = d / "players.json", d / "team.json"
+        if not (pf.exists() and tf.exists()):
+            continue
+        index["teams"].append(d.name)
+        for p in load(pf)["players"]:
+            last = next((s for s in reversed(p["seasons"]) if s.get("level") == "1군"), None) or (p["seasons"] or [None])[-1]
+            index["players"][p["id"]] = {"team": d.name, "name": p["name"], "pos": p["pos"], "squad": p["squad"],
+                                         "no": p["no"], "photo": p["photo"],
+                                         "last": {k: last.get(k) for k in ("y", "ERA", "AVG")} if last else None}
+        index["upcoming"] += [{**u, "team": d.name} for u in load(tf).get("upcoming", [])]
+    index["upcoming"].sort(key=lambda u: (u["target"] - u["now"]) / u["target"])
+    return index
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", action="append", default=[], help="구단 코드 (여러 번 가능). 예: --team lg")
@@ -383,34 +514,61 @@ def main():
     changed = []
 
     print("순위 수집")
-    this_year, standings = collect_standings(k, load(out / "league.json"))
-    monthly = collect_monthly(k, this_year, now.date())
+    old_league = load(out / "league.json")
+    this_year, standings = collect_standings(k, old_league)
+    monthly = collect_monthly(k, this_year, now.date(),
+                             old_league.get("monthly", {}) if old_league.get("season") == this_year else {})
     if save(out / "league.json", {"season": this_year, "standings": standings, "monthly": monthly,
                                   "source": BASE + RANK_PAGE}):
         changed.append("league.json")
 
     print("일정 수집")
-    if save(out / "schedule.json", {"season": this_year, "games": collect_schedule(k, this_year),
+    old_sched = load(out / "schedule.json")
+    games, final = collect_schedule(k, this_year, now.date(),
+                                    old_sched if old_sched.get("season") == this_year else {})
+    if now.month >= 11 or now.month <= 3:  # 비시즌엔 다음 해 일정이 발표됐는지도 확인해요
+        next_games, _ = collect_schedule(k, this_year + 1, now.date(), {})
+        games.update(next_games)
+        games = dict(sorted(games.items()))
+    if save(out / "schedule.json", {"season": this_year, "games": games, "final_months": final,
                                     "source": BASE + "/Schedule/Schedule.aspx"}):
         changed.append("schedule.json")
+    today = now.date().isoformat()
+    season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
+                          for d, day in games.items() if d.startswith(str(this_year)))
+    print("  비시즌(남은 경기 없음)" if season_over else "  시즌 중")
+
+    print("기록순위 수집")
+    old_leaders = load(out / "leaders.json")
+    if season_over and old_leaders.get("season") == this_year and old_leaders.get("final"):
+        leaders = old_leaders  # 끝난 시즌 순위는 다시 받지 않아요
+    else:
+        leaders = {"season": this_year, "final": season_over, **collect_leaders(k)}
+    if save(out / "leaders.json", leaders):
+        changed.append("leaders.json")
 
     for t in teams:
         kbo_code = TEAMS[t][0]
         print(f"{t} 선수 수집")
-        as_of, players = collect_players(k, t, kbo_code, this_year)
+        old_players = load(out / "teams" / t / "players.json").get("players", [])
+        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now)
+        calc.add_features(players, leaders, this_year, calc.upcoming(players))
         if save(out / "teams" / t / "players.json", {"team": t, "first_squad_as_of": as_of, "players": players}):
             changed.append(f"teams/{t}/players.json")
         team = {
             "team": t,
             "season": next((s for s in standings[str(this_year)] if s["team"] == t), None),
             "monthly": [{"m": m, **next(s for s in rows if s["team"] == t)} for m, rows in monthly.items()
-                        if any(s["team"] == t for s in rows)],
+                        if not m.startswith("_") and any(s["team"] == t for s in rows)],
             "tenYears": [{"y": int(y), **next(s for s in rows if s["team"] == t)} for y, rows in standings.items()
                          if any(s["team"] == t for s in rows)],
             "upcoming": calc.upcoming(players),
         }
         if save(out / "teams" / t / "team.json", team):
             changed.append(f"teams/{t}/team.json")
+
+    if save(out / "index.json", build_index(out)):
+        changed.append("index.json")
 
     # 데이터가 바뀌었거나 월요일이면 시각을 남겨요 (60일 동안 커밋이 없으면 GitHub가 예약 실행을 멈춰서).
     meta = load(out / "meta.json")
