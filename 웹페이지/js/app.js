@@ -107,6 +107,7 @@ function playbook(sec,item){
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
   page(s.title,(s.items.length?'':'<p class="muted">아직 올라온 자료가 없어요. 기사와 자료를 모아 곧 채울 예정이에요.</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+    (s.links?.length?`<h2>볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2><div class="card list">${s.links.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>`:'')+
     `<div class="note">기록 탭에서 ⓘ 표시된 용어를 누르면 이 화면의 해당 설명으로 바로 와요.</div>`,{tab:'playbook',back:true});
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
