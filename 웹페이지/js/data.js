@@ -114,7 +114,7 @@ const PLAYBOOK = {
     {id:'steal',    name:'도루', body:'투수가 던지는 사이 다음 베이스를 훔치는 플레이.'},
     {id:'shift',    name:'수비 시프트', body:'타자의 타구 방향에 맞춰 수비 위치를 옮기는 전략.'},
   ]},
-  concept: {title:'고급 야구 개념', items:[
+  concept: {title:'야구 사전', items:[
     {id:'era',  name:'평균자책점 (ERA)', body:'9이닝 동안 투수가 내준 평균 자책점. 낮을수록 좋아요.'},
     {id:'k9',   name:'9이닝당 탈삼진 (K/9)', body:'9이닝 기준 탈삼진 수. 투수가 스스로 아웃을 잡는 힘을 보여줘요.'},
     {id:'ip',   name:'이닝 (IP)', body:'투수가 던진 이닝 수. 5.1은 5와 1/3이닝이에요.'},
@@ -124,6 +124,7 @@ const PLAYBOOK = {
     {id:'war',  name:'WAR', body:'대체 선수보다 팀에 몇 승을 더 안겼는지 나타내는 종합 지표.'},
     {id:'whip', name:'WHIP', body:'이닝당 내준 볼넷+안타 수. 낮을수록 주자를 덜 내보내요.'},
   ]},
+  saber: {title:'세이버메트릭스', items:[]}, // 기사·자료는 정연이 추가 예정
 };
 
 const LINKS = [

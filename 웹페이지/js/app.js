@@ -11,6 +11,10 @@ const isSeason=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=10};
 let demoSeason=null; // 구단 화면의 '시즌 중/비시즌' 미리보기 전환용
 const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-'; // 기록이 없으면 '-'
 const faceHtml=p=>p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:'👤';
+/* 구단 메뉴 로고: KBO 공식 엠블럼(투명 배경). 못 불러오면 저장된 로고로 */
+const EMBLEM_BASE='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular/';
+const EMBLEM={lg:'2022/LG',doosan:'2025/OB',kia:'2022/HT',samsung:'2022/SS',lotte:'2022/LT',hanwha:'2025/HH',ssg:'2024/SK',nc:'2022/NC',kt:'2022/KT',kiwoom:'2022/WO'};
+for(const k in EMBLEM) EMBLEM[k]=EMBLEM_BASE+EMBLEM[k]+'.png';
 const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}">${label}</a>`;
 const pitchTerm=(id,label)=>`<a class="term" href="#/playbook/pitch/${id}">${label}</a>`;
 
@@ -96,11 +100,11 @@ function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml(
 function playbook(sec,item){
   if(!sec){ // [PB-01]
     page('플레이북',`<p class="muted">특정 선수나 경기가 아닌, 야구를 더 깊게 보기 위한 공부 공간이에요.</p>
-      <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+      <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+  page(s.title,(s.items.length?'':'<p class="muted">아직 올라온 자료가 없어요. 기사와 자료를 모아 곧 채울 예정이에요.</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
     `<div class="note">기록 탭에서 ⓘ 표시된 용어를 누르면 이 화면의 해당 설명으로 바로 와요.</div>`,{tab:'playbook',back:true});
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
@@ -118,7 +122,7 @@ function openDrawer(){
   const cur=drawerTeam, favs=fav.get().teams;
   document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
     <div class="dr-h">구단 선택</div>
-    ${TEAMS.map(t=>{const inner=`<img src="assets/logos/${t.code}.png" alt=""><span>${t.full}${favs.includes(t.code)?' ★':''}</span>${t.active?'':'<em>준비 중</em>'}`;
+    ${TEAMS.map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.full}${favs.includes(t.code)?' ★':''}</span>${t.active?'':'<em>준비 중</em>'}`;
       return t.active?`<a class="dr-item ${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="dr-item off">${inner}</div>`}).join('')}
     <a class="dr-item dr-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`;
   document.body.classList.add('drawer-open');document.getElementById('drawer-bg').hidden=false;
@@ -208,7 +212,7 @@ function playerDetail(id,sub='basic'){
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
       ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${s.team&&s.team!==t.name&&s.level!=='퓨처스'?' <small class="muted">'+s.team+'</small>':''}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${cols.map(c=>`<td>${c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록이 없어요.</td></tr>`}</table></div>`;
-    const calcCols=isP?[['whip','WHIP',2],['k9','K/9',2],['bb9','BB/9',2],['h9','H/9',2],['hr9','HR/9',2],['kbb','K/BB',2]]:[['ops','OPS',3],['iso','ISO',3],['bbk','BB/K',2],['babip','BABIP',3]];
+    const calcCols=isP?[['whip',term('whip','WHIP'),2],['k9',term('k9','K/9'),2],['bb9','BB/9',2],['h9','H/9',2],['hr9','HR/9',2],['kbb','K/BB',2]]:[['ops',term('ops','OPS'),3],['iso','ISO',3],['bbk','BB/K',2],['babip','BABIP',3]];
     if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) body+=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
       ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${s.team&&s.team!==t.name&&s.level!=='퓨처스'?' <small class="muted">'+s.team+'</small>':''}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${calcCols.map(c=>`<td>${fx(s[c[0]],c[2])}</td>`).join('')}</tr>`).join('')}</table></div>
       <div class="note">KBO 공식 기록으로 계산한 값이에요.${isP?'':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 나와요.'}</div>`;
