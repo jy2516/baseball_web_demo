@@ -1,12 +1,11 @@
 {
- "checked_at": "2026-12-07T19:48:24+09:00",
- "updated_at": "2026-12-07T19:48:24+09:00",
+ "checked_at": "2026-12-07T20:24:42+09:00",
+ "updated_at": "2026-12-07T20:24:42+09:00",
  "changed": [
-  "league.json",
-  "teams/lotte/players.json",
-  "teams/lotte/team.json",
-  "teams/hanwha/players.json",
-  "teams/hanwha/team.json",
+  "teams/ssg/players.json",
+  "teams/ssg/team.json",
+  "teams/nc/players.json",
+  "teams/nc/team.json",
   "index.json"
  ]
 }
