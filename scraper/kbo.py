@@ -525,12 +525,16 @@ def main():
     old_sched = load(out / "schedule.json")
     games, final = collect_schedule(k, this_year, now.date(),
                                     old_sched if old_sched.get("season") == this_year else {})
+    if now.month >= 11 or now.month <= 3:  # 비시즌엔 다음 해 일정이 발표됐는지도 확인해요
+        next_games, _ = collect_schedule(k, this_year + 1, now.date(), {})
+        games.update(next_games)
+        games = dict(sorted(games.items()))
     if save(out / "schedule.json", {"season": this_year, "games": games, "final_months": final,
                                     "source": BASE + "/Schedule/Schedule.aspx"}):
         changed.append("schedule.json")
     today = now.date().isoformat()
     season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
-                          for d, day in games.items())
+                          for d, day in games.items() if d.startswith(str(this_year)))
     print("  비시즌(남은 경기 없음)" if season_over else "  시즌 중")
 
     print("기록순위 수집")
