@@ -1,0 +1,209 @@
+/* ===== 야구웹 데모: 해시 라우터 + 화면 렌더링 =====
+ * 화면ID는 사이트맵.xlsx와 같아요 (주석 [HOME-01] 등).
+ */
+const $view=document.getElementById('view'), $title=document.getElementById('title'), $back=document.getElementById('back'), $menu=document.getElementById('menu');
+const team=c=>TEAMS.find(t=>t.code===c);
+const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
+const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
+  set(v){localStorage.setItem('fav',JSON.stringify(v))},
+  toggle(kind,id){const f=fav.get();const a=f[kind];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);fav.set(f)}};
+const isSeason=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=10};
+let demoSeason=null; // 구단 화면의 '시즌 중/비시즌' 미리보기 전환용
+const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}">${label}</a>`;
+const pitchTerm=(id,label)=>`<a class="term" href="#/playbook/pitch/${id}">${label}</a>`;
+
+function setTheme(code){
+  if(code){const t=team(code);document.body.classList.add('team');document.body.style.setProperty('--team',t.color)}
+  else{document.body.classList.remove('team');document.body.style.removeProperty('--team')}
+}
+function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
+  $title.textContent=title;$view.innerHTML=html;
+  $menu.style.display=menu?'block':'none';$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
+  setTheme(teamCode);
+  document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+}
+$back.onclick=()=>history.back();
+
+/* ---------- 홈 ---------- */
+function home(){ // [HOME-01]
+  const f=fav.get();
+  const favHtml=(f.teams.length||f.players.length)?
+    f.teams.map(c=>{const s=STANDINGS.findIndex(x=>x.code===c);const st=STANDINGS[s];
+      return `<a class="row" href="#/records/team/${c}"><span><b>${team(c).full}</b> <span class="muted">${s+1}위 · ${st.w}승 ${st.l}패</span></span></a>`}).join('')+
+    f.players.map(id=>{const p=findPlayer(id);if(!p)return'';const l=p.seasons.at(-1);
+      return `<a class="row" href="#/records/player/${id}"><span><b>${p.name}</b> <span class="muted">${p.pos==='투수'?'ERA '+l.era.toFixed(2):'타율 '+l.avg.toFixed(3)}</span></span></a>`}).join('')
+    :`<p class="muted">아직 관심 구단·선수가 없어요.</p><a class="btn" href="#/more/fav">더보기에서 설정하기</a>`;
+  page('홈',`
+    <h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>
+    <h2>KBO 순위</h2>
+    <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
+      ${STANDINGS.map((s,i)=>`<tr${f.teams.includes(s.code)?' class="me"':''}><td>${i+1}</td><td>${team(s.code).name}</td><td>${s.w}</td><td>${s.l}</td><td>${s.pct.toFixed(3).slice(1)}</td><td>${i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
+    </table></div>
+    <h2>경기 일정</h2> <!-- [HOME-03] -->
+    <div class="card" id="sched">${scheduleHtml()}</div>
+    <h2>주요 뉴스·기록</h2>
+    <div class="card">${NEWS.map(n=>`<div class="row"><span>${n.title}</span><span class="muted">${n.tag}</span></div>`).join('')}</div>
+  `,{tab:'home'});
+}
+
+/* [HOME-03] 경기 일정: ‹ 날짜 › + 달력, 항상 5행 */
+let schedDate=null;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function scheduleHtml(){
+  if(!schedDate) schedDate=ymd(new Date());
+  const d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
+  const games=gamesOn(schedDate), rows=[];
+  for(let i=0;i<5;i++){const g=games[i];
+    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
+               :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
+  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="전날">‹</button>
+      <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=this.value;refreshSched()"></label>
+      <button onclick="moveDate(1)" aria-label="다음날">›</button></div>
+    <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
+}
+function moveDate(n){const d=new Date(schedDate+'T00:00:00');d.setDate(d.getDate()+n);schedDate=ymd(d);refreshSched()}
+function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
+
+/* ---------- 플레이북 ---------- */
+function playbook(sec,item){
+  if(!sec){ // [PB-01]
+    page('플레이북',`<p class="muted">특정 선수나 경기가 아닌, 야구를 더 깊게 보기 위한 공부 공간이에요.</p>
+      <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+    return;
+  }
+  const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
+  page(s.title,s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+    `<div class="note">기록 탭에서 ⓘ 표시된 용어를 누르면 이 화면의 해당 설명으로 바로 와요.</div>`,{tab:'playbook',back:true});
+  if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+}
+
+/* ---------- 기록 ---------- */
+/* [REC-01] 기록 탭 첫 화면: 관심 구단으로 바로 이동. 다른 구단은 왼쪽 상단 ☰ 구단 메뉴에서 */
+function defaultTeam(){
+  const f=fav.get().teams.find(c=>team(c)?.active);
+  return f||TEAMS.find(t=>t.active).code;
+}
+function recordsHome(){ location.replace('#/records/team/'+defaultTeam()); }
+
+let drawerTeam=null;
+function openDrawer(){
+  const cur=drawerTeam, favs=fav.get().teams;
+  document.getElementById('drawer').innerHTML=`<div class="dr-h">구단 선택</div>
+    ${TEAMS.map(t=>{const inner=`<img src="assets/logos/${t.code}.png" alt=""><span>${t.full}${favs.includes(t.code)?' ★':''}</span>${t.active?'':'<em>준비 중</em>'}`;
+      return t.active?`<a class="dr-item ${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="dr-item off">${inner}</div>`}).join('')}
+    <a class="dr-item dr-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`;
+  document.body.classList.add('drawer-open');document.getElementById('drawer-bg').hidden=false;
+}
+function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
+$menu.onclick=openDrawer;
+document.getElementById('drawer-bg').onclick=closeDrawer;
+
+function teamDetail(code){
+  const t=team(code), d=TEAM_DATA[code];
+  if(!d){page(t.full,'<p class="muted">준비 중인 구단이에요.</p>',{tab:'records',menu:true});return}
+  drawerTeam=code;
+  const season=demoSeason??isSeason(), s=d.season, pct=s.w/(s.w+s.l);
+  const favHint=fav.get().teams.includes(code)?'':`<div class="note">관심 구단으로 설정하면 기록 탭을 누를 때 이 구단이 먼저 떠요. <a href="#/more/fav" style="text-decoration:underline">설정하기</a></div>`;
+  const graph=season?
+    `<h3 style="margin:0;font-size:14px">월별 승률 <span class="muted">(시즌 중)</span></h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.pct})),{fmt:v=>v.toFixed(3).slice(1)})}
+     <h3 style="margin:4px 0 0;font-size:14px">월별 순위</h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`:
+    `<h3 style="margin:0;font-size:14px">최근 10년 순위 <span class="muted">(비시즌)</span></h3>${lineChart(d.tenYears.map(y=>({x:String(y.y).slice(2),v:y.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`;
+  const grid=sq=>d.players.filter(p=>p.squad===sq).map(p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">👤</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small></a>`).join('');
+  page(t.full,`
+    <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
+      <div class="hero"><div class="muted" style="color:inherit;opacity:.8">${s.year} 정규시즌</div>
+        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3).slice(1)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div></div>
+      <div class="chips" style="margin-bottom:8px"><span class="muted" style="align-self:center">데모 전환:</span>
+        <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">비시즌</button>
+        <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
+      <div class="card">${graph}</div>
+      <div class="scrollhint">▼ 선수 보기</div>
+    </section>
+    ${favHint}
+    <h2>1군 선수</h2><div class="players">${grid('1군')}</div> <!-- [REC-03] -->
+    <h2>2군 선수 <span class="muted">퓨처스</span></h2><div class="players">${grid('2군')}</div> <!-- [REC-04] -->
+  `,{tab:'records',menu:true,teamCode:code});
+}
+
+function playerDetail(id,sub='basic'){
+  const p=findPlayer(id); const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
+  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['upcoming','다가오는 기록']];
+  let body='';
+  if(sub==='basic'){ // [REC-06]
+    const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
+    body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+      ${p.seasons.map(s=>`<tr><td>${s.y}</td>${cols.map(c=>`<td>${c[0]==='avg'?s.avg.toFixed(3):c[0]==='era'?s.era.toFixed(2):s[c[0]]}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    if(isP) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
+      return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
+  }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개
+    const S=p.seasons.map(s=>({...s,x:String(s.y)}));
+    const charts=isP?[['era','평균자책점 (ERA)',{invert:true,fmt:v=>v.toFixed(2)}],['k9','9이닝당 탈삼진 (K/9)',{fmt:v=>v.toFixed(1)}],['ip','이닝',{bar:true,min:0,fmt:v=>Math.round(v)}]]
+                    :[['avg','타율',{fmt:v=>v.toFixed(3).slice(1)}],['ops','OPS',{fmt:v=>v.toFixed(3)}],['hr','홈런',{bar:true,min:0,fmt:v=>v}]];
+    body=charts.map(([k,label,o])=>`<div class="chartbox"><h3>${term(k,label)}</h3>${lineChart(S.map(s=>({x:s.x,v:s[k]})),o)}</div>`).join('')+
+      (p.seasons.length<5?`<div class="note">이 선수는 ${p.seasons.length}시즌 기록만 있어서 있는 연도만 보여줘요.</div>`:'')+
+      (isP?'<div class="note">평균자책점은 낮을수록 좋아서, 위로 갈수록 좋게 보이도록 뒤집어 그렸어요.</div>':'');
+  }else{ // [REC-08]
+    const u=UPCOMING.filter(x=>x.player===id);
+    body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:'<p class="muted">곧 달성할 기록이 없어요.</p>';
+  }
+  page(p.name,`
+    <div class="hero" style="display:flex;gap:14px;align-items:center">
+      <div class="face" style="width:64px;border-color:#fff">👤</div>
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div></div>
+      <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
+    </div>
+    <section class="feature"> <!-- [REC-05] 선수 특징: 자세한 항목은 추후 결정 -->
+      <h2 style="margin-top:0">선수 특징</h2>
+      <div class="feat-grid">
+        <div class="feat"><small>리그 상위 기록</small><b>${isP?'탈삼진 리그 3위':'타율 리그 5위'}</b></div>
+        <div class="feat"><small>최근 좋은 점</small><b>${isP?'최근 10경기 ERA 1.80':'최근 10경기 타율 .380'}</b></div>
+        <div class="feat"><small>특이사항</small><b>없음</b></div>
+      </div>
+      <div class="muted" style="font-size:11px;margin-top:6px">※ 특징 항목은 추후 결정 예정이에요 (자리만 잡아 둔 샘플).</div>
+    </section>
+    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}">${l}</a>`).join('')}</div></div>
+    <div style="margin-top:12px">${body}</div>
+  `,{tab:'records',back:true,teamCode:p.team});
+}
+
+function upcomingAll(){ // [REC-09]
+  page('다가오는 기록',`<div class="card list">${UPCOMING.map(u=>{const p=findPlayer(u.player);
+    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span>${u.left}</span></a>`}).join('')}</div>`,{tab:'records',back:true});
+}
+
+/* ---------- 더보기 ---------- */
+function more(sub){
+  if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
+    page('더보기',`<div class="card list">
+      <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
+      <a class="row" href="#/more/fav"><span>관심 구단·선수 설정</span></a></div>
+      <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
+      <div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
+  }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
+    page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기"></iframe>`,{tab:'more',back:true});
+  }else if(sub==='fav'){ // [MORE-03]
+    const f=fav.get();
+    page('관심 구단·선수',`<h2>관심 구단</h2><div class="chips">${TEAMS.map(t=>`<button class="chip ${f.teams.includes(t.code)?'on':''}" onclick="fav.toggle('teams','${t.code}');route()">${t.name}</button>`).join('')}</div>
+      ${Object.keys(TEAM_DATA).map(code=>`<h2>관심 선수 <span class="muted">(${team(code).name})</span></h2><div class="chips">${TEAM_DATA[code].players.filter(p=>p.squad==='1군').map(p=>`<button class="chip ${f.players.includes(p.id)?'on':''}" onclick="fav.toggle('players','${p.id}');route()">${p.name.replace('1군 ','')}</button>`).join('')}</div>`).join('')}
+      <div class="note">이 브라우저에만 저장돼요(로그인 없음). 홈 화면 맨 위에 표시돼요.</div>`,{tab:'more',back:true});
+  }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
+    page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
+  }
+}
+
+/* ---------- 라우터 ---------- */
+function route(){
+  const [, a='home', b, c, d]=(location.hash||'#/home').split('/');
+  window.scrollTo(0,0);
+  if(a==='home') home();
+  else if(a==='playbook') playbook(b,c);
+  else if(a==='records'){
+    if(!b) recordsHome();
+    else if(b==='team') teamDetail(c);
+    else if(b==='player') playerDetail(c,d);
+    else if(b==='upcoming') upcomingAll();
+  }
+  else if(a==='more') more(b);
+}
+window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;route()});
+route();
