@@ -1,0 +1,10 @@
+{
+ "checked_at": "2026-12-07T16:10:27+09:00",
+ "updated_at": "2026-12-07T16:10:27+09:00",
+ "changed": [
+  "league.json",
+  "schedule.json",
+  "teams/lg/players.json",
+  "teams/lg/team.json"
+ ]
+}

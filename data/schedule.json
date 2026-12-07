@@ -1,0 +1,6680 @@
+{
+ "season": 2026,
+ "games": {
+  "2026-03-28": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "14:00",
+    "score": "11 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "6 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "6 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "14:00",
+    "score": "0 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "9 : 10",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-03-29": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "14:00",
+    "score": "6 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "6 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "6 : 11",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "14:00",
+    "score": "9 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "4 : 10",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-03-31": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:30",
+    "score": "7 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 9",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 9",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 4",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-01": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "3 : 13",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "11 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "14 : 11",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-02": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "1 : 11",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 8",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "13 : 8",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-03": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "11 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "17 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-04": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "9 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "7 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "17:00",
+    "score": "6 : 0",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "17:00",
+    "score": "8 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "6 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-05": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "0 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "4 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "14:00",
+    "score": "0 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "14:00",
+    "score": "0 : 2",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "6 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-07": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "6 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "18:30",
+    "score": "10 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 0",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-04-08": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "4 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 15",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-04-09": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "우천취소"
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": null,
+    "stadium": "사직",
+    "note": "우천취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "문학",
+    "note": "우천취소"
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": null,
+    "stadium": "창원",
+    "note": "우천취소"
+   }
+  ],
+  "2026-04-10": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 10",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": "8 : 7",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-11": [
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "6 : 5",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "17:00",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "4 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "17:00",
+    "score": "4 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "3 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-12": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "14:00",
+    "score": "1 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "3 : 9",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "14:00",
+    "score": "1 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "9 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "0 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-14": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "11 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 6",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 7",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-15": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 7",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "10 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "13 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-16": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "18:30",
+    "score": "4 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:30",
+    "score": "1 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 1",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-17": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대구",
+    "note": "우천취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "18:30",
+    "score": null,
+    "stadium": "사직",
+    "note": "우천취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "18:30",
+    "score": "0 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:30",
+    "score": null,
+    "stadium": "창원",
+    "note": "우천취소"
+   }
+  ],
+  "2026-04-18": [
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "2 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "4 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "5 : 0",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "17:00",
+    "score": "2 : 4",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "17:00",
+    "score": "11 : 3",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-04-19": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "3 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "5 : 0",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "9 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "14:00",
+    "score": "2 : 9",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "17:00",
+    "score": "3 : 1",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-04-21": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "6 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-22": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:30",
+    "score": "0 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "9 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 8",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "0 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-23": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:30",
+    "score": "8 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 8",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "12 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-24": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "0 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": "0 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "4 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-25": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "7 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "1 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "17:00",
+    "score": "3 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "1 : 8",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "2 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-26": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "12 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "14:00",
+    "score": "5 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "5 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "0 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-04-28": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 7",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-29": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "9 : 4",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 1",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-04-30": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 7",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "14 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-05-01": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "17:00",
+    "score": "1 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "3 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "10 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "17:00",
+    "score": "4 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "16 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-02": [
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "7 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "17:00",
+    "score": "5 : 13",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "13 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "17:00",
+    "score": "0 : 6",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "2 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-03": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "14:00",
+    "score": "10 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "6 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "5 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "14:00",
+    "score": "6 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "14 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-05": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "14:00",
+    "score": "1 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "1 : 11",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "7 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "14:00",
+    "score": "7 : 12",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "14:00",
+    "score": "4 : 5",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-05-06": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "6 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "18:30",
+    "score": "7 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:30",
+    "score": "8 : 1",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-05-07": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "10 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "18:30",
+    "score": "11 : 8",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:30",
+    "score": null,
+    "stadium": "수원",
+    "note": "우천취소"
+   }
+  ],
+  "2026-05-08": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 8",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "8 : 0",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-09": [
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "3 : 11",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "4 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "3 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "17:00",
+    "score": "5 : 4",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "6 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-10": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "1 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "3 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "14:00",
+    "score": "11 : 1",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "3 : 9",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "1 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-12": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "9 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "8 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 1",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "5 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "11 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-13": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 10",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 9",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 18",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-14": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "9 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "16 : 10",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "10 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-15": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "8 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-05-16": [
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "14:00",
+    "score": "10 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "9 : 10",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "2 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "3 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "17:00",
+    "score": "2 : 9",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-05-17": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "14:00",
+    "score": "4 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "16 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "6 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "14:00",
+    "score": "7 : 8",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "14:00",
+    "score": "3 : 2",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-05-19": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "0 : 14",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 4",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "6 : 7",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 10",
+    "stadium": "포항",
+    "note": null
+   }
+  ],
+  "2026-05-20": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "우천취소"
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대전",
+    "note": "우천취소"
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "포항",
+    "note": "우천취소"
+   }
+  ],
+  "2026-05-21": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "포항",
+    "note": null
+   }
+  ],
+  "2026-05-22": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "18:30",
+    "score": "7 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 7",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-05-23": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "14:00",
+    "score": "2 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "5 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "17:00",
+    "score": "4 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "17:00",
+    "score": "5 : 10",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "2 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-05-24": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "14:00",
+    "score": "4 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "10 : 0",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "14:00",
+    "score": "2 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "14:00",
+    "score": "8 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "2 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-05-26": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "6 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "문학",
+    "note": "우천취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": null,
+    "stadium": "창원",
+    "note": "우천취소"
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-27": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "8 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "9 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-28": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "11 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "10 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": "18 : 7",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "5 : 0",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-29": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 12",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "9 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "18:30",
+    "score": "6 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "7 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-30": [
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "8 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "17:00",
+    "score": "1 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "17:00",
+    "score": "2 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "10 : 13",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "8 : 7",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-05-31": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "14:00",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "4 : 9",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "14:00",
+    "score": "2 : 8",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "2 : 6",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "5 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-02": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "7 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "12 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "10 : 1",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-06-03": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "3 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "6 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "4 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "17:00",
+    "score": "8 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "17:00",
+    "score": "6 : 7",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-06-04": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "6 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "6 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": "0 : 10",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-06-05": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "9 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-06": [
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "7 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "1 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "7 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "17:00",
+    "score": "3 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "17:00",
+    "score": "5 : 8",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-07": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "4 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "9 : 8",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "0 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "17:00",
+    "score": "6 : 7",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "17:00",
+    "score": "6 : 7",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-09": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "6 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "6 : 4",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "6 : 7",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-10": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "18:30",
+    "score": "6 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "4 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-11": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "18:30",
+    "score": "1 : 15",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "12 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "18:30",
+    "score": "8 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "1 : 5",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-12": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "18:30",
+    "score": "16 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "18:30",
+    "score": "4 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-13": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "17:00",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "6 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "17:00",
+    "score": "1 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "17:00",
+    "score": "9 : 11",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "1 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-14": [
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "2 : 3",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "17:00",
+    "score": "1 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "8 : 10",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "17:00",
+    "score": "8 : 1",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "17:00",
+    "score": null,
+    "stadium": "수원",
+    "note": "우천취소"
+   }
+  ],
+  "2026-06-16": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "6 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "1 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "10 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-17": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "8 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "0 : 1",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-18": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "1 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "2 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-19": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "18:30",
+    "score": "11 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "3 : 9",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-20": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "17:00",
+    "score": "2 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "17:00",
+    "score": "9 : 10",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "17:00",
+    "score": "12 : 5",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "4 : 10",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "7 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-21": [
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "6 : 3",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "17:00",
+    "score": "3 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "17:00",
+    "score": "11 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "17:00",
+    "score": "7 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "3 : 1",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-06-23": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "2 : 13",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-24": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "0 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "7 : 2",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "10 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-25": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "13 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "7 : 12",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "9 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-06-26": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "1 : 9",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "9 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 11",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-27": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "1 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "3 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "8 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "8 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "17:00",
+    "score": "3 : 1",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-28": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "12 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "4 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "9 : 11",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "6 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "17:00",
+    "score": "2 : 9",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-06-30": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "3 : 10",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "18:30",
+    "score": "13 : 7",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대전",
+    "note": "우천취소"
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-01": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "6 : 6",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "18:30",
+    "score": "5 : 10",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "7 : 4",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "10 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-02": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "7 : 8",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "18:30",
+    "score": "6 : 1",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 14",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-03": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:30",
+    "score": "8 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "6 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:30",
+    "score": "11 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 0",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-04": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:00",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "13 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:00",
+    "score": "5 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:00",
+    "score": "4 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "18:00",
+    "score": "8 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-05": [
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "8 : 1",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "18:00",
+    "score": null,
+    "stadium": "잠실",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "13 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:00",
+    "score": null,
+    "stadium": "광주",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:00",
+    "score": "2 : 4",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-07-07": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "4 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 9",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 10",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "18:30",
+    "score": "0 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 6",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-08": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "3 : 11",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대전",
+    "note": "우천취소"
+   }
+  ],
+  "2026-07-09": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "18:30",
+    "score": null,
+    "stadium": "수원",
+    "note": "우천취소"
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "4 : 6",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-16": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "18:30",
+    "score": "4 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "1 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "0 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 4",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "14 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-17": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "18:00",
+    "score": "6 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대구",
+    "note": "우천취소"
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "6 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "18:00",
+    "score": "4 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "7 : 6",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-18": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "18:00",
+    "score": "8 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:00",
+    "score": "0 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "12 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "18:00",
+    "score": "12 : 9",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "4 : 2",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-19": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "18:00",
+    "score": "4 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:00",
+    "score": "11 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "9 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "18:00",
+    "score": "10 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "9 : 9",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-21": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": "2 : 2",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "8 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-22": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "우천취소"
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "18:30",
+    "score": "7 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": null,
+    "stadium": "수원",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-23": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "18:30",
+    "score": "9 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": null,
+    "stadium": "수원",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-07-24": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "15 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:30",
+    "score": "8 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "4 : 8",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-25": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "4 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:00",
+    "score": "6 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "4 : 10",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:00",
+    "score": "5 : 9",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "15 : 11",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-26": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "0 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:00",
+    "score": "1 : 15",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:00",
+    "score": "5 : 5",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:00",
+    "score": "8 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "4 : 14",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-28": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 12",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "10 : 0",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-29": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "18:30",
+    "score": "18 : 11",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "9 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "2 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "10 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-30": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "12 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "18:30",
+    "score": "10 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-07-31": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "2 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "9 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "4 : 10",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "7 : 12",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-01": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "2 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "18:00",
+    "score": null,
+    "stadium": "사직",
+    "note": "폭염취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:00",
+    "score": "4 : 7",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:00",
+    "score": null,
+    "stadium": "창원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:00",
+    "score": "10 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-02": [
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "3 : 5",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "3 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "18:00",
+    "score": "7 : 10",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:00",
+    "score": "1 : 12",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:00",
+    "score": null,
+    "stadium": "창원",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-04": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "8 : 10",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-05": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대구",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": null,
+    "stadium": "사직",
+    "note": "폭염취소"
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "문학",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-06": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대구",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": null,
+    "stadium": "사직",
+    "note": "폭염취소"
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "문학",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-07": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대구",
+    "note": "폭염취소"
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:30",
+    "score": null,
+    "stadium": "수원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:30",
+    "score": null,
+    "stadium": "창원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대전",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-08": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:00",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대구",
+    "note": "폭염취소"
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:00",
+    "score": null,
+    "stadium": "수원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:00",
+    "score": null,
+    "stadium": "창원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대전",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-09": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "18:00",
+    "score": null,
+    "stadium": "잠실",
+    "note": "폭염취소"
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대구",
+    "note": "폭염취소"
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "18:00",
+    "score": null,
+    "stadium": "수원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:00",
+    "score": null,
+    "stadium": "창원",
+    "note": "폭염취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대전",
+    "note": "폭염취소"
+   }
+  ],
+  "2026-08-11": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "19:00",
+    "score": "3 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "19:00",
+    "score": "4 : 8",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "19:00",
+    "score": "1 : 3",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "19:00",
+    "score": "7 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "19:00",
+    "score": "8 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-12": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "19:00",
+    "score": "4 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "19:00",
+    "score": "1 : 9",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "19:00",
+    "score": "2 : 7",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "19:00",
+    "score": "0 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "19:00",
+    "score": "3 : 4",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-13": [
+   {
+    "away": "hanwha",
+    "home": "doosan",
+    "time": "19:00",
+    "score": "6 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "ssg",
+    "time": "19:00",
+    "score": "11 : 0",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "19:00",
+    "score": "9 : 8",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "nc",
+    "time": "19:00",
+    "score": "5 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kiwoom",
+    "time": "19:00",
+    "score": "13 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-14": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "19:00",
+    "score": "5 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "19:00",
+    "score": "5 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "19:00",
+    "score": "9 : 8",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "19:00",
+    "score": "10 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "19:00",
+    "score": "3 : 8",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-08-15": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "19:00",
+    "score": "1 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "19:00",
+    "score": "6 : 11",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "19:00",
+    "score": "5 : 8",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "19:00",
+    "score": "1 : 6",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "19:00",
+    "score": "10 : 5",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-08-16": [
+   {
+    "away": "ssg",
+    "home": "lg",
+    "time": "19:00",
+    "score": "6 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "19:00",
+    "score": null,
+    "stadium": "대구",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "19:00",
+    "score": null,
+    "stadium": "사직",
+    "note": "우천취소"
+   },
+   {
+    "away": "doosan",
+    "home": "kia",
+    "time": "19:00",
+    "score": "1 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "19:00",
+    "score": "2 : 6",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-08-18": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "19:00",
+    "score": "1 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "19:00",
+    "score": "5 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "19:00",
+    "score": "10 : 15",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "19:00",
+    "score": "6 : 4",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": "4 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-08-19": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "19:00",
+    "score": "0 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "19:00",
+    "score": "4 : 18",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "19:00",
+    "score": "4 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "19:00",
+    "score": "8 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": "6 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-08-20": [
+   {
+    "away": "kt",
+    "home": "lg",
+    "time": "19:00",
+    "score": "16 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "samsung",
+    "time": "19:00",
+    "score": "6 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "19:00",
+    "score": "1 : 7",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "nc",
+    "time": "19:00",
+    "score": "4 : 5",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": "10 : 6",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-08-21": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "19:00",
+    "score": "11 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "19:00",
+    "score": "3 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "19:00",
+    "score": "2 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": "11 : 15",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "19:00",
+    "score": "11 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-22": [
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "18:00",
+    "score": "1 : 3",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "19:00",
+    "score": null,
+    "stadium": "잠실",
+    "note": "우천취소"
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "19:00",
+    "score": null,
+    "stadium": "문학",
+    "note": "우천취소"
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "19:00",
+    "score": "8 : 6",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": null,
+    "stadium": "대전",
+    "note": "우천취소"
+   }
+  ],
+  "2026-08-23": [
+   {
+    "away": "kia",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "7 : 8",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "19:00",
+    "score": "1 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "19:00",
+    "score": "3 : 1",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "nc",
+    "time": "19:00",
+    "score": "2 : 1",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "19:00",
+    "score": "12 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-08-25": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "1 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-26": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "0 : 8",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": "11 : 16",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "12 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-27": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "13 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "6 : 13",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "18:30",
+    "score": "4 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "15 : 2",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-08-28": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": null,
+    "stadium": "잠실",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대구",
+    "note": "그라운드사정"
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": null,
+    "stadium": "사직",
+    "note": "우천취소"
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": null,
+    "stadium": "대전",
+    "note": "우천취소"
+   }
+  ],
+  "2026-08-29": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "2 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:00",
+    "score": "2 : 4",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:00",
+    "score": "8 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:00",
+    "score": "1 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "11 : 4",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-08-30": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:00",
+    "score": "1 : 15",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:00",
+    "score": null,
+    "stadium": "대구",
+    "note": "우천취소"
+   },
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "18:00",
+    "score": null,
+    "stadium": "사직",
+    "note": "우천취소"
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:00",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:00",
+    "score": "10 : 7",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-01": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "3 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "0 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 7",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "4 : 0",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-02": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 1",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:30",
+    "score": "6 : 9",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "9 : 6",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-03": [
+   {
+    "away": "lg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "1 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kt",
+    "time": "18:30",
+    "score": "11 : 13",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "18:30",
+    "score": null,
+    "stadium": "창원",
+    "note": "우천취소"
+   },
+   {
+    "away": "ssg",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-04": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "14 : 4",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "0 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "6 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-05": [
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "17:00",
+    "score": "4 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "11 : 6",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "2 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "17:00",
+    "score": "3 : 6",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "2 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-06": [
+   {
+    "away": "nc",
+    "home": "kiwoom",
+    "time": "14:00",
+    "score": "2 : 4",
+    "stadium": "고척",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lg",
+    "time": "17:00",
+    "score": "10 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "8 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "16 : 9",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "17:00",
+    "score": "3 : 8",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-09-08": [
+   {
+    "away": "kiwoom",
+    "home": "lg",
+    "time": "18:30",
+    "score": "8 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "4 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "nc",
+    "time": "18:30",
+    "score": "6 : 3",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-09": [
+   {
+    "away": "ssg",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "1 : 0",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 0",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "3 : 19",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-10": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "0 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "16 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-09-11": [
+   {
+    "away": "kiwoom",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "4 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "7 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 7",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-12": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "10 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "4 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "kt",
+    "time": "17:00",
+    "score": "2 : 6",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kiwoom",
+    "time": "17:00",
+    "score": "8 : 0",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-13": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "2 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "samsung",
+    "time": "17:00",
+    "score": "13 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kia",
+    "time": "17:00",
+    "score": "2 : 9",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "17:00",
+    "score": "2 : 5",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-09-15": [
+   {
+    "away": "lotte",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "3 : 7",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "13 : 3",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-16": [
+   {
+    "away": "samsung",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "1 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "4 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "9 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "4 : 4",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-17": [
+   {
+    "away": "kiwoom",
+    "home": "kia",
+    "time": "18:30",
+    "score": "0 : 2",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "18:30",
+    "score": "2 : 1",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-18": [
+   {
+    "away": "kiwoom",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "6 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "6 : 9",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kt",
+    "time": "18:30",
+    "score": "12 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "10 : 4",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-19": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "17:00",
+    "score": "1 : 2",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "3 : 5",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "17:00",
+    "score": "3 : 15",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "17:00",
+    "score": "5 : 1",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-20": [
+   {
+    "away": "hanwha",
+    "home": "lg",
+    "time": "14:00",
+    "score": "3 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "6 : 13",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "5 : 10",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kt",
+    "time": "14:00",
+    "score": "8 : 9",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "14:00",
+    "score": "8 : 6",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-22": [
+   {
+    "away": "nc",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 8",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "8 : 2",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "7 : 0",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "5 : 3",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-09-23": [
+   {
+    "away": "kia",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "18:30",
+    "score": "10 : 3",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "9 : 5",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-09-24": [
+   {
+    "away": "lotte",
+    "home": "lg",
+    "time": "17:00",
+    "score": "6 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "17:00",
+    "score": "5 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "kt",
+    "time": "17:00",
+    "score": "2 : 3",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-09-25": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "17:00",
+    "score": null,
+    "stadium": "잠실",
+    "note": "우천취소"
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "17:00",
+    "score": null,
+    "stadium": "문학",
+    "note": "우천취소"
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "17:00",
+    "score": "7 : 8",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-26": [
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "17:00",
+    "score": "1 : 5",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "kt",
+    "time": "17:00",
+    "score": "10 : 1",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "nc",
+    "time": "17:00",
+    "score": "2 : 3",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-27": [
+   {
+    "away": "kt",
+    "home": "doosan",
+    "time": "17:00",
+    "score": "12 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "lotte",
+    "time": "17:00",
+    "score": "6 : 2",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "17:00",
+    "score": null,
+    "stadium": "광주",
+    "note": "우천취소"
+   },
+   {
+    "away": "kiwoom",
+    "home": "nc",
+    "time": "17:00",
+    "score": "8 : 4",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-09-29": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "2 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "5 : 10",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "2 : 4",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "1 : 7",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": "8 : 5",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-09-30": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "6 : 8",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 4",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": "3 : 2",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-10-01": [
+   {
+    "away": "nc",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "7 : 9",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "2 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "5 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kia",
+    "time": "18:30",
+    "score": "7 : 5",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-10-03": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "14:00",
+    "score": "5 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "4 : 6",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "14:00",
+    "score": "0 : 5",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "14:00",
+    "score": "1 : 13",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "7 : 2",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-10-04": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "14:00",
+    "score": "6 : 5",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "12 : 0",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "14:00",
+    "score": "6 : 2",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "9 : 3",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "17:00",
+    "score": "2 : 2",
+    "stadium": "수원",
+    "note": null
+   }
+  ],
+  "2026-10-05": [
+   {
+    "away": "kia",
+    "home": "lg",
+    "time": "14:00",
+    "score": "6 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "7 : 5",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kt",
+    "time": "14:00",
+    "score": "0 : 9",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "nc",
+    "time": "14:00",
+    "score": "9 : 0",
+    "stadium": "창원",
+    "note": null
+   },
+   {
+    "away": "kiwoom",
+    "home": "hanwha",
+    "time": "14:00",
+    "score": "6 : 13",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-10-06": [
+   {
+    "away": "nc",
+    "home": "lg",
+    "time": "18:30",
+    "score": "1 : 6",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "doosan",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "3 : 1",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kia",
+    "time": "18:30",
+    "score": "5 : 4",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "hanwha",
+    "time": "18:30",
+    "score": "2 : 9",
+    "stadium": "대전",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "10 : 1",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-10-07": [
+   {
+    "away": "doosan",
+    "home": "lg",
+    "time": "18:30",
+    "score": "5 : 7",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "lotte",
+    "time": "18:30",
+    "score": "12 : 4",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "ssg",
+    "time": "18:30",
+    "score": "3 : 6",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "kt",
+    "time": "18:30",
+    "score": "3 : 9",
+    "stadium": "수원",
+    "note": null
+   },
+   {
+    "away": "hanwha",
+    "home": "kiwoom",
+    "time": "18:30",
+    "score": "3 : 5",
+    "stadium": "고척",
+    "note": null
+   }
+  ],
+  "2026-10-09": [
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "1 : 9",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "samsung",
+    "home": "ssg",
+    "time": "14:00",
+    "score": "1 : 3",
+    "stadium": "문학",
+    "note": null
+   },
+   {
+    "away": "kia",
+    "home": "nc",
+    "time": "14:00",
+    "score": "7 : 2",
+    "stadium": "창원",
+    "note": null
+   }
+  ],
+  "2026-10-10": [
+   {
+    "away": "lg",
+    "home": "lotte",
+    "time": "14:00",
+    "score": "4 : 3",
+    "stadium": "사직",
+    "note": null
+   },
+   {
+    "away": "ssg",
+    "home": "kia",
+    "time": "17:00",
+    "score": "5 : 8",
+    "stadium": "광주",
+    "note": null
+   },
+   {
+    "away": "nc",
+    "home": "hanwha",
+    "time": "17:00",
+    "score": "9 : 8",
+    "stadium": "대전",
+    "note": null
+   }
+  ],
+  "2026-10-11": [
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "14:00",
+    "score": "12 : 3",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lotte",
+    "home": "kia",
+    "time": "14:00",
+    "score": "4 : 1",
+    "stadium": "광주",
+    "note": null
+   }
+  ],
+  "2026-10-12": [
+   {
+    "away": "lotte",
+    "home": "doosan",
+    "time": "18:30",
+    "score": "7 : 4",
+    "stadium": "잠실",
+    "note": null
+   },
+   {
+    "away": "kt",
+    "home": "samsung",
+    "time": "18:30",
+    "score": "4 : 2",
+    "stadium": "대구",
+    "note": null
+   },
+   {
+    "away": "lg",
+    "home": "kia",
+    "time": "18:30",
+    "score": "2 : 4",
+    "stadium": "광주",
+    "note": null
+   }
+  ]
+ },
+ "source": "https://www.koreabaseball.com/Schedule/Schedule.aspx"
+}
