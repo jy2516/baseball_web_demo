@@ -51,19 +51,27 @@ function home(){ // [HOME-01]
 /* [HOME-03] 경기 일정: ‹ 날짜 › + 달력, 항상 5행 */
 let schedDate=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* 경기가 있는 날 찾기: dir=1 다음, -1 이전. from 당일 포함 여부는 incl. 1년 안에 없으면 null */
+function findGameDay(from,dir,incl){
+  const d=new Date(from+'T00:00:00'); if(!incl) d.setDate(d.getDate()+dir);
+  for(let i=0;i<400;i++,d.setDate(d.getDate()+dir)) if(gamesOn(ymd(d)).length) return ymd(d);
+  return null;
+}
+/* 홈 접속 시: 오늘부터 경기가 있는 첫날. 남은 경기가 없으면(비시즌) 마지막 경기일 */
+function defaultSchedDate(){const t=ymd(new Date());return findGameDay(t,1,true)||findGameDay(t,-1,true)||t}
 function scheduleHtml(){
-  if(!schedDate) schedDate=ymd(new Date());
+  if(!schedDate) schedDate=defaultSchedDate();
   const d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
   const games=gamesOn(schedDate), rows=[];
   for(let i=0;i<5;i++){const g=games[i];
-    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
+    rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
                :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
-  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="전날">‹</button>
+  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=this.value;refreshSched()"></label>
-      <button onclick="moveDate(1)" aria-label="다음날">›</button></div>
+      <button onclick="moveDate(1)" aria-label="다음 경기일">›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
-function moveDate(n){const d=new Date(schedDate+'T00:00:00');d.setDate(d.getDate()+n);schedDate=ymd(d);refreshSched()}
+function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}} // 경기 없는 날은 건너뜀
 function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
 
 /* ---------- 플레이북 ---------- */
