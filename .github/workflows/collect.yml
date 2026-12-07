@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
-      - run: python scraper/kbo.py --team lg
+      - run: python scraper/kbo.py --team lg --team doosan
       - name: 바뀐 데이터가 있으면 커밋
         run: |
           git config user.name "github-actions[bot]"

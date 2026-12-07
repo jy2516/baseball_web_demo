@@ -1,21 +1,21 @@
 /* ===== 실제 데이터 연결 =====
- * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 ../data/*.json을 불러와
- * 샘플 데이터를 바꿔 끼워요. 불러오기에 실패하면 샘플 그대로 보여줘요.
- * 실제 데이터가 있는 구단: REAL_TEAMS (구단을 늘리면 여기에 코드만 추가)
+ * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 ../data/*.json을 불러와 샘플을 바꿔 끼워요.
+ * 처음 접속할 때는 작은 파일만 읽어요: index(구단·선수 목록, 다가오는 기록), 순위, 일정.
+ * 구단·선수 화면을 열 때 그 구단의 상세 기록(team.json, players.json)만 불러와요.
+ * 불러오기에 실패하면 샘플 그대로 보여줘요.
  */
-const REAL_TEAMS=['lg'];
 const DATA_URL='../data/';
-let REAL=null; // 불러온 실제 데이터 (일정·갱신 시각 등)
+let REAL=null, INDEX=null;
+const SAMPLE={}, LOADING={};
+const getJSON=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
 
-async function loadReal(){
-  const get=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
-  const [league,schedule,meta]=await Promise.all([get('league.json'),get('schedule.json'),get('meta.json').catch(()=>({}))]);
-  const teams={};
-  for(const code of REAL_TEAMS){
-    const [t,p]=await Promise.all([get(`teams/${code}/team.json`),get(`teams/${code}/players.json`)]);
-    teams[code]={t,p};
-  }
-  REAL={league,schedule,meta};
+/* 선수 목록용 가벼운 선수 정보 (상세 기록은 구단을 열 때) */
+const stubPlayer=(id,x)=>({id,team:x.team,name:x.name,pos:x.pos,squad:x.squad,no:x.no??'-',photo:x.photo,pitchMix:null,
+  seasons:x.last?[{y:x.last.y,era:x.last.ERA,avg:x.last.AVG}]:[]});
+
+async function loadBase(){
+  const [index,league,schedule,meta]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({}))]);
+  INDEX=index; REAL={league,schedule,meta};
 
   // 홈 순위: KBO 공식 순위 그대로 (순서·게임차 모두 공식)
   const st=league.standings[String(league.season)]||[];
@@ -25,22 +25,54 @@ async function loadReal(){
   gamesOn=dateStr=>(schedule.games[dateStr]||[]).slice(0,5);
   schedDate=null; // 실제 일정 기준으로 '경기가 있는 첫날'을 다시 고르도록
 
-  for(const code of REAL_TEAMS){
-    const {t,p}=teams[code];
+  // 실제 데이터가 있는 구단: 우선 가벼운 목록만
+  for(const code of index.teams){
+    if(TEAM_DATA[code]&&!SAMPLE[code]) SAMPLE[code]=TEAM_DATA[code];
+    const t=TEAMS.find(t=>t.code===code); if(t) t.active=true;
+    TEAM_DATA[code]={stub:true,players:Object.entries(index.players).filter(([,x])=>x.team===code).map(([id,x])=>stubPlayer(id,x))};
+  }
+  // 다가오는 기록: 실제 구단은 공식 통산 기록으로 계산한 값, 나머지 구단은 샘플
+  const real=new Set(index.teams);
+  const keep=UPCOMING.filter(u=>!real.has(u.player.split('-')[0]));
+  UPCOMING.splice(0,UPCOMING.length,...index.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})),...keep);
+
+  const b=document.querySelector('.badge');
+  if(b&&meta.updated_at){const d=new Date(meta.updated_at);b.textContent=`실데이터 · ${d.getMonth()+1}/${d.getDate()} 갱신`;b.title='KBO 공식 사이트 기준';}
+}
+
+/* 구단 상세 기록 불러오기 (한 번만) */
+function loadTeam(code){
+  if(LOADING[code]) return LOADING[code];
+  LOADING[code]=Promise.all([getJSON(`teams/${code}/team.json`),getJSON(`teams/${code}/players.json`)]).then(([t,p])=>{
     TEAM_DATA[code]={
-      season:{year:league.season,...t.season},
+      season:{year:REAL.league.season,...t.season},
       monthly:t.monthly.map(m=>({m:m.m,pct:m.pct,rank:m.rank})),
       tenYears:t.tenYears.map(y=>({y:y.y,rank:y.rank})),
       players:p.players.map(x=>({...x,no:x.no??'-',pitchMix:null,
-        // 추세 그래프는 1군 기록만 (퓨처스 기록은 기본 기록 표에만)
-        seasons:x.seasons.map(s=>({...s,
-          g:s.G,w:s.W,era:s.ERA,so:s.SO,avg:s.AVG,h:s.H,hr:s.HR,rbi:s.RBI}))})),
+        seasons:x.seasons.map(s=>({...s,g:s.G,w:s.W,era:s.ERA,so:s.SO,avg:s.AVG,h:s.H,hr:s.HR,rbi:s.RBI}))})),
       real:true,
     };
-    for(let i=UPCOMING.length-1;i>=0;i--) if(UPCOMING[i].player.startsWith(code+'-')) UPCOMING.splice(i,1);
-    UPCOMING.unshift(...t.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})));
-  }
-  const b=document.querySelector('.badge');
-  if(b&&meta.updated_at){const d=new Date(meta.updated_at);b.textContent=`LG 실데이터 · ${d.getMonth()+1}/${d.getDate()} 갱신`;b.title='KBO 공식 사이트 기준';}
+  }).catch(e=>{ // 실패하면 샘플(있으면)로
+    console.warn(code+' 기록을 못 불러왔어요:',e);
+    if(SAMPLE[code]) TEAM_DATA[code]=SAMPLE[code]; else delete TEAM_DATA[code];
+    delete LOADING[code];
+  });
+  return LOADING[code];
 }
-loadReal().then(route).catch(e=>console.warn('실제 데이터를 못 불러와 샘플로 보여줘요:',e));
+
+/* 지금 화면에 필요한 구단: 구단 화면이면 그 구단, 선수 화면이면 그 선수의 구단 (나머지 화면은 가벼운 목록으로 충분) */
+function neededTeams(){
+  const [, a, b, c]=(location.hash||'#/home').split('/');
+  if(a==='records'&&b==='team'&&c) return [c];
+  if(a==='records'&&b==='player'&&c){const x=INDEX?.players[c];return x?[x.team]:[]}
+  return [];
+}
+const baseRoute=route;
+route=function(){
+  const need=neededTeams().filter(c=>TEAM_DATA[c]?.stub);
+  if(!need.length) return baseRoute();
+  page('불러오는 중','<p class="muted">기록을 불러오는 중이에요…</p>',{tab:'records',back:true});
+  Promise.all(need.map(loadTeam)).then(()=>baseRoute());
+};
+
+loadBase().then(()=>route()).catch(e=>console.warn('실제 데이터를 못 불러와 샘플로 보여줘요:',e));

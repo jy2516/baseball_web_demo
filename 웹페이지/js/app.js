@@ -135,7 +135,9 @@ function teamDetail(code){
 }
 
 function playerDetail(id,sub='basic'){
-  const p=findPlayer(id); const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
+  const p=findPlayer(id);
+  if(!p){page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
+  const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['upcoming','다가오는 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
