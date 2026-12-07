@@ -35,9 +35,9 @@ function home(){ // [HOME-01]
   const f=fav.get();
   const favHtml=(f.teams.length||f.players.length)?
     f.teams.map(c=>{const s=STANDINGS.findIndex(x=>x.code===c);const st=STANDINGS[s];
-      return `<a class="row" href="#/records/team/${c}"><span><b>${team(c).full}</b> <span class="muted">${s+1}위 · ${st.w}승 ${st.l}패</span></span></a>`}).join('')+
+      return `<a class="row" href="#/records/team/${c}"><span class="fav-l"><img class="fav-logo" src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><span><b>${team(c).full}</b> <span class="muted">${s+1}위 · ${st.w}승 ${st.l}패</span></span></span></a>`}).join('')+
     f.players.map(id=>{const p=findPlayer(id);if(!p)return'';const l=p.seasons.at(-1)||{};
-      return `<a class="row" href="#/records/player/${id}"><span><b>${p.name}</b> <span class="muted">${p.pos==='투수'?'ERA '+fx(l.era,2):'타율 '+fx(l.avg,3)}</span></span></a>`}).join('')
+      return `<a class="row" href="#/records/player/${id}"><span class="fav-l"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b> <span class="muted">${p.pos==='투수'?'ERA '+fx(l.era,2):'타율 '+fx(l.avg,3)}</span></span></span></a>`}).join('')
     :`<p class="muted">아직 관심 구단·선수가 없어요.</p><a class="btn" href="#/more/fav">더보기에서 설정하기</a>`;
   page('홈',`
     <h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>
@@ -110,12 +110,14 @@ function playbook(sec,item){
 }
 
 /* ---------- 기록 ---------- */
-/* [REC-01] 기록 탭 첫 화면: 관심 구단으로 바로 이동. 다른 구단은 왼쪽 상단 ☰ 구단 메뉴에서 */
-function defaultTeam(){
-  const f=fav.get().teams.find(c=>team(c)?.active);
-  return f||TEAMS.find(t=>t.active).code;
+/* [REC-01] 기록 탭 첫 화면: 구단 선택 (2개씩 5줄, 한글 가나다 → 영문 abc 순). 다른 구단 이동은 왼쪽 상단 ☰ 메뉴에서도 돼요 */
+const teamOrder=()=>[...TEAMS].sort((a,b)=>{const h=t=>/^[가-힣]/.test(t.name)?0:1;return h(a)-h(b)||a.name.localeCompare(b.name,'ko')});
+function recordsHome(){
+  const favs=fav.get().teams;
+  page('기록',`<h2>구단 선택</h2><div class="tp-grid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}${favs.includes(t.code)?' ★':''}</b>${t.active?'':'<em>준비 중</em>'}`;
+    return t.active?`<a class="tp-item" href="#/records/team/${t.code}">${inner}</a>`:`<div class="tp-item off">${inner}</div>`}).join('')}</div>
+    <a class="row tp-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`,{tab:'records',menu:true});
 }
-function recordsHome(){ location.replace('#/records/team/'+defaultTeam()); }
 
 let drawerTeam=null;
 function openDrawer(){
@@ -155,7 +157,6 @@ function teamDetail(code){
   if(!d){page(t.full,'<p class="muted">준비 중인 구단이에요.</p>',{tab:'records',menu:true});return}
   drawerTeam=code;
   const season=demoSeason??isSeason(), s=d.season, pct=s.pct??s.w/(s.w+s.l);
-  const favHint=fav.get().teams.includes(code)?'':`<div class="note">관심 구단으로 설정하면 기록 탭을 누를 때 이 구단이 먼저 떠요. <a href="#/more/fav" style="text-decoration:underline">설정하기</a></div>`;
   const graph=season?
     `<h3 style="margin:0;font-size:14px">월별 승률 <span class="muted">(시즌 중)</span></h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.pct})),{fmt:v=>v.toFixed(3)})}
      <h3 style="margin:4px 0 0;font-size:14px">월별 순위</h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`:
@@ -180,7 +181,6 @@ function teamDetail(code){
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
       <div class="card">${graph}</div>
     </section>
-    ${favHint}
     <h2>1군 선수 <span class="muted">${s.year} 시즌</span></h2>${grid('1군')} <!-- [REC-03] -->
     <h2>2군 선수 <span class="muted">${s.year} 퓨처스</span></h2>${grid('2군')} <!-- [REC-04] -->
   `,{tab:'records',menu:true,teamCode:code});
