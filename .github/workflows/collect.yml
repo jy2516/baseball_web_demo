@@ -1,0 +1,38 @@
+# KBO 공식 사이트에서 데이터를 모아 data/ 폴더에 저장(커밋)해요.
+# 서버나 내 컴퓨터 없이 GitHub가 정해진 시간에 알아서 실행해요.
+name: KBO 데이터 수집
+
+on:
+  schedule:
+    - cron: "0 19 * * *"       # 매일 한국 새벽 4시 (UTC 19시)
+    - cron: "30 14 * 3-10 *"   # 시즌 중(3~10월) 한국 밤 11시 30분, 경기 끝난 뒤
+  workflow_dispatch:            # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
+      - run: python scraper/kbo.py --team lg
+      - name: 바뀐 데이터가 있으면 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && { echo "바뀐 데이터 없음"; exit 0; }
+          git commit -m "데이터 갱신: $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase
+          git push
