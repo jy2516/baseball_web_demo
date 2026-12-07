@@ -15,7 +15,7 @@
              ['탈삼진·제구','9이닝당 삼진',r=>div(r.SO*9,ipOf(r)),1,2],['탈삼진·제구','9이닝당 볼넷',r=>div(r.BB*9,ipOf(r)),-1,2],
              ['탈삼진·제구','9이닝당 홈런',r=>div(r.HR*9,ipOf(r)),-1,2],['이닝 소화','이닝',r=>ipOf(r),1,'ip']],
   };
-  const fmt=(v,d,r)=>v==null?'-':d==='%'?(v*100).toFixed(1)+'%':d==='ip'?String(r.IP):d===3?v.toFixed(3).replace(/^0/,''):d===0?v:v.toFixed(d);
+  const fmt=(v,d,r)=>v==null?'-':d==='%'?(v*100).toFixed(1)+'%':d==='ip'?String(r.IP):d===3?v.toFixed(3):d===0?v:v.toFixed(d);
   function pctile(v,all,dir){
     const n=all.length; if(v==null||n<2) return null;
     let worse=0,same=-1; for(const x of all){if(x===v)same++;else if((x-v)*dir<0)worse++}
