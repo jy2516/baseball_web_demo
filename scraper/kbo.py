@@ -376,6 +376,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now):
         is_pitcher = p["pos"] == "투수"
         c = cached.get(pid)
         fresh = (c is None or now.day == 1 or c.get("pos") != p["pos"]
+                 or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
                  or (not season_over and (pid in first or now.weekday() == 0)))
         if not fresh:
             out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
