@@ -105,3 +105,12 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .avatar-frame{display:block;width:calc(100% + 28px);margin:-14px;height:calc(100vh - 52px - 60px);border:0}
 .face img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .card.scroll{overflow-x:auto}
+
+/* 선수 검색 (구단 메뉴 맨 위) */
+.dr-search{padding:12px 12px 4px;position:sticky;top:0;background:#fff;z-index:1}
+.dr-search input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #111;border-radius:10px;outline:none}
+.dr-search input:focus{border-color:var(--team,#111);box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+#presults{max-height:50vh;overflow-y:auto}
+.ps-item{display:flex;flex-direction:column;padding:9px 4px;border-bottom:1px solid #eee;min-height:44px;justify-content:center}
+.ps-item b{font-size:15px}.ps-item span{font-size:12px;color:#666}
+.ps-more{font-size:12px;color:#666;padding:8px 4px}

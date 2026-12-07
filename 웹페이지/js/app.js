@@ -98,11 +98,31 @@ function recordsHome(){ location.replace('#/records/team/'+defaultTeam()); }
 let drawerTeam=null;
 function openDrawer(){
   const cur=drawerTeam, favs=fav.get().teams;
-  document.getElementById('drawer').innerHTML=`<div class="dr-h">구단 선택</div>
+  document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
+    <div class="dr-h">구단 선택</div>
     ${TEAMS.map(t=>{const inner=`<img src="assets/logos/${t.code}.png" alt=""><span>${t.full}${favs.includes(t.code)?' ★':''}</span>${t.active?'':'<em>준비 중</em>'}`;
       return t.active?`<a class="dr-item ${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="dr-item off">${inner}</div>`}).join('')}
     <a class="dr-item dr-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`;
   document.body.classList.add('drawer-open');document.getElementById('drawer-bg').hidden=false;
+}
+/* 선수 검색: 이름 일부 또는 초성(ㅇㅅㅌ). 실제 데이터 구단은 index.json 목록, 아니면 샘플 */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const initials=t=>[...t].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function searchList(){
+  const list=[]; const seen=new Set();
+  if(typeof INDEX!=='undefined'&&INDEX) for(const [id,x] of Object.entries(INDEX.players)){list.push({id,...x});seen.add(id)}
+  for(const code in TEAM_DATA) for(const p of TEAM_DATA[code].players||[]) if(!seen.has(p.id)&&!(typeof INDEX!=='undefined'&&INDEX&&INDEX.teams.includes(code))) list.push(p);
+  return list;
+}
+function searchPlayers(q){
+  const box=document.getElementById('presults'); q=q.trim().replace(/\s+/g,'');
+  if(!q){box.innerHTML='';return}
+  const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q);
+  const hits=searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
+    .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
+  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
+    :'<div class="ps-more">찾는 선수가 없어요.</div>';
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
 $menu.onclick=openDrawer;
