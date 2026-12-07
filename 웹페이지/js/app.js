@@ -135,6 +135,10 @@ function playerDetail(id,sub='basic'){
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
       ${p.seasons.map(s=>`<tr><td>${s.y}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${cols.map(c=>`<td>${c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록이 없어요.</td></tr>`}</table></div>`;
+    const calcCols=isP?[['whip','WHIP',2],['k9','K/9',2],['bb9','BB/9',2],['h9','H/9',2],['hr9','HR/9',2],['kbb','K/BB',2]]:[['ops','OPS',3],['iso','ISO',3],['bbk','BB/K',2],['babip','BABIP',3]];
+    if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) body+=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+      ${p.seasons.map(s=>`<tr><td>${s.y}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${calcCols.map(c=>`<td>${fx(s[c[0]],c[2])}</td>`).join('')}</tr>`).join('')}</table></div>
+      <div class="note">KBO 공식 기록으로 계산한 값이에요.${isP?'':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 나와요.'}</div>`;
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
   }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개

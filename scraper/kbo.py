@@ -204,7 +204,7 @@ def parse_schedule(year, rows):
 def collect_schedule(k, year):
     games = {}
     for m in range(3, 12):
-        res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": "0,9,6", "seasonId": str(year),
+        res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": "0,9,6,3,4,5,7", "seasonId": str(year),
                                  "gameMonth": f"{m:02d}", "teamId": ""})
         games.update(parse_schedule(year, res.get("rows", [])))
     return dict(sorted(games.items()))
@@ -283,6 +283,19 @@ def first_team_seasons(k, pid, is_pitcher):
     return photo_of(doc), seasons, career
 
 
+def hitter_basic_this_year(k, pid):
+    """1군 기본기록 페이지(올해): 희생번트(SAC)·희생플라이(SF) 등. BABIP 계산에 필요해요."""
+    doc = soup(k.get(f"/Record/Player/HitterDetail/Basic.aspx?playerId={pid}"))
+    merged = {}
+    for t in doc.find_all("table"):
+        if not t.find("thead"):
+            continue
+        rows = table_rows(t)
+        if rows and ("SF" in rows[0] or "IBB" in rows[0]):
+            merged.update({h: num(v) for h, v in rows[0].items()})
+    return merged
+
+
 def futures_season(k, pid, is_pitcher):
     """퓨처스 선수 페이지: 올해 퓨처스 기록만 있어요."""
     kind = "PitcherDetail" if is_pitcher else "HitterDetail"
@@ -307,6 +320,17 @@ def collect_players(k, team_code, kbo_code, this_year):
             if p["link"].startswith("/Record/"):
                 photo, seasons, career = first_team_seasons(k, pid, is_pitcher)
                 seasons = [s for s in seasons if isinstance(s["y"], int) and s["y"] > this_year - YEARS_OF_PLAYER]
+                now = [s for s in seasons if s["y"] == this_year]
+                if now and not is_pitcher:
+                    extra = hitter_basic_this_year(k, pid)
+                    for key in ("SAC", "SF", "IBB"):
+                        if key in extra and len(now) == 1:
+                            now[0][key] = extra[key]
+                if pid not in first:  # 2군 선수는 올해 퓨처스 기록도 함께
+                    _, fut = futures_season(k, pid, is_pitcher)
+                    for s in fut:
+                        s["y"] = this_year
+                    seasons += fut
             else:
                 photo, seasons = futures_season(k, pid, is_pitcher)
                 for s in seasons:

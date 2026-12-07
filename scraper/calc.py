@@ -1,9 +1,16 @@
 """공식 사이트에 바로 없는 값 중, 야구 규칙상 식이 하나로 정해진 것만 여기서 계산해요.
 모든 계산은 KBO 공식 기록만 써요. 기관마다 식이 다른 값(WAR, wRC+, FIP 등)은 넣지 않아요.
 
-계산하는 값 (정연 확인한 목록)
-  OPS  = 출루율 + 장타율                       (타자 추세)
-  K/9  = 탈삼진 × 9 ÷ 이닝                     (투수 추세)
+계산하는 값 (정연 확인한 목록 A + B)
+  타자  OPS   = 출루율 + 장타율
+        ISO   = 장타율 − 타율
+        BB/K  = 볼넷 ÷ 삼진
+        BABIP = (안타 − 홈런) ÷ (타수 − 삼진 − 홈런 + 희생플라이)
+                ※ 희생플라이는 공식 '기본기록'에 올해 것만 있어서 올해만 계산
+  투수  K/9   = 탈삼진 × 9 ÷ 이닝     (이닝 '123 2/3' → 123.667)
+        BB/9, H/9, HR/9 = 볼넷·피안타·피홈런 × 9 ÷ 이닝
+        WHIP  = (볼넷 + 피안타) ÷ 이닝
+        K/BB  = 탈삼진 ÷ 볼넷
   다가오는 기록 남은 수 = 목표 − 공식 통산 기록
 """
 import re
@@ -19,15 +26,31 @@ def innings(text):
     return int(m.group(1) or 0) + int(m.group(2) or 0) / 3
 
 
+def _n(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _div(a, b, digits):
+    return round(a / b, digits) if _n(a) and _n(b) and b else None
+
+
 def add_season_values(s, is_pitcher):
     if is_pitcher:
         ip = innings(s.get("IP"))
         s["ip"] = round(ip, 3) if ip is not None else None
-        so = s.get("SO")
-        s["k9"] = round(so * 9 / ip, 2) if ip and isinstance(so, int) else None
+        per9 = lambda k: _div(s[k] * 9, ip, 2) if _n(s.get(k)) else None
+        s["k9"], s["bb9"], s["h9"], s["hr9"] = per9("SO"), per9("BB"), per9("H"), per9("HR")
+        s["whip"] = _div(s["BB"] + s["H"], ip, 2) if _n(s.get("BB")) and _n(s.get("H")) else None
+        s["kbb"] = _div(s.get("SO"), s.get("BB"), 2)
     else:
-        obp, slg = s.get("OBP"), s.get("SLG")
-        s["ops"] = round(obp + slg, 3) if isinstance(obp, (int, float)) and isinstance(slg, (int, float)) else None
+        obp, slg, avg = s.get("OBP"), s.get("SLG"), s.get("AVG")
+        s["ops"] = round(obp + slg, 3) if _n(obp) and _n(slg) else None
+        s["iso"] = round(slg - avg, 3) if _n(slg) and _n(avg) else None
+        s["bbk"] = _div(s.get("BB"), s.get("SO"), 2)
+        if all(_n(s.get(k)) for k in ("H", "HR", "AB", "SO", "SF")):
+            s["babip"] = _div(s["H"] - s["HR"], s["AB"] - s["SO"] - s["HR"] + s["SF"], 3)
+        else:
+            s["babip"] = None
 
 
 # 목표 기록: (공식 항목, 이름, 단위, 목표 목록, 얼마나 남았을 때 보여줄지)
