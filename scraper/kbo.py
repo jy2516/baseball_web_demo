@@ -397,7 +397,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now):
                 recent_level = "1군"
                 if pid not in first:  # 2군 선수는 올해 퓨처스 기록도 함께
                     _, fut, fut_games = futures_season(k, pid, is_pitcher)
-                    if fut_games and not recent:
+                    md = lambda g: tuple(int(x) for x in g["date"].split("."))
+                    if fut_games and (not recent or md(fut_games[-1]) > md(recent[-1])):  # 더 최근에 뛴 쪽
                         recent, recent_level = fut_games, "퓨처스"
                     for s in fut:
                         s["y"] = this_year
