@@ -252,6 +252,7 @@ function upcomingAll(){ // [REC-09]
 }
 
 /* ---------- 더보기 ---------- */
+let favPick=null;
 function more(sub){
   if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
     page('더보기',`<div class="card list">
@@ -261,10 +262,17 @@ function more(sub){
       <div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기"></iframe>`,{tab:'more',back:true});
-  }else if(sub==='fav'){ // [MORE-03]
-    const f=fav.get();
-    page('관심 구단·선수',`<h2>관심 구단</h2><div class="chips">${TEAMS.map(t=>`<button class="chip ${f.teams.includes(t.code)?'on':''}" onclick="fav.toggle('teams','${t.code}');route()">${t.name}</button>`).join('')}</div>
-      ${Object.keys(TEAM_DATA).map(code=>`<h2>관심 선수 <span class="muted">(${team(code).name})</span></h2><div class="chips">${TEAM_DATA[code].players.filter(p=>p.squad==='1군').map(p=>`<button class="chip ${f.players.includes(p.id)?'on':''}" onclick="fav.toggle('players','${p.id}');route()">${p.name.replace('1군 ','')}</button>`).join('')}</div>`).join('')}
+  }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로. 관심 선수는 구단을 먼저 고르면 그 구단 1군 선수만 보여줌
+    const f=fav.get(), codes=teamOrder().map(t=>t.code).filter(c=>TEAM_DATA[c]?.players?.length);
+    if(!codes.includes(favPick)) favPick=f.teams.find(c=>codes.includes(c))||codes[0];
+    const cnt=c=>f.players.filter(id=>findPlayer(id)?.team===c).length;
+    const ps=(TEAM_DATA[favPick]?.players||[]).filter(p=>p.squad==='1군'), col=team(favPick)?.color;
+    const chip=p=>`<button class="chip tc ${f.players.includes(p.id)?'on':''}" style="--c:${col}" onclick="fav.toggle('players','${p.id}');more('fav')">${p.name.replace('1군 ','')}</button>`;
+    page('관심 구단·선수',`<h2>관심 구단</h2><div class="chips">${teamOrder().map(t=>`<button class="chip tc ${f.teams.includes(t.code)?'on':''}" style="--c:${t.color}" onclick="fav.toggle('teams','${t.code}');more('fav')">${t.name}</button>`).join('')}</div>
+      <h2>관심 선수</h2><p class="muted" style="margin:-4px 0 8px;font-size:12px">구단을 누르면 그 구단 1군 선수가 나와요.</p>
+      <div class="fav-tabs">${codes.map(c=>`<button class="${c===favPick?'on':''}" style="--c:${team(c).color}" onclick="favPick='${c}';more('fav')">${team(c).name}${cnt(c)?` <i>${cnt(c)}</i>`:''}</button>`).join('')}</div>
+      <div class="fav-pl"><div class="plsub">투수</div><div class="chips">${ps.filter(p=>p.pos==='투수').map(chip).join('')}</div>
+      <div class="plsub">야수</div><div class="chips">${ps.filter(p=>p.pos!=='투수').map(chip).join('')}</div></div>
       <div class="note">이 브라우저에만 저장돼요(로그인 없음). 홈 화면 맨 위에 표시돼요.</div>`,{tab:'more',back:true});
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});

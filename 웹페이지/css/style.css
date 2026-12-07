@@ -152,3 +152,11 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .tp-item.off{color:#aaa}.tp-item.off img{filter:grayscale(1);opacity:.5}
 .tp-up{margin-top:14px;padding:12px 4px}
 .tp-up:after{content:"›";color:#bbb;font-size:18px}
+
+/* 관심 설정: 누르면 구단 상징색 */
+.chip.tc.on,body.team .chip.tc.on{background:var(--c);border-color:var(--c);color:#fff}
+.fav-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:10px}
+.fav-tabs button{flex:none;border:0;background:none;padding:8px 10px;font-size:14px;color:#888;cursor:pointer;border-bottom:3px solid transparent}
+.fav-tabs button.on{color:#111;font-weight:800;border-bottom-color:var(--c)}
+.fav-tabs i{font-style:normal;font-size:11px;background:var(--c);color:#fff;border-radius:8px;padding:0 5px;margin-left:2px}
+.fav-pl .plsub{margin:8px 0 6px}
