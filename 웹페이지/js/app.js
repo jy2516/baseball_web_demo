@@ -119,7 +119,6 @@ function teamDetail(code){
         <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">비시즌</button>
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
       <div class="card">${graph}</div>
-      <div class="scrollhint">▼ 선수 보기</div>
     </section>
     ${favHint}
     <h2>1군 선수</h2><div class="players">${grid('1군')}</div> <!-- [REC-03] -->
@@ -167,7 +166,7 @@ function playerDetail(id,sub='basic'){
       </div>
       <div class="muted" style="font-size:11px;margin-top:6px">※ 특징 항목은 추후 결정 예정이에요 (자리만 잡아 둔 샘플).</div>
     </section>
-    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}">${l}</a>`).join('')}</div></div>
+    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
 }
