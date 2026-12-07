@@ -246,9 +246,11 @@ function playerDetail(id,sub='basic'){
   if(window.pctMount) pctMount(p);
 }
 
-function upcomingAll(){ // [REC-09]
-  page('다가오는 기록',`<div class="card list">${UPCOMING.map(u=>{const p=findPlayer(u.player);
-    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span>${u.left}</span></a>`}).join('')}</div>`,{tab:'records',back:true});
+function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
+  const list=[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
+  page('다가오는 기록',`<div class="card list">${list.map(u=>{const p=findPlayer(u.player);if(!p)return'';
+    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+    <div class="note">남은 수가 적은 순이에요. 남은 수가 같으면 목표에 더 가까운(남은 비율이 작은) 기록이 먼저예요.</div>`,{tab:'records',back:true});
 }
 
 /* ---------- 더보기 ---------- */

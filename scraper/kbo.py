@@ -554,7 +554,7 @@ def build_index(out):
                                          "no": p["no"], "photo": p["photo"],
                                          "last": {k: last.get(k) for k in ("y", "ERA", "AVG")} if last else None}
         index["upcoming"] += [{**u, "team": d.name} for u in load(tf).get("upcoming", [])]
-    index["upcoming"].sort(key=lambda u: (u["target"] - u["now"]) / u["target"])
+    index["upcoming"].sort(key=lambda u: (u["target"] - u["now"], (u["target"] - u["now"]) / u["target"]))  # 남은 수 → 남은 비율
     return index
 
 
