@@ -138,7 +138,17 @@ function teamDetail(code){
     `<h3 style="margin:0;font-size:14px">월별 승률 <span class="muted">(시즌 중)</span></h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.pct})),{fmt:v=>v.toFixed(3).slice(1)})}
      <h3 style="margin:4px 0 0;font-size:14px">월별 순위</h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`:
     `<h3 style="margin:0;font-size:14px">최근 10년 순위 <span class="muted">(비시즌)</span></h3>${lineChart(d.tenYears.map(y=>({x:String(y.y).slice(2),v:y.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`;
-  const grid=sq=>d.players.filter(p=>p.squad===sq).map(p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small></a>`).join('');
+  /* 선수 정렬: 이번 시즌 해당 군(1군/퓨처스) 출장량 많은 순. 투수는 이닝, 야수는 타석(퓨처스는 공식에 타석이 없어 경기 수→타수) */
+  const lv=sq=>sq==='1군'?'1군':'퓨처스';
+  const cur=(p,sq)=>(p.seasons||[]).find(x=>x.y===s.year&&(x.level?x.level===lv(sq):true))||{};
+  const isP=p=>p.pos==='투수';
+  const load=(p,sq)=>{const c=cur(p,sq);return isP(p)?[c.ip||0,c.G||0]:sq==='1군'?[c.PA||0,c.G||0]:[c.G||0,c.AB||0]};
+  const order=sq=>(a,b)=>{const x=load(a,sq),y=load(b,sq);return y[0]-x[0]||y[1]-x[1]||a.name.localeCompare(b.name,'ko')};
+  const cell=(p,sq)=>{const c=cur(p,sq);const n=isP(p)?(c.IP?String(c.IP).replace(/ ?1\/3/,'⅓').replace(/ ?2\/3/,'⅔')+'이닝':''):sq==='1군'?(c.PA?c.PA+'타석':''):(c.G?c.G+'경기':'');
+    return `<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small>${n?`<small>${n}</small>`:''}</a>`};
+  const grid=sq=>{const ps=d.players.filter(p=>p.squad===sq);
+    const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
+    return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
   page(t.full,`
     <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
       <div class="hero"><div class="muted" style="color:inherit;opacity:.8">${s.year} 정규시즌</div>
@@ -149,8 +159,8 @@ function teamDetail(code){
       <div class="card">${graph}</div>
     </section>
     ${favHint}
-    <h2>1군 선수</h2><div class="players">${grid('1군')}</div> <!-- [REC-03] -->
-    <h2>2군 선수 <span class="muted">퓨처스</span></h2><div class="players">${grid('2군')}</div> <!-- [REC-04] -->
+    <h2>1군 선수 <span class="muted">${s.year} 시즌</span></h2>${grid('1군')} <!-- [REC-03] -->
+    <h2>2군 선수 <span class="muted">${s.year} 퓨처스</span></h2>${grid('2군')} <!-- [REC-04] -->
   `,{tab:'records',menu:true,teamCode:code});
 }
 
