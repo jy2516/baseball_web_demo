@@ -3,21 +3,6 @@
  "first_squad_as_of": "20261012",
  "players": [
   {
-   "id": "96153",
-   "team": "lg",
-   "squad": "2군",
-   "pos": "",
-   "no": null,
-   "name": "이정준",
-   "birthday": "1977-06-18",
-   "body": "cm, kg",
-   "school": "한서고-LG",
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/1996/96153.jpg",
-   "seasons": [],
-   "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=96153"
-  },
-  {
    "id": "53103",
    "team": "lg",
    "squad": "2군",
@@ -108,7 +93,33 @@
     "OBP": 0.0,
     "E": 0
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53103"
+   "recent10": {
+    "games": 7,
+    "level": "1군",
+    "from": "05.02",
+    "to": "09.09",
+    "ab": 7,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53103",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 7,
+     "level": "1군",
+     "from": "05.02",
+     "to": "09.09",
+     "ab": 7,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "53104",
@@ -148,7 +159,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53104"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.10",
+    "to": "09.20",
+    "ab": 26,
+    "h": 5,
+    "hr": 0,
+    "rbi": 2,
+    "avg": 0.192
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53104",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.10",
+     "to": "09.20",
+     "ab": 26,
+     "h": 5,
+     "hr": 0,
+     "rbi": 2,
+     "avg": 0.192
+    },
+    "note": null
+   }
   },
   {
    "id": "69100",
@@ -362,7 +399,37 @@
     "OBP": 0.329,
     "E": 32
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69100"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.30",
+    "to": "10.12",
+    "ab": 30,
+    "h": 7,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.233
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69100",
+   "features": {
+    "top": {
+     "text": "팀 내 도루 3위",
+     "value": "7",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.30",
+     "to": "10.12",
+     "ab": 30,
+     "h": 7,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.233
+    },
+    "note": null
+   }
   },
   {
    "id": "54164",
@@ -428,7 +495,13 @@
     "OBP": 0.5,
     "E": 0
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54164"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54164",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "69105",
@@ -550,7 +623,33 @@
     "OBP": 0.273,
     "E": 0
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69105"
+   "recent10": {
+    "games": 4,
+    "level": "1군",
+    "from": "05.09",
+    "to": "05.14",
+    "ab": 5,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69105",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 4,
+     "level": "1군",
+     "from": "05.09",
+     "to": "05.14",
+     "ab": 5,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "67504",
@@ -843,7 +942,33 @@
     "OBP": 0.307,
     "E": 14
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67504"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "06.26",
+    "to": "09.13",
+    "ab": 18,
+    "h": 7,
+    "hr": 0,
+    "rbi": 2,
+    "avg": 0.389
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67504",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "06.26",
+     "to": "09.13",
+     "ab": 18,
+     "h": 7,
+     "hr": 0,
+     "rbi": 2,
+     "avg": 0.389
+    },
+    "note": null
+   }
   },
   {
    "id": "69102",
@@ -1057,7 +1182,37 @@
     "OBP": 0.369,
     "E": 65
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69102"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.30",
+    "to": "10.12",
+    "ab": 35,
+    "h": 11,
+    "hr": 1,
+    "rbi": 4,
+    "avg": 0.314
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69102",
+   "features": {
+    "top": {
+     "text": "팀 내 타점 5위",
+     "value": "60",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.30",
+     "to": "10.12",
+     "ab": 35,
+     "h": 11,
+     "hr": 1,
+     "rbi": 4,
+     "avg": 0.314
+    },
+    "note": null
+   }
   },
   {
    "id": "52121",
@@ -1155,7 +1310,37 @@
     "OBP": 0.342,
     "E": 4
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52121"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.30",
+    "to": "10.12",
+    "ab": 39,
+    "h": 16,
+    "hr": 2,
+    "rbi": 7,
+    "avg": 0.41
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52121",
+   "features": {
+    "top": {
+     "text": "팀 내 홈런 2위",
+     "value": "19",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.30",
+     "to": "10.12",
+     "ab": 39,
+     "h": 16,
+     "hr": 2,
+     "rbi": 7,
+     "avg": 0.41
+    },
+    "note": null
+   }
   },
   {
    "id": "54156",
@@ -1253,7 +1438,33 @@
     "OBP": 0.31,
     "E": 2
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54156"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.18",
+    "to": "10.09",
+    "ab": 9,
+    "h": 2,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.222
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54156",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.18",
+     "to": "10.09",
+     "ab": 9,
+     "h": 2,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.222
+    },
+    "note": null
+   }
   },
   {
    "id": "53105",
@@ -1293,7 +1504,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53105"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "08.31",
+    "to": "09.18",
+    "ab": 14,
+    "h": 1,
+    "hr": 0,
+    "rbi": 3,
+    "avg": 0.071
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53105",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "08.31",
+     "to": "09.18",
+     "ab": 14,
+     "h": 1,
+     "hr": 0,
+     "rbi": 3,
+     "avg": 0.071
+    },
+    "note": null
+   }
   },
   {
    "id": "65207",
@@ -1565,7 +1802,37 @@
     "OBP": 0.367,
     "E": 40
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=65207"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.26",
+    "to": "10.12",
+    "ab": 21,
+    "h": 4,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.19
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=65207",
+   "features": {
+    "top": {
+     "text": "팀 내 도루 2위",
+     "value": "12",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.26",
+     "to": "10.12",
+     "ab": 21,
+     "h": 4,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.19
+    },
+    "note": "통산 500안타까지 32개"
+   }
   },
   {
    "id": "53123",
@@ -1721,7 +1988,37 @@
     "OBP": 0.396,
     "E": 36
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53123"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.30",
+    "to": "10.12",
+    "ab": 39,
+    "h": 8,
+    "hr": 2,
+    "rbi": 5,
+    "avg": 0.205
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53123",
+   "features": {
+    "top": {
+     "text": "OPS 리그 1위",
+     "value": "1.062",
+     "scope": "리그"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.30",
+     "to": "10.12",
+     "ab": 39,
+     "h": 8,
+     "hr": 2,
+     "rbi": 5,
+     "avg": 0.205
+    },
+    "note": "2026 홈런 커리어 하이 (41개)"
+   }
   },
   {
    "id": "79109",
@@ -2283,7 +2580,37 @@
     "OBP": 0.347,
     "E": 278
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79109"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.19",
+    "to": "10.05",
+    "ab": 31,
+    "h": 8,
+    "hr": 1,
+    "rbi": 4,
+    "avg": 0.258
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79109",
+   "features": {
+    "top": {
+     "text": "팀 내 홈런 4위",
+     "value": "14",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.19",
+     "to": "10.05",
+     "ab": 31,
+     "h": 8,
+     "hr": 1,
+     "rbi": 4,
+     "avg": 0.258
+    },
+    "note": "통산 1000타점까지 11개"
+   }
   },
   {
    "id": "55111",
@@ -2323,7 +2650,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55111"
+   "recent10": {
+    "games": 1,
+    "level": "퓨처스",
+    "from": "03.22",
+    "to": "03.22",
+    "ab": 3,
+    "h": 1,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.333
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55111",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "퓨처스",
+     "from": "03.22",
+     "to": "03.22",
+     "ab": 3,
+     "h": 1,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.333
+    },
+    "note": null
+   }
   },
   {
    "id": "51100",
@@ -2508,7 +2861,33 @@
     "OBP": 0.27,
     "E": 16
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=51100"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.09",
+    "to": "10.10",
+    "ab": 6,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=51100",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.09",
+     "to": "10.10",
+     "ab": 6,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "56111",
@@ -2548,7 +2927,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56111"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.07",
+    "to": "09.20",
+    "ab": 25,
+    "h": 7,
+    "hr": 0,
+    "rbi": 4,
+    "avg": 0.28
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56111",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.07",
+     "to": "09.20",
+     "ab": 25,
+     "h": 7,
+     "hr": 0,
+     "rbi": 4,
+     "avg": 0.28
+    },
+    "note": null
+   }
   },
   {
    "id": "55165",
@@ -2588,7 +2993,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55165"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "05.01",
+    "to": "05.22",
+    "ab": 25,
+    "h": 5,
+    "hr": 0,
+    "rbi": 3,
+    "avg": 0.2
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55165",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "05.01",
+     "to": "05.22",
+     "ab": 25,
+     "h": 5,
+     "hr": 0,
+     "rbi": 3,
+     "avg": 0.2
+    },
+    "note": null
+   }
   },
   {
    "id": "56107",
@@ -2628,7 +3059,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56107"
+   "recent10": {
+    "games": 5,
+    "level": "퓨처스",
+    "from": "03.21",
+    "to": "03.29",
+    "ab": 10,
+    "h": 2,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.2
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56107",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 5,
+     "level": "퓨처스",
+     "from": "03.21",
+     "to": "03.29",
+     "ab": 10,
+     "h": 2,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.2
+    },
+    "note": null
+   }
   },
   {
    "id": "50054",
@@ -2813,7 +3270,37 @@
     "OBP": 0.333,
     "E": 22
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50054"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.06",
+    "to": "10.09",
+    "ab": 13,
+    "h": 4,
+    "hr": 0,
+    "rbi": 2,
+    "avg": 0.308
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50054",
+   "features": {
+    "top": {
+     "text": "팀 내 도루 5위",
+     "value": "5",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.06",
+     "to": "10.09",
+     "ab": 13,
+     "h": 4,
+     "hr": 0,
+     "rbi": 2,
+     "avg": 0.308
+    },
+    "note": "2026 타점 커리어 하이 (31개)"
+   }
   },
   {
    "id": "55163",
@@ -2853,7 +3340,33 @@
     }
    ],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55163"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.06",
+    "to": "09.18",
+    "ab": 26,
+    "h": 5,
+    "hr": 0,
+    "rbi": 6,
+    "avg": 0.192
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55163",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.06",
+     "to": "09.18",
+     "ab": 26,
+     "h": 5,
+     "hr": 0,
+     "rbi": 6,
+     "avg": 0.192
+    },
+    "note": null
+   }
   },
   {
    "id": "53168",
@@ -2893,7 +3406,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53168"
+   "recent10": {
+    "games": 8,
+    "level": "퓨처스",
+    "from": "04.27",
+    "to": "09.05",
+    "ab": 21,
+    "h": 6,
+    "hr": 0,
+    "rbi": 3,
+    "avg": 0.286
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53168",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 8,
+     "level": "퓨처스",
+     "from": "04.27",
+     "to": "09.05",
+     "ab": 21,
+     "h": 6,
+     "hr": 0,
+     "rbi": 3,
+     "avg": 0.286
+    },
+    "note": null
+   }
   },
   {
    "id": "66162",
@@ -3131,7 +3670,33 @@
     "OBP": 0.349,
     "E": 7
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=66162"
+   "recent10": {
+    "games": 1,
+    "level": "1군",
+    "from": "05.10",
+    "to": "05.10",
+    "ab": 2,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=66162",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "1군",
+     "from": "05.10",
+     "to": "05.10",
+     "ab": 2,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "54166",
@@ -3282,7 +3847,33 @@
     "OBP": 0.25,
     "E": 1
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54166"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "05.29",
+    "to": "09.18",
+    "ab": 6,
+    "h": 1,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.167
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54166",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "05.29",
+     "to": "09.18",
+     "ab": 6,
+     "h": 1,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.167
+    },
+    "note": null
+   }
   },
   {
    "id": "68119",
@@ -3525,7 +4116,33 @@
     "OBP": 0.384,
     "E": 7
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68119"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "07.31",
+    "to": "10.09",
+    "ab": 14,
+    "h": 1,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.071
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68119",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "07.31",
+     "to": "10.09",
+     "ab": 14,
+     "h": 1,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.071
+    },
+    "note": null
+   }
   },
   {
    "id": "62415",
@@ -3971,7 +4588,37 @@
     "OBP": 0.355,
     "E": 21
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62415"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.30",
+    "to": "10.12",
+    "ab": 40,
+    "h": 9,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.225
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62415",
+   "features": {
+    "top": {
+     "text": "팀 내 도루 1위",
+     "value": "42",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.30",
+     "to": "10.12",
+     "ab": 40,
+     "h": 9,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.225
+    },
+    "note": null
+   }
   },
   {
    "id": "56108",
@@ -4011,7 +4658,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56108"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.06",
+    "to": "09.20",
+    "ab": 28,
+    "h": 6,
+    "hr": 0,
+    "rbi": 4,
+    "avg": 0.214
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56108",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.06",
+     "to": "09.20",
+     "ab": 28,
+     "h": 6,
+     "hr": 0,
+     "rbi": 4,
+     "avg": 0.214
+    },
+    "note": null
+   }
   },
   {
    "id": "55160",
@@ -4051,7 +4724,33 @@
     }
    ],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55160"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "06.15",
+    "to": "07.16",
+    "ab": 18,
+    "h": 2,
+    "hr": 0,
+    "rbi": 4,
+    "avg": 0.111
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55160",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "06.15",
+     "to": "07.16",
+     "ab": 18,
+     "h": 2,
+     "hr": 0,
+     "rbi": 4,
+     "avg": 0.111
+    },
+    "note": null
+   }
   },
   {
    "id": "68110",
@@ -4236,7 +4935,37 @@
     "OBP": 0.329,
     "E": 9
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68110"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.26",
+    "to": "10.12",
+    "ab": 40,
+    "h": 7,
+    "hr": 1,
+    "rbi": 6,
+    "avg": 0.175
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68110",
+   "features": {
+    "top": {
+     "text": "팀 내 타점 2위",
+     "value": "73",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.26",
+     "to": "10.12",
+     "ab": 40,
+     "h": 7,
+     "hr": 1,
+     "rbi": 6,
+     "avg": 0.175
+    },
+    "note": "2026 홈런 커리어 하이 (16개)"
+   }
   },
   {
    "id": "52124",
@@ -4276,7 +5005,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=52124"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "07.30",
+    "to": "09.20",
+    "ab": 26,
+    "h": 4,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.154
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=52124",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "07.30",
+     "to": "09.20",
+     "ab": 26,
+     "h": 4,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.154
+    },
+    "note": null
+   }
   },
   {
    "id": "68106",
@@ -4461,7 +5216,33 @@
     "OBP": 0.308,
     "E": 5
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68106"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.29",
+    "to": "10.12",
+    "ab": 29,
+    "h": 8,
+    "hr": 3,
+    "rbi": 7,
+    "avg": 0.276
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68106",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.29",
+     "to": "10.12",
+     "ab": 29,
+     "h": 8,
+     "hr": 3,
+     "rbi": 7,
+     "avg": 0.276
+    },
+    "note": null
+   }
   },
   {
    "id": "53160",
@@ -4501,7 +5282,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53160"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.10",
+    "to": "09.20",
+    "ab": 43,
+    "h": 11,
+    "hr": 0,
+    "rbi": 6,
+    "avg": 0.256
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=53160",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.10",
+     "to": "09.20",
+     "ab": 43,
+     "h": 11,
+     "hr": 0,
+     "rbi": 6,
+     "avg": 0.256
+    },
+    "note": null
+   }
   },
   {
    "id": "54112",
@@ -4541,7 +5348,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=54112"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "09.07",
+    "to": "09.20",
+    "ab": 24,
+    "h": 5,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.208
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=54112",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "09.07",
+     "to": "09.20",
+     "ab": 24,
+     "h": 5,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.208
+    },
+    "note": null
+   }
   },
   {
    "id": "52103",
@@ -4668,7 +5501,37 @@
     "OBP": 0.301,
     "E": 3
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52103"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.18",
+    "to": "10.10",
+    "ab": 2,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52103",
+   "features": {
+    "top": {
+     "text": "팀 내 도루 4위",
+     "value": "6",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.18",
+     "to": "10.10",
+     "ab": 2,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "54104",
@@ -4683,7 +5546,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54104.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54104"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54104",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "67119",
@@ -4958,7 +5827,35 @@
     "R": 150,
     "ER": 134
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67119"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.24",
+    "to": "10.12",
+    "ip": 14.667,
+    "er": 4,
+    "so": 18,
+    "era": 2.45
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67119",
+   "features": {
+    "top": {
+     "text": "팀 내 세이브 5위",
+     "value": "1",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.24",
+     "to": "10.12",
+     "ip": 14.667,
+     "er": 4,
+     "so": 18,
+     "era": 2.45
+    },
+    "note": "2026 홀드 커리어 하이 (5개)"
+   }
   },
   {
    "id": "56149",
@@ -5002,7 +5899,31 @@
     }
    ],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56149"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "07.16",
+    "to": "09.17",
+    "ip": 6.333,
+    "er": 10,
+    "so": 6,
+    "era": 14.21
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56149",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "07.16",
+     "to": "09.17",
+     "ip": 6.333,
+     "er": 10,
+     "so": 6,
+     "era": 14.21
+    },
+    "note": null
+   }
   },
   {
    "id": "77263",
@@ -5517,7 +6438,31 @@
     "R": 238,
     "ER": 206
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=77263"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "06.03",
+    "to": "10.09",
+    "ip": 8.333,
+    "er": 2,
+    "so": 8,
+    "era": 2.16
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=77263",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "06.03",
+     "to": "10.09",
+     "ip": 8.333,
+     "er": 2,
+     "so": 8,
+     "era": 2.16
+    },
+    "note": null
+   }
   },
   {
    "id": "66145",
@@ -5850,7 +6795,31 @@
     "R": 250,
     "ER": 228
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=66145"
+   "recent10": {
+    "games": 1,
+    "level": "1군",
+    "from": "06.12",
+    "to": "06.12",
+    "ip": 0.333,
+    "er": 4,
+    "so": 0,
+    "era": 108.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=66145",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "1군",
+     "from": "06.12",
+     "to": "06.12",
+     "ip": 0.333,
+     "er": 4,
+     "so": 0,
+     "era": 108.0
+    },
+    "note": null
+   }
   },
   {
    "id": "56143",
@@ -5894,7 +6863,31 @@
     }
    ],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56143"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "06.13",
+    "to": "09.11",
+    "ip": 9.0,
+    "er": 1,
+    "so": 5,
+    "era": 1.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56143",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "06.13",
+     "to": "09.11",
+     "ip": 9.0,
+     "er": 1,
+     "so": 5,
+     "era": 1.0
+    },
+    "note": null
+   }
   },
   {
    "id": "55167",
@@ -5989,7 +6982,31 @@
     "R": 38,
     "ER": 37
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55167"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.16",
+    "to": "10.06",
+    "ip": 9.333,
+    "er": 7,
+    "so": 9,
+    "era": 6.75
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55167",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.16",
+     "to": "10.06",
+     "ip": 9.333,
+     "er": 7,
+     "so": 9,
+     "era": 6.75
+    },
+    "note": null
+   }
   },
   {
    "id": "64596",
@@ -6322,7 +7339,31 @@
     "R": 149,
     "ER": 132
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=64596"
+   "recent10": {
+    "games": 5,
+    "level": "1군",
+    "from": "04.18",
+    "to": "05.03",
+    "ip": 5.0,
+    "er": 1,
+    "so": 8,
+    "era": 1.8
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=64596",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 5,
+     "level": "1군",
+     "from": "04.18",
+     "to": "05.03",
+     "ip": 5.0,
+     "er": 1,
+     "so": 8,
+     "era": 1.8
+    },
+    "note": null
+   }
   },
   {
    "id": "50157",
@@ -6537,7 +7578,31 @@
     "R": 197,
     "ER": 185
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50157"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "07.19",
+    "to": "10.04",
+    "ip": 11.333,
+    "er": 12,
+    "so": 4,
+    "era": 9.53
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50157",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "07.19",
+     "to": "10.04",
+     "ip": 11.333,
+     "er": 12,
+     "so": 4,
+     "era": 9.53
+    },
+    "note": "2026 홀드 커리어 하이 (5개)"
+   }
   },
   {
    "id": "54103",
@@ -6552,7 +7617,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54103.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54103"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54103",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "65411",
@@ -6795,7 +7866,31 @@
     "R": 44,
     "ER": 43
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65411"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "04.08",
+    "to": "07.31",
+    "ip": 11.667,
+    "er": 13,
+    "so": 6,
+    "era": 10.03
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65411",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "04.08",
+     "to": "07.31",
+     "ip": 11.667,
+     "er": 13,
+     "so": 6,
+     "era": 10.03
+    },
+    "note": null
+   }
   },
   {
    "id": "51104",
@@ -6810,7 +7905,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51104.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=51104"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=51104",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "75867",
@@ -7265,7 +8366,35 @@
     "R": 401,
     "ER": 372
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=75867"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "07.21",
+    "to": "08.14",
+    "ip": 7.667,
+    "er": 7,
+    "so": 7,
+    "era": 8.22
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=75867",
+   "features": {
+    "top": {
+     "text": "팀 내 홀드 2위",
+     "value": "18",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "07.21",
+     "to": "08.14",
+     "ip": 7.667,
+     "er": 7,
+     "so": 7,
+     "era": 8.22
+    },
+    "note": null
+   }
   },
   {
    "id": "51154",
@@ -7420,7 +8549,35 @@
     "R": 46,
     "ER": 42
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51154"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.03",
+    "to": "10.10",
+    "ip": 8.333,
+    "er": 4,
+    "so": 5,
+    "era": 4.32
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51154",
+   "features": {
+    "top": {
+     "text": "팀 내 홀드 3위",
+     "value": "13",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.03",
+     "to": "10.10",
+     "ip": 8.333,
+     "er": 4,
+     "so": 5,
+     "era": 4.32
+    },
+    "note": "2026 승 커리어 하이 (6승)"
+   }
   },
   {
    "id": "56146",
@@ -7485,7 +8642,35 @@
     "R": 7,
     "ER": 7
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56146"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "06.23",
+    "to": "07.18",
+    "ip": 12.0,
+    "er": 4,
+    "so": 13,
+    "era": 3.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56146",
+   "features": {
+    "top": {
+     "text": "팀 내 세이브 3위",
+     "value": "2",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "06.23",
+     "to": "07.18",
+     "ip": 12.0,
+     "er": 4,
+     "so": 13,
+     "era": 3.0
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "56114",
@@ -7529,7 +8714,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=56114"
+   "recent10": {
+    "games": 4,
+    "level": "퓨처스",
+    "from": "05.11",
+    "to": "09.16",
+    "ip": 11.333,
+    "er": 8,
+    "so": 5,
+    "era": 6.35
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=56114",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 4,
+     "level": "퓨처스",
+     "from": "05.11",
+     "to": "09.16",
+     "ip": 11.333,
+     "er": 8,
+     "so": 5,
+     "era": 6.35
+    },
+    "note": null
+   }
   },
   {
    "id": "55121",
@@ -7624,7 +8833,35 @@
     "R": 31,
     "ER": 27
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55121"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.02",
+    "to": "10.06",
+    "ip": 36.667,
+    "er": 15,
+    "so": 33,
+    "era": 3.68
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55121",
+   "features": {
+    "top": {
+     "text": "팀 내 탈삼진 5위",
+     "value": "50",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.02",
+     "to": "10.06",
+     "ip": 36.667,
+     "er": 15,
+     "so": 33,
+     "era": 3.68
+    },
+    "note": null
+   }
   },
   {
    "id": "56159",
@@ -7668,7 +8905,31 @@
     }
    ],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56159"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "06.10",
+    "to": "09.19",
+    "ip": 32.0,
+    "er": 21,
+    "so": 32,
+    "era": 5.91
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56159",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "06.10",
+     "to": "09.19",
+     "ip": 32.0,
+     "er": 21,
+     "so": 32,
+     "era": 5.91
+    },
+    "note": null
+   }
   },
   {
    "id": "63145",
@@ -7941,7 +9202,31 @@
     "R": 136,
     "ER": 120
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63145"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "07.26",
+    "to": "09.09",
+    "ip": 7.667,
+    "er": 12,
+    "so": 6,
+    "era": 14.09
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63145",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "07.26",
+     "to": "09.09",
+     "ip": 7.667,
+     "er": 12,
+     "so": 6,
+     "era": 14.09
+    },
+    "note": null
+   }
   },
   {
    "id": "65109",
@@ -8184,7 +9469,31 @@
     "R": 77,
     "ER": 75
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65109"
+   "recent10": {
+    "games": 9,
+    "level": "1군",
+    "from": "03.28",
+    "to": "08.20",
+    "ip": 7.0,
+    "er": 12,
+    "so": 8,
+    "era": 15.43
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65109",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 9,
+     "level": "1군",
+     "from": "03.28",
+     "to": "08.20",
+     "ip": 7.0,
+     "er": 12,
+     "so": 8,
+     "era": 15.43
+    },
+    "note": null
+   }
   },
   {
    "id": "68159",
@@ -8397,7 +9706,31 @@
     "R": 18,
     "ER": 17
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=68159"
+   "recent10": {
+    "games": 5,
+    "level": "1군",
+    "from": "04.10",
+    "to": "05.19",
+    "ip": 5.667,
+    "er": 7,
+    "so": 5,
+    "era": 11.12
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=68159",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 5,
+     "level": "1군",
+     "from": "04.10",
+     "to": "05.19",
+     "ip": 5.667,
+     "er": 7,
+     "so": 5,
+     "era": 11.12
+    },
+    "note": null
+   }
   },
   {
    "id": "55118",
@@ -8441,7 +9774,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=55118"
+   "recent10": {
+    "games": 1,
+    "level": "퓨처스",
+    "from": "04.26",
+    "to": "04.26",
+    "ip": 1.0,
+    "er": 1,
+    "so": 1,
+    "era": 9.0
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=55118",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "퓨처스",
+     "from": "04.26",
+     "to": "04.26",
+     "ip": 1.0,
+     "er": 1,
+     "so": 1,
+     "era": 9.0
+    },
+    "note": null
+   }
   },
   {
    "id": "67143",
@@ -8716,7 +10073,35 @@
     "R": 209,
     "ER": 188
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67143"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.12",
+    "to": "10.10",
+    "ip": 9.333,
+    "er": 9,
+    "so": 6,
+    "era": 8.68
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67143",
+   "features": {
+    "top": {
+     "text": "팀 내 세이브 1위",
+     "value": "31",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.12",
+     "to": "10.10",
+     "ip": 9.333,
+     "er": 9,
+     "so": 6,
+     "era": 8.68
+    },
+    "note": "2026 세이브 커리어 하이 (31개)"
+   }
   },
   {
    "id": "51111",
@@ -8899,7 +10284,35 @@
     "R": 112,
     "ER": 104
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51111"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "05.08",
+    "to": "08.21",
+    "ip": 39.667,
+    "er": 34,
+    "so": 30,
+    "era": 7.71
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51111",
+   "features": {
+    "top": {
+     "text": "팀 내 탈삼진 4위",
+     "value": "54",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "05.08",
+     "to": "08.21",
+     "ip": 39.667,
+     "er": 34,
+     "so": 30,
+     "era": 7.71
+    },
+    "note": null
+   }
   },
   {
    "id": "55109",
@@ -8943,7 +10356,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=55109"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "05.22",
+    "to": "09.05",
+    "ip": 9.333,
+    "er": 7,
+    "so": 6,
+    "era": 6.75
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=55109",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "05.22",
+     "to": "09.05",
+     "ip": 9.333,
+     "er": 7,
+     "so": 6,
+     "era": 6.75
+    },
+    "note": null
+   }
   },
   {
    "id": "56165",
@@ -9008,7 +10445,31 @@
     "R": 4,
     "ER": 3
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56165"
+   "recent10": {
+    "games": 4,
+    "level": "1군",
+    "from": "07.26",
+    "to": "10.09",
+    "ip": 3.667,
+    "er": 3,
+    "so": 3,
+    "era": 7.36
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56165",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 4,
+     "level": "1군",
+     "from": "07.26",
+     "to": "10.09",
+     "ip": 3.667,
+     "er": 3,
+     "so": 3,
+     "era": 7.36
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "52123",
@@ -9052,7 +10513,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=52123"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "05.22",
+    "to": "09.05",
+    "ip": 42.667,
+    "er": 20,
+    "so": 27,
+    "era": 4.22
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=52123",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "05.22",
+     "to": "09.05",
+     "ip": 42.667,
+     "er": 20,
+     "so": 27,
+     "era": 4.22
+    },
+    "note": null
+   }
   },
   {
    "id": "54105",
@@ -9096,7 +10581,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54105"
+   "recent10": {
+    "games": 4,
+    "level": "퓨처스",
+    "from": "06.04",
+    "to": "09.11",
+    "ip": 2.0,
+    "er": 3,
+    "so": 2,
+    "era": 13.5
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54105",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 4,
+     "level": "퓨처스",
+     "from": "06.04",
+     "to": "09.11",
+     "ip": 2.0,
+     "er": 3,
+     "so": 2,
+     "era": 13.5
+    },
+    "note": null
+   }
   },
   {
    "id": "51526",
@@ -9251,7 +10760,35 @@
     "R": 51,
     "ER": 44
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51526"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.05",
+    "to": "10.09",
+    "ip": 5.667,
+    "er": 6,
+    "so": 3,
+    "era": 9.53
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51526",
+   "features": {
+    "top": {
+     "text": "팀 내 홀드 1위",
+     "value": "20",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.05",
+     "to": "10.09",
+     "ip": 5.667,
+     "er": 6,
+     "so": 3,
+     "era": 9.53
+    },
+    "note": "2026 탈삼진 커리어 하이 (48개)"
+   }
   },
   {
    "id": "56169",
@@ -9266,7 +10803,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56169.jpg",
    "seasons": [],
    "career": {},
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56169"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56169",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "53101",
@@ -9310,7 +10853,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=53101"
+   "recent10": {
+    "games": 6,
+    "level": "퓨처스",
+    "from": "04.15",
+    "to": "05.11",
+    "ip": 4.0,
+    "er": 7,
+    "so": 2,
+    "era": 15.75
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=53101",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 6,
+     "level": "퓨처스",
+     "from": "04.15",
+     "to": "05.11",
+     "ip": 4.0,
+     "er": 7,
+     "so": 2,
+     "era": 15.75
+    },
+    "note": null
+   }
   },
   {
    "id": "55348",
@@ -9405,7 +10972,35 @@
     "R": 58,
     "ER": 51
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55348"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "06.10",
+    "to": "08.04",
+    "ip": 46.0,
+    "er": 33,
+    "so": 42,
+    "era": 6.46
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55348",
+   "features": {
+    "top": {
+     "text": "팀 내 탈삼진 3위",
+     "value": "83",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "06.10",
+     "to": "08.04",
+     "ip": 46.0,
+     "er": 33,
+     "so": 42,
+     "era": 6.46
+    },
+    "note": "2026년 키움 → LG 이적"
+   }
   },
   {
    "id": "50106",
@@ -9588,7 +11183,35 @@
     "R": 66,
     "ER": 60
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50106"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "04.04",
+    "to": "04.24",
+    "ip": 9.333,
+    "er": 0,
+    "so": 10,
+    "era": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50106",
+   "features": {
+    "top": {
+     "text": "팀 내 세이브 2위",
+     "value": "11",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "04.04",
+     "to": "04.24",
+     "ip": 9.333,
+     "er": 0,
+     "so": 10,
+     "era": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "56113",
@@ -9632,7 +11255,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=56113"
+   "recent10": {
+    "games": 3,
+    "level": "퓨처스",
+    "from": "04.15",
+    "to": "05.09",
+    "ip": 3.333,
+    "er": 3,
+    "so": 3,
+    "era": 8.1
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=56113",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 3,
+     "level": "퓨처스",
+     "from": "04.15",
+     "to": "05.09",
+     "ip": 3.333,
+     "er": 3,
+     "so": 3,
+     "era": 8.1
+    },
+    "note": null
+   }
   },
   {
    "id": "50126",
@@ -9845,7 +11492,31 @@
     "R": 194,
     "ER": 179
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50126"
+   "recent10": {
+    "games": 1,
+    "level": "1군",
+    "from": "05.22",
+    "to": "05.22",
+    "ip": 1.0,
+    "er": 0,
+    "so": 1,
+    "era": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50126",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "1군",
+     "from": "05.22",
+     "to": "05.22",
+     "ip": 1.0,
+     "er": 0,
+     "so": 1,
+     "era": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "51110",
@@ -9889,7 +11560,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=51110"
+   "recent10": {
+    "games": 2,
+    "level": "퓨처스",
+    "from": "09.11",
+    "to": "09.18",
+    "ip": 1.333,
+    "er": 0,
+    "so": 0,
+    "era": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=51110",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 2,
+     "level": "퓨처스",
+     "from": "09.11",
+     "to": "09.18",
+     "ip": 1.333,
+     "er": 0,
+     "so": 0,
+     "era": 0.0
+    },
+    "note": null
+   }
   },
   {
    "id": "69168",
@@ -10074,7 +11769,31 @@
     "R": 56,
     "ER": 50
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69168"
+   "recent10": {
+    "games": 8,
+    "level": "1군",
+    "from": "05.03",
+    "to": "09.09",
+    "ip": 11.667,
+    "er": 11,
+    "so": 5,
+    "era": 8.49
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69168",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 8,
+     "level": "1군",
+     "from": "05.03",
+     "to": "09.09",
+     "ip": 11.667,
+     "er": 11,
+     "so": 5,
+     "era": 8.49
+    },
+    "note": null
+   }
   },
   {
    "id": "61145",
@@ -10409,7 +12128,31 @@
     "R": 171,
     "ER": 155
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=61145"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.05",
+    "to": "10.10",
+    "ip": 9.333,
+    "er": 5,
+    "so": 8,
+    "era": 4.82
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=61145",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.05",
+     "to": "10.10",
+     "ip": 9.333,
+     "er": 5,
+     "so": 8,
+     "era": 4.82
+    },
+    "note": null
+   }
   },
   {
    "id": "69134",
@@ -10652,7 +12395,31 @@
     "R": 181,
     "ER": 164
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69134"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.13",
+    "to": "10.01",
+    "ip": 10.0,
+    "er": 9,
+    "so": 4,
+    "era": 8.1
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69134",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.13",
+     "to": "10.01",
+     "ip": 10.0,
+     "er": 9,
+     "so": 4,
+     "era": 8.1
+    },
+    "note": null
+   }
   },
   {
    "id": "50904",
@@ -10805,7 +12572,31 @@
     "R": 14,
     "ER": 13
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50904"
+   "recent10": {
+    "games": 2,
+    "level": "1군",
+    "from": "05.02",
+    "to": "05.03",
+    "ip": 3.0,
+    "er": 1,
+    "so": 3,
+    "era": 3.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=50904",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 2,
+     "level": "1군",
+     "from": "05.02",
+     "to": "05.03",
+     "ip": 3.0,
+     "er": 1,
+     "so": 3,
+     "era": 3.0
+    },
+    "note": null
+   }
   },
   {
    "id": "69108",
@@ -10960,7 +12751,13 @@
     "R": 115,
     "ER": 91
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69108"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69108",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "53100",
@@ -10975,7 +12772,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53100.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=53100"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=53100",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "61101",
@@ -11430,7 +13233,35 @@
     "R": 807,
     "ER": 747
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=61101"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.18",
+    "to": "10.12",
+    "ip": 54.0,
+    "er": 29,
+    "so": 35,
+    "era": 4.83
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=61101",
+   "features": {
+    "top": {
+     "text": "승 리그 1위",
+     "value": "15",
+     "scope": "리그"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.18",
+     "to": "10.12",
+     "ip": 54.0,
+     "er": 29,
+     "so": 35,
+     "era": 4.83
+    },
+    "note": "통산 400경기 등판까지 19경기"
+   }
   },
   {
    "id": "77318",
@@ -11975,7 +13806,13 @@
     "R": 523,
     "ER": 464
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=77318"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=77318",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "63950",
@@ -12400,7 +14237,35 @@
     "R": 402,
     "ER": 371
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63950"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "06.05",
+    "to": "10.06",
+    "ip": 33.0,
+    "er": 10,
+    "so": 20,
+    "era": 2.73
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63950",
+   "features": {
+    "top": {
+     "text": "팀 내 승 3위",
+     "value": "7",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "06.05",
+     "to": "10.06",
+     "ip": 33.0,
+     "er": 10,
+     "so": 20,
+     "era": 2.73
+    },
+    "note": null
+   }
   },
   {
    "id": "69159",
@@ -12673,7 +14538,31 @@
     "R": 150,
     "ER": 131
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69159"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "07.15",
+    "to": "09.17",
+    "ip": 11.333,
+    "er": 8,
+    "so": 8,
+    "era": 6.35
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69159",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "07.15",
+     "to": "09.17",
+     "ip": 11.333,
+     "er": 8,
+     "so": 8,
+     "era": 6.35
+    },
+    "note": null
+   }
   },
   {
    "id": "51163",
@@ -12766,7 +14655,31 @@
     "R": 2,
     "ER": 2
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51163"
+   "recent10": {
+    "games": 2,
+    "level": "1군",
+    "from": "05.14",
+    "to": "05.19",
+    "ip": 2.0,
+    "er": 2,
+    "so": 1,
+    "era": 9.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51163",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 2,
+     "level": "1군",
+     "from": "05.14",
+     "to": "05.19",
+     "ip": 2.0,
+     "er": 2,
+     "so": 1,
+     "era": 9.0
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "52149",
@@ -12889,7 +14802,31 @@
     "R": 9,
     "ER": 8
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=52149"
+   "recent10": {
+    "games": 6,
+    "level": "1군",
+    "from": "06.30",
+    "to": "09.09",
+    "ip": 6.667,
+    "er": 8,
+    "so": 7,
+    "era": 10.8
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=52149",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 6,
+     "level": "1군",
+     "from": "06.30",
+     "to": "09.09",
+     "ip": 6.667,
+     "er": 8,
+     "so": 7,
+     "era": 10.8
+    },
+    "note": null
+   }
   },
   {
    "id": "54148",
@@ -12933,7 +14870,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54148"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "06.01",
+    "to": "09.07",
+    "ip": 10.667,
+    "er": 11,
+    "so": 8,
+    "era": 9.28
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=54148",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "06.01",
+     "to": "09.07",
+     "ip": 10.667,
+     "er": 11,
+     "so": 8,
+     "era": 9.28
+    },
+    "note": null
+   }
   },
   {
    "id": "68419",
@@ -13236,7 +15197,31 @@
     "R": 298,
     "ER": 268
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=68419"
+   "recent10": {
+    "games": 1,
+    "level": "1군",
+    "from": "07.26",
+    "to": "07.26",
+    "ip": 0,
+    "er": 3,
+    "so": 0,
+    "era": null
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=68419",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "1군",
+     "from": "07.26",
+     "to": "07.26",
+     "ip": 0,
+     "er": 3,
+     "so": 0,
+     "era": null
+    },
+    "note": null
+   }
   },
   {
    "id": "55146",
@@ -13331,7 +15316,31 @@
     "R": 97,
     "ER": 90
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55146"
+   "recent10": {
+    "games": 8,
+    "level": "1군",
+    "from": "03.28",
+    "to": "05.27",
+    "ip": 33.667,
+    "er": 25,
+    "so": 28,
+    "era": 6.68
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55146",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 8,
+     "level": "1군",
+     "from": "03.28",
+     "to": "05.27",
+     "ip": 33.667,
+     "er": 25,
+     "so": 28,
+     "era": 6.68
+    },
+    "note": null
+   }
   },
   {
    "id": "56103",
@@ -13396,7 +15405,35 @@
     "R": 30,
     "ER": 27
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56103"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.11",
+    "to": "10.09",
+    "ip": 53.0,
+    "er": 27,
+    "so": 48,
+    "era": 4.58
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56103",
+   "features": {
+    "top": {
+     "text": "팀 내 승 4위",
+     "value": "6",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.11",
+     "to": "10.09",
+     "ip": 53.0,
+     "er": 27,
+     "so": 48,
+     "era": 4.58
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "56168",
@@ -13461,7 +15498,35 @@
     "R": 13,
     "ER": 10
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56168"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.20",
+    "to": "10.12",
+    "ip": 12.333,
+    "er": 3,
+    "so": 12,
+    "era": 2.19
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56168",
+   "features": {
+    "top": {
+     "text": "팀 내 홀드 4위",
+     "value": "10",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.20",
+     "to": "10.12",
+     "ip": 12.333,
+     "er": 3,
+     "so": 12,
+     "era": 2.19
+    },
+    "note": "2026 1군 첫 시즌"
+   }
   },
   {
    "id": "55130",
@@ -13556,7 +15621,35 @@
     "R": 94,
     "ER": 91
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55130"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "08.13",
+    "to": "10.10",
+    "ip": 54.0,
+    "er": 22,
+    "so": 38,
+    "era": 3.67
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=55130",
+   "features": {
+    "top": {
+     "text": "승 리그 5위",
+     "value": "12",
+     "scope": "리그"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "08.13",
+     "to": "10.10",
+     "ip": 54.0,
+     "er": 22,
+     "so": 38,
+     "era": 3.67
+    },
+    "note": null
+   }
   },
   {
    "id": "50107",
@@ -13600,7 +15693,31 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=50107"
+   "recent10": {
+    "games": 8,
+    "level": "퓨처스",
+    "from": "05.22",
+    "to": "06.13",
+    "ip": 6.0,
+    "er": 3,
+    "so": 5,
+    "era": 4.5
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=50107",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 8,
+     "level": "퓨처스",
+     "from": "05.22",
+     "to": "06.13",
+     "ip": 6.0,
+     "er": 3,
+     "so": 5,
+     "era": 4.5
+    },
+    "note": null
+   }
   },
   {
    "id": "63248",
@@ -14083,7 +16200,35 @@
     "R": 261,
     "ER": 242
    },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63248"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "06.21",
+    "to": "07.25",
+    "ip": 9.0,
+    "er": 7,
+    "so": 7,
+    "era": 7.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=63248",
+   "features": {
+    "top": {
+     "text": "팀 내 세이브 5위",
+     "value": "1",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "06.21",
+     "to": "07.25",
+     "ip": 9.0,
+     "er": 7,
+     "so": 7,
+     "era": 7.0
+    },
+    "note": "통산 500경기 등판까지 20경기"
+   }
   },
   {
    "id": "56102",
@@ -14123,7 +16268,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56102"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "08.31",
+    "to": "09.19",
+    "ab": 23,
+    "h": 9,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.391
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56102",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "08.31",
+     "to": "09.19",
+     "ab": 23,
+     "h": 9,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.391
+    },
+    "note": null
+   }
   },
   {
    "id": "64793",
@@ -14424,7 +16595,33 @@
     "OBP": 0.235,
     "E": 9
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64793"
+   "recent10": {
+    "games": 4,
+    "level": "1군",
+    "from": "05.02",
+    "to": "10.03",
+    "ab": 3,
+    "h": 0,
+    "hr": 0,
+    "rbi": 0,
+    "avg": 0.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64793",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 4,
+     "level": "1군",
+     "from": "05.02",
+     "to": "10.03",
+     "ab": 3,
+     "h": 0,
+     "hr": 0,
+     "rbi": 0,
+     "avg": 0.0
+    },
+    "note": "2026년 삼성 → LG 이적"
+   }
   },
   {
    "id": "62558",
@@ -14775,7 +16972,33 @@
     "OBP": 0.338,
     "E": 18
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62558"
+   "recent10": {
+    "games": 5,
+    "level": "퓨처스",
+    "from": "04.02",
+    "to": "06.25",
+    "ab": 13,
+    "h": 4,
+    "hr": 0,
+    "rbi": 1,
+    "avg": 0.308
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62558",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 5,
+     "level": "퓨처스",
+     "from": "04.02",
+     "to": "06.25",
+     "ab": 13,
+     "h": 4,
+     "hr": 0,
+     "rbi": 1,
+     "avg": 0.308
+    },
+    "note": "2025년 KT → LG 이적"
+   }
   },
   {
    "id": "79365",
@@ -15250,7 +17473,37 @@
     "OBP": 0.334,
     "E": 80
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79365"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.26",
+    "to": "10.12",
+    "ab": 26,
+    "h": 6,
+    "hr": 2,
+    "rbi": 4,
+    "avg": 0.231
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79365",
+   "features": {
+    "top": {
+     "text": "팀 내 홈런 4위",
+     "value": "14",
+     "scope": "팀"
+    },
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.26",
+     "to": "10.12",
+     "ab": 26,
+     "h": 6,
+     "hr": 2,
+     "rbi": 4,
+     "avg": 0.231
+    },
+    "note": "통산 200홈런까지 10개"
+   }
   },
   {
    "id": "56112",
@@ -15265,7 +17518,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56112.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56112"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56112",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "54116",
@@ -15305,7 +17564,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=54116"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "07.17",
+    "to": "09.18",
+    "ab": 19,
+    "h": 5,
+    "hr": 1,
+    "rbi": 2,
+    "avg": 0.263
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=54116",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "07.17",
+     "to": "09.18",
+     "ab": 19,
+     "h": 5,
+     "hr": 1,
+     "rbi": 2,
+     "avg": 0.263
+    },
+    "note": null
+   }
   },
   {
    "id": "56099",
@@ -15320,7 +17605,13 @@
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56099.jpg",
    "seasons": [],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56099"
+   "recent10": null,
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=56099",
+   "features": {
+    "top": null,
+    "recent": null,
+    "note": null
+   }
   },
   {
    "id": "52154",
@@ -15447,7 +17738,33 @@
     "OBP": 0.304,
     "E": 7
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52154"
+   "recent10": {
+    "games": 10,
+    "level": "1군",
+    "from": "09.15",
+    "to": "10.10",
+    "ab": 24,
+    "h": 5,
+    "hr": 0,
+    "rbi": 2,
+    "avg": 0.208
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52154",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "1군",
+     "from": "09.15",
+     "to": "10.10",
+     "ab": 24,
+     "h": 5,
+     "hr": 0,
+     "rbi": 2,
+     "avg": 0.208
+    },
+    "note": "2026 안타 커리어 하이 (31개)"
+   }
   },
   {
    "id": "55100",
@@ -15487,7 +17804,33 @@
     }
    ],
    "career": null,
-   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55100"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "05.11",
+    "to": "06.11",
+    "ab": 19,
+    "h": 6,
+    "hr": 0,
+    "rbi": 2,
+    "avg": 0.316
+   },
+   "source": "https://www.koreabaseball.com/Futures/Player/HitterDetail.aspx?playerId=55100",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "05.11",
+     "to": "06.11",
+     "ab": 19,
+     "h": 6,
+     "hr": 0,
+     "rbi": 2,
+     "avg": 0.316
+    },
+    "note": null
+   }
   },
   {
    "id": "68869",
@@ -15577,7 +17920,33 @@
     "OBP": 0.0,
     "E": 0
    },
-   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68869"
+   "recent10": {
+    "games": 10,
+    "level": "퓨처스",
+    "from": "08.31",
+    "to": "09.20",
+    "ab": 29,
+    "h": 7,
+    "hr": 0,
+    "rbi": 4,
+    "avg": 0.241
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68869",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 10,
+     "level": "퓨처스",
+     "from": "08.31",
+     "to": "09.20",
+     "ab": 29,
+     "h": 7,
+     "hr": 0,
+     "rbi": 4,
+     "avg": 0.241
+    },
+    "note": null
+   }
   }
  ]
 }
