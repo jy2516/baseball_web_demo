@@ -67,7 +67,7 @@ function scheduleHtml(){
     rows.push(g?`<div class="game"><span class="tm">${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${team(g.home).name}</span></div>`
                :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
   return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
-      <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=this.value;refreshSched()"></label>
+      <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
       <button onclick="moveDate(1)" aria-label="다음 경기일">›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
