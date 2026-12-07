@@ -145,9 +145,9 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .fav-l{display:flex;align-items:center;gap:10px}
 .fav-logo{flex:none;width:36px;height:30px;object-fit:contain}
 /* 기록 탭 첫 화면 구단 선택 */
-.tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tp-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;text-align:center}
-.tp-item img{width:72px;height:56px;object-fit:contain}
+.tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;text-align:center}
+.tp-item img{width:60px;height:44px;object-fit:contain}
 .tp-item em{font-style:normal;font-size:11px;color:#999}
 .tp-item.off{color:#aaa}.tp-item.off img{filter:grayscale(1);opacity:.5}
 .tp-up{margin-top:14px;padding:12px 4px}
