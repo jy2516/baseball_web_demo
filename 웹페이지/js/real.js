@@ -14,8 +14,8 @@ const stubPlayer=(id,x)=>({id,team:x.team,name:x.name,pos:x.pos,squad:x.squad,no
   seasons:x.last?[{y:x.last.y,era:x.last.ERA,avg:x.last.AVG}]:[]});
 
 async function loadBase(){
-  const [index,league,schedule,meta]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({}))]);
-  INDEX=index; REAL={league,schedule,meta};
+  const [index,league,schedule,meta,top]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({})),getJSON('top.json').catch(()=>null)]);
+  INDEX=index; REAL={league,schedule,meta}; TOP=top; // 홈 선수 순위 (없으면 숨김)
 
   // 홈 순위: KBO 공식 순위 그대로 (순서·게임차 모두 공식)
   const st=league.standings[String(league.season)]||[];

@@ -361,7 +361,7 @@ def futures_season(k, pid, is_pitcher):
     return photo_of(doc), season, parse_game_rows(doc, futures=True)
 
 
-def collect_players(k, team_code, kbo_code, this_year, old, season_over, now):
+def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
     - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
@@ -375,7 +375,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now):
     for i, (pid, p) in enumerate(sorted(roster.items(), key=lambda x: (x[1]["pos"], x[1]["name"]))):
         is_pitcher = p["pos"] == "투수"
         c = cached.get(pid)
-        fresh = (c is None or now.day == 1 or c.get("pos") != p["pos"]
+        fresh = (c is None or now.day == refresh_day or c.get("pos") != p["pos"]
                  or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
                  or (not season_over and (pid in first or now.weekday() == 0)))
         if not fresh:
@@ -462,6 +462,62 @@ def collect_leaders(k):
     return out
 
 
+# 홈 화면 순위표. 누적 기록(승·홈런·도루)은 KBO가 전체 선수로 매긴 순위를 그대로,
+# 비율 기록(평균자책·OPS·9이닝당 탈삼진)은 규정 충족 선수만으로 순위를 매겨요 (KBO 방식과 같아요).
+TOP_N = 10
+TOP_SORTED = [  # (구분, 항목, 페이지, KBO 정렬 열)
+    ("pitcher", "W", "/Record/Player/PitcherBasic/Basic1.aspx", "W_CN"),
+    ("hitter", "HR", "/Record/Player/HitterBasic/Basic1.aspx", "HR_CN"),
+    ("hitter", "SB", "/Record/Player/Runner/Basic.aspx", "SB_CN"),
+]
+
+
+def _entry(rank, pid, name, team, value):
+    return {"rank": rank, "id": pid, "name": name, "team": NAME_TO_CODE.get(team, team), "value": value}
+
+
+def _rank_by(rows, key, reverse, digits):
+    """규정 충족 선수 목록 → 공동 순위를 반영한 상위 목록."""
+    vals = [(pid, r, round(v, digits)) for pid, r in rows.items() if (v := key(r)) is not None]
+    vals.sort(key=lambda x: x[2], reverse=reverse)
+    out, rank = [], 0
+    for i, (pid, r, v) in enumerate(vals):
+        if i == 0 or v != vals[i - 1][2]:
+            rank = i + 1
+        if rank > TOP_N:
+            break
+        out.append(_entry(rank, pid, r["name"], r["team"], v))
+    return out
+
+
+def collect_top(k, leaders):
+    top = {"pitcher": {}, "hitter": {}}
+    for kind, stat, path, col in TOP_SORTED:
+        html = k.get(path)
+        html = k.postback(path, html, {"__EVENTTARGET": P + "lbtnOrderBy",
+                                       P + "hfOrderByCol": col, P + "hfOrderBy": "DESC"})
+        doc = soup(html)
+        head = [th.get_text(strip=True) for th in doc.find("table").find("thead").find_all("th")]
+        rows = []
+        for tr in doc.select("table tbody tr"):
+            a, row = tr.find("a"), cells(tr)
+            m = re.search(r"playerId=(\d+)", a.get("href", "")) if a else None
+            if not m or len(row) != len(head):
+                continue
+            rank = num(row[0])
+            if not isinstance(rank, int) or rank > TOP_N:
+                break
+            rows.append(_entry(rank, m.group(1), row[1], row[2], num(row[head.index(stat)])))
+        top[kind][stat] = rows
+    pit, hit = leaders.get("pitcher", {}), leaders.get("hitter", {})
+    k9 = lambda r: (r["SO"] * 9 / ip) if (ip := calc.innings(r.get("IP"))) else None
+    top["pitcher"]["K9"] = _rank_by(pit, k9, True, 2)
+    top["pitcher"]["ERA"] = _rank_by(pit, lambda r: r.get("ERA"), False, 2)
+    top["hitter"]["OPS"] = _rank_by(hit, lambda r: r.get("OPS"), True, 3)
+    print("  순위표: " + ", ".join(f"{s} {len(v)}명" for kind in top.values() for s, v in kind.items()))
+    return top
+
+
 # ---------- 저장 ----------
 
 def save(path, data):
@@ -503,6 +559,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", action="append", default=[], help="구단 코드 (여러 번 가능). 예: --team lg")
     ap.add_argument("--out", default="data")
+    ap.add_argument("--max-new", type=int, default=2, help="한 번에 처음 받을 구단 수")
     args = ap.parse_args()
     teams = args.team or ["lg"]
     for t in teams:
@@ -540,18 +597,33 @@ def main():
 
     print("기록순위 수집")
     old_leaders = load(out / "leaders.json")
-    if season_over and old_leaders.get("season") == this_year and old_leaders.get("final"):
+    if season_over and old_leaders.get("season") == this_year and old_leaders.get("final") and "top" in old_leaders:
         leaders = old_leaders  # 끝난 시즌 순위는 다시 받지 않아요
     else:
-        leaders = {"season": this_year, "final": season_over, **collect_leaders(k)}
+        if season_over and old_leaders.get("season") == this_year and old_leaders.get("final"):
+            base = {key: old_leaders[key] for key in ("hitter", "pitcher")}  # 규정 충족 목록은 그대로 쓰고
+        else:
+            base = collect_leaders(k)
+        leaders = {"season": this_year, "final": season_over, **base}
+        leaders["top"] = collect_top(k, leaders)
     if save(out / "leaders.json", leaders):
         changed.append("leaders.json")
+    # 홈 화면은 순위표만 필요해서 작은 파일로 따로 둬요
+    if save(out / "top.json", {"season": this_year, "final": leaders["final"], **leaders["top"]}):
+        changed.append("top.json")
 
-    for t in teams:
+    # 처음 받는 구단은 한 번에 max_new개까지만 (KBO 서버 부담을 나누려고요). 나머지는 다음 실행 때.
+    new = [t for t in teams if not (out / "teams" / t / "players.json").exists()]
+    skip = new[args.max_new:]
+    if skip:
+        print("다음 실행으로 미루는 구단:", ", ".join(skip))
+    for t in [t for t in teams if t not in skip]:
         kbo_code = TEAMS[t][0]
         print(f"{t} 선수 수집")
         old_players = load(out / "teams" / t / "players.json").get("players", [])
-        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now)
+        # 매달 전체 새로고침 날짜를 구단마다 다르게 (1일 LG, 2일 두산 …) 해서 하루에 몰리지 않게 해요
+        refresh_day = list(TEAMS).index(t) + 1
+        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day)
         calc.add_features(players, leaders, this_year, calc.upcoming(players))
         if save(out / "teams" / t / "players.json", {"team": t, "first_squad_as_of": as_of, "players": players}):
             changed.append(f"teams/{t}/players.json")
