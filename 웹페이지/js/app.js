@@ -231,6 +231,7 @@ function playerDetail(id,sub='basic'){
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div></div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
+    <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
     <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
       <h2 style="margin-top:0">선수 특징</h2>
       ${featureHtml(p,isP)}
@@ -238,6 +239,7 @@ function playerDetail(id,sub='basic'){
     <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
+  if(window.pctMount) pctMount(p);
 }
 
 function upcomingAll(){ // [REC-09]
