@@ -43,9 +43,27 @@ function home(){ // [HOME-01]
     </table></div>
     <h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
+    ${TOP?`<h2>선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
+    <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
+    <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
     <h2>주요 뉴스·기록</h2>
     <div class="card">${NEWS.map(n=>`<div class="row"><span>${n.title}</span><span class="muted">${n.tag}</span></div>`).join('')}</div>
   `,{tab:'home'});
+}
+
+/* [HOME-04] 선수 순위: 투수·타자 표를 따로, 표 위 탭으로 항목 전환. 데이터는 KBO 공식 기록(real.js가 TOP에 채움) */
+let TOP=null;
+const RK_ITEMS={pitcher:[['W','승리'],['K9','9이닝당 탈삼진'],['ERA','평균자책점']],hitter:[['OPS','OPS'],['HR','홈런'],['SB','도루']]};
+const RK_NOTE={K9:'규정이닝 충족 투수',ERA:'규정이닝 충족 투수',OPS:'규정타석 충족 타자'};
+const rkSel={pitcher:'W',hitter:'OPS'};
+const rkFmt=(k,v)=>v==null?'-':k==='ERA'||k==='K9'?Number(v).toFixed(2):k==='OPS'?Number(v).toFixed(3).replace(/^0/,''):v;
+function rankHtml(kind){
+  const k=rkSel[kind], rows=(TOP[kind]||{})[k]||[];
+  return `<div class="rk-head"><b>${kind==='pitcher'?'투수':'타자'}</b></div>
+    <div class="rk-tabs" role="tablist">${RK_ITEMS[kind].map(([key,lab])=>`<button role="tab" class="${key===k?'on':''}" aria-selected="${key===k}" onclick="rkSel['${kind}']='${key}';document.getElementById('rk-${kind}').innerHTML=rankHtml('${kind}')">${lab}</button>`).join('')}</div>
+    <table class="rk-table">${rows.map(r=>{const nm=INDEX?.players[r.id]?`<a href="#/records/player/${esc(r.id)}">${esc(r.name)}</a>`:esc(r.name);
+      return `<tr><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted">${esc(team(r.team)?.name||r.team)}</td><td class="rk-v">${rkFmt(k,r.value)}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록이 없어요.</td></tr>'}</table>
+    <div class="rk-note muted">${RK_NOTE[k]?RK_NOTE[k]+' 기준 · ':''}KBO 공식 기록${k==='K9'?'으로 계산':''}</div>`;
 }
 
 /* [HOME-03] 경기 일정: ‹ 날짜 › + 달력, 항상 5행 */

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
-      - run: python scraper/kbo.py --team lg --team doosan
+      - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2
       - name: 바뀐 데이터가 있으면 커밋
         run: |
           git config user.name "github-actions[bot]"
