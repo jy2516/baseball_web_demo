@@ -127,9 +127,11 @@ const PLAYBOOK = {
   saber: {title:'세이버메트릭스', items:[]}, // 기사·자료는 정연이 추가 예정
 };
 
+/* 구단 공식 홈페이지 (KBO 공식 홈페이지에 걸린 주소 그대로) */
+const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.com/', kia:'http://www.tigers.co.kr/', samsung:'http://www.samsunglions.com/',
+  lotte:'http://www.giantsclub.com/html/', hanwha:'http://www.hanwhaeagles.co.kr/', ssg:'http://www.ssglanders.com/', nc:'https://www.ncdinos.com/',
+  kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
-  {name:'LG 트윈스 공식 홈페이지', url:'https://www.lgtwins.com/'},
-  {name:'두산 베어스 공식 홈페이지', url:'https://www.doosanbears.com/'},
   {name:'티켓 예매 (구단 공식)', url:'https://www.lgtwins.com/'},
 ];

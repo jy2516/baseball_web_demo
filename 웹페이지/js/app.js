@@ -246,9 +246,11 @@ function playerDetail(id,sub='basic'){
   if(window.pctMount) pctMount(p);
 }
 
-function upcomingAll(){ // [REC-09]
-  page('다가오는 기록',`<div class="card list">${UPCOMING.map(u=>{const p=findPlayer(u.player);
-    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span>${u.left}</span></a>`}).join('')}</div>`,{tab:'records',back:true});
+function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
+  const list=[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
+  page('다가오는 기록',`<div class="card list">${list.map(u=>{const p=findPlayer(u.player);if(!p)return'';
+    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+    <div class="note">남은 수가 적은 순이에요. 남은 수가 같으면 목표에 더 가까운(남은 비율이 작은) 기록이 먼저예요.</div>`,{tab:'records',back:true});
 }
 
 /* ---------- 더보기 ---------- */
@@ -259,7 +261,7 @@ function more(sub){
       <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
       <a class="row" href="#/more/fav"><span>관심 구단·선수 설정</span></a></div>
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
-      <div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
+      <div class="card list"><a class="row" href="#/more/homepages"><span>구단 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기"></iframe>`,{tab:'more',back:true});
   }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로. 관심 선수는 구단을 먼저 고르면 그 구단 1군 선수만 보여줌
@@ -274,6 +276,9 @@ function more(sub){
       <div class="fav-pl"><div class="plsub">투수</div><div class="chips">${ps.filter(p=>p.pos==='투수').map(chip).join('')}</div>
       <div class="plsub">야수</div><div class="chips">${ps.filter(p=>p.pos!=='투수').map(chip).join('')}</div></div>
       <div class="note">이 브라우저에만 저장돼요(로그인 없음). 홈 화면 맨 위에 표시돼요.</div>`,{tab:'more',back:true});
+  }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
+    page('구단 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
+      <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열려요.</div>`,{tab:'more',back:true});
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
   }
