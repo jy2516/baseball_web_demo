@@ -1,8 +1,10 @@
 {
  "teams": [
   "doosan",
+  "hanwha",
   "kia",
   "lg",
+  "lotte",
   "samsung"
  ],
  "players": {
@@ -1223,6 +1225,1246 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.24
+   }
+  },
+  "68050": {
+   "team": "hanwha",
+   "name": "강백호",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "50",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68050.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.285
+   }
+  },
+  "56794": {
+   "team": "hanwha",
+   "name": "권현규",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "94",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56794.jpg",
+   "last": null
+  },
+  "69702": {
+   "team": "hanwha",
+   "name": "김건",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69702.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.327
+   }
+  },
+  "56704": {
+   "team": "hanwha",
+   "name": "김준수",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "04",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56704.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.158
+   }
+  },
+  "52717": {
+   "team": "hanwha",
+   "name": "노석진",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52717.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.167
+   }
+  },
+  "69737": {
+   "team": "hanwha",
+   "name": "노시환",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "8",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69737.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.283
+   }
+  },
+  "50709": {
+   "team": "hanwha",
+   "name": "박정현",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "63",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50709.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.23
+   }
+  },
+  "55798": {
+   "team": "hanwha",
+   "name": "배승수",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "98",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55798.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "64006": {
+   "team": "hanwha",
+   "name": "심우준",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "7",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64006.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.264
+   }
+  },
+  "65703": {
+   "team": "hanwha",
+   "name": "이도윤",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "5",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.263
+   }
+  },
+  "53795": {
+   "team": "hanwha",
+   "name": "이민준",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "109",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53795.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.133
+   }
+  },
+  "55706": {
+   "team": "hanwha",
+   "name": "이지성",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "4",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55706.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.224
+   }
+  },
+  "51764": {
+   "team": "hanwha",
+   "name": "정민규",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "2",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51764.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "68743": {
+   "team": "hanwha",
+   "name": "정은원",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "43",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68743.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.216
+   }
+  },
+  "79192": {
+   "team": "hanwha",
+   "name": "채은성",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "22",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79192.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.292
+   }
+  },
+  "53705": {
+   "team": "hanwha",
+   "name": "최원준",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "3",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53705.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "56793": {
+   "team": "hanwha",
+   "name": "최유빈",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "93",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56793.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.25
+   }
+  },
+  "52710": {
+   "team": "hanwha",
+   "name": "한경빈",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "6",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52710.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.296
+   }
+  },
+  "54795": {
+   "team": "hanwha",
+   "name": "황영묵",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "95",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54795.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.192
+   }
+  },
+  "52769": {
+   "team": "hanwha",
+   "name": "권광민",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "17",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52769.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.211
+   }
+  },
+  "56713": {
+   "team": "hanwha",
+   "name": "김동휘",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "113",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56713.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.222
+   }
+  },
+  "66704": {
+   "team": "hanwha",
+   "name": "김태연",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "25",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66704.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.269
+   }
+  },
+  "53702": {
+   "team": "hanwha",
+   "name": "김해찬",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53702.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.25
+   }
+  },
+  "53764": {
+   "team": "hanwha",
+   "name": "문현빈",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "51",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53764.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.297
+   }
+  },
+  "56702": {
+   "team": "hanwha",
+   "name": "박상목",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "102",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56702.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.275
+   }
+  },
+  "56706": {
+   "team": "hanwha",
+   "name": "박주진",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "06",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56706.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "56754": {
+   "team": "hanwha",
+   "name": "오재원",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "54",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56754.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.265
+   }
+  },
+  "69766": {
+   "team": "hanwha",
+   "name": "유로결",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "33",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69766.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.4
+   }
+  },
+  "52765": {
+   "team": "hanwha",
+   "name": "유민",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "65",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52765.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.269
+   }
+  },
+  "56708": {
+   "team": "hanwha",
+   "name": "이도훈",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "60",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56708.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": null
+   }
+  },
+  "68700": {
+   "team": "hanwha",
+   "name": "이원석",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "37",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68700.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.269
+   }
+  },
+  "56705": {
+   "team": "hanwha",
+   "name": "이재환",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "05",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56705.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.143
+   }
+  },
+  "66657": {
+   "team": "hanwha",
+   "name": "이진영",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "10",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66657.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.241
+   }
+  },
+  "50704": {
+   "team": "hanwha",
+   "name": "임종찬",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "9",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50704.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": null,
+    "AVG": 0.167
+   }
+  },
+  "56714": {
+   "team": "hanwha",
+   "name": "최윤호",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "114",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56714.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.271
+   }
+  },
+  "50707": {
+   "team": "hanwha",
+   "name": "최인호",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "41",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50707.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.325
+   }
+  },
+  "54730": {
+   "team": "hanwha",
+   "name": "페라자",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "30",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54730.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.289
+   }
+  },
+  "55767": {
+   "team": "hanwha",
+   "name": "한지윤",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "36",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55767.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.248
+   }
+  },
+  "56769": {
+   "team": "hanwha",
+   "name": "강건우",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "69",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56769.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 8.74,
+    "AVG": null
+   }
+  },
+  "50705": {
+   "team": "hanwha",
+   "name": "강재민",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "55",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50705.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.44,
+    "AVG": null
+   }
+  },
+  "55764": {
+   "team": "hanwha",
+   "name": "권민규",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "64",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55764.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.43,
+    "AVG": null
+   }
+  },
+  "52703": {
+   "team": "hanwha",
+   "name": "김겸재",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 0.0,
+    "AVG": 0.5
+   }
+  },
+  "53701": {
+   "team": "hanwha",
+   "name": "김관우",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "112",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53701.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.25,
+    "AVG": 0.219
+   }
+  },
+  "54705": {
+   "team": "hanwha",
+   "name": "김도빈",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "46",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54705.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 24.75,
+    "AVG": null
+   }
+  },
+  "65764": {
+   "team": "hanwha",
+   "name": "김민우",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "53",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65764.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": 2.19,
+    "AVG": null
+   }
+  },
+  "50710": {
+   "team": "hanwha",
+   "name": "김범준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "40",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50710.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 13.5,
+    "AVG": null
+   }
+  },
+  "53754": {
+   "team": "hanwha",
+   "name": "김서현",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "44",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53754.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.92,
+    "AVG": null
+   }
+  },
+  "50711": {
+   "team": "hanwha",
+   "name": "김승일",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50711.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 9.15,
+    "AVG": 0.329
+   }
+  },
+  "63765": {
+   "team": "hanwha",
+   "name": "김종수",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "38",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63765.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.63,
+    "AVG": null
+   }
+  },
+  "50720": {
+   "team": "hanwha",
+   "name": "남지민",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "107",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50720.jpg",
+   "last": null
+  },
+  "76715": {
+   "team": "hanwha",
+   "name": "류현진",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "99",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76715.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.88,
+    "AVG": null
+   }
+  },
+  "52701": {
+   "team": "hanwha",
+   "name": "문동주",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "1",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52701.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.18,
+    "AVG": null
+   }
+  },
+  "55711": {
+   "team": "hanwha",
+   "name": "박부성",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "111",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55711.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.03,
+    "AVG": 0.283
+   }
+  },
+  "67703": {
+   "team": "hanwha",
+   "name": "박상원",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "58",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.8,
+    "AVG": null
+   }
+  },
+  "53706": {
+   "team": "hanwha",
+   "name": "박재규",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "39",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53706.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 8.22,
+    "AVG": null
+   }
+  },
+  "56709": {
+   "team": "hanwha",
+   "name": "박준영",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "68",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56709.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 7.56,
+    "AVG": null
+   }
+  },
+  "52731": {
+   "team": "hanwha",
+   "name": "박준영",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "96",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52731.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.06,
+    "AVG": null
+   }
+  },
+  "69974": {
+   "team": "hanwha",
+   "name": "배민서",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "45",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69974.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": 16.2,
+    "AVG": null
+   }
+  },
+  "54701": {
+   "team": "hanwha",
+   "name": "승지환",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "106",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54701.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 2.57,
+    "AVG": 0.269
+   }
+  },
+  "52702": {
+   "team": "hanwha",
+   "name": "양경모",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "103",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52702.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.75,
+    "AVG": 0.217
+   }
+  },
+  "50813": {
+   "team": "hanwha",
+   "name": "양선률",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50813.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.43,
+    "AVG": 0.294
+   }
+  },
+  "55659": {
+   "team": "hanwha",
+   "name": "양수호",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "47",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55659.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.38,
+    "AVG": 0.191
+   }
+  },
+  "65056": {
+   "team": "hanwha",
+   "name": "엄상백",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "11",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65056.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 27.0,
+    "AVG": null
+   }
+  },
+  "55708": {
+   "team": "hanwha",
+   "name": "엄요셉",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "108",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55708.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.19,
+    "AVG": 0.28
+   }
+  },
+  "56712": {
+   "team": "hanwha",
+   "name": "에르난데스",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56712.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.92,
+    "AVG": null
+   }
+  },
+  "56703": {
+   "team": "hanwha",
+   "name": "여현승",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "03",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.97,
+    "AVG": 0.298
+   }
+  },
+  "56719": {
+   "team": "hanwha",
+   "name": "왕옌청",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "19",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56719.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.97,
+    "AVG": null
+   }
+  },
+  "54702": {
+   "team": "hanwha",
+   "name": "원종혁",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "48",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54702.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.76,
+    "AVG": null
+   }
+  },
+  "69213": {
+   "team": "hanwha",
+   "name": "윤산흠",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "49",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69213.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.73,
+    "AVG": null
+   }
+  },
+  "69205": {
+   "team": "hanwha",
+   "name": "이교훈",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "31",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69205.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 12.27,
+    "AVG": null
+   }
+  },
+  "54703": {
+   "team": "hanwha",
+   "name": "이기창",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "100",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.58,
+    "AVG": 0.24
+   }
+  },
+  "55704": {
+   "team": "hanwha",
+   "name": "이동영",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "104",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55704.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.6,
+    "AVG": 0.167
+   }
+  },
+  "65616": {
+   "team": "hanwha",
+   "name": "이민우",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "27",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65616.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.74,
+    "AVG": null
+   }
+  },
+  "65117": {
+   "team": "hanwha",
+   "name": "이상규",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "18",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65117.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.19,
+    "AVG": null
+   }
+  },
+  "62951": {
+   "team": "hanwha",
+   "name": "이형범",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "16",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62951.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.15,
+    "AVG": null
+   }
+  },
+  "69645": {
+   "team": "hanwha",
+   "name": "장유호",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "28",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69645.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.38,
+    "AVG": null
+   }
+  },
+  "55743": {
+   "team": "hanwha",
+   "name": "정우주",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "61",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55743.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 8.02,
+    "AVG": null
+   }
+  },
+  "69767": {
+   "team": "hanwha",
+   "name": "정이황",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "34",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69767.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.52,
+    "AVG": 0.278
+   }
+  },
+  "54768": {
+   "team": "hanwha",
+   "name": "조동욱",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "57",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54768.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.31,
+    "AVG": null
+   }
+  },
+  "65707": {
+   "team": "hanwha",
+   "name": "주현상",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "66",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65707.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.87,
+    "AVG": null
+   }
+  },
+  "56799": {
+   "team": "hanwha",
+   "name": "짐머맨",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "12",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56799.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 10.23,
+    "AVG": null
+   }
+  },
+  "56760": {
+   "team": "hanwha",
+   "name": "쿠싱",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56760.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.79,
+    "AVG": null
+   }
+  },
+  "56797": {
+   "team": "hanwha",
+   "name": "하동준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "97",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56797.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 0.0,
+    "AVG": null
+   }
+  },
+  "53703": {
+   "team": "hanwha",
+   "name": "한서구",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "67",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.48,
+    "AVG": 0.265
+   }
+  },
+  "56724": {
+   "team": "hanwha",
+   "name": "화이트",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "24",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56724.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.98,
+    "AVG": null
+   }
+  },
+  "54729": {
+   "team": "hanwha",
+   "name": "황준서",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "29",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54729.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.51,
+    "AVG": null
+   }
+  },
+  "56707": {
+   "team": "hanwha",
+   "name": "황희성",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "07",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56707.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 0.0,
+    "AVG": 0.333
+   }
+  },
+  "54708": {
+   "team": "hanwha",
+   "name": "권현",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "105",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54708.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.083
+   }
+  },
+  "66707": {
+   "team": "hanwha",
+   "name": "박상언",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "42",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66707.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": null,
+    "AVG": 0.286
+   }
+  },
+  "54706": {
+   "team": "hanwha",
+   "name": "이승현",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "110",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54706.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.231
+   }
+  },
+  "76812": {
+   "team": "hanwha",
+   "name": "이재원",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "20",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76812.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": null,
+    "AVG": 0.2
+   }
+  },
+  "51762": {
+   "team": "hanwha",
+   "name": "장규현",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "32",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51762.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.275
+   }
+  },
+  "53008": {
+   "team": "hanwha",
+   "name": "정우성",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "115",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53008.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.256
+   }
+  },
+  "78288": {
+   "team": "hanwha",
+   "name": "최재훈",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "13",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78288.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.17
+   }
+  },
+  "69706": {
+   "team": "hanwha",
+   "name": "허관회",
+   "pos": "포수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69706.jpg",
+   "last": {
+    "y": 2023,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "52764": {
+   "team": "hanwha",
+   "name": "허인서",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "59",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52764.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.283
    }
   },
   "66614": {
@@ -3752,6 +4994,1274 @@
     "AVG": 0.0
    }
   },
+  "69517": {
+   "team": "lotte",
+   "name": "고승민",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "2",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69517.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.288
+   }
+  },
+  "69592": {
+   "team": "lotte",
+   "name": "김동규",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69592.jpg",
+   "last": null
+  },
+  "77564": {
+   "team": "lotte",
+   "name": "김민성",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "16",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/77564.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.138
+   }
+  },
+  "52514": {
+   "team": "lotte",
+   "name": "김세민",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "5",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52514.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.188
+   }
+  },
+  "56512": {
+   "team": "lotte",
+   "name": "김호범",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56512.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.185
+   }
+  },
+  "51551": {
+   "team": "lotte",
+   "name": "나승엽",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "51",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51551.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.287
+   }
+  },
+  "62931": {
+   "team": "lotte",
+   "name": "노진혁",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "52",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62931.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.213
+   }
+  },
+  "62802": {
+   "team": "lotte",
+   "name": "박승욱",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "53",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62802.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.23
+   }
+  },
+  "55508": {
+   "team": "lotte",
+   "name": "박지훈",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55508.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.247
+   }
+  },
+  "55530": {
+   "team": "lotte",
+   "name": "박찬형",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "60",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55530.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.29
+   }
+  },
+  "53598": {
+   "team": "lotte",
+   "name": "배인혁",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53598.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.158
+   }
+  },
+  "54509": {
+   "team": "lotte",
+   "name": "안우진",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "148",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54509.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.333
+   }
+  },
+  "56538": {
+   "team": "lotte",
+   "name": "이로화",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56538.jpg",
+   "last": null
+  },
+  "56563": {
+   "team": "lotte",
+   "name": "이서준",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "63",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56563.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "56513": {
+   "team": "lotte",
+   "name": "이정민",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56513.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.309
+   }
+  },
+  "56514": {
+   "team": "lotte",
+   "name": "이지훈",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "114",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56514.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.23
+   }
+  },
+  "54598": {
+   "team": "lotte",
+   "name": "이호준",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "30",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54598.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.119
+   }
+  },
+  "68205": {
+   "team": "lotte",
+   "name": "전민재",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "13",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68205.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.278
+   }
+  },
+  "53568": {
+   "team": "lotte",
+   "name": "정대선",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": "4",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53568.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.333
+   }
+  },
+  "62884": {
+   "team": "lotte",
+   "name": "최항",
+   "pos": "내야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62884.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.182
+   }
+  },
+  "54511": {
+   "team": "lotte",
+   "name": "김대현",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54511.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.152
+   }
+  },
+  "52504": {
+   "team": "lotte",
+   "name": "김동혁",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "50",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52504.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.194
+   }
+  },
+  "55502": {
+   "team": "lotte",
+   "name": "김동현",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "64",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55502.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.195
+   }
+  },
+  "56595": {
+   "team": "lotte",
+   "name": "김한홀",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56595.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.0
+   }
+  },
+  "54529": {
+   "team": "lotte",
+   "name": "레이예스",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "29",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54529.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.363
+   }
+  },
+  "53597": {
+   "team": "lotte",
+   "name": "박하늘",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "129",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53597.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.238
+   }
+  },
+  "54512": {
+   "team": "lotte",
+   "name": "소한빈",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "147",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54512.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.083
+   }
+  },
+  "50150": {
+   "team": "lotte",
+   "name": "손호영",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "33",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50150.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.212
+   }
+  },
+  "69508": {
+   "team": "lotte",
+   "name": "신윤후",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "3",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69508.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.211
+   }
+  },
+  "52565": {
+   "team": "lotte",
+   "name": "엄장윤",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52565.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.333
+   }
+  },
+  "54513": {
+   "team": "lotte",
+   "name": "유제모",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "142",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54513.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.282
+   }
+  },
+  "52591": {
+   "team": "lotte",
+   "name": "윤동희",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "91",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52591.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.231
+   }
+  },
+  "53505": {
+   "team": "lotte",
+   "name": "윤수녕",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53505.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.226
+   }
+  },
+  "54595": {
+   "team": "lotte",
+   "name": "이선우",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "146",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54595.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.3
+   }
+  },
+  "50608": {
+   "team": "lotte",
+   "name": "이인한",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50608.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.196
+   }
+  },
+  "68507": {
+   "team": "lotte",
+   "name": "장두성",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "7",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68507.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.285
+   }
+  },
+  "78513": {
+   "team": "lotte",
+   "name": "전준우",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "8",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78513.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.221
+   }
+  },
+  "55534": {
+   "team": "lotte",
+   "name": "조민영",
+   "pos": "외야수",
+   "squad": "2군",
+   "no": "68",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55534.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.125
+   }
+  },
+  "52516": {
+   "team": "lotte",
+   "name": "조세진",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "12",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52516.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.22
+   }
+  },
+  "63543": {
+   "team": "lotte",
+   "name": "구승민",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "22",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63543.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.0,
+    "AVG": null
+   }
+  },
+  "65522": {
+   "team": "lotte",
+   "name": "김강현",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "19",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65522.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.5,
+    "AVG": null
+   }
+  },
+  "53540": {
+   "team": "lotte",
+   "name": "김기준",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "47",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53540.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 1.17,
+    "AVG": null
+   }
+  },
+  "68130": {
+   "team": "lotte",
+   "name": "김영준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "35",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68130.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": 8.22,
+    "AVG": null
+   }
+  },
+  "62528": {
+   "team": "lotte",
+   "name": "김원중",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "34",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62528.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.91,
+    "AVG": null
+   }
+  },
+  "52140": {
+   "team": "lotte",
+   "name": "김주완",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "106",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52140.jpg",
+   "last": null
+  },
+  "51516": {
+   "team": "lotte",
+   "name": "김진욱",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "15",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51516.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.12,
+    "AVG": null
+   }
+  },
+  "51586": {
+   "team": "lotte",
+   "name": "김창훈",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "66",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51586.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.75,
+    "AVG": null
+   }
+  },
+  "55507": {
+   "team": "lotte",
+   "name": "김태균",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "14",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55507.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 10.97,
+    "AVG": null
+   }
+  },
+  "76430": {
+   "team": "lotte",
+   "name": "김태혁",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "24",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76430.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 6.38,
+    "AVG": null
+   }
+  },
+  "56540": {
+   "team": "lotte",
+   "name": "김한결",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "62",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56540.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.43,
+    "AVG": null
+   }
+  },
+  "56541": {
+   "team": "lotte",
+   "name": "김현수",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "141",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56541.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 0.0,
+    "AVG": 0.2
+   }
+  },
+  "56537": {
+   "team": "lotte",
+   "name": "김화중",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56537.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.0,
+    "AVG": 0.188
+   }
+  },
+  "67539": {
+   "team": "lotte",
+   "name": "나균안",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "43",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67539.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.27,
+    "AVG": null
+   }
+  },
+  "56539": {
+   "team": "lotte",
+   "name": "남해담",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "139",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56539.jpg",
+   "last": null
+  },
+  "56531": {
+   "team": "lotte",
+   "name": "로드리게스",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "31",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56531.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.28,
+    "AVG": null
+   }
+  },
+  "50563": {
+   "team": "lotte",
+   "name": "박로건",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50563.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 7.71,
+    "AVG": 0.3
+   }
+  },
+  "54502": {
+   "team": "lotte",
+   "name": "박성준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54502.jpg",
+   "last": null
+  },
+  "64021": {
+   "team": "lotte",
+   "name": "박세웅",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "21",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64021.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.64,
+    "AVG": null
+   }
+  },
+  "66047": {
+   "team": "lotte",
+   "name": "박세진",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "41",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66047.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 14.54,
+    "AVG": null
+   }
+  },
+  "55568": {
+   "team": "lotte",
+   "name": "박세현",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55568.jpg",
+   "last": null
+  },
+  "60559": {
+   "team": "lotte",
+   "name": "박시영",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/60559.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 11.05,
+    "AVG": null
+   }
+  },
+  "56536": {
+   "team": "lotte",
+   "name": "박정민",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "36",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56536.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.66,
+    "AVG": null
+   }
+  },
+  "54503": {
+   "team": "lotte",
+   "name": "박준우",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "58",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54503.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 5.06,
+    "AVG": null
+   }
+  },
+  "69594": {
+   "team": "lotte",
+   "name": "박진",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "44",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69594.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 5.32,
+    "AVG": null
+   }
+  },
+  "56523": {
+   "team": "lotte",
+   "name": "비슬리",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "23",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56523.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.96,
+    "AVG": null
+   }
+  },
+  "53560": {
+   "team": "lotte",
+   "name": "석상호",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53560.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 1.61,
+    "AVG": 0.238
+   }
+  },
+  "56544": {
+   "team": "lotte",
+   "name": "손준이",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56544.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 32.4,
+    "AVG": 0.524
+   }
+  },
+  "51594": {
+   "team": "lotte",
+   "name": "송재영",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "59",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51594.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 0.0,
+    "AVG": null
+   }
+  },
+  "56567": {
+   "team": "lotte",
+   "name": "신동건",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "67",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56567.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 18.0,
+    "AVG": null
+   }
+  },
+  "67588": {
+   "team": "lotte",
+   "name": "윤성빈",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "55",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67588.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 9.64,
+    "AVG": null
+   }
+  },
+  "52530": {
+   "team": "lotte",
+   "name": "이민석",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "37",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52530.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.19,
+    "AVG": null
+   }
+  },
+  "51592": {
+   "team": "lotte",
+   "name": "이병준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "105",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51592.jpg",
+   "last": null
+  },
+  "68529": {
+   "team": "lotte",
+   "name": "이승헌",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "46",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68529.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.0,
+    "AVG": null
+   }
+  },
+  "55503": {
+   "team": "lotte",
+   "name": "이영재",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "40",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55503.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.85,
+    "AVG": null
+   }
+  },
+  "56503": {
+   "team": "lotte",
+   "name": "이이무라",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "39",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56503.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.11,
+    "AVG": null
+   }
+  },
+  "56554": {
+   "team": "lotte",
+   "name": "이준서",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "54",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56554.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 1.64,
+    "AVG": null
+   }
+  },
+  "53562": {
+   "team": "lotte",
+   "name": "이진하",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "45",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53562.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 2.74,
+    "AVG": null
+   }
+  },
+  "53594": {
+   "team": "lotte",
+   "name": "이태연",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "121",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53594.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.75,
+    "AVG": 0.267
+   }
+  },
+  "53596": {
+   "team": "lotte",
+   "name": "장세진",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "131",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53596.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.05,
+    "AVG": 0.294
+   }
+  },
+  "54505": {
+   "team": "lotte",
+   "name": "전하원",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54505.jpg",
+   "last": null
+  },
+  "55515": {
+   "team": "lotte",
+   "name": "정선우",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55515.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 7.59,
+    "AVG": 0.268
+   }
+  },
+  "68556": {
+   "team": "lotte",
+   "name": "정성종",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68556.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 3.86,
+    "AVG": null
+   }
+  },
+  "51546": {
+   "team": "lotte",
+   "name": "정우준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "103",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51546.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 13.5,
+    "AVG": 0.353
+   }
+  },
+  "68242": {
+   "team": "lotte",
+   "name": "정철원",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "65",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68242.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 6.75,
+    "AVG": null
+   }
+  },
+  "54537": {
+   "team": "lotte",
+   "name": "정현수",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "57",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54537.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.76,
+    "AVG": null
+   }
+  },
+  "53504": {
+   "team": "lotte",
+   "name": "조경민",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53504.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 10.13,
+    "AVG": 0.34
+   }
+  },
+  "68036": {
+   "team": "lotte",
+   "name": "최이준",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "49",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68036.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 8.31,
+    "AVG": null
+   }
+  },
+  "50556": {
+   "team": "lotte",
+   "name": "최준용",
+   "pos": "투수",
+   "squad": "1군",
+   "no": "56",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50556.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.71,
+    "AVG": null
+   }
+  },
+  "66451": {
+   "team": "lotte",
+   "name": "최충연",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66451.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 18.0,
+    "AVG": null
+   }
+  },
+  "56548": {
+   "team": "lotte",
+   "name": "쿄야마",
+   "pos": "투수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56548.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 7.59,
+    "AVG": null
+   }
+  },
+  "54506": {
+   "team": "lotte",
+   "name": "강승구",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "110",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54506.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.175
+   }
+  },
+  "56509": {
+   "team": "lotte",
+   "name": "김현도",
+   "pos": "포수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56509.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.262
+   }
+  },
+  "55509": {
+   "team": "lotte",
+   "name": "박건우",
+   "pos": "포수",
+   "squad": "1군",
+   "no": "69",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55509.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.262
+   }
+  },
+  "55563": {
+   "team": "lotte",
+   "name": "박재엽",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "26",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55563.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.364
+   }
+  },
+  "56524": {
+   "team": "lotte",
+   "name": "서하은",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "124",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56524.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.333
+   }
+  },
+  "51528": {
+   "team": "lotte",
+   "name": "손성빈",
+   "pos": "포수",
+   "squad": "1군",
+   "no": "28",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51528.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.267
+   }
+  },
+  "61102": {
+   "team": "lotte",
+   "name": "유강남",
+   "pos": "포수",
+   "squad": "1군",
+   "no": "27",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/61102.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.221
+   }
+  },
+  "56520": {
+   "team": "lotte",
+   "name": "이건희",
+   "pos": "포수",
+   "squad": "2군",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56520.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.067
+   }
+  },
+  "56543": {
+   "team": "lotte",
+   "name": "정문혁",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "32",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56543.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.3
+   }
+  },
+  "68518": {
+   "team": "lotte",
+   "name": "정보근",
+   "pos": "포수",
+   "squad": "2군",
+   "no": "42",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68518.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.2
+   }
+  },
   "55427": {
    "team": "samsung",
    "name": "강민성",
@@ -5027,15 +7537,6 @@
  },
  "upcoming": [
   {
-   "player": "60146",
-   "title": "통산 500경기 등판",
-   "key": "G",
-   "now": 498,
-   "target": 500,
-   "left": "2경기",
-   "team": "samsung"
-  },
-  {
    "player": "66209",
    "title": "통산 200도루",
    "key": "SB",
@@ -5045,12 +7546,21 @@
    "team": "doosan"
   },
   {
-   "player": "61353",
-   "title": "통산 1000안타",
-   "key": "H",
-   "now": 992,
-   "target": 1000,
-   "left": "8개",
+   "player": "60146",
+   "title": "통산 500경기 등판",
+   "key": "G",
+   "now": 498,
+   "target": 500,
+   "left": "2경기",
+   "team": "samsung"
+  },
+  {
+   "player": "77637",
+   "title": "통산 200승",
+   "key": "W",
+   "now": 198,
+   "target": 200,
+   "left": "2승",
    "team": "kia"
   },
   {
@@ -5063,12 +7573,21 @@
    "team": "doosan"
   },
   {
-   "player": "77637",
-   "title": "통산 200승",
+   "player": "65056",
+   "title": "통산 50승",
    "key": "W",
-   "now": 198,
-   "target": 200,
-   "left": "2승",
+   "now": 47,
+   "target": 50,
+   "left": "3승",
+   "team": "hanwha"
+  },
+  {
+   "player": "63342",
+   "title": "통산 50승",
+   "key": "W",
+   "now": 47,
+   "target": 50,
+   "left": "3승",
    "team": "kia"
   },
   {
@@ -5081,12 +7600,21 @@
    "team": "samsung"
   },
   {
+   "player": "66657",
+   "title": "통산 500경기 출장",
+   "key": "G",
+   "now": 494,
+   "target": 500,
+   "left": "6경기",
+   "team": "hanwha"
+  },
+  {
    "player": "79109",
-   "title": "통산 1000타점",
-   "key": "RBI",
-   "now": 989,
-   "target": 1000,
-   "left": "11개",
+   "title": "통산 200홈런",
+   "key": "HR",
+   "now": 194,
+   "target": 200,
+   "left": "6개",
    "team": "lg"
   },
   {
@@ -5108,12 +7636,102 @@
    "team": "kia"
   },
   {
+   "player": "60559",
+   "title": "통산 300경기 등판",
+   "key": "G",
+   "now": 293,
+   "target": 300,
+   "left": "7경기",
+   "team": "lotte"
+  },
+  {
+   "player": "61353",
+   "title": "통산 1000안타",
+   "key": "H",
+   "now": 992,
+   "target": 1000,
+   "left": "8개",
+   "team": "kia"
+  },
+  {
    "player": "61643",
    "title": "통산 500경기 등판",
    "key": "G",
    "now": 492,
    "target": 500,
    "left": "8경기",
+   "team": "kia"
+  },
+  {
+   "player": "52605",
+   "title": "통산 100도루",
+   "key": "SB",
+   "now": 92,
+   "target": 100,
+   "left": "8개",
+   "team": "kia"
+  },
+  {
+   "player": "64006",
+   "title": "통산 200도루",
+   "key": "SB",
+   "now": 190,
+   "target": 200,
+   "left": "10개",
+   "team": "hanwha"
+  },
+  {
+   "player": "79365",
+   "title": "통산 200홈런",
+   "key": "HR",
+   "now": 190,
+   "target": 200,
+   "left": "10개",
+   "team": "lg"
+  },
+  {
+   "player": "76430",
+   "title": "통산 150홀드",
+   "key": "HLD",
+   "now": 140,
+   "target": 150,
+   "left": "10홀드",
+   "team": "lotte"
+  },
+  {
+   "player": "63342",
+   "title": "통산 100세이브",
+   "key": "SV",
+   "now": 90,
+   "target": 100,
+   "left": "10세이브",
+   "team": "kia"
+  },
+  {
+   "player": "79109",
+   "title": "통산 1000타점",
+   "key": "RBI",
+   "now": 989,
+   "target": 1000,
+   "left": "11개",
+   "team": "lg"
+  },
+  {
+   "player": "63342",
+   "title": "통산 500경기 등판",
+   "key": "G",
+   "now": 487,
+   "target": 500,
+   "left": "13경기",
+   "team": "kia"
+  },
+  {
+   "player": "50662",
+   "title": "통산 400경기 등판",
+   "key": "G",
+   "now": 386,
+   "target": 400,
+   "left": "14경기",
    "team": "kia"
   },
   {
@@ -5126,76 +7744,13 @@
    "team": "samsung"
   },
   {
-   "player": "63342",
-   "title": "통산 500경기 등판",
-   "key": "G",
-   "now": 487,
+   "player": "63543",
+   "title": "통산 500탈삼진",
+   "key": "SO",
+   "now": 484,
    "target": 500,
-   "left": "13경기",
-   "team": "kia"
-  },
-  {
-   "player": "79109",
-   "title": "통산 200홈런",
-   "key": "HR",
-   "now": 194,
-   "target": 200,
-   "left": "6개",
-   "team": "lg"
-  },
-  {
-   "player": "77446",
-   "title": "통산 500경기 등판",
-   "key": "G",
-   "now": 483,
-   "target": 500,
-   "left": "17경기",
-   "team": "samsung"
-  },
-  {
-   "player": "50662",
-   "title": "통산 400경기 등판",
-   "key": "G",
-   "now": 386,
-   "target": 400,
-   "left": "14경기",
-   "team": "kia"
-  },
-  {
-   "player": "63248",
-   "title": "통산 500경기 등판",
-   "key": "G",
-   "now": 480,
-   "target": 500,
-   "left": "20경기",
-   "team": "lg"
-  },
-  {
-   "player": "61101",
-   "title": "통산 400경기 등판",
-   "key": "G",
-   "now": 381,
-   "target": 400,
-   "left": "19경기",
-   "team": "lg"
-  },
-  {
-   "player": "79365",
-   "title": "통산 200홈런",
-   "key": "HR",
-   "now": 190,
-   "target": 200,
-   "left": "10개",
-   "team": "lg"
-  },
-  {
-   "player": "66409",
-   "title": "통산 500경기 출장",
-   "key": "G",
-   "now": 475,
-   "target": 500,
-   "left": "25경기",
-   "team": "samsung"
+   "left": "16개",
+   "team": "lotte"
   },
   {
    "player": "61268",
@@ -5207,13 +7762,67 @@
    "team": "samsung"
   },
   {
-   "player": "63342",
-   "title": "통산 50승",
-   "key": "W",
-   "now": 47,
-   "target": 50,
-   "left": "3승",
-   "team": "kia"
+   "player": "77446",
+   "title": "통산 500경기 등판",
+   "key": "G",
+   "now": 483,
+   "target": 500,
+   "left": "17경기",
+   "team": "samsung"
+  },
+  {
+   "player": "65707",
+   "title": "통산 300경기 등판",
+   "key": "G",
+   "now": 282,
+   "target": 300,
+   "left": "18경기",
+   "team": "hanwha"
+  },
+  {
+   "player": "61101",
+   "title": "통산 400경기 등판",
+   "key": "G",
+   "now": 381,
+   "target": 400,
+   "left": "19경기",
+   "team": "lg"
+  },
+  {
+   "player": "63248",
+   "title": "통산 500경기 등판",
+   "key": "G",
+   "now": 480,
+   "target": 500,
+   "left": "20경기",
+   "team": "lg"
+  },
+  {
+   "player": "77564",
+   "title": "통산 1500안타",
+   "key": "H",
+   "now": 1476,
+   "target": 1500,
+   "left": "24개",
+   "team": "lotte"
+  },
+  {
+   "player": "66409",
+   "title": "통산 500경기 출장",
+   "key": "G",
+   "now": 475,
+   "target": 500,
+   "left": "25경기",
+   "team": "samsung"
+  },
+  {
+   "player": "68700",
+   "title": "통산 500경기 출장",
+   "key": "G",
+   "now": 470,
+   "target": 500,
+   "left": "30경기",
+   "team": "hanwha"
   },
   {
    "player": "65207",
@@ -5223,24 +7832,6 @@
    "target": 500,
    "left": "32개",
    "team": "lg"
-  },
-  {
-   "player": "52605",
-   "title": "통산 100도루",
-   "key": "SB",
-   "now": 92,
-   "target": 100,
-   "left": "8개",
-   "team": "kia"
-  },
-  {
-   "player": "63342",
-   "title": "통산 100세이브",
-   "key": "SV",
-   "now": 90,
-   "target": 100,
-   "left": "10세이브",
-   "team": "kia"
   }
  ]
 }

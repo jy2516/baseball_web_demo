@@ -1,13 +1,12 @@
 {
- "checked_at": "2026-12-07T17:47:16+09:00",
- "updated_at": "2026-12-07T17:47:16+09:00",
+ "checked_at": "2026-12-07T19:48:24+09:00",
+ "updated_at": "2026-12-07T19:48:24+09:00",
  "changed": [
-  "leaders.json",
-  "top.json",
-  "teams/kia/players.json",
-  "teams/kia/team.json",
-  "teams/samsung/players.json",
-  "teams/samsung/team.json",
+  "league.json",
+  "teams/lotte/players.json",
+  "teams/lotte/team.json",
+  "teams/hanwha/players.json",
+  "teams/hanwha/team.json",
   "index.json"
  ]
 }
