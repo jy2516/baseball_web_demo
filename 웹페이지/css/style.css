@@ -104,3 +104,4 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 
 /* 아바타 사이트(iframe): 상단바와 하단 탭바 사이를 꽉 채움 */
 .avatar-frame{display:block;width:calc(100% + 28px);margin:-14px;height:calc(100vh - 52px - 60px);border:0}
+.face img{width:100%;height:100%;object-fit:cover;border-radius:50%}

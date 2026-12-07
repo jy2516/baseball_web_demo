@@ -102,11 +102,16 @@ class Kbo:
         r.raise_for_status()
         return r.text
 
-    def ws(self, path, data):
+    def ws(self, path, data, referer="/Schedule/Schedule.aspx"):
         time.sleep(WAIT)
-        r = self.s.post(BASE + path, data=data, timeout=30)
+        r = self.s.post(BASE + path, data=data, timeout=30,
+                        headers={"Referer": BASE + referer, "X-Requested-With": "XMLHttpRequest"})
         r.raise_for_status()
-        return r.json()
+        try:
+            return r.json()
+        except ValueError:
+            print(f"  ! JSON이 아닌 응답 ({data.get('gameMonth')}월): {r.text[:120]!r}")
+            return {}
 
 
 # ---------- 순위 ----------
