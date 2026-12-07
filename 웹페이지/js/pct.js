@@ -37,7 +37,7 @@
     }
     const rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
-      return `<div class="pct-row"><span class="pct-l">${lab}<small>${grp}</small></span>
+      return `<div class="pct-row"><span class="pct-l">${lab}</span>
         <span class="pct-bar"><i class="${pc==null?'':tone(pc)}" style="width:${pc??0}%"></i><b class="${pc==null?'':tone(pc)}" style="left:${pc??0}%">${pc??'-'}</b></span>
         <span class="pct-v">${fmt(v,d,me)}</span></div>`}).join('');
     return head+`<div class="pct-rows">${rows}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋아요. 점선은 리그 중간(50)이에요. KBO 공식 기록으로 계산했어요.</div>`;
