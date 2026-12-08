@@ -1,16 +1,16 @@
 {
- "checked_at": "2026-12-08T15:31:14+09:00",
- "updated_at": "2026-12-08T15:31:14+09:00",
+ "checked_at": "2026-12-08T16:12:10+09:00",
+ "updated_at": "2026-12-08T16:12:10+09:00",
  "changed": [
-  "teams/lg/team.json",
-  "teams/doosan/team.json",
-  "teams/kia/team.json",
-  "teams/samsung/team.json",
-  "teams/lotte/team.json",
-  "teams/hanwha/team.json",
-  "teams/ssg/team.json",
-  "teams/nc/team.json",
-  "teams/kt/team.json",
-  "teams/kiwoom/team.json"
+  "teams/lg/players.json",
+  "teams/doosan/players.json",
+  "teams/kia/players.json",
+  "teams/samsung/players.json",
+  "teams/lotte/players.json",
+  "teams/hanwha/players.json",
+  "teams/ssg/players.json",
+  "teams/nc/players.json",
+  "teams/kt/players.json",
+  "teams/kiwoom/players.json"
  ]
 }

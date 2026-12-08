@@ -306,6 +306,21 @@ def collect_first_squad(k, kbo_code, game_days=()):
     return as_of, ids
 
 
+PROFILE = {}  # 선수 id → KBO 선수 프로필의 입단년도·지명순위 (예: {"입단년도": "16LG", "지명순위": "16 LG 2차 1라운드 3순위"})
+
+
+def profile_of(doc, pid=None):
+    """선수 페이지 프로필 상자에서 입단년도·지명순위를 읽어요."""
+    info = {}
+    for li in doc.find_all("li"):
+        m = re.match(r"\s*(입단년도|지명순위)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
+        if m:
+            info[m.group(1)] = m.group(2).strip()
+    if pid:
+        PROFILE[pid] = info
+    return info
+
+
 def photo_of(doc):
     img = doc.select_one("[id$=playerProfile_imgProgile]") or doc.select_one(".photo img")
     if not img or not img.get("src"):
@@ -318,6 +333,7 @@ def first_team_seasons(k, pid, is_pitcher):
     """1군 통산기록 페이지: 연도별 기록 + 통산 합계."""
     kind = "PitcherDetail" if is_pitcher else "HitterDetail"
     doc = soup(k.get(f"/Record/Player/{kind}/Total.aspx?playerId={pid}"))
+    profile_of(doc, pid)
     table = next((t for t in doc.find_all("table") if (t.get("summary") or "").startswith("통산기록")), None)
     seasons, career = [], None
     if table:
@@ -377,6 +393,7 @@ def futures_season(k, pid, is_pitcher):
     """퓨처스 선수 페이지: 올해 퓨처스 기록만 있어요."""
     kind = "PitcherDetail" if is_pitcher else "HitterDetail"
     doc = soup(k.get(f"/Futures/Player/{kind}.aspx?playerId={pid}"))
+    profile_of(doc, pid)
     rows = []
     for t in doc.find_all("table"):
         if t.find("thead") and "팀명" in t.find("thead").get_text():
@@ -405,6 +422,11 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                  or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
                  or (not season_over and (pid in first or now.weekday() == 0)))
         if not fresh:
+            if "joined" not in c:  # 입단년도를 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만)
+                try:
+                    c["joined"] = profile_of(soup(k.get(p["link"]))).get("입단년도")
+                except Exception as e:
+                    print(f"  ! {p['name']}({pid}) 프로필 실패: {e}")
             out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
                         "body": p["body"], "school": p["school"], "source": BASE + p["link"]})
             continue
@@ -443,7 +465,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
         out.append({"id": pid, "team": team_code, "squad": "1군" if pid in first else "2군",
                     "pos": p["pos"], "no": p["no"], "name": p["name"], "birthday": p["birthday"],
                     "body": p["body"], "school": p["school"], "photo": photo,
-                    "seasons": seasons, "career": career,
+                    "seasons": seasons, "career": career, "joined": PROFILE.get(pid, {}).get("입단년도"),
                     "recent10": calc.recent10(recent[-10:], is_pitcher, recent_level) if recent else None,
                     "source": BASE + p["link"]})
         if fetched % 20 == 0:

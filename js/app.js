@@ -225,7 +225,7 @@ async function rankPage(key,hl,mode){
 let drawerTeam=null;
 function openDrawer(){
   const cur=drawerTeam, favs=fav.get().teams;
-  document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
+  document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름·초성·등번호로 검색" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
     <div class="dr-h">구단 선택</div>
     <div class="dr-tgrid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${favs.includes(t.code)?' ★':''}</span>`;
       return t.active?`<a class="${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="off">${inner}</div>`}).join('')}</div>
@@ -250,8 +250,11 @@ function searchList(){
 function searchPlayers(q,boxId='presults'){
   const box=document.getElementById(boxId); q=q.trim().replace(/\s+/g,'');
   if(!q){box.innerHTML='';return}
-  const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q);
-  const hits=searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
+  const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q), num=/^\d{1,3}$/.test(q); // 숫자만 넣으면 등번호 검색 (1군 먼저, 구단 순)
+  const order=teamOrder().map(t=>t.code);
+  const hits=num?searchList().filter(p=>p.no!=null&&String(p.no).trim()!==''&&String(+p.no)===String(+q))
+      .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team))
+    :searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
   box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
     :'<div class="ps-more">찾는 선수가 없어요.</div>';
@@ -356,6 +359,23 @@ function honorBadges(p){
 }
 const HONOR_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v4M8 20h8M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg>';
 const MILE_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+/* [REC-14] 입단·이적: 입단년도는 KBO 선수 프로필(예: 16LG), 이적은 연도별 소속팀이 바뀐 해. 구단 이름만 바뀐 경우(SK→SSG, 넥센→키움 등)는 이적이 아니에요 */
+const SAME_CLUB={SK:'SSG',넥센:'키움',히어로즈:'키움',우리:'키움',고양:'키움',해태:'KIA',OB:'두산',MBC:'LG',빙그레:'한화'};
+const NOT_CLUB=/상무|국군|경찰/;
+function careerPath(p){
+  const club=n=>SAME_CLUB[n]||n, steps=[];
+  const j=/^(\d{2})\s*(.+)$/.exec(p.joined||'');
+  if(j){const yy=+j[1],y=(yy<=new Date().getFullYear()%100?2000:1900)+yy;steps.push({y,t:club(j[2].trim()),k:'입단'})}
+  // 이적은 1군 기록의 소속팀으로 (퓨처스만 뛴 선수는 입단만)
+  const seq=(p.seasons||[]).filter(s=>s.level==='1군'&&s.team&&!NOT_CLUB.test(s.team)).map(s=>({y:s.y,t:club(s.team)})).sort((a,b)=>a.y-b.y);
+  for(const s of seq){const last=steps[steps.length-1];
+    if(!last){steps.push({y:s.y,t:s.t,k:'1군 데뷔'});continue}
+    if(s.t!==last.t&&s.y>=last.y) steps.push({y:s.y,t:s.t,k:'이적'})}
+  const now=team(p.team)?.name, last=steps[steps.length-1];
+  if(now&&last&&club(now)!==last.t) steps.push({y:null,t:now,k:'이적'});
+  if(!steps.length) return '';
+  return `<div class="p-path">${steps.map(x=>`${x.y?x.y+' ':''}${esc(x.t)} ${x.k}`).join(' → ')}</div>`;
+}
 let HONOR_FOCUS=null;
 function honorFocus(key,href){HONOR_FOCUS=key;if(location.href.endsWith(href.slice(href.indexOf('#'))))route();else location.replace(href)}
 function showHonorFocus(){ // 수상·달성 탭이 그려진 뒤 그 항목으로 스크롤
@@ -409,7 +429,7 @@ function playerDetail(id,sub='basic'){
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}.생`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
-        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${honorBadges(p)}</div>
+        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
