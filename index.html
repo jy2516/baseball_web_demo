@@ -2,9 +2,29 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>야구웹 데모</title>
-<meta http-equiv="refresh" content="0; url=웹페이지/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qrun</title>
+<meta name="application-name" content="Qrun">
+<meta name="apple-mobile-web-app-title" content="Qrun">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body><a href="웹페이지/">야구웹 데모로 이동</a></body>
+<body>
+<div id="app">
+  <header id="topbar"><button id="menu" aria-label="구단 메뉴">☰</button><button id="back" aria-label="뒤로">‹</button><h1 id="title">홈</h1><span class="badge">샘플 데이터</span></header>
+  <main id="view"></main>
+  <div id="drawer-bg" hidden></div>
+  <aside id="drawer" aria-hidden="true"></aside>
+  <nav id="tabbar">
+    <a href="#/home" data-tab="home"><span class="ic">⌂</span>홈</a>
+    <a href="#/playbook" data-tab="playbook"><span class="ic">▤</span>플레이북</a>
+    <a href="#/records" data-tab="records"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5l4 4L8 20H4v-4z"/><path d="M13 7l4 4"/></svg></span>기록</a>
+    <a href="#/more" data-tab="more"><span class="ic">⋯</span>더보기</a>
+  </nav>
+</div>
+<script src="js/data.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/real.js"></script>
+<script src="js/pct.js"></script> <!-- 리그 백분위 막대: 이 줄을 지우면 기능이 빠져요 -->
+</body>
 </html>

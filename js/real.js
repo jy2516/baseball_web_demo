@@ -1,10 +1,10 @@
 /* ===== 실제 데이터 연결 =====
- * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 ../data/*.json을 불러와 샘플을 바꿔 끼워요.
+ * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 data/*.json을 불러와 샘플을 바꿔 끼워요.
  * 처음 접속할 때는 작은 파일만 읽어요: index(구단·선수 목록, 다가오는 기록), 순위, 일정.
  * 구단·선수 화면을 열 때 그 구단의 상세 기록(team.json, players.json)만 불러와요.
  * 불러오기에 실패하면 샘플 그대로 보여줘요.
  */
-const DATA_URL='../data/';
+const DATA_URL='data/';
 let REAL=null, INDEX=null;
 const SAMPLE={}, LOADING={};
 const getJSON=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
