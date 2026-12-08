@@ -1,7 +1,10 @@
-UA_M='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-curl -sL -A "$UA_M" -o /tmp/a.html https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx
-echo "== redirect context"; grep -n -B8 -A3 'm.koreabaseball.com"' /tmp/a.html | head -40
-echo "== list area"; grep -n -i 'bdSe\|boardList\|tbody\|txt-tit\|ajax\|\.aspx/' /tmp/a.html | head -30
-curl -sL -A "$UA_M" -o /tmp/m.html https://m.koreabaseball.com/
-echo "== m hrefs"; grep -oE 'href="[^"#]*"' /tmp/m.html | sort -u | head -80
-for u in /News/BreakingNews/List.aspx /News/News/List.aspx /News/BreakingNews.aspx /News/Interview/List.aspx /News/Press/Press.aspx; do curl -sL -A "$UA_M" -o /tmp/x.html -w "$u %{http_code} %{url_effective}\n" "https://m.koreabaseball.com$u"; grep -o '<title>[^<]*' /tmp/x.html|head -1; grep -oE 'href="[^"]*View[^"]*"' /tmp/x.html | head -3; done
+npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+(fc-list | grep -qi noto) || sudo apt-get install -y fonts-noto-cjk >/dev/null 2>&1
+cat > /tmp/s.js <<'J'
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+const m=await b.newContext({...devices['iPhone 13']});const p=await m.newPage();
+for(const [n,u] of [['m_bn','https://m.koreabaseball.com/News/BreakingNews/List.aspx'],['w_bn_on_phone','https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx']]){await p.goto(u,{waitUntil:'networkidle'}).catch(e=>console.log(e.message));await p.waitForTimeout(2500);console.log(n,'->',p.url());await p.screenshot({path:'probe_'+n+'.png'})}
+const d=await b.newContext({viewport:{width:1280,height:900}});const q=await d.newPage();await q.goto('https://m.koreabaseball.com/News/BreakingNews/List.aspx',{waitUntil:'networkidle'});await q.waitForTimeout(2500);console.log('desktop m ->',q.url());
+await b.close()})();
+J
+cp /tmp/s.js ./s_tmp.js; node s_tmp.js
