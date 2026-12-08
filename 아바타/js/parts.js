@@ -11,11 +11,11 @@
 const FIXED_PARTS = { body: BODY, shoes: SHOES }; // 항상 그려지는 파츠
 
 const CATEGORIES = [
-  { id: "faceShape",  label: "얼굴형", items: FACE_SHAPES },
-  { id: "eyes",       label: "눈",     items: EYES },
-  { id: "mouth",      label: "입",     items: MOUTHS },
   { id: "uniform",    label: "유니폼", items: TEAMS.map((t) => t.uniform) },
   { id: "hair",       label: "헤어",   items: [...TEAMS.map((t) => t.cap), ...HAIRSTYLES] },
+  { id: "eyes",       label: "눈",     items: EYES },
+  { id: "mouth",      label: "입",     items: MOUTHS },
+  { id: "faceShape",  label: "얼굴형", items: FACE_SHAPES },
 ];
 
 // 그리는 순서 (앞에 있을수록 먼저 그려져서 뒤에 깔림)

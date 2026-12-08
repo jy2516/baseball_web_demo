@@ -210,8 +210,9 @@ a.tn{color:inherit}
 .fb-add{display:block;margin:auto;padding:8px 12px;border:1.5px dashed #bbb;border-radius:10px;font-size:13px;color:var(--sub)}
 .fb-team:active,.fb-p:active{background:#ebebeb}
 /* 클릭 표시: 밑줄 대신 행 전체 탭 + 오른쪽 › + 눌렀을 때 회색 */
-.rk-table tr.tap{cursor:pointer}.rk-table tr.tap:active,.rk-table tr.tap.press{background:#f0f0f0}
-.rk-table .chev{width:14px;color:#bbb;font-size:18px;padding-left:0}
+.to-p{display:inline-flex;align-items:center;gap:3px;padding:4px 6px;margin:-4px -6px;border-radius:6px}
+.to-p i{font-style:normal;color:#aaa;font-size:16px;line-height:1}
+.to-p:active,.to-p.press{background:#ececec}
 /* [MORE-06] 하단 안내 */
 .site-foot{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#888;line-height:1.7;text-align:center}
 .site-foot p{margin:0}.site-foot a{color:#555;text-decoration:underline}
