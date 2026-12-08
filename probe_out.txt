@@ -1,3 +1,0 @@
-m_bn -> https://m.koreabaseball.com/News/BreakingNews/List.aspx
-w_bn_on_phone -> https://m.koreabaseball.com/
-desktop m -> https://www.koreabaseball.com/
