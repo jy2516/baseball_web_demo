@@ -29,7 +29,7 @@
     const me=pool[p.id];
     if(!me){ // 규정 미달: 진행도만
       const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
-      const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===p.team)?.g||144;
+      const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
       const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0);
       const shown=kind==='pitcher'?(s.IP||'0'):have;
       return head+`<div class="pct-prog"><div class="pct-prog-t">규정${kind==='pitcher'?'이닝':'타석'} <b>${shown}</b> / ${need}${kind==='pitcher'?'이닝':'타석'}</div>

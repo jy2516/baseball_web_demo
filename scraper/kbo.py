@@ -504,13 +504,18 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
 
 # ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
 FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
-FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # FA로 보여주지 않을 선수 id (은퇴 등, 직접 적어요)
+FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴 등, 직접 적어요)
+FA_LIST = Path(__file__).with_name("fa_list.txt")  # KBO가 공시한 FA 승인 선수 id (매년 11월 공시 때 채워요)
+
+
+def _id_file(path):
+    if not path.exists():
+        return set()
+    return {line.split("#")[0].strip() for line in path.read_text(encoding="utf-8").splitlines()} - {""}
 
 
 def fa_excluded():
-    if not FA_EXCLUDE.exists():
-        return set()
-    return {line.split("#")[0].strip() for line in FA_EXCLUDE.read_text(encoding="utf-8").splitlines()} - {""}
+    return _id_file(FA_EXCLUDE)
 
 
 def _profile_fields(pid):
@@ -526,8 +531,9 @@ def _profile_fields(pid):
 
 
 def collect_free_agents(k, out, leaders, this_year, season_over, now):
-    """올해 규정 기록 목록(또는 지난번 FA 목록)에 있는데 10개 구단 명단 어디에도 없는 선수.
-    FA 미계약 선수가 대부분이에요. 구단 명단에는 넣지 않고 data/teams/fa 에 따로 모아요.
+    """올해 규정 기록 목록(또는 지난번 목록)에 있는데 10개 구단 명단 어디에도 없는 선수.
+    비시즌엔 계약 중인 선수도 KBO 선수 조회에서 잠깐 빠져요. 구단 명단에는 넣지 않고 data/teams/fa 에 따로 모아요.
+    보여줄 소속(club): 공시된 FA 승인 선수(fa_list.txt)면 None(FA), 아니면 올해 마지막 1군 소속팀.
     다시 어느 구단 명단에 오르면 여기서 저절로 빠져요."""
     on_roster = set()
     for t in TEAMS:
@@ -553,8 +559,12 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
         return []
     _, players = collect_players(k, FA_CODE, None, this_year, old, season_over, now,
                                  refresh_day=len(TEAMS) + 1, roster=roster)
+    fa = _id_file(FA_LIST)
     for p in players:
-        p["squad"] = "미계약"
+        cur = [s for s in p["seasons"] if s.get("y") == this_year and s.get("level") == "1군" and s.get("team")]
+        last = cur[-1]["team"] if cur else (leaders.get("pitcher" if p["pos"] == "투수" else "hitter", {}).get(p["id"]) or {}).get("team")
+        p["club"] = None if p["id"] in fa else NAME_TO_CODE.get(last)
+        p["squad"] = "FA" if p["id"] in fa else "명단 외"
         for key, v in _profile_fields(p["id"]).items():  # 이번에 프로필을 새로 읽은 선수만 값이 있어요
             if v and (key != "pos" or p["pos"] != "투수"):
                 p[key] = v
@@ -682,7 +692,8 @@ def build_index(out):
         index["teams"].append(d.name)
         for p in load(pf)["players"]:
             last = next((s for s in reversed(p["seasons"]) if s.get("level") == "1군"), None) or (p["seasons"] or [None])[-1]
-            index["players"][p["id"]] = {"team": d.name, "name": p["name"], "pos": p["pos"], "squad": p["squad"],
+            index["players"][p["id"]] = {"team": d.name, **({"club": p["club"]} if "club" in p else {}),
+                                         "name": p["name"], "pos": p["pos"], "squad": p["squad"],
                                          "no": p["no"], "photo": p["photo"],
                                          "last": {k: last.get(k) for k in ("y", "ERA", "AVG")} if last else None}
         index["upcoming"] += [{**u, "team": d.name} for u in load(tf).get("upcoming", [])]
@@ -791,7 +802,7 @@ def build_ranks(out, leaders, this_year):
         for p in load(d / "players.json").get("players", []):
             s = next((x for x in p["seasons"] if x.get("y") == this_year and x.get("level") == "1군"), None)
             if s:
-                season[p["id"]] = (d.name, p["name"], p["pos"] == "투수", s)
+                season[p["id"]] = (p.get("club", d.name) or d.name, p["name"], p["pos"] == "투수", s)
     changed = []
     for key, kind, skey, lkey, high, rate in RANK_STATS:
         qual = leaders.get("hitter" if kind == "h" else "pitcher", {})
@@ -833,7 +844,7 @@ def build_career_ranks(out, this_year):
     for d in sorted((out / "teams").iterdir()):
         for p in load(d / "players.json").get("players", []):
             if p.get("career"):
-                players.append((d.name, p))
+                players.append((p.get("club", d.name) or d.name, p))
     changed = []
     for key, kind, ckey in CAREER_STATS:
         rows = [{"id": p["id"], "name": p["name"], "team": t, "v": p["career"].get(ckey)}
@@ -948,7 +959,7 @@ def main():
     fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now)
     calc.add_features(fa_players, leaders, this_year, calc.upcoming(fa_players))
     for p in fa_players:  # 'FA 선수끼리' 순위는 뜻이 없어서 팀 내 순위는 빼요 (리그 순위만)
-        if (p["features"].get("top") or {}).get("scope") == "팀":
+        if (p["features"].get("top") or {}).get("scope") == "팀":  # 'FA 묶음' 안 순위라 뜻이 없어요
             p["features"]["top"] = None
     if save(out / "teams" / FA_CODE / "players.json", {"team": FA_CODE, "first_squad_as_of": None, "players": fa_players}):
         changed.append(f"teams/{FA_CODE}/players.json")

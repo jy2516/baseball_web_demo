@@ -5,6 +5,8 @@ const $view=document.getElementById('view'), $title=document.getElementById('tit
 // 구단 명단 밖 선수(FA 미계약 등)는 데이터에서 'fa'로 따로 모아요. 구단 목록(TEAMS)에는 넣지 않아서 순위표·구단 목록엔 안 나와요
 const FA_TEAM={code:'fa',name:'FA',full:'FA 미계약',color:'#ffffff',fa:true};
 const team=c=>TEAMS.find(t=>t.code===c)||(c==='fa'?FA_TEAM:undefined);
+// 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
+const clubOf=p=>p&&(p.club||p.team);
 const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
 const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
   set(v){localStorage.setItem('fav',JSON.stringify(v))},
@@ -62,8 +64,8 @@ function home(){ // [HOME-01]
   const f=fav.get();
   // [HOME-02] 관심 보드: 구단별 한 줄. 왼쪽 절반은 구단(로고·순위), 오른쪽 절반은 그 구단 관심 선수
   const ps=f.players.map(findPlayer).filter(Boolean);
-  const groups=[...new Set([...f.teams,...ps.map(p=>p.team)])].filter(c=>team(c)).sort((a,b)=>(a==='fa')-(b==='fa')); // FA 선수는 맨 아래 한 줄
-  const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>p.team===c);
+  const groups=[...new Set([...f.teams,...ps.map(clubOf)])].filter(c=>team(c)).sort((a,b)=>(a==='fa')-(b==='fa')); // FA 선수는 맨 아래 한 줄
+  const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>clubOf(p)===c);
     return `<div class="fb-row">
       ${team(c).fa?`<div class="fb-team"><b>${team(c).full}</b><span>구단 명단에 없는 선수</span></div>`:`<a class="fb-team" href="#/records/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b>${i>=0?`<span>${i+1}위 · ${st.w}승 ${st.l}패</span>`:''}${f.teams.includes(c)?'':'<em>관심 선수 소속</em>'}</a>`}
       <div class="fb-pl">${mine.map(p=>{const l=p.seasons.at(-1)||{};
@@ -224,7 +226,7 @@ function searchAll(){
     const order=teamOrder().map(t=>t.code), n=String(+q);
     const hits=searchList().filter(p=>p.no!=null&&String(+p.no)===n&&String(p.no).trim()!=='')
       .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team));
-    box.innerHTML=`<div class="grp"><div class="grp-h">등번호 ${esc(n)}번 <span>${hits.length}명 · 1군 먼저</span></div>${hits.map(p=>`<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv no-team">${tlogo(p.team)}${esc(team(p.team)?.name||'')}</span></a>`).join('')||'<p class="muted">그 번호를 단 선수가 없어요.</p>'}</div>`;
+    box.innerHTML=`<div class="grp"><div class="grp-h">등번호 ${esc(n)}번 <span>${hits.length}명 · 1군 먼저</span></div>${hits.map(p=>`<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv no-team">${tlogo(clubOf(p))}${esc(team(clubOf(p))?.name||'')}</span></a>`).join('')||'<p class="muted">그 번호를 단 선수가 없어요.</p>'}</div>`;
     return;
   }
   const jamo=/^[ㄱ-ㅎ]+$/.test(q), has=t=>jamo?initials(t).includes(q):t.toLowerCase().replace(/\s+/g,'').includes(q);
@@ -236,7 +238,7 @@ function searchAll(){
   box.innerHTML=(teams.length?grp('팀',teams.length,teams.map(t=>`<a class="rrow" href="#/records/team/${t.code}"><img class="fav-logo" src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span class="nm"><b>${t.full}</b><i>›</i></span></a>`).join('')):'')
     +(stats.length?grp('기록','누르면 순위',stats.map(m=>`<a class="rrow" href="#/records/rank/${m[0]}">${recIc(m)}<span><span class="nm"><b>${m[1]}</b><i>›</i></span><small>${m[2]==='h'?'타자':'투수'} · ${m[6]?'현역 통산':TOP?.season||''} 순위 보기</small></span></a>`).join('')):'')
     +(players.length?grp('선수',players.length,players.slice(0,10).map(p=>{const l=p.last||{};
-      return `<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(p.team)?.name||'')} · ${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv">${p.pos==='투수'?(l.ERA!=null?'평균자책점 '+fx(l.ERA,2):''):(l.AVG!=null?'타율 '+fx(l.AVG,3):'')}</span></a>`}).join('')
+      return `<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(clubOf(p))?.name||'')} · ${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv">${p.pos==='투수'?(l.ERA!=null?'평균자책점 '+fx(l.ERA,2):''):(l.AVG!=null?'타율 '+fx(l.AVG,3):'')}</span></a>`}).join('')
       +(players.length>10?`<div class="ps-more">${players.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')):'')
     ||'<p class="muted" style="text-align:center;margin-top:24px">찾는 팀·선수·기록이 없어요.</p>';
 }
@@ -305,7 +307,7 @@ function searchPlayers(q,boxId='presults'){
       .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team))
     :searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
-  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
+  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(clubOf(p))?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
     :'<div class="ps-more">찾는 선수가 없어요.</div>';
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
@@ -420,7 +422,7 @@ function careerPath(p){
   for(const s of seq){const last=steps[steps.length-1];
     if(!last){steps.push({y:s.y,t:s.t,k:'1군 데뷔'});continue}
     if(s.t!==last.t&&s.y>=last.y) steps.push({y:s.y,t:s.t,k:'이적'})}
-  const tt=team(p.team), now=tt&&!tt.fa?tt.name:null, last=steps[steps.length-1]; // FA 미계약이면 '이적'으로 잇지 않아요
+  const tt=team(clubOf(p)), now=tt&&!tt.fa?tt.name:null, last=steps[steps.length-1]; // FA 미계약이면 '이적'으로 잇지 않아요
   if(now&&last&&club(now)!==last.t) steps.push({y:null,t:now,k:'이적'});
   if(!steps.length) return '';
   return `<div class="p-path">${steps.map(x=>`${x.y?x.y+' ':''}${esc(x.t)} ${x.k}`).join(' → ')}</div>`;
@@ -468,7 +470,7 @@ function playerDetail(id,sub='basic'){
   if(!p){
     if(typeof INDEX!=='undefined'&&INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
     page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
-  const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
+  const t=team(clubOf(p)), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['upcoming','다가오는 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
@@ -515,7 +517,7 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.fa?`${t.full} · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${p.team==='fa'?`${t.full} · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}.생`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
         return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
@@ -527,7 +529,7 @@ function playerDetail(id,sub='basic'){
     </section>
     <i id="subtop"></i><div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();keepSubY();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div class="sub-body">${body}</div>
-  `,{tab:'records',back:true,teamCode:p.team});
+  `,{tab:'records',back:true,teamCode:clubOf(p)});
   $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
   showHonorFocus();
@@ -540,7 +542,7 @@ const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.l
 function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
   const list=upSorted();
   page('다가오는 기록',`<div class="card list">${list.map(u=>{const p=findPlayer(u.player);if(!p)return'';
-    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(p.team).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(clubOf(p)).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
     <div class="note">남은 수가 적은 순이에요. 남은 수가 같으면 목표에 더 가까운(남은 비율이 작은) 기록이 먼저예요.</div>`,{tab:'records',back:true});
 }
 
