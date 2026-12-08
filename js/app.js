@@ -479,6 +479,22 @@ function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 �
 }
 
 /* ---------- 더보기 ---------- */
+const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSfYm_xrNigNep0qAMrRDUETcgGU7ZVrwpG3kn6EMAa0UFPtIw/viewform?usp=header';
+// 간단한 마크다운 → HTML (제목 ##·###, 목록 -, 들여쓴 목록, **굵게**, `코드`, [링크](주소))
+function mdHtml(t){
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>')
+    .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  let out='',lv=0;const close=n=>{while(lv>n){out+='</ul>';lv--}};
+  for(const line of t.split('\n')){
+    const m=line.match(/^(\s*)- (.*)$/);
+    if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
+    close(0);
+    if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
+    else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
+    else if(line.trim()) out+=`<p>${inl(line)}</p>`;
+  }
+  close(0);return out;
+}
 let favPick=null;
 function more(sub){
   if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
@@ -487,12 +503,13 @@ function more(sub){
       <a class="row" href="#/more/fav"><span>관심 구단·선수 설정</span></a></div>
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
       <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>
+      <div class="section-h">기타</div> <!-- [MORE-07] -->
+      <div class="card list"><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
       <footer class="site-foot"> <!-- [MORE-06] -->
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
         <p>기록 출처: KBO 공식 홈페이지</p>
         <p>문의 <a href="mailto:qrunkbo@gmail.com">qrunkbo@gmail.com</a></p>
-
-
+        <a class="fb-btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><b>피드백 구글폼(익명)</b></a> <!-- [MORE-08] -->
       </footer>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
@@ -512,6 +529,11 @@ function more(sub){
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열려요.</div>`,{tab:'more',back:true});
+  }else if(sub==='log'){ // [MORE-07] CHANGELOG.md(개발 기록)를 그대로 불러와 보여줘요. PR이 머지될 때마다 자동으로 한 줄씩 늘어나요
+    page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
+    fetch('CHANGELOG.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+      const box=$view.querySelector('.md');if(box){box.classList.remove('muted');box.innerHTML=mdHtml(t.replace(/^# .*\n/,''))}
+    }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
   }
