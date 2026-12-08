@@ -141,7 +141,7 @@ const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].slice(0,3)}</span
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
-  page('기록검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록 이름으로 찾기" autocomplete="off" aria-label="팀, 선수, 기록 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+  page('기록검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록 이름이나 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
@@ -154,6 +154,13 @@ function searchAll(){
       <div class="sub-h">팀</div>
       <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}</div>
       <a class="up-btn" style="margin-top:16px" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>달성이 코앞인 통산 기록 ${UPCOMING.length}개</small></span><em aria-hidden="true">›</em></a>`;
+    return;
+  }
+  if(/^\d{1,3}$/.test(q)){ // [SEARCH-04] 등번호 검색: 숫자만 넣으면 전 구단에서 그 번호 선수 (경기 중 이름이 안 보일 때)
+    const order=teamOrder().map(t=>t.code), n=String(+q);
+    const hits=searchList().filter(p=>p.no!=null&&String(+p.no)===n&&String(p.no).trim()!=='')
+      .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team));
+    box.innerHTML=`<div class="grp"><div class="grp-h">등번호 ${esc(n)}번 <span>${hits.length}명 · 1군 먼저</span></div>${hits.map(p=>`<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv no-team">${tlogo(p.team)}${esc(team(p.team)?.name||'')}</span></a>`).join('')||'<p class="muted">그 번호를 단 선수가 없어요.</p>'}</div>`;
     return;
   }
   const jamo=/^[ㄱ-ㅎ]+$/.test(q), has=t=>jamo?initials(t).includes(q):t.toLowerCase().replace(/\s+/g,'').includes(q);
