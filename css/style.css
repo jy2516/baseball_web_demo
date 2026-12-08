@@ -330,3 +330,17 @@ body.team #topbar{background:var(--team)}
 /* 다른 탭 제목도 홈의 '홈' 글씨와 같은 스타일. 구단 색 상단바는 흰 글씨 그대로 */
 #topbar h1{font-size:17px;font-weight:600;color:#666}
 body.team #topbar h1{color:inherit}
+
+/* [MORE-08] 문의 메일 아래 피드백 버튼: 눈에 띄게 */
+.fb-btn{display:block;margin:14px auto 4px;max-width:320px;padding:12px 16px;border-radius:12px;background:#12224A;color:#fff!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(18,34,74,.25)}
+.fb-btn b{display:block;font-size:15px}
+.fb-btn b:after{content:" ›"}
+/* [MORE-07] 개발 기록 */
+.md{font-size:14px;line-height:1.65}
+.md h2{font-size:16px;margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid #111}
+.md h3{font-size:15px;margin:18px 0 6px}
+.md p{margin:6px 0}
+.md ul{margin:4px 0;padding-left:18px}
+.md li{margin:3px 0}
+.md code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
+.md a{text-decoration:underline}
