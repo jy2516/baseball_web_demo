@@ -259,8 +259,7 @@ function searchAll(){
   if(!q){ // 검색 전 화면
     // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
     box.innerHTML=`<div class="sub-h">구단 선택</div>
-      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}</div>
-      ${milOf().length?`<a class="mil-btn" href="#/records/sangmu"><i aria-hidden="true">상무</i><span><b>상무 복무 선수 ${milOf().length}명</b><small>군 복무 중인 선수를 원소속 구단별로</small></span><em>›</em></a>`:''}
+      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}${milOf().length?`<a href="#/records/sangmu" aria-label="상무 복무 선수"><svg class="t-mil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span>상무</span></a>`:''}</div> <!-- 상무 복무 선수 (원소속 구단별) -->
       <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
       <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
       <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
