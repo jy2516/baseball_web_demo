@@ -417,12 +417,12 @@ function honorsHtml(p){
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록이 없어요.</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)이에요.</div>`;
 }
-function playerDetail(id,sub='trend'){
+function playerDetail(id,sub='basic'){
   loadAwards();
   const p=findPlayer(id);
   if(!p){page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
   const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
-  const tabs=[['trend','연도별 추세'],['basic','기본 기록'],['honors','수상·달성'],['upcoming','다가오는 기록']];
+  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['upcoming','다가오는 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
