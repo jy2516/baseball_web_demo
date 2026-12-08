@@ -474,7 +474,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                 recent = daily_games(k, pid, is_pitcher) if cur else []
                 recent_level = "1군"
                 if pid not in first:  # 2군 선수는 올해 퓨처스 기록도 함께
-                    _, fut, fut_games = futures_season(k, pid, is_pitcher)
+                    fphoto, fut, fut_games = futures_season(k, pid, is_pitcher)
+                    photo = photo or fphoto  # 1군 기록이 없는 선수(상무 등)는 퓨처스 페이지 사진
                     md = lambda g: tuple(int(x) for x in g["date"].split("."))
                     if fut_games and (not recent or md(fut_games[-1]) > md(recent[-1])):  # 더 최근에 뛴 쪽
                         recent, recent_level = fut_games, "퓨처스"
@@ -640,7 +641,8 @@ def collect_sangmu_register(k):
             prev = out.get(pid, {})
             out[pid] = {"id": pid, "no": no or prev.get("no"), "name": name, "pos": POS.get(pos, pos),
                         "birthday": bd or prev.get("birthday"), "body": body or prev.get("body"), "school": None,
-                        "link": a["href"] if a["href"].startswith("/") else "/Futures/Player/" + a["href"]}
+                        # 1군 기록 페이지로 받아요: 1군 기록이 있으면 통산·연도별 1군 기록까지, 없으면 퓨처스 기록만 남아요
+                        "link": f"/Record/Player/{'PitcherDetail' if POS.get(pos) == '투수' else 'HitterDetail'}/Basic.aspx?playerId={pid}"}
     return out, as_of
 
 
