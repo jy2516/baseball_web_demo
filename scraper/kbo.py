@@ -619,9 +619,9 @@ def match_awards(out, awards):
     by = {}
     for a in awards:
         same = [p for p in people if p["name"] == a["name"]]
-        hit = [p for p in same if any(s.get("y") == a["y"] and s.get("team") == a["team"] for s in p["seasons"])]
-        if len(hit) != 1:
-            hit = same if len(same) == 1 and not hit else hit
+        # 같은 이름의 옛 선수와 헷갈리지 않게, 그 해 그 구단 1군 기록이 있는 선수만
+        hit = [p for p in same if any(s.get("y") == a["y"] and s.get("team") == a["team"] and s.get("level") == "1군"
+                                      for s in p["seasons"])]
         if len(hit) == 1:
             by.setdefault(hit[0]["id"], []).append({"y": a["y"], "a": a["award"], "pos": a["pos"]})
     return by

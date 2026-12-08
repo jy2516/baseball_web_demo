@@ -1,6 +1,6 @@
 /* 아주 단순한 SVG 선/막대 그래프 (외부 라이브러리 없음) */
 function lineChart(points,{invert=false,min,max,fmt=v=>v,bar=false}={}){
-  const W=320,H=130,P={l:20,r:20,t:18,b:22};
+  const W=points.length>5?320*(points.length-1)/4:320,H=130,P={l:20,r:20,t:18,b:22};
   if(!points.length) return '<p class="muted">기록 없음</p>';
   const vals=points.map(p=>p.v);
   let lo=min??Math.min(...vals), hi=max??Math.max(...vals);
