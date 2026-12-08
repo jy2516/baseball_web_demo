@@ -95,7 +95,7 @@ const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.stan
 function a2hsHtml(){
   if(!IS_PHONE||isApp()||localStorage.getItem('a2hs-off'))return'';
   const how=IS_IOS?'Safari 아래쪽 <b>공유 버튼</b>(□↑, 안 보이면 ⋯ 안에 있어요)을 누르고 <b>홈 화면에 추가</b>를 고르세요.'
-    :'브라우저 메뉴(⋮)에서 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 고르세요.';
+    :'브라우저 메뉴(⋮ 또는 ≡)에서 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 고르세요.';
   return `<div class="a2hs" id="a2hs"><button class="a2hs-x" aria-label="닫기" onclick="a2hsOff()">×</button>
     <img src="assets/app/icon-192.png" alt="" width="52" height="52">
     <div><b>큐런을 홈 화면에 추가해 보세요</b><span>앱처럼 아이콘을 눌러 바로 열 수 있어요.</span>
