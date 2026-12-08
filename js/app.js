@@ -103,13 +103,15 @@ function home(){ // [HOME-01]
   `,{tab:'home'});
 }
 
-/* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 개막 전). data/fa_market.json은 직접 적는 파일이에요.
+/* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 KBO 일정에서 자동). data/fa_market.json은 직접 적는 파일이에요.
    미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기' */
 let FA_MKT=null;
 function faMarketHtml(){
   const m=FA_MKT;if(!m||!m.players?.length)return'';
   const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10); // 한국 날짜
-  if(today<m.announced||(m.until&&today>=m.until))return'';
+  // FA 기간 끝: 그 시즌 정규시즌 개막일. 수집기가 비시즌(11~3월)마다 KBO 다음 해 일정을 확인해 schedule.json에 넣어요 → 발표되면 저절로 알아내요
+  const opening=Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(m.season+'-'));
+  if(today<m.announced||(opening&&today>=opening))return'';
   const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
   const lg=c=>EMBLEM[c]?`<img class="fa-lg" src="${EMBLEM[c]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
   const nm=c=>team(c)?.name||c;
