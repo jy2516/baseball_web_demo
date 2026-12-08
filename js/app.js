@@ -66,7 +66,7 @@ function home(){ // [HOME-01]
         ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
-  page('홈',`
+  page('Qrun 홈',`
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수를 골라보세요</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 볼 수 있어요.</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
@@ -133,16 +133,15 @@ function playbook(sec,item){
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
-    page('플레이북',`<h2 style="margin-top:4px">볼만한 자료</h2>
+    page('플레이북',`<h2 style="margin-top:4px">볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">(추가 업로드 예정)</span></h2>
       ${feed.length?art(feed[0],true)+`<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'<p class="muted">곧 채울 예정이에요.</p>'}
-      <h2>용어·개념 정리</h2><p class="muted" style="margin-top:-4px">특정 선수나 경기가 아닌, 야구를 더 깊게 보기 위한 공부 공간이에요.</p>
+      <h2>용어·개념 정리</h2>
       <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
   page(s.title,(s.items.length?'':'<p class="muted">아직 올라온 자료가 없어요. 기사와 자료를 모아 곧 채울 예정이에요.</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
-    (s.links?.length?`<h2>볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2><div class="card list">${s.links.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>`:'')+
-    `<div class="note">기록 탭에서 ⓘ 표시된 용어를 누르면 이 화면의 해당 설명으로 바로 와요.</div>`,{tab:'playbook',back:true});
+    `<div class="note">기록 화면에서 ⓘ 용어 설명의 '플레이북에서 자세히 ›'를 누르면 이 화면의 해당 설명으로 와요.</div>`,{tab:'playbook',back:true});
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
 
