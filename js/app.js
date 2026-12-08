@@ -351,14 +351,14 @@ function playerDetail(id,sub='basic'){
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
   }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개
-    const all=p.seasons.filter(s=>s.level!=='퓨처스'), S=(trendAll?all:all.slice(-5)).map(s=>({...s,x:trendAll&&all.length>5?String(s.y).slice(2):String(s.y)}));
+    const all=p.seasons.filter(s=>s.level!=='퓨처스'), S=(trendAll?all:all.slice(-5)).map(s=>({...s,x:String(s.y)}));
     const charts=isP?[['era','평균자책점 (ERA)',{invert:true,fmt:v=>v.toFixed(2)}],['k9','9이닝당 탈삼진 (K/9)',{fmt:v=>v.toFixed(1)}],['ip','이닝',{bar:true,min:0,fmt:v=>Math.round(v)}]]
                     :[['avg','타율',{fmt:v=>v.toFixed(3)}],['ops','OPS',{fmt:v=>v.toFixed(3)}],['hr','홈런',{bar:true,min:0,fmt:v=>v}]];
-    // [REC-07] 데뷔 이후 1군 전 시즌. 한 화면엔 5시즌, 더 있으면 가로로 밀어서 이전 시즌 (처음엔 최근 시즌이 보여요)
+    // [REC-07] 전체: 데뷔 이후 1군 전 시즌을 한 화면에 압축 (숫자는 최고 시즌만, 점을 누르면 그 해 값)
     body=(all.length>5?`<div class="seg2 trend-seg"><a class="${trendAll?'':'on'}" href="javascript:void 0" onclick="trendAll=false;const y=window.scrollY;route();window.scrollTo(0,y)">최근 5년</a><a class="${trendAll?'on':''}" href="javascript:void 0" onclick="trendAll=true;const y=window.scrollY;route();window.scrollTo(0,y)">전체 ${all.length}시즌</a></div>`:'')+
-      (trendAll&&all.length>5?`<div class="note" style="margin-top:0">${all[0].y}~${all.at(-1).y} · ‹ 옆으로 밀면 이전 시즌</div>`:'')+
+      (trendAll&&all.length>5?`<div class="note" style="margin-top:0">${all[0].y}~${all.at(-1).y} · 숫자는 최고 시즌만, 점을 누르면 그 해 기록</div>`:'')+
       charts.map(([k,label,o])=>{const pts=S.filter(s=>typeof s[k]==='number').map(s=>({x:s.x,v:s[k]}));
-        return `<div class="chartbox"><h3>${term(k,label)}</h3>${pts.length?`<div class="hscroll"><div style="width:${Math.max(100,(pts.length-1)/4*100)}%">${lineChart(pts,o)}</div></div>`:'<p class="muted">1군 기록이 없어요.</p>'}</div>`}).join('')+
+        return `<div class="chartbox"><h3>${term(k,label)}</h3>${pts.length?lineChart(pts,{...o,compact:trendAll&&pts.length>5}):'<p class="muted">1군 기록이 없어요.</p>'}</div>`}).join('')+
       (isP?'<div class="note">평균자책점은 낮을수록 좋아서, 위로 갈수록 좋게 보이도록 뒤집어 그렸어요.</div>':'');
   }else if(sub==='honors'){ // [REC-12]
     body=honorsHtml(p);
@@ -381,7 +381,6 @@ function playerDetail(id,sub='basic'){
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
   if(window.pctMount) pctMount(p);
-  document.querySelectorAll('.hscroll').forEach(el=>el.scrollLeft=el.scrollWidth);
 }
 
 const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));

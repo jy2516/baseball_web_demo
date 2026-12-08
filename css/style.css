@@ -248,7 +248,7 @@ a.tn{color:inherit}
 .rk-hint{font-size:12px;color:#888;margin:0 0 6px}
 .tn-go{font-style:normal;color:#aaa;margin-left:1px}
 .rrow .no-team{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#333}
-.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll svg{display:block;width:100%}
+.chart.compact .hit{cursor:pointer}.chart.tipping .val{display:none}
 /* [REC-12] 수상·달성 */
 .hbs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
 .hb{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border:1.5px solid currentColor;border-radius:999px;background:rgba(255,255,255,.12)}
