@@ -301,11 +301,44 @@ function rkLink(s,col,v,id){
   if(!k||v==='-'||s.level!=='1군'||s.y!==(TOP?.season||new Date().getFullYear())) return v;
   return `<a class="rk-num" href="#/records/rank/${k}/${id}">${v}<i>›</i></a>`;
 }
+let trendAll=false; // 연도별 추세: 최근 5년 / 전체
+/* [REC-12] 수상·달성 기록. 수상은 data/awards.json(KBO 공식 수상 페이지), 달성은 1군 통산 기록으로 계산 (다가오는 기록과 같은 기준) */
+const GOALS={h:[['H','안타','개',[500,1000,1500,2000,2500,3000]],['HR','홈런','개',[100,150,200,250,300,350,400,450,500]],['RBI','타점','개',[500,1000,1500]],['SB','도루','개',[100,200,300,400,500]],['G','경기 출장','경기',[500,1000,1500,2000,2500]]],
+  p:[['W','승','승',[50,100,150,200]],['SO','탈삼진','개',[500,1000,1500,2000]],['SV','세이브','세이브',[100,200,300,400]],['HLD','홀드','홀드',[100,150,200,250,300]],['G','경기 등판','경기',[300,400,500,600,700,800,900,1000]]]};
+function achieved(p){ // [{y, title}] 시즌별로 누적해서 처음 넘은 해
+  const out=[], S=p.seasons.filter(s=>s.level==='1군').sort((a,b)=>a.y-b.y);
+  for(const [k,name,unit,steps] of GOALS[p.pos==='투수'?'p':'h']){let sum=0;const hit=new Set();
+    for(const s of S){sum+=+s[k]||0;for(const t of steps) if(sum>=t&&!hit.has(t)){hit.add(t);out.push({y:s.y,title:`통산 ${t}${name}`,k,t})}}}
+  return out.sort((a,b)=>b.y-a.y||b.t-a.t); // 최근 달성부터
+}
+let AWARDS=null; // data/awards.json 의 byPlayer (수집이 KBO 수상 현황에서 만들어요)
+const AWARD_ORDER=['MVP','신인상','골든글러브','KBO 수비상'];
+const awardsOf=id=>(AWARDS?.[id]||[]).slice().sort((a,b)=>a.y-b.y);
+function loadAwards(){if(AWARDS||loadAwards.p||typeof getJSON==='undefined')return;loadAwards.p=getJSON('awards.json').then(d=>{AWARDS=d.byPlayer||{};if(location.hash.includes('/records/player/')){const y=scrollY;route();scrollTo(0,y)}}).catch(()=>{AWARDS={}})}
+function honorBadges(p){
+  const aw=awardsOf(p.id), ac=achieved(p), cnt={};
+  aw.forEach(a=>cnt[a.a]=(cnt[a.a]||0)+1);
+  const chips=Object.entries(cnt).sort((a,b)=>AWARD_ORDER.indexOf(a[0])-AWARD_ORDER.indexOf(b[0])).map(([a,n])=>`<span class="hb"><i class="hb-ic">${HONOR_IC}</i>${a}${n>1?` <b>${n}</b>`:''}</span>`);
+  if(ac.length) chips.push(`<span class="hb"><i class="hb-ic">${MILE_IC}</i>달성 기록 <b>${ac.length}</b></span>`);
+  return chips.length?`<a class="hbs" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();location.replace(this.href)">${chips.join('')}<em>›</em></a>`:'';
+}
+const HONOR_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v4M8 20h8M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg>';
+const MILE_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+function honorsHtml(p){
+  const aw=awardsOf(p.id), ac=achieved(p), by={};
+  AWARD_ORDER.forEach(k=>aw.some(a=>a.a===k)&&(by[k]=[]));aw.forEach(a=>(by[a.a]=by[a.a]||[]).push(a));
+  return `<h3 class="hn-h">수상 <span class="muted">MVP · 신인상 · 골든글러브 · KBO 수비상</span></h3>
+    ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록이 없어요.</p>'}
+    <h3 class="hn-h">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
+    ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록이 없어요.</p>'}
+    <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)이에요.</div>`;
+}
 function playerDetail(id,sub='basic'){
+  loadAwards();
   const p=findPlayer(id);
   if(!p){page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
   const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
-  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['upcoming','다가오는 기록']];
+  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['upcoming','다가오는 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
@@ -318,12 +351,17 @@ function playerDetail(id,sub='basic'){
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
   }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개
-    const cy=TEAM_DATA[p.team]?.season?.year||Math.max(...p.seasons.map(s=>s.y)), S=p.seasons.filter(s=>s.level!=='퓨처스'&&s.y>cy-5).map(s=>({...s,x:String(s.y)}));
+    const all=p.seasons.filter(s=>s.level!=='퓨처스'), S=(trendAll?all:all.slice(-5)).map(s=>({...s,x:trendAll&&all.length>5?String(s.y).slice(2):String(s.y)}));
     const charts=isP?[['era','평균자책점 (ERA)',{invert:true,fmt:v=>v.toFixed(2)}],['k9','9이닝당 탈삼진 (K/9)',{fmt:v=>v.toFixed(1)}],['ip','이닝',{bar:true,min:0,fmt:v=>Math.round(v)}]]
                     :[['avg','타율',{fmt:v=>v.toFixed(3)}],['ops','OPS',{fmt:v=>v.toFixed(3)}],['hr','홈런',{bar:true,min:0,fmt:v=>v}]];
-    body=charts.map(([k,label,o])=>`<div class="chartbox"><h3>${term(k,label)}</h3>${S.some(s=>typeof s[k]==='number')?lineChart(S.filter(s=>typeof s[k]==='number').map(s=>({x:s.x,v:s[k]})),o):'<p class="muted">1군 기록이 없어요.</p>'}</div>`).join('')+
-      (S.length<5?`<div class="note">최근 5년 중 1군 기록이 ${S.length}시즌만 있어서 있는 연도만 보여줘요.</div>`:'')+
+    // [REC-07] 데뷔 이후 1군 전 시즌. 한 화면엔 5시즌, 더 있으면 가로로 밀어서 이전 시즌 (처음엔 최근 시즌이 보여요)
+    body=(all.length>5?`<div class="seg2 trend-seg"><a class="${trendAll?'':'on'}" href="javascript:void 0" onclick="trendAll=false;const y=window.scrollY;route();window.scrollTo(0,y)">최근 5년</a><a class="${trendAll?'on':''}" href="javascript:void 0" onclick="trendAll=true;const y=window.scrollY;route();window.scrollTo(0,y)">전체 ${all.length}시즌</a></div>`:'')+
+      (trendAll&&all.length>5?`<div class="note" style="margin-top:0">${all[0].y}~${all.at(-1).y} · ‹ 옆으로 밀면 이전 시즌</div>`:'')+
+      charts.map(([k,label,o])=>{const pts=S.filter(s=>typeof s[k]==='number').map(s=>({x:s.x,v:s[k]}));
+        return `<div class="chartbox"><h3>${term(k,label)}</h3>${pts.length?`<div class="hscroll"><div style="width:${Math.max(100,(pts.length-1)/4*100)}%">${lineChart(pts,o)}</div></div>`:'<p class="muted">1군 기록이 없어요.</p>'}</div>`}).join('')+
       (isP?'<div class="note">평균자책점은 낮을수록 좋아서, 위로 갈수록 좋게 보이도록 뒤집어 그렸어요.</div>':'');
+  }else if(sub==='honors'){ // [REC-12]
+    body=honorsHtml(p);
   }else{ // [REC-08]
     const u=UPCOMING.filter(x=>x.player===id);
     body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:'<p class="muted">곧 달성할 기록이 없어요.</p>';
@@ -331,7 +369,7 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div></div>
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div>${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
@@ -343,6 +381,7 @@ function playerDetail(id,sub='basic'){
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
   if(window.pctMount) pctMount(p);
+  document.querySelectorAll('.hscroll').forEach(el=>el.scrollLeft=el.scrollWidth);
 }
 
 const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
