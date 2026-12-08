@@ -26,13 +26,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
-      - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2
-      - name: 바뀐 데이터가 있으면 커밋
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet && { echo "바뀐 데이터 없음"; exit 0; }
-          git commit -m "데이터 갱신: $(TZ=Asia/Seoul date '+%F %H:%M')"
-          git pull --rebase
-          git push
+      - run: python scraper/probe_awards.py
