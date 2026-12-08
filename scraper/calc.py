@@ -1,5 +1,7 @@
 """공식 사이트에 바로 없는 값 중, 야구 규칙상 식이 하나로 정해진 것만 여기서 계산해요.
-모든 계산은 KBO 공식 기록만 써요. 기관마다 식이 다른 값(WAR, wRC+, FIP 등)은 넣지 않아요.
+모든 계산은 KBO 공식 기록만 써요. 기관마다 식이 다른 값(WAR, wRC+ 등)은 넣지 않아요.
+예외: FIP는 정연 결정(2026-12-08)으로 올해 것만 넣어요. 상수는 KBO 팀 투수 기록 '합계'(리그 전체)로 계산해서,
+스탯티즈·네이버 값과 조금 다를 수 있어요.
 
 계산하는 값 (정연 확인한 목록 A + B)
   타자  OPS   = 출루율 + 장타율
@@ -11,6 +13,9 @@
         BB/9, H/9, HR/9 = 볼넷·피안타·피홈런 × 9 ÷ 이닝
         WHIP  = (볼넷 + 피안타) ÷ 이닝
         K/BB  = 탈삼진 ÷ 볼넷
+        FIP   = (13×홈런 + 3×(볼넷+사구) − 2×삼진) ÷ 이닝 + 상수   (올해만, 화면에서 계산)
+                상수 = 리그 평균자책점 − (13×리그 홈런 + 3×(리그 볼넷+리그 사구) − 2×리그 삼진) ÷ 리그 이닝
+        K%·BB% = 탈삼진·볼넷 ÷ 상대 타자 수 × 100   (화면에서 계산)
   다가오는 기록 남은 수 = 목표 − 공식 통산 기록
 """
 import re
@@ -180,3 +185,15 @@ def add_features(players, leaders, year, up):
     for p in players:
         top = _league_top(p, leaders) or _team_top(p, players, year)
         p["features"] = {"top": top, "recent": p.get("recent10"), "note": _note(p, up, year)}
+
+
+def fip_constant(lg, season):
+    """리그 합계(팀 투수 기록 '합계' 줄)로 FIP 상수를 구해요. 평균자책점은 자책점으로 다시 계산해서 반올림 오차를 줄여요."""
+    if not lg:
+        return None
+    ip = innings(lg.get("IP"))
+    if not ip or not all(_n(lg.get(k)) for k in ("ER", "HR", "BB", "HBP", "SO")):
+        return None
+    era = lg["ER"] * 9 / ip
+    core = (13 * lg["HR"] + 3 * (lg["BB"] + lg["HBP"]) - 2 * lg["SO"]) / ip
+    return {"season": season, "const": round(era - core, 3), "lgERA": round(era, 2)}
