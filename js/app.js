@@ -252,7 +252,7 @@ const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
-  page('기록검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록 이름이나 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록 이름이나 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
@@ -362,7 +362,7 @@ function closeDrawer(){document.body.classList.remove('drawer-open');document.ge
 $menu.onclick=openDrawer;
 function titleOnScroll(){if(!$title.classList.contains('ts'))return;const h=document.querySelector('#view .hero');$title.classList.toggle('show',!!h&&h.getBoundingClientRect().bottom<60)}
 window.addEventListener('scroll',titleOnScroll,{passive:true});
-// [SEARCH-06] 아래 기록검색 탭을 누르면 이전 검색어 없이 항상 기본 검색 화면
+// [SEARCH-06] 아래 검색 탭을 누르면 이전 검색어 없이 항상 기본 검색 화면
 document.querySelector('#tabbar [data-tab="records"]')?.addEventListener('click',()=>{searchQ='';if(location.hash==='#/records')route()});
 document.getElementById('drawer-bg').onclick=closeDrawer;
 
@@ -387,7 +387,7 @@ function teamDetail(code){
     const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
     return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
   const favOn=fav.get().teams.includes(code);
-  page('기록검색',` <!-- 맨 위 제목은 탭 이름 그대로, 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
+  page('검색',` <!-- 맨 위 제목은 탭 이름 그대로, 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
     <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
       <div class="hero">
         <div style="display:flex;gap:14px;align-items:center">
@@ -656,6 +656,10 @@ function mdPage(title,file,unit,empty,chart){
     box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
 }
+/* [GAME-01] 경기 탭: 아직 구상 중이라 '업데이트 예정'만 보여줘요 */
+function games(){
+  page('경기',`<div class="soon"><b>업데이트 예정</b></div>`,{tab:'games'});
+}
 let favPick=null;
 function more(sub){
   if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
@@ -715,6 +719,7 @@ function route(){
   const y=subY;subY=null;
   window.scrollTo(0,0);
   if(a==='home') home();
+  else if(a==='games') games();
   else if(a==='playbook') playbook(b,c);
   else if(a==='records'){
     if(!b) recordsHome();
