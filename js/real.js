@@ -51,6 +51,7 @@ function loadTeam(code){
       tenYears:t.tenYears.map(y=>({y:y.y,rank:y.rank})),
       players:p.players.map(x=>({...x,no:x.no??'-',pitchMix:null,
         seasons:x.seasons.map(s=>({...s,g:s.G,w:s.W,era:s.ERA,so:s.SO,avg:s.AVG,h:s.H,hr:s.HR,rbi:s.RBI}))})),
+      manager:t.manager||null, // 감독 (KBO 1군 등록 현황)
       real:true,
     };
   }).catch(e=>{ // 실패하면 샘플(있으면)로

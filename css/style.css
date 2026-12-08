@@ -274,3 +274,8 @@ a.tn{color:inherit}
 #back,#menu{min-width:44px;height:44px;text-align:center}#back{margin-left:-6px}
 #menu{margin-right:-6px;order:3;margin-left:auto}
 #title.ts{opacity:0;transition:opacity .15s}#title.ts.show{opacity:1}
+/* 구단 화면 맨 위: 로고(왼쪽) + 구단 이름(오른쪽), 그 아래 시즌 성적 */
+.t-logo{width:64px;height:64px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.t-logo img{width:48px;height:48px;object-fit:contain}
+.hero .stats{margin-top:14px}
+.t-mgr{margin-top:10px;font-size:13px;opacity:.85}.t-mgr b{font-size:14px;opacity:1;margin-left:4px}

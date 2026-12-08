@@ -267,6 +267,9 @@ def collect_roster(k, kbo_code):
     return players
 
 
+MANAGERS = {}  # KBO 구단 코드 → 감독 이름 (1군 등록 현황 페이지의 감독 표)
+
+
 def collect_first_squad(k, kbo_code, game_days=()):
     """1군 등록 현황(공식). 페이지는 리그 마지막 경기일을 기본으로 보여주는데,
     그날 경기가 없던 구단은 명단이 비어 나와요. 그러면 그 구단의 마지막 경기일로 다시 찾아요.
@@ -279,6 +282,14 @@ def collect_first_squad(k, kbo_code, game_days=()):
         ids = set()
         for t in doc.find_all("table"):
             head = t.find("thead").get_text(" ", strip=True) if t.find("thead") else ""
+            if "감독" in head and kbo_code not in MANAGERS:  # 감독 표: 이름 칸을 찾아 첫 줄 이름
+                rows = table_rows(t)
+                print(f"  감독 표 머리글: {head} / 첫 줄: {rows[:1]}")
+                for r in rows[:1]:
+                    name = next((r[h] for h in ("선수명", "성명", "이름", "감독") if r.get(h)), None) \
+                        or next((v for v in r.values() if re.fullmatch(r"[가-힣]{2,4}", v or "")), None)
+                    if name:
+                        MANAGERS[kbo_code] = name
             if any(p in head for p in POS) and "선수명" not in head:  # 투수/포수/내야수/외야수 표
                 for a in t.select("tbody a"):
                     m = re.search(r"playerId=(\d+)", a["href"])
@@ -795,6 +806,10 @@ def main():
                          if any(s["team"] == t for s in rows)],
             "upcoming": calc.upcoming(players),
         }
+        # 감독: 1군 등록 현황에서 읽은 이름. 못 읽으면 전에 저장한 이름을 그대로 둬요
+        mgr = MANAGERS.get(kbo_code) or load(out / "teams" / t / "team.json").get("manager")
+        if mgr:
+            team["manager"] = mgr
         if save(out / "teams" / t / "team.json", team):
             changed.append(f"teams/{t}/team.json")
 

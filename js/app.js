@@ -8,7 +8,7 @@ const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],p
   set(v){localStorage.setItem('fav',JSON.stringify(v))},
   toggle(kind,id){const f=fav.get();const a=f[kind];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);fav.set(f)}};
 const isSeason=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=10};
-let demoSeason=null; // 구단 화면의 '시즌 중/비시즌' 미리보기 전환용
+let demoSeason=null; // 구단 화면 그래프: 최근 10년(false) / 올해 시즌(true). null이면 날짜로 자동
 const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-'; // 기록이 없으면 '-'
 const faceHtml=p=>p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:'👤';
 /* 구단 메뉴 로고: KBO 공식 엠블럼(투명 배경). 못 불러오면 저장된 로고로 */
@@ -269,9 +269,9 @@ function teamDetail(code){
   drawerTeam=code;
   const season=demoSeason??isSeason(), s=d.season, pct=s.pct??s.w/(s.w+s.l);
   const graph=season?
-    `<h3 style="margin:0;font-size:14px">월별 승률 <span class="muted">(시즌 중)</span></h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.pct})),{fmt:v=>v.toFixed(3)})}
+    `<h3 style="margin:0;font-size:14px">월별 승률</h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.pct})),{fmt:v=>v.toFixed(3)})}
      <h3 style="margin:4px 0 0;font-size:14px">월별 순위</h3>${lineChart(d.monthly.map(m=>({x:m.m,v:m.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`:
-    `<h3 style="margin:0;font-size:14px">최근 10년 순위 <span class="muted">(비시즌)</span></h3>${lineChart(d.tenYears.map(y=>({x:String(y.y).slice(2),v:y.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`;
+    `<h3 style="margin:0;font-size:14px">최근 10년 순위</h3>${lineChart(d.tenYears.map(y=>({x:String(y.y).slice(2),v:y.rank})),{invert:true,min:1,max:10,fmt:v=>v+'위'})}`;
   /* 선수 정렬: 이번 시즌 해당 군(1군/퓨처스) 출장량 많은 순. 투수는 이닝, 야수는 타석(퓨처스는 공식에 타석이 없어 경기 수→타수) */
   const lv=sq=>sq==='1군'?'1군':'퓨처스';
   const cur=(p,sq)=>(p.seasons||[]).find(x=>x.y===s.year&&(x.level?x.level===lv(sq):true))||{};
@@ -283,13 +283,19 @@ function teamDetail(code){
   const grid=sq=>{const ps=d.players.filter(p=>p.squad===sq);
     const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
     return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
-  page(t.full,`
+  const favOn=fav.get().teams.includes(code);
+  page('기록검색',` <!-- 맨 위 제목은 탭 이름 그대로, 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
     <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
-      <div class="hero"><div class="muted" style="color:inherit;opacity:.8">${s.year} 정규시즌</div>
-        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div></div>
-      <div class="chips" style="margin-bottom:8px"><span class="muted" style="align-self:center">데모 전환:</span>
-        <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">비시즌</button>
-        <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">시즌 중</button></div>
+      <div class="hero">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="t-logo"><img src="${EMBLEM[code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${code}.png'"></div>
+          <div style="flex:1"><div class="big" style="font-size:20px">${t.full}</div><div style="opacity:.85">${s.year} 정규시즌</div></div>
+          <button class="chip" onclick="fav.toggle('teams','${code}');route()">${favOn?'★ 관심':'☆ 관심'}</button>
+        </div>
+        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div>${d.manager?`<div class="t-mgr">감독 <b>${esc(d.manager)}</b></div>`:''}</div>
+      <div class="chips" style="margin-bottom:8px"> <!-- 그래프 전환. 처음엔 시즌 중이면 올해, 비시즌이면 최근 10년 -->
+        <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">최근 10년</button>
+        <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">${s.year} 시즌</button></div>
       <div class="card">${graph}</div>
     </section>
     ${(()=>{const ups=upSorted().filter(u=>findPlayer(u.player)?.team===code).slice(0,3); // [REC-11] 팀별 다가오는 기록 3개
