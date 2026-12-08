@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-07T21:00:52+09:00",
- "updated_at": "2026-12-07T21:00:52+09:00",
+ "checked_at": "2026-12-08T09:43:38+09:00",
+ "updated_at": "2026-12-08T09:43:38+09:00",
  "changed": [
-  "teams/kt/players.json",
-  "teams/kt/team.json",
+  "teams/hanwha/players.json",
+  "teams/ssg/players.json",
+  "teams/nc/players.json",
   "teams/kiwoom/players.json",
-  "teams/kiwoom/team.json",
   "index.json"
  ]
 }
