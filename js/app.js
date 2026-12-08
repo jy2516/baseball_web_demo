@@ -27,7 +27,7 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   // [SEARCH-07] 기록 화면(선수·순위·다가오는 기록)에서는 뒤로가기 ‹ 옆에 ☰도 둬서 다른 구단·기록으로 바로 넘어가요
   const both=!menu&&back&&tab==='records';
   $menu.style.display=menu||both?'block':'none';// ☰는 항상 오른쪽 끝, 메뉴도 오른쪽에서 열려요. 뒤로가기 ‹는 왼쪽 (서로 멀리)
-  $title.classList.remove('ts');$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
+  $title.classList.remove('ts');$back.style.display=menu||!back?'none':'block';closeDrawer();
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
@@ -398,7 +398,9 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div>${honorBadges(p)}</div>
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
+        const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}.생`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
+        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
