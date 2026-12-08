@@ -283,3 +283,12 @@ a.tn{color:inherit}
 /* 큐런 마크: 모든 화면 맨 위 왼쪽 (뒤로가기가 있으면 그 오른쪽). 누르면 홈. 구단 색 상단바에서도 보이게 크림색 원 안에 */
 #brand{flex:none;width:32px;height:32px;border-radius:50%;background:#FBF6EA;display:flex;align-items:center;justify-content:center}
 #brand img{width:24px;height:24px;display:block}
+/* 크림 배경 (로고 크림보다 채도를 낮춘 #F7F5EF). 카드·표는 흰색으로 남겨서 정보가 떠 보이게 */
+:root{--bg:#F7F5EF;--cream:#F7F5EF}
+#topbar,#tabbar{background:var(--cream)}
+body.team #topbar{background:var(--team)}
+.card,.chartbox,.feat,.tgrid a,.fb-row,.sbox .in input,.rk-card,.up-btn{background:#fff}
+#brand{background:var(--cream)}
+/* 구단 화면 로고: 흰 바탕 없이 구단 색 위에 바로, 크게 */
+.t-logo{width:88px;height:72px;background:none;border-radius:0}
+.t-logo img{width:88px;height:64px}

@@ -24,6 +24,7 @@ function setTheme(code){
 }
 function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   $title.textContent=title;$view.innerHTML=html;
+  document.getElementById('brand').style.display=tab==='home'&&!back?'flex':'none'; // 큐런 마크는 홈에만
   // [SEARCH-07] 기록 화면(선수·순위·다가오는 기록)에서는 뒤로가기 ‹ 옆에 ☰도 둬서 다른 구단·기록으로 바로 넘어가요
   const both=!menu&&back&&tab==='records';
   $menu.style.display=menu||both?'block':'none';// ☰는 항상 오른쪽 끝, 메뉴도 오른쪽에서 열려요. 뒤로가기 ‹는 왼쪽 (서로 멀리)
@@ -47,7 +48,7 @@ function home(){ // [HOME-01]
         ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
-  page('홈',`
+  page('큐런',`
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수를 골라보세요</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 볼 수 있어요.</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
