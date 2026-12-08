@@ -328,7 +328,7 @@ def profile_of(doc, pid=None):
     """선수 페이지 프로필 상자에서 입단년도·지명순위를 읽어요."""
     info = {}
     for li in doc.find_all("li"):
-        m = re.match(r"\s*(입단년도|지명순위)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
+        m = re.match(r"\s*(입단년도|지명순위|포지션|생년월일|신장/체중|경력)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
         if m:
             info[m.group(1)] = m.group(2).strip()
     if pid:
@@ -427,15 +427,18 @@ def futures_season(k, pid, is_pitcher):
     return photo_of(doc), season, parse_game_rows(doc, futures=True)
 
 
-def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=()):
+def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=(), roster=None):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
     - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
     - 비시즌(남은 경기 없음): 끝난 기록이라 다시 받지 않음
     - 매달 1일: 사진·프로필이 바뀌었을 수 있어 전체를 한 번 새로"""
-    roster = collect_roster(k, kbo_code)
-    as_of, first = collect_first_squad(k, kbo_code, game_days)
-    print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
+    if roster is None:
+        roster = collect_roster(k, kbo_code)
+        as_of, first = collect_first_squad(k, kbo_code, game_days)
+        print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
+    else:  # 구단 명단 밖 선수(FA 미계약 등): 퓨처스 기록은 받지 않고 1군 기록만
+        as_of, first = None, set(roster)
     cached = {p["id"]: p for p in old}
     out, fetched = [], 0
     for i, (pid, p) in enumerate(sorted(roster.items(), key=lambda x: (x[1]["pos"], x[1]["name"]))):
@@ -497,6 +500,58 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
             print(f"  선수 기록 {fetched}명 받음")
     print(f"  선수 기록 새로 받은 선수 {fetched}명, 저장해 둔 기록 쓴 선수 {len(roster) - fetched}명")
     return as_of, out
+
+
+# ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
+FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
+
+
+def _profile_fields(pid):
+    """선수 페이지 프로필에서 읽은 값을 구단 명단과 같은 모양으로 바꿔요. 못 읽으면 None."""
+    info = PROFILE.get(pid, {})
+    pos = re.match(r"(투수|포수|내야수|외야수)", info.get("포지션", ""))
+    bd = re.match(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", info.get("생년월일", ""))
+    body = re.match(r"(\d+)\s*cm\s*/\s*(\d+)\s*kg", info.get("신장/체중", ""))
+    return {"pos": pos.group(1) if pos else None,
+            "birthday": f"{bd.group(1)}-{int(bd.group(2)):02d}-{int(bd.group(3)):02d}" if bd else None,
+            "body": f"{body.group(1)}cm, {body.group(2)}kg" if body else None,
+            "school": info.get("경력") or None}
+
+
+def collect_free_agents(k, out, leaders, this_year, season_over, now):
+    """올해 규정 기록 목록(또는 지난번 FA 목록)에 있는데 10개 구단 명단 어디에도 없는 선수.
+    FA 미계약 선수가 대부분이에요. 구단 명단에는 넣지 않고 data/teams/fa 에 따로 모아요.
+    다시 어느 구단 명단에 오르면 여기서 저절로 빠져요."""
+    on_roster = set()
+    for t in TEAMS:
+        on_roster |= {p["id"] for p in load(out / "teams" / t / "players.json").get("players", [])}
+    old = load(out / "teams" / FA_CODE / "players.json").get("players", [])
+    cand = {pid: (r.get("name"), kind == "pitcher") for kind in ("hitter", "pitcher")
+            for pid, r in (leaders.get(kind) or {}).items()}
+    for p in old:
+        cand.setdefault(p["id"], (p["name"], p["pos"] == "투수"))
+    cached = {p["id"]: p for p in old}
+    roster = {}
+    for pid, (name, is_p) in cand.items():
+        if pid in on_roster or not name:
+            continue
+        c = cached.get(pid, {})
+        kind = "PitcherDetail" if is_p else "HitterDetail"
+        roster[pid] = {"id": pid, "no": None, "name": name,
+                       "pos": "투수" if is_p else (c.get("pos") or "타자"),
+                       "birthday": c.get("birthday"), "body": c.get("body"), "school": c.get("school"),
+                       "link": f"/Record/Player/{kind}/Basic.aspx?playerId={pid}"}
+    print(f"  구단 명단 밖 선수 {len(roster)}명: {', '.join(p['name'] for p in roster.values()) or '없음'}")
+    if not roster:
+        return []
+    _, players = collect_players(k, FA_CODE, None, this_year, old, season_over, now,
+                                 refresh_day=len(TEAMS) + 1, roster=roster)
+    for p in players:
+        p["squad"] = "미계약"
+        for key, v in _profile_fields(p["id"]).items():  # 이번에 프로필을 새로 읽은 선수만 값이 있어요
+            if v and (key != "pos" or p["pos"] != "투수"):
+                p[key] = v
+    return players
 
 
 # ---------- 리그 기록순위 (규정타석·규정이닝을 채운 선수, 공식) ----------
@@ -881,6 +936,18 @@ def main():
             team["manager"] = mgr
         if save(out / "teams" / t / "team.json", team):
             changed.append(f"teams/{t}/team.json")
+
+    print("구단 명단 밖 선수 수집")
+    fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now)
+    calc.add_features(fa_players, leaders, this_year, calc.upcoming(fa_players))
+    for p in fa_players:  # 'FA 선수끼리' 순위는 뜻이 없어서 팀 내 순위는 빼요 (리그 순위만)
+        if (p["features"].get("top") or {}).get("scope") == "팀":
+            p["features"]["top"] = None
+    if save(out / "teams" / FA_CODE / "players.json", {"team": FA_CODE, "first_squad_as_of": None, "players": fa_players}):
+        changed.append(f"teams/{FA_CODE}/players.json")
+    if save(out / "teams" / FA_CODE / "team.json", {"team": FA_CODE, "season": None, "monthly": [], "tenYears": [],
+                                                   "upcoming": calc.upcoming(fa_players)}):
+        changed.append(f"teams/{FA_CODE}/team.json")
 
     changed += build_ranks(out, leaders, this_year)
     if save(out / "top.json", top_with_ranks(out, this_year, leaders)):
