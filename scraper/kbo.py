@@ -511,7 +511,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
 
 # ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
 FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
-FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴 등, 직접 적어요)
+FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴 등, 직접 적어요). 구단 명단·FA 모두에서 빼요
 FA_MARKET = "fa_market.json"  # data/ 안에 직접 적는 FA 명단 (홈 FA 카드와 같은 파일). 승인 공시 선수 + 계약 내용
 
 
@@ -1205,6 +1205,7 @@ def main():
     for t in [t for t in teams if t not in skip]:
         kbo_code = TEAMS[t][0]
         drop = set(fa_unsigned) | {pid for pid, s in fa_moved.items() if s["to"] != t}
+        drop |= fa_excluded()  # 은퇴했는데 KBO 구단 명단에 아직 남아 있는 선수 등 (fa_exclude.txt)
         extra = {pid: _roster_entry(prev[pid]) for pid, s in fa_moved.items() if s["to"] == t and pid in prev}
         print(f"{t} 선수 수집")
         old_players = load(out / "teams" / t / "players.json").get("players", [])
