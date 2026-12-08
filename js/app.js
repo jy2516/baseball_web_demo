@@ -24,7 +24,9 @@ function setTheme(code){
 }
 function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   $title.textContent=title;$view.innerHTML=html;
-  $menu.style.display=menu?'block':'none';$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
+  // [SEARCH-07] 기록 화면(선수·순위·다가오는 기록)에서는 뒤로가기 ‹ 옆에 ☰도 둬서 다른 구단·기록으로 바로 넘어가요
+  const both=!menu&&back&&tab==='records';
+  $menu.style.display=menu||both?'block':'none';$back.style.order=both?-2:0;$menu.style.order=both?-1:0;$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
@@ -135,9 +137,17 @@ const RANK_META=[
   ['SO','탈삼진','p','탈삼진 삼진 k so',0,''],
   ['SV','세이브','p','세이브 sv',0,''],
   ['HLD','홀드','p','홀드 hld',0,''],
-  ['WHIP','WHIP','p','whip 이닝당 출루',2,'이닝마다 내보낸 주자(안타+볼넷) 수. 낮을수록 좋아요.']];
+  ['WHIP','WHIP','p','whip 이닝당 출루',2,'이닝마다 내보낸 주자(안타+볼넷) 수. 낮을수록 좋아요.'],
+  // [SEARCH-05] 통산 순위: 지금 등록된 현역 선수만, KBO 1군 통산 누적. 7번째 칸 'c' = 통산
+  ['C_W','통산 승리','p','통산 승리 다승',0,'',  'c'],
+  ['C_HLD','통산 홀드','p','통산 홀드',0,'','c'],
+  ['C_SV','통산 세이브','p','통산 세이브',0,'','c'],
+  ['C_HR','통산 홈런','h','통산 홈런',0,'','c'],
+  ['C_SB','통산 도루','h','통산 도루',0,'','c']];
+const SEASON_META=RANK_META.filter(m=>!m[6]), CAREER_META=RANK_META.filter(m=>m[6]==='c');
+const rkChip=m=>`<a class="chip" href="#/records/rank/${m[0]}">${m[6]?m[1].replace('통산 ',''):m[1]}</a>`;
 const rmeta=k=>RANK_META.find(m=>m[0]===k);
-const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].slice(0,3)}</span>`;
+const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').slice(0,3)}</span>`;
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
@@ -148,11 +158,14 @@ function recordsHome(){
 function searchAll(){
   const box=document.getElementById('sresults'), raw=searchQ.trim(), q=raw.replace(/\s+/g,'').toLowerCase();
   if(!q){ // 검색 전 화면
-    box.innerHTML=`<div class="sub-h">기록 바로 보기 <span class="muted">누르면 ${TOP?.season||''} 순위</span></div>
-      <div class="qchips">${RANK_META.filter(m=>m[2]==='h').map(m=>`<a class="chip" href="#/records/rank/${m[0]}">${m[1]}</a>`).join('')}</div>
-      <div class="qchips">${RANK_META.filter(m=>m[2]==='p').map(m=>`<a class="chip" href="#/records/rank/${m[0]}">${m[1]}</a>`).join('')}</div>
-      <div class="sub-h">팀</div>
+    // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
+    box.innerHTML=`<div class="sub-h">구단 선택</div>
       <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}</div>
+      <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
+      <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
+      <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
+      <div class="sub-h">통산 <span class="muted">현역 선수만</span></div>
+      <div class="qchips">${CAREER_META.map(rkChip).join('')}</div>
       <a class="up-btn" style="margin-top:16px" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>달성이 코앞인 통산 기록 ${UPCOMING.length}개</small></span><em aria-hidden="true">›</em></a>`;
     return;
   }
@@ -170,7 +183,7 @@ function searchAll(){
   const stats=RANK_META.filter(m=>has(m[1])||m[3].split(' ').some(w=>has(w)));
   const grp=(h,n,body)=>`<div class="grp"><div class="grp-h">${h} <span>${n}</span></div>${body}</div>`;
   box.innerHTML=(teams.length?grp('팀',teams.length,teams.map(t=>`<a class="rrow" href="#/records/team/${t.code}"><img class="fav-logo" src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span class="nm"><b>${t.full}</b><i>›</i></span></a>`).join('')):'')
-    +(stats.length?grp('기록','누르면 순위',stats.map(m=>`<a class="rrow" href="#/records/rank/${m[0]}">${recIc(m)}<span><span class="nm"><b>${m[1]}</b><i>›</i></span><small>${m[2]==='h'?'타자':'투수'} · ${TOP?.season||''} 순위 보기</small></span></a>`).join('')):'')
+    +(stats.length?grp('기록','누르면 순위',stats.map(m=>`<a class="rrow" href="#/records/rank/${m[0]}">${recIc(m)}<span><span class="nm"><b>${m[1]}</b><i>›</i></span><small>${m[2]==='h'?'타자':'투수'} · ${m[6]?'현역 통산':TOP?.season||''} 순위 보기</small></span></a>`).join('')):'')
     +(players.length?grp('선수',players.length,players.slice(0,10).map(p=>{const l=p.last||{};
       return `<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(p.team)?.name||'')} · ${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv">${p.pos==='투수'?(l.ERA!=null?'평균자책점 '+fx(l.ERA,2):''):(l.AVG!=null?'타율 '+fx(l.AVG,3):'')}</span></a>`}).join('')
       +(players.length>10?`<div class="ps-more">${players.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')):'')
@@ -198,10 +211,10 @@ async function rankPage(key,hl,mode){
   const href=md=>`#/records/rank/${key}/${hl||'-'}/${md}`;
   page(m[1]+' 순위',`
     ${p?`<a class="from" href="#/records/player/${esc(hl)}">‹ ${esc(p.name)} 선수 기록으로 ${me>=0?' · '+rows[me].r+'위':''}</a>`:''}
-    <div class="rk-top">${recIc(m)}<b>${m[1]}</b><span class="muted">${d.season} 정규시즌 · ${m[2]==='h'?'타자':'투수'}</span></div>
+    <div class="rk-top">${recIc(m)}<b>${m[1]}</b><span class="muted">${d.career?'1군 통산 · 현역':d.season+' 정규시즌'} · ${m[2]==='h'?'타자':'투수'}</span></div>
     ${m[5]?`<p class="rk-desc">${m[5]}</p>`:''}
     ${d.rate?`<div class="seg2"><a class="${mode==='q'?'on':''}" href="${href('q')}" onclick="event.preventDefault();location.replace(this.href)">${m[2]==='h'?'규정타석':'규정이닝'} 충족 ${d.qualified.length}명</a><a class="${mode==='a'?'on':''}" href="${href('a')}" onclick="event.preventDefault();location.replace(this.href)">전체 (${d.min}${m[2]==='h'?'타석':'이닝'} 이상) ${d.all.length}명</a></div>`
-      :`<div class="rk-desc">${m[2]==='h'?'타자':'투수'} ${d.all.length}명 · 누적 기록이라 규정과 상관없이 모두 줄 세워요</div>`}
+      :`<div class="rk-desc">${d.career?`지금 등록된 현역 ${m[2]==='h'?'타자':'투수'} ${d.all.length}명 · KBO 1군 통산 기록이에요. 은퇴한 선수는 빠져요`:`${m[2]==='h'?'타자':'투수'} ${d.all.length}명 · 누적 기록이라 규정과 상관없이 모두 줄 세워요`}</div>`}
     ${p&&me<0?`<p class="note">${esc(p.name)} 선수는 ${mode==='q'?'규정'+(m[2]==='h'?'타석':'이닝')+'을 채우지 못해 이 목록에 없어요. 전체 탭을 눌러 보세요.':'이 기록으로 순위에 들지 않았어요.'}</p>`:''}
     <div class="card rk-card"><table class="rl"><tbody id="rkb">${body}</tbody></table>${more}</div>
     <div class="note">KBO 공식 기록 · 매일 새벽 수집 때 순위를 새로 계산해요.</div>`,{tab:'records',back:true});
@@ -212,8 +225,13 @@ function openDrawer(){
   const cur=drawerTeam, favs=fav.get().teams;
   document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
     <div class="dr-h">구단 선택</div>
-    ${TEAMS.map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.full}${favs.includes(t.code)?' ★':''}</span>${t.active?'':'<em>준비 중</em>'}`;
-      return t.active?`<a class="dr-item ${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="dr-item off">${inner}</div>`}).join('')}
+    <div class="dr-tgrid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${favs.includes(t.code)?' ★':''}</span>`;
+      return t.active?`<a class="${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="off">${inner}</div>`}).join('')}</div>
+    <div class="dr-h">${TOP?.season||''} 시즌 <span>누르면 순위</span></div>
+    <div class="dr-chips"><b>타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
+    <div class="dr-chips"><b>투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
+    <div class="dr-h">통산 <span>현역 선수만</span></div>
+    <div class="dr-chips">${CAREER_META.map(rkChip).join('')}</div>
     <a class="dr-item dr-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`;
   document.body.classList.add('drawer-open');document.getElementById('drawer-bg').hidden=false;
 }
@@ -238,6 +256,8 @@ function searchPlayers(q,boxId='presults'){
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
 $menu.onclick=openDrawer;
+// [SEARCH-06] 아래 기록검색 탭을 누르면 이전 검색어 없이 항상 기본 검색 화면
+document.querySelector('#tabbar [data-tab="records"]')?.addEventListener('click',()=>{searchQ='';if(location.hash==='#/records')route()});
 document.getElementById('drawer-bg').onclick=closeDrawer;
 
 function teamDetail(code){
