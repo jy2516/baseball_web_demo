@@ -356,6 +356,22 @@ function honorBadges(p){
 }
 const HONOR_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v4M8 20h8M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg>';
 const MILE_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+/* [REC-14] 입단·이적: 입단년도는 KBO 선수 프로필(예: 16LG), 이적은 연도별 소속팀이 바뀐 해. 구단 이름만 바뀐 경우(SK→SSG, 넥센→키움 등)는 이적이 아니에요 */
+const SAME_CLUB={SK:'SSG',넥센:'키움',히어로즈:'키움',우리:'키움',고양:'키움',해태:'KIA',OB:'두산',MBC:'LG',빙그레:'한화'};
+const NOT_CLUB=/상무|국군|경찰/;
+function careerPath(p){
+  const club=n=>SAME_CLUB[n]||n, steps=[];
+  const j=/^(\d{2})\s*(.+)$/.exec(p.joined||'');
+  if(j){const yy=+j[1],y=(yy<=new Date().getFullYear()%100?2000:1900)+yy;steps.push({y,t:club(j[2].trim()),k:'입단'})}
+  const seq=(p.seasons||[]).filter(s=>s.team&&!NOT_CLUB.test(s.team)).map(s=>({y:s.y,t:club(s.team)})).sort((a,b)=>a.y-b.y);
+  for(const s of seq){const last=steps[steps.length-1];
+    if(!last){steps.push({y:s.y,t:s.t,k:'데뷔'});continue}
+    if(s.t!==last.t&&s.y>=last.y) steps.push({y:s.y,t:s.t,k:'이적'})}
+  const now=team(p.team)?.name, last=steps[steps.length-1];
+  if(now&&last&&club(now)!==last.t) steps.push({y:null,t:now,k:'이적'});
+  if(!steps.length) return '';
+  return `<div class="p-path">${steps.map(x=>`${x.y?x.y+' ':''}${esc(x.t)} ${x.k}`).join(' → ')}</div>`;
+}
 let HONOR_FOCUS=null;
 function honorFocus(key,href){HONOR_FOCUS=key;if(location.href.endsWith(href.slice(href.indexOf('#'))))route();else location.replace(href)}
 function showHonorFocus(){ // 수상·달성 탭이 그려진 뒤 그 항목으로 스크롤
@@ -409,7 +425,7 @@ function playerDetail(id,sub='basic'){
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div><div style="opacity:.85">${t.full} · ${p.squad} · ${p.pos} · No.${p.no}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}.생`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
-        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${honorBadges(p)}</div>
+        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
