@@ -479,6 +479,18 @@ function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 �
 }
 
 /* ---------- 더보기 ---------- */
+// [MORE-09] 누적 조회수: 가입 없는 무료 카운터(Abacus)에 사이트를 열 때마다 1씩 더해요.
+// 같은 탭에서 새로고침하거나 화면을 옮겨 다니는 건 다시 세지 않아요(탭을 새로 열면 1회). 초기화 없이 계속 쌓여요.
+const VIEWS_API='https://abacus.jasoncameron.dev';
+let viewCount=null;
+function countView(){
+  const counted=sessionStorage.getItem('qrun-viewed');
+  fetch(`${VIEWS_API}/${counted?'get':'hit'}/qrunkbo.com/views`).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||typeof j.value!=='number')return;
+    viewCount=j.value;sessionStorage.setItem('qrun-viewed','1');
+    const el=document.getElementById('view-count');if(el)el.textContent=`누적 조회수 ${viewCount.toLocaleString('ko-KR')}`;
+  }).catch(()=>{});
+}
 const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSfYm_xrNigNep0qAMrRDUETcgGU7ZVrwpG3kn6EMAa0UFPtIw/viewform?usp=header';
 // 간단한 마크다운 → HTML (제목 ##·###, 목록 -, 들여쓴 목록, **굵게**, `코드`, [링크](주소))
 function mdHtml(t){
@@ -510,6 +522,7 @@ function more(sub){
         <p>기록 출처: KBO 공식 홈페이지</p>
         <p>문의 <a href="mailto:qrunkbo@gmail.com">qrunkbo@gmail.com</a></p>
         <a class="fb-btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><b>피드백 구글폼(익명)</b></a> <!-- [MORE-08] -->
+        <p id="view-count" class="view-count">${viewCount!=null?`누적 조회수 ${viewCount.toLocaleString('ko-KR')}`:''}</p>
       </footer>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
@@ -563,3 +576,4 @@ const subTopY=()=>{const m=document.getElementById('subtop');return m?Math.max(0
 function keepSubY(){const t=subTopY();subY=t==null?null:window.scrollY>=t?'tab':window.scrollY}
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;route()});
 route();
+countView();
