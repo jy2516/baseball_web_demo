@@ -329,7 +329,7 @@ def profile_of(doc, pid=None):
     """선수 페이지 프로필 상자에서 입단년도·지명순위를 읽어요."""
     info = {}
     for li in doc.find_all("li"):
-        m = re.match(r"\s*(입단년도|지명순위|포지션|생년월일|신장/체중|경력)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
+        m = re.match(r"\s*(입단년도|지명순위|포지션|생년월일|신장/체중|경력|등번호)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
         if m:
             info[m.group(1)] = m.group(2).strip()
     if pid:
@@ -680,20 +680,62 @@ def collect_sangmu_register(k):
     return out, as_of
 
 
+FUTURES_RECORDS = ("/Futures/Player/Pitcher.aspx", "/Futures/Player/Hitter.aspx")  # 퓨처스 선수 기록 (팀 SM = 상무, 올해)
+
+
+def collect_sangmu_records(k, known_pos):
+    """올해 퓨처스 기록에 상무로 나오는 선수 (부상 등으로 등록 현황의 마지막 날짜에 없던 선수까지). {id: 명단 항목}
+    known_pos: 이미 포지션을 아는 선수 id → 포지션. 타자 기록에만 나오고 포지션을 모르는 선수는 프로필에서 읽어요."""
+    out = {}
+    for path in FUTURES_RECORDS:
+        html = k.get(path)
+        sel = soup(html).select_one("select[id$=ddlTeam]")
+        if not sel:
+            print(f"  ! {path} 팀 선택 상자를 못 찾았어요")
+            continue
+        doc = soup(k.postback(path, html, {sel["name"]: "SM", "__EVENTTARGET": sel["name"]}))
+        for tr in doc.select("table tbody tr"):
+            a = tr.find("a")
+            m = re.search(r"playerId=(\d+)", a.get("href", "")) if a else None
+            c = cells(tr)
+            if not m or len(c) < 3 or c[2] != "상무" or m.group(1) in out:
+                continue
+            pid = m.group(1)
+            pos = "투수" if "Pitcher" in path else known_pos.get(pid)
+            if not pos:  # 타자 기록에만 나온 선수: 프로필의 포지션
+                try:
+                    profile_of(soup(k.get(f"/Futures/Player/HitterDetail.aspx?playerId={pid}")), pid)
+                    pos = _profile_fields(pid)["pos"]
+                except Exception as e:
+                    print(f"  ! {c[1]}({pid}) 프로필 실패: {e}")
+            if not pos:
+                continue
+            out[pid] = {"id": pid, "no": None, "name": c[1], "pos": pos, "birthday": None, "body": None, "school": None,
+                        "link": f"/Record/Player/{'PitcherDetail' if pos == '투수' else 'HitterDetail'}/Basic.aspx?playerId={pid}"}
+    return out
+
+
 def _month_add(ym, n):
     y, m = int(ym[:4]), int(ym[5:7]) + n
     return f"{y + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
 
 
 def collect_sangmu(k, out, this_year, season_over, now):
-    """상무 복무 선수 = 퓨처스 등록 현황(상무) + sangmu_list.txt + 지난번 목록.
+    """상무 복무 선수 = 퓨처스 등록 현황(상무) + 올해 퓨처스 기록(상무) + sangmu_list.txt + 지난번 목록.
     전역 예정 달이 지나도 '확실한 전역'(KBO 구단 명단에 다시 오름 = 공식, 또는 sangmu_done.txt = 기사)이 뜨기 전까진 그대로 둬요.
     구단 명단에 다시 오르면 여기서 빠지고 구단 선수로 보여요.
     원소속 구단: 군보류 공시(이름·포지션이 같은 가장 최근 줄) → sangmu_list.txt의 구단코드 → 마지막 1군 소속팀."""
     reg, as_of = collect_sangmu_register(k)
+    try:
+        recs = collect_sangmu_records(k, {pid: r["pos"] for pid, r in reg.items()})
+    except Exception as e:
+        print(f"  ! 퓨처스 기록(상무) 실패: {e}")
+        recs = {}
+    for pid, r in recs.items():  # 등록 현황에 없던 선수만 더해요 (등록 현황 쪽에 등번호·생년월일이 있어요)
+        reg.setdefault(pid, r)
     listed = _sangmu_list()
     military = collect_military(k, this_year)
-    print(f"  퓨처스 등록 현황(상무, {as_of}) {len(reg)}명, 직접 적은 입대 선수 {len(listed)}명, 군보류 공시 {len(military)}줄")
+    print(f"  퓨처스 등록 현황(상무, {as_of}) + 올해 퓨처스 기록(상무) {len(reg)}명, 직접 적은 입대 선수 {len(listed)}명, 군보류 공시 {len(military)}줄")
     known = {}  # 다른 묶음에 이미 저장된 선수 정보 (직접 적은 선수의 이름·포지션 찾기)
     for d in sorted((out / "teams").iterdir()) if (out / "teams").exists() else []:
         for p in load(d / "players.json").get("players", []):
@@ -754,6 +796,12 @@ def collect_sangmu(k, out, this_year, season_over, now):
             club = NAME_TO_CODE.get(last[-1]["team"]) if last else None
         p["club"] = club
         p["squad"] = "상무"
+        for key, v in _profile_fields(p["id"]).items():  # 퓨처스 기록에서만 찾은 선수는 생년월일·체격을 프로필에서
+            if v and not p.get(key) and key != "pos":
+                p[key] = v
+        if not p.get("no"):
+            no = re.search(r"\d+", PROFILE.get(p["id"], {}).get("등번호") or "")
+            p["no"] = no.group(0) if no else None
         p["military"] = {"unit": "상무", "since": i["since"], "until": i["until"],
                          **({"done": True} if i["done"] else {})}  # done: 기사로 전역 확인 (구단 명단 등록 전)
         if not club:
