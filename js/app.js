@@ -284,7 +284,7 @@ function more(sub){
         <p>문의 <a href="mailto:swu22138@gmail.com">swu22138@gmail.com</a></p>
       </footer>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
-    page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
+    page('아바타 설정',`<iframe class="avatar-frame" src="아바타/index.html" title="아바타 만들기" allow="clipboard-write"></iframe>`,{tab:'more',back:true});
   }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로. 관심 선수는 구단을 먼저 고르면 그 구단 1군 선수만 보여줌
     const f=fav.get(), codes=teamOrder().map(t=>t.code).filter(c=>TEAM_DATA[c]?.players?.length);
     if(!codes.includes(favPick)) favPick=f.teams.find(c=>codes.includes(c))||codes[0];
