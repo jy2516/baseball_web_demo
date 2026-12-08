@@ -11345,6 +11345,21 @@
     "AVG": 0.217
    }
   },
+  "54614": {
+   "team": "sangmu",
+   "club": "kia",
+   "until": "2026-11",
+   "name": "김두현",
+   "pos": "내야수",
+   "squad": "상무",
+   "no": "52",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54614.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": null,
+    "AVG": 0.4
+   }
+  },
   "54905": {
    "team": "sangmu",
    "club": "nc",
@@ -11358,6 +11373,21 @@
     "y": 2024,
     "ERA": null,
     "AVG": 0.0
+   }
+  },
+  "54460": {
+   "team": "sangmu",
+   "club": "samsung",
+   "until": "2026-11",
+   "name": "김호진",
+   "pos": "내야수",
+   "squad": "상무",
+   "no": "53",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54460.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": null,
+    "AVG": null
    }
   },
   "55438": {
@@ -11570,6 +11600,21 @@
     "AVG": 0.0
    }
   },
+  "52704": {
+   "team": "sangmu",
+   "club": "doosan",
+   "until": "2027-06",
+   "name": "이상혁",
+   "pos": "외야수",
+   "squad": "상무",
+   "no": "31",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52704.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": null,
+    "AVG": 0.2
+   }
+  },
   "51359": {
    "team": "sangmu",
    "club": "kiwoom",
@@ -11645,6 +11690,21 @@
     "AVG": null
    }
   },
+  "54401": {
+   "team": "sangmu",
+   "club": "samsung",
+   "until": "2027-10",
+   "name": "김대호",
+   "pos": "투수",
+   "squad": "상무",
+   "no": "41",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54401.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 5.14,
+    "AVG": null
+   }
+  },
   "54913": {
    "team": "sangmu",
    "club": "nc",
@@ -11702,6 +11762,21 @@
    "last": {
     "y": 2025,
     "ERA": 5.4,
+    "AVG": null
+   }
+  },
+  "53139": {
+   "team": "sangmu",
+   "club": "lg",
+   "until": "2027-10",
+   "name": "박명근",
+   "pos": "투수",
+   "squad": "상무",
+   "no": "39",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53139.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 4.89,
     "AVG": null
    }
   },
@@ -11810,6 +11885,37 @@
     "AVG": null
    }
   },
+  "55663": {
+   "team": "sangmu",
+   "club": "kia",
+   "until": "2027-10",
+   "name": "이호민",
+   "pos": "투수",
+   "squad": "상무",
+   "no": "38",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55663.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 8.59,
+    "AVG": null
+   }
+  },
+  "54561": {
+   "team": "sangmu",
+   "club": "lotte",
+   "until": "2026-11",
+   "done": true,
+   "name": "전미르",
+   "pos": "투수",
+   "squad": "상무",
+   "no": "66",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54561.jpg",
+   "last": {
+    "y": 2024,
+    "ERA": 5.88,
+    "AVG": null
+   }
+  },
   "54149": {
    "team": "sangmu",
    "club": "lg",
@@ -11868,6 +11974,21 @@
     "y": 2026,
     "ERA": 9.45,
     "AVG": 0.356
+   }
+  },
+  "54803": {
+   "team": "sangmu",
+   "club": "ssg",
+   "until": "2027-06",
+   "name": "최현석",
+   "pos": "투수",
+   "squad": "상무",
+   "no": "21",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54803.jpg",
+   "last": {
+    "y": 2025,
+    "ERA": 6.23,
+    "AVG": null
    }
   },
   "51994": {
