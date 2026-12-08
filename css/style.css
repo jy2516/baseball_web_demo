@@ -356,7 +356,7 @@ body.team #topbar h1{color:inherit}
 .fold[open] summary:after{transform:rotate(-90deg)}
 .fold-b{padding:0 2px 10px}
 .fold-b ul{margin-top:0}
-/* [MORE-12] 날짜별 PR 수 그래프 */
+/* [MORE-12] 날짜별 업데이트 수 그래프 */
 .prc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;margin:0 0 14px}
 .prc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .prc-h span{color:var(--sub);font-size:12px}
