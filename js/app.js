@@ -66,7 +66,7 @@ function home(){ // [HOME-01]
         ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
-  page('홈',`
+  page('Qrun 홈',`
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수를 골라보세요</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 볼 수 있어요.</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
