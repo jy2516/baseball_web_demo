@@ -83,18 +83,30 @@ document.getElementById("random-btn").addEventListener("click", () => {
   renderOptions();
 });
 
-// 💾 PNG 저장
-document.getElementById("download-btn").addEventListener("click", () => {
-  // 배경 없이(투명) 캐릭터만 저장. 하늘·잔디는 화면 꾸밈(CSS)이라 그림에 안 들어가요.
-  const saveCanvas = document.createElement("canvas");
-  saveCanvas.width = avatarCanvas.width;
-  saveCanvas.height = avatarCanvas.height;
-  saveCanvas.getContext("2d").drawImage(avatarCanvas, 0, 0);
-
-  const link = document.createElement("a");
-  link.download = "my-kbo-avatar.png";
-  link.href = saveCanvas.toDataURL("image/png");
-  link.click();
+// 📋 복사: 배경 없는(투명) 캐릭터 그림을 클립보드에 넣어요. 카톡·인스타에 붙여넣어 스티커처럼 쓰기.
+// 아이폰 사파리는 누른 순간에 바로 clipboard.write를 불러야 해서, 그림(blob)은 Promise로 넘겨요.
+const copyBtn = document.getElementById("copy-btn");
+function avatarBlob() {
+  const c = document.createElement("canvas"); // 하늘·잔디는 화면 꾸밈(CSS)이라 그림에 안 들어가요
+  c.width = avatarCanvas.width;
+  c.height = avatarCanvas.height;
+  c.getContext("2d").drawImage(avatarCanvas, 0, 0);
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("그림 만들기 실패"))), "image/png"));
+}
+function copyFeedback(text) {
+  copyBtn.textContent = text;
+  clearTimeout(copyFeedback.t);
+  copyFeedback.t = setTimeout(() => (copyBtn.textContent = "📋 복사"), 1800);
+}
+copyBtn.addEventListener("click", () => {
+  if (!navigator.clipboard || !window.ClipboardItem) {
+    copyFeedback("이 브라우저는 복사를 지원하지 않아요");
+    return;
+  }
+  navigator.clipboard
+    .write([new ClipboardItem({ "image/png": avatarBlob() })])
+    .then(() => copyFeedback("✅ 복사됨"))
+    .catch(() => copyFeedback("복사하지 못했어요"));
 });
 
 // 진짜 그림 파일이 늦게 불러와지면 화면을 다시 그림
