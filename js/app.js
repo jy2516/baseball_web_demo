@@ -431,7 +431,8 @@ function playerDetail(id,sub='basic'){
     // [REC-10] 투수 K%·BB%·K-BB%: 상대한 타자(TBF) 중 삼진·볼넷 비율. 공식 기록으로 식이 하나로 정해진 값만 화면에서 계산해요
     if(isP) p.seasons.forEach(s=>{if(s.TBF>0&&s.SO!=null&&s.BB!=null){s.kpct=s.SO/s.TBF*100;s.bbpct=s.BB/s.TBF*100;s.kbbpct=s.kpct-s.bbpct}});
     const calcCols=isP?[['whip',term('whip','WHIP'),2],['k9',term('k9','K/9'),2],['bb9','BB/9',2],['h9','H/9',2],['hr9','HR/9',2],['kbb','K/BB',2],['kpct',sterm('kpct','K%'),1],['bbpct',sterm('bbpct','BB%'),1],['kbbpct',sterm('kbbpct','K-BB%'),1]]:[['ops',term('ops','OPS'),3],['iso',term('iso','ISO'),3],['bbk','BB/K',2],['babip','BABIP',3]];
-    if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) body+=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+    let detail=''; // 세부 지표는 올해 추가 기록 아래에 붙여요
+    if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) detail=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
       ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${s.team&&s.team!==t.name&&s.level!=='퓨처스'?' <small class="muted">'+s.team+'</small>':''}${s.level==='퓨처스'?' <small class="muted">퓨처스</small>':''}</td>${calcCols.map(c=>`<td>${rkLink(s,c[0],fx(s[c[0]],c[2]),id)}</td>`).join('')}</tr>`).join('')}</table></div>
       <div class="note">KBO 공식 기록으로 계산한 값이에요.${isP?' K%·BB%는 상대한 타자 중 삼진·볼넷 비율(%)이에요. 퓨처스는 상대 타자 수 공식 기록이 없어서 비어 있어요.':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 나와요.'}</div>`;
     // [REC-11] 투수 올해 추가 기록: KBO 기본기록 페이지의 공식 값 (피안타율·QS·블론세이브·투구수). 올해 것만 공식 페이지에 있어요
@@ -443,6 +444,7 @@ function playerDetail(id,sub='basic'){
       const items=[[sterm('fip','FIP'),fip!=null?fip.toFixed(2):'-',fip!=null?`평균자책점 ${fx(cur.ERA,2)} · 리그 평균 ${F.lgERA.toFixed(2)}`:'올해 기록이 있을 때만 계산해요'],[sterm('oavg','피안타율'),fx(cur.AVG,3),'상대 타자 타율. 낮을수록 좋아요'],[sterm('qs','퀄리티스타트'),cur.QS??'-','선발 6이닝 이상 3자책 이하'],['블론세이브',cur.BSV??'-','리드를 지키지 못한 구원 등판'],['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-','올해 던진 공 수'],['이닝당 투구수',pip!=null?pip.toFixed(1):'-','적을수록 효율적이에요']];
       body+=`<h2>${cur.y} 추가 기록</h2><div class="card p-extra">${items.map(([n,v,d])=>`<div class="pe"><small>${n}</small><b>${v}</b>${d?`<i>${d}</i>`:''}</div>`).join('')}</div>
       <div class="note">${has?'피안타율부터는 KBO 공식 기본기록 값이에요.':'피안타율부터는 다음 데이터 갱신(매일 새벽) 때 채워져요.'} FIP는 KBO 공식 기록으로 계산했고, 상수(${F?F.const.toFixed(2):'-'})는 올해 리그 전체 합계로 구해서 다른 사이트와 조금 다를 수 있어요.</div>`}
+    body+=detail;
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
   }else if(sub==='trend'){ // [REC-07] 최근 5년, 포지션별 3개
