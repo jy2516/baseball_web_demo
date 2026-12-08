@@ -9,6 +9,11 @@ const SANGMU_TEAM={code:'sangmu',name:'상무',full:'상무(국군체육부대)'
 const team=c=>TEAMS.find(t=>t.code===c)||(c==='fa'?FA_TEAM:c==='sangmu'?SANGMU_TEAM:undefined);
 // 상무 전역 예정 달 '2028-06' → '2028.6' (KBO 군보류 공시 달 + 복무 18개월)
 const untilOf=p=>{const u=p&&(p.military?.until||p.until);return u?`${+u.slice(0,4)}.${+u.slice(5,7)}`:''};
+// 전역 예정 달이 지났는지 (지나도 구단 명단에 다시 오르기 전까진 '군 복무' 칸에 둬요). 기사로 전역이 확인된 선수(done)는 원소속 구단 2군에
+const thisYM=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,7)}; // 한국 시간
+const milPast=p=>{const u=p&&(p.military?.until||p.until);return !!u&&u<thisYM()};
+const milDone=p=>!!(p&&(p.military?.done||p.done));
+const inSangmu=p=>p&&p.team==='sangmu'&&!milDone(p);
 // 연도별 기록 줄 이름 옆 꼬리표: 다른 구단 1군이면 그 구단, 퓨처스면 '퓨처스' (상무에서 뛴 퓨처스는 '상무')
 const seasonTag=(s,t)=>s.level==='퓨처스'?` <small class="muted">${s.team==='상무'?'상무 퓨처스':'퓨처스'}</small>`:s.team&&s.team!==t.name?' <small class="muted">'+s.team+'</small>':'';
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
@@ -341,7 +346,7 @@ function teamDetail(code){
   const order=sq=>(a,b)=>{const x=load(a,sq),y=load(b,sq);return y[0]-x[0]||y[1]-x[1]||a.name.localeCompare(b.name,'ko')};
   const cell=(p,sq)=>{ // 사진 아래 이름과 등번호만 (정렬은 출장량 순 그대로)
     return `<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${p.name.replace(sq+' ','')}<small>No.${p.no}</small></a>`};
-  const grid=sq=>{const ps=d.players.filter(p=>p.squad===sq);
+  const grid=sq=>{const ps=[...d.players.filter(p=>p.squad===sq),...(sq==='2군'?(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code&&milDone(p)):[])]; // 기사로 전역이 확인된 상무 선수는 구단 명단에 오르기 전까지 2군에
     const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
     return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
   const favOn=fav.get().teams.includes(code);
@@ -365,7 +370,7 @@ function teamDetail(code){
         <a class="more-link" href="#/records/upcoming">전체 구단 다가오는 기록 보기 ›</a>`:''})()}
     <h2>1군 선수 <span class="muted">${s.year} 시즌</span></h2>${grid('1군')} <!-- [REC-03] -->
     <h2>2군 선수 <span class="muted">${s.year} 퓨처스</span></h2>${grid('2군')} <!-- [REC-04] -->
-    ${(()=>{const ps=(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code).sort((a,b)=>(a.military?.until||a.until||'9').localeCompare(b.military?.until||b.until||'9')||a.name.localeCompare(b.name,'ko')); // 상무 복무 선수: 전역 빠른 순
+    ${(()=>{const ps=(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code&&!milDone(p)).sort((a,b)=>(a.military?.until||a.until||'9').localeCompare(b.military?.until||b.until||'9')||a.name.localeCompare(b.name,'ko')); // 상무 복무 선수: 전역 빠른 순
       return ps.length?`<h2>군 복무 <span class="muted">상무 · ${ps.length}명</span></h2><div class="players mil">${ps.map(p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${esc(p.name)}<small>${untilOf(p)?untilOf(p)+' 전역':'상무'}</small></a>`).join('')}</div>`:''})()}
   `,{tab:'records',menu:true,teamCode:code});
 }
@@ -525,7 +530,7 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${p.team==='sangmu'?`<div class="mil-badges"><span class="mil-on">상무 복무 중</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)} 전역 예정</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'?`${t.full} · ${p.pos}`:p.team==='sangmu'?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:''}${inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
         return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
@@ -537,7 +542,7 @@ function playerDetail(id,sub='basic'){
     </section>
     <i id="subtop"></i><div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();keepSubY();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div class="sub-body">${body}</div>
-  `,{tab:'records',back:true,teamCode:p.team==='sangmu'?'sangmu':clubOf(p)});
+  `,{tab:'records',back:true,teamCode:inSangmu(p)?'sangmu':clubOf(p)});
   $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
   showHonorFocus();

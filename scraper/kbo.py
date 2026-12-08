@@ -579,6 +579,7 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
 # 그래서 data/teams/sangmu 에 따로 모으고, 원소속 구단(club)과 전역 예정 달(military.until)을 붙여요.
 SANGMU_CODE = "sangmu"
 SANGMU_LIST = Path(__file__).with_name("sangmu_list.txt")  # 퓨처스 등록 현황에 아직 안 나온 입대 선수 id (12월 입대 등, 직접 적어요)
+SANGMU_DONE = Path(__file__).with_name("sangmu_done.txt")  # 기사로 전역·복귀가 확인된 선수 id (구단 명단에 오르기 전까지 원소속 구단 2군에 보여요)
 FUTURES_REGISTER = "/Futures/Player/Register.aspx"  # 퓨처스 등록 현황 (공식). 팀 코드 SM = 상무
 TRADE_WS = "/ws/Player.asmx/GetTradeList"  # 선수 이동 현황 (공식). 항목 2 = 군보류
 SERVICE_MONTHS = 18  # 상무(육군) 복무 기간. 군보류 공시 달 + 18개월 = 전역 예정 달 (예: 2026-12 입대 → 2028-06)
@@ -652,7 +653,9 @@ def _month_add(ym, n):
 
 
 def collect_sangmu(k, out, this_year, season_over, now):
-    """상무 복무 선수 = 퓨처스 등록 현황(상무) + sangmu_list.txt. 전역 예정 달이 지난 선수는 빼요.
+    """상무 복무 선수 = 퓨처스 등록 현황(상무) + sangmu_list.txt + 지난번 목록.
+    전역 예정 달이 지나도 '확실한 전역'(KBO 구단 명단에 다시 오름 = 공식, 또는 sangmu_done.txt = 기사)이 뜨기 전까진 그대로 둬요.
+    구단 명단에 다시 오르면 여기서 빠지고 구단 선수로 보여요.
     원소속 구단: 군보류 공시(이름·포지션이 같은 가장 최근 줄) → sangmu_list.txt의 구단코드 → 마지막 1군 소속팀."""
     reg, as_of = collect_sangmu_register(k)
     listed = _sangmu_list()
@@ -665,8 +668,12 @@ def collect_sangmu(k, out, this_year, season_over, now):
     old = load(out / "teams" / SANGMU_CODE / "players.json").get("players", [])
     for p in old:
         known[p["id"]] = p
+    on_team = set()  # 지금 KBO 구단 명단(선수 조회)에 있는 선수
+    for t in TEAMS:
+        on_team |= {p["id"] for p in load(out / "teams" / t / "players.json").get("players", [])}
+    done = _id_file(SANGMU_DONE)
     roster = dict(reg)
-    for pid in listed:
+    for pid in [*listed, *(p["id"] for p in old)]:  # 지난번 목록의 선수는 확실한 전역 전까지 이어서 둬요
         if pid in roster:
             continue
         p = known.get(pid)
@@ -691,10 +698,16 @@ def collect_sangmu(k, out, this_year, season_over, now):
             print(f"  ? {r['name']}({pid}) 같은 이름 군보류가 여러 줄 → {same[0]['team']} {same[0]['date']}로 골랐어요")
         hit = same[0] if same else None
         until = _month_add(hit["date"][:7], SERVICE_MONTHS) if hit else None
-        if until and until < this_month:
-            print(f"  {r['name']}({pid}) 전역 예정 {until} 지남 → 뺌")
+        past = bool(until and until < this_month)
+        if past and pid in on_team:  # 공식: 전역 뒤 구단 명단에 다시 올랐어요 → 구단 선수로
+            print(f"  {r['name']}({pid}) 전역({until}) 뒤 구단 명단에 올라 구단 선수로 옮겨요")
             continue
-        info[pid] = {"since": hit["date"] if hit else None, "until": until, "club": hit["team"] if hit else listed.get(pid)}
+        if past:
+            print(f"  {r['name']}({pid}) 전역 예정 {until} 지남, 구단 명단 등록 전" + (" (기사로 전역 확인)" if pid in done else ""))
+        old_m = (known.get(pid) or {}).get("military") or {}
+        info[pid] = {"since": hit["date"] if hit else old_m.get("since"), "until": until or old_m.get("until"),
+                     "club": hit["team"] if hit else listed.get(pid) or (known.get(pid) or {}).get("club"),
+                     "done": pid in done}
     roster = {pid: r for pid, r in roster.items() if pid in info}
     if not roster:
         return []
@@ -708,7 +721,8 @@ def collect_sangmu(k, out, this_year, season_over, now):
             club = NAME_TO_CODE.get(last[-1]["team"]) if last else None
         p["club"] = club
         p["squad"] = "상무"
-        p["military"] = {"unit": "상무", "since": i["since"], "until": i["until"]}
+        p["military"] = {"unit": "상무", "since": i["since"], "until": i["until"],
+                         **({"done": True} if i["done"] else {})}  # done: 기사로 전역 확인 (구단 명단 등록 전)
         if not club:
             print(f"  ! {p['name']}({p['id']}) 원소속 구단을 못 찾았어요")
     print(f"  상무 선수 {len(players)}명: " + ", ".join(f"{p['name']}({p['club'] or '?'}·{p['military']['until'] or '?'})" for p in players))
@@ -838,6 +852,7 @@ def build_index(out):
             last = next((s for s in reversed(p["seasons"]) if s.get("level") == "1군"), None) or (p["seasons"] or [None])[-1]
             index["players"][p["id"]] = {"team": d.name, **({"club": p["club"]} if "club" in p else {}),
                                          **({"until": p["military"]["until"]} if p.get("military") else {}),
+                                         **({"done": True} if (p.get("military") or {}).get("done") else {}),
                                          "name": p["name"], "pos": p["pos"], "squad": p["squad"],
                                          "no": p["no"], "photo": p["photo"],
                                          "last": {k: last.get(k) for k in ("y", "ERA", "AVG")} if last else None}
