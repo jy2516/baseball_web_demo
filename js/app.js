@@ -438,10 +438,34 @@ function honorsHtml(p){
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록이 없어요.</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)이에요.</div>`;
 }
+/* [REC-14] 지금 KBO 구단 등록 명단에 없는 선수 (FA 미계약·방출·재계약 안 된 외국인 등).
+   순위·규정 명단에는 나오지만 선수 기록을 따로 모으지 않아서, KBO 규정 충족 목록(leaders.json)의 올해 기록만 보여줘요 */
+let LEADERS_ALL=null;
+async function offRosterPlayer(id){
+  page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});
+  try{LEADERS_ALL=LEADERS_ALL||await getJSON('leaders.json')}catch(e){}
+  if(!location.hash.startsWith('#/records/player/'+id))return;
+  const kind=LEADERS_ALL?.pitcher?.[id]?'pitcher':LEADERS_ALL?.hitter?.[id]?'hitter':null, r=kind&&LEADERS_ALL[kind][id];
+  if(!r){page('선수','<p class="muted">이 선수의 기록을 찾지 못했어요.</p>',{tab:'records',back:true});return}
+  const isP=kind==='pitcher', f3=v=>typeof v==='number'?v.toFixed(3):'-';
+  const cols=isP?[['경기',r.G],['승',r.W],['패',r.L],['세이브',r.SV],['홀드',r.HLD],['이닝',r.IP],['평균자책점',fx(r.ERA,2)],['탈삼진',r.SO],['볼넷',r.BB],['WHIP',fx(r.WHIP,2)]]
+    :[['경기',r.G],['타석',r.PA],['타율',f3(r.AVG)],['안타',r.H],['홈런',r.HR],['타점',r.RBI],['득점',r.R],['볼넷',r.BB],['출루율',f3(r.OBP)],['OPS',f3(r.OPS)]];
+  const url=`https://www.koreabaseball.com/Record/Player/${isP?'Pitcher':'Hitter'}Detail/Basic.aspx?playerId=${encodeURIComponent(id)}`;
+  page(r.name,`
+    <div class="card"><b style="font-size:20px">${esc(r.name)}</b><div class="muted" style="margin-top:4px">${LEADERS_ALL.season} ${esc(r.team||'')} · ${isP?'투수':'타자'}</div></div>
+    <p class="rk-desc">지금 KBO 구단 등록 명단에 없는 선수예요. FA 계약 전이거나 팀을 떠난 선수라서 큐런에 선수 기록을 따로 모으지 않았어요. 대신 ${LEADERS_ALL.season} 시즌 규정${isP?'이닝':'타석'} 기록을 보여드려요.</p>
+    <h2>${LEADERS_ALL.season} 정규시즌</h2>
+    <div class="card p-extra">${cols.map(([n,v])=>`<div class="pe"><small>${n}</small><b>${v??'-'}</b></div>`).join('')}</div>
+    <a class="more-link" href="${url}" target="_blank" rel="noopener">KBO 공식 홈페이지에서 전체 기록 보기 ›</a>
+    <div class="note">KBO 공식 기록 · 구단과 계약해 명단에 다시 오르면 다음 수집 때 전체 기록이 채워져요.</div>`,{tab:'records',back:true});
+}
+
 function playerDetail(id,sub='basic'){
   loadAwards();
   const p=findPlayer(id);
-  if(!p){page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
+  if(!p){
+    if(typeof INDEX!=='undefined'&&INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
+    page('선수','<p class="muted">선수 정보를 불러오는 중이에요…</p>',{tab:'records',back:true});return}
   const t=team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['upcoming','다가오는 기록']];
   let body='';
