@@ -33,16 +33,20 @@ $back.onclick=()=>history.back();
 /* ---------- 홈 ---------- */
 function home(){ // [HOME-01]
   const f=fav.get();
-  const favHtml=(f.teams.length||f.players.length)?
-    f.teams.map(c=>{const s=STANDINGS.findIndex(x=>x.code===c);const st=STANDINGS[s];
-      return `<a class="row" href="#/records/team/${c}"><span class="fav-l"><img class="fav-logo" src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><span><b>${team(c).full}</b> <span class="muted">${s+1}위 · ${st.w}승 ${st.l}패</span></span></span></a>`}).join('')+
-    f.players.map(id=>{const p=findPlayer(id);if(!p)return'';const l=p.seasons.at(-1)||{};
-      return `<a class="row" href="#/records/player/${id}"><span class="fav-l"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b> <span class="muted">${p.pos==='투수'?'ERA '+fx(l.era,2):'타율 '+fx(l.avg,3)}</span></span></span></a>`}).join('')
-    :'';
+  // [HOME-02] 관심 보드: 구단별 한 줄. 왼쪽 절반은 구단(로고·순위), 오른쪽 절반은 그 구단 관심 선수
+  const ps=f.players.map(findPlayer).filter(Boolean);
+  const groups=[...new Set([...f.teams,...ps.map(p=>p.team)])].filter(c=>team(c));
+  const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>p.team===c);
+    return `<div class="fb-row">
+      <a class="fb-team" href="#/records/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b>${i>=0?`<span>${i+1}위 · ${st.w}승 ${st.l}패</span>`:''}${f.teams.includes(c)?'':'<em>관심 선수 소속</em>'}</a>
+      <div class="fb-pl">${mine.map(p=>{const l=p.seasons.at(-1)||{};
+        return `<a class="fb-p" href="#/records/player/${p.id}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b><small>${p.pos==='투수'?'평균자책점 '+fx(l.era,2):'타율 '+fx(l.avg,3)}</small></span></a>`}).join('')
+        ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
+    </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
   page('홈',`
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수를 골라보세요</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 볼 수 있어요.</span><em>관심 구단·선수 설정하기 ›</em></a>`
-      :`<h2>내 관심 구단·선수</h2><div class="card list">${favHtml}</div>`}
+      :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}</a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
@@ -69,8 +73,8 @@ function rankHtml(kind){
   const k=rkSel[kind], rows=(TOP[kind]||{})[k]||[];
   return `<div class="rk-head"><b>${kind==='pitcher'?'투수':'타자'}</b></div>
     <div class="rk-tabs" role="tablist">${RK_ITEMS[kind].map(([key,lab])=>`<button role="tab" class="${key===k?'on':''}" aria-selected="${key===k}" onclick="rkSel['${kind}']='${key}';document.getElementById('rk-${kind}').innerHTML=rankHtml('${kind}')">${lab}</button>`).join('')}</div>
-    <table class="rk-table">${rows.map(r=>{const nm=INDEX?.players[r.id]?`<a href="#/records/player/${esc(r.id)}">${esc(r.name)}</a>`:esc(r.name);
-      return `<tr><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="rk-v">${rkFmt(k,r.value)}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록이 없어요.</td></tr>'}</table>
+    <table class="rk-table">${rows.map(r=>{const go=INDEX?.players[r.id];const nm=go?`<a href="#/records/player/${esc(r.id)}">${esc(r.name)}</a>`:esc(r.name);
+      return `<tr${go?` class="tap" onclick="location.hash='#/records/player/${esc(r.id)}'"`:''}><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="rk-v">${rkFmt(k,r.value)}</td><td class="chev">${go?'›':''}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록이 없어요.</td></tr>'}</table>
     <div class="rk-note muted">${RK_NOTE[k]?RK_NOTE[k]+' 기준 · ':''}KBO 공식 기록${k==='K9'?'으로 계산':''}</div>`;
 }
 
@@ -273,7 +277,12 @@ function more(sub){
       <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
       <a class="row" href="#/more/fav"><span>관심 구단·선수 설정</span></a></div>
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
-      <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more'});
+      <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>
+      <footer class="site-foot"> <!-- [MORE-06] -->
+        <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
+        <p>기록 출처: KBO 공식 홈페이지</p>
+        <p>문의 <a href="mailto:swu22138@gmail.com">swu22138@gmail.com</a></p>
+      </footer>`,{tab:'more'});
   }else if(sub==='avatar'){ // [MORE-02] 아바타 사이트를 데모 화면 안에 띄움(하단 탭바 유지)
     page('아바타 설정',`<iframe class="avatar-frame" src="../아바타/index.html" title="아바타 만들기"></iframe>`,{tab:'more',back:true});
   }else if(sub==='fav'){ // [MORE-03] 누르면 구단 상징색으로. 관심 선수는 구단을 먼저 고르면 그 구단 1군 선수만 보여줌
