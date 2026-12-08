@@ -83,8 +83,29 @@ function home(){ // [HOME-01]
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
     <h2>야구 뉴스·커뮤니티 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2> <!-- [HOME-05] -->
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
+    ${a2hsHtml()}
   `,{tab:'home'});
 }
+
+/* [APP-01] 홈 화면에 추가 안내: 폰에서만, 이미 앱으로 열었거나 닫은 적이 있으면 안 보여요.
+   안드로이드 크롬은 버튼을 누르면 바로 설치 창이 뜨고, 아이폰은 사파리에서 하는 방법을 보여줘요 */
+let A2HS=null; // 안드로이드 크롬의 설치 창 (beforeinstallprompt)
+const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function a2hsHtml(){
+  if(!IS_PHONE||isApp()||localStorage.getItem('a2hs-off'))return'';
+  const how=IS_IOS?'Safari 아래쪽 <b>공유 버튼</b>(□↑, 안 보이면 ⋯ 안에 있어요)을 누르고 <b>홈 화면에 추가</b>를 고르세요.'
+    :'브라우저 메뉴(⋮)에서 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 고르세요.';
+  return `<div class="a2hs" id="a2hs"><button class="a2hs-x" aria-label="닫기" onclick="a2hsOff()">×</button>
+    <img src="assets/app/icon-192.png" alt="" width="52" height="52">
+    <div><b>큐런을 홈 화면에 추가해 보세요</b><span>앱처럼 아이콘을 눌러 바로 열 수 있어요.</span>
+    ${!IS_IOS&&A2HS?`<button class="a2hs-go" onclick="a2hsGo()">홈 화면에 추가</button>`:`<small>${how}</small>`}</div></div>`;
+}
+function a2hsOff(){localStorage.setItem('a2hs-off','1');document.getElementById('a2hs')?.remove()}
+async function a2hsGo(){if(!A2HS)return;A2HS.prompt();const r=await A2HS.userChoice;A2HS=null;if(r.outcome==='accepted')a2hsOff();else route()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HS=e;if(document.getElementById('a2hs'))route()});
+window.addEventListener('appinstalled',a2hsOff);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* [HOME-04] 선수 순위: 투수·타자 표를 따로, 표 위 탭으로 항목 전환. 데이터는 KBO 공식 기록(real.js가 TOP에 채움) */
 let TOP=null;
