@@ -491,8 +491,6 @@ function more(sub){
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
         <p>기록 출처: KBO 공식 홈페이지</p>
         <p>문의 <a href="mailto:qrunkbo@gmail.com">qrunkbo@gmail.com</a></p>
-        <p>아래는 피드백 수집용 구글폼입니다. 많은 참여 부탁드립니다. </p>
-        <p><a href="https://example.com">https://docs.google.com/forms/d/e/1FAIpQLSfYm_xrNigNep0qAMrRDUETcgGU7ZVrwpG3kn6EMAa0UFPtIw/viewform?usp=header</a></p>
 
 
       </footer>`,{tab:'more'});
