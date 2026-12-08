@@ -85,14 +85,11 @@ document.getElementById("random-btn").addEventListener("click", () => {
 
 // 💾 PNG 저장
 document.getElementById("download-btn").addEventListener("click", () => {
-  // 흰 바탕 그림판을 하나 더 만들고, 그 위에 캐릭터를 옮겨 그려서 저장
+  // 배경 없이(투명) 캐릭터만 저장. 하늘·잔디는 화면 꾸밈(CSS)이라 그림에 안 들어가요.
   const saveCanvas = document.createElement("canvas");
   saveCanvas.width = avatarCanvas.width;
   saveCanvas.height = avatarCanvas.height;
-  const ctx = saveCanvas.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, saveCanvas.width, saveCanvas.height);
-  ctx.drawImage(avatarCanvas, 0, 0);
+  saveCanvas.getContext("2d").drawImage(avatarCanvas, 0, 0);
 
   const link = document.createElement("a");
   link.download = "my-kbo-avatar.png";

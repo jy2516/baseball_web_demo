@@ -267,19 +267,31 @@ def collect_roster(k, kbo_code):
     return players
 
 
-def collect_first_squad(k, kbo_code):
-    """1군 등록 현황(가장 최근 경기일 기준, 공식). 비시즌엔 시즌 마지막 날 엔트리예요."""
-    html = k.postback(REGISTER_PAGE, k.get(REGISTER_PAGE), {P + "hfSearchTeam": kbo_code, P + "btnCalendarSelect": ""})
-    doc = soup(html)
-    as_of = (doc.select_one("[id$=hfSearchDate]") or {}).get("value")
-    ids = set()
-    for t in doc.find_all("table"):
-        head = t.find("thead").get_text(" ", strip=True) if t.find("thead") else ""
-        if any(p in head for p in POS) and "선수명" not in head:  # 투수/포수/내야수/외야수 표
-            for a in t.select("tbody a"):
-                m = re.search(r"playerId=(\d+)", a["href"])
-                if m:
-                    ids.add(m.group(1))
+def collect_first_squad(k, kbo_code, game_days=()):
+    """1군 등록 현황(공식). 페이지는 리그 마지막 경기일을 기본으로 보여주는데,
+    그날 경기가 없던 구단은 명단이 비어 나와요. 그러면 그 구단의 마지막 경기일로 다시 찾아요.
+    game_days: 그 구단 경기일(YYYYMMDD) 목록, 최근 순."""
+    first = k.get(REGISTER_PAGE)
+
+    def read(html):
+        doc = soup(html)
+        as_of = (doc.select_one("[id$=hfSearchDate]") or {}).get("value")
+        ids = set()
+        for t in doc.find_all("table"):
+            head = t.find("thead").get_text(" ", strip=True) if t.find("thead") else ""
+            if any(p in head for p in POS) and "선수명" not in head:  # 투수/포수/내야수/외야수 표
+                for a in t.select("tbody a"):
+                    m = re.search(r"playerId=(\d+)", a["href"])
+                    if m:
+                        ids.add(m.group(1))
+        return as_of, ids
+
+    as_of, ids = read(k.postback(REGISTER_PAGE, first, {P + "hfSearchTeam": kbo_code, P + "btnCalendarSelect": ""}))
+    for day in [d for d in game_days if not as_of or d <= as_of][:3]:
+        if ids:
+            break
+        as_of, ids = read(k.postback(REGISTER_PAGE, first, {P + "hfSearchTeam": kbo_code, P + "hfSearchDate": day,
+                                                            P + "btnCalendarSelect": ""}))
     return as_of, ids
 
 
@@ -364,14 +376,14 @@ def futures_season(k, pid, is_pitcher):
     return photo_of(doc), season, parse_game_rows(doc, futures=True)
 
 
-def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1):
+def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=()):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
     - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
     - 비시즌(남은 경기 없음): 끝난 기록이라 다시 받지 않음
     - 매달 1일: 사진·프로필이 바뀌었을 수 있어 전체를 한 번 새로"""
     roster = collect_roster(k, kbo_code)
-    as_of, first = collect_first_squad(k, kbo_code)
+    as_of, first = collect_first_squad(k, kbo_code, game_days)
     print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
     cached = {p["id"]: p for p in old}
     out, fetched = [], 0
@@ -626,7 +638,10 @@ def main():
         old_players = load(out / "teams" / t / "players.json").get("players", [])
         # 매달 전체 새로고침 날짜를 구단마다 다르게 (1일 LG, 2일 두산 …) 해서 하루에 몰리지 않게 해요
         refresh_day = list(TEAMS).index(t) + 1
-        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day)
+        # 그 구단이 경기를 치른 날(취소 제외), 최근 순. 1군 명단이 비어 나올 때 이 날짜로 다시 찾아요
+        game_days = [d.replace("-", "") for d, day in sorted(games.items(), reverse=True)
+                     if d <= today and any(t in (g["away"], g["home"]) and g["score"] for g in day)]
+        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day, game_days)
         calc.add_features(players, leaders, this_year, calc.upcoming(players))
         if save(out / "teams" / t / "players.json", {"team": t, "first_squad_as_of": as_of, "players": players}):
             changed.append(f"teams/{t}/players.json")

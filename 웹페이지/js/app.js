@@ -73,8 +73,8 @@ function rankHtml(kind){
   const k=rkSel[kind], rows=(TOP[kind]||{})[k]||[];
   return `<div class="rk-head"><b>${kind==='pitcher'?'투수':'타자'}</b></div>
     <div class="rk-tabs" role="tablist">${RK_ITEMS[kind].map(([key,lab])=>`<button role="tab" class="${key===k?'on':''}" aria-selected="${key===k}" onclick="rkSel['${kind}']='${key}';document.getElementById('rk-${kind}').innerHTML=rankHtml('${kind}')">${lab}</button>`).join('')}</div>
-    <table class="rk-table">${rows.map(r=>{const go=INDEX?.players[r.id];const nm=go?`<a href="#/records/player/${esc(r.id)}">${esc(r.name)}</a>`:esc(r.name);
-      return `<tr${go?` class="tap" onclick="location.hash='#/records/player/${esc(r.id)}'"`:''}><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="rk-v">${rkFmt(k,r.value)}</td><td class="chev">${go?'›':''}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록이 없어요.</td></tr>'}</table>
+    <table class="rk-table">${rows.map(r=>{const go=INDEX?.players[r.id];const nm=go?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name);
+      return `<tr><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="rk-v">${rkFmt(k,r.value)}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록이 없어요.</td></tr>'}</table>
     <div class="rk-note muted">${RK_NOTE[k]?RK_NOTE[k]+' 기준 · ':''}KBO 공식 기록${k==='K9'?'으로 계산':''}</div>`;
 }
 
