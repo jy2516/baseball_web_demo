@@ -1,0 +1,126 @@
+== https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx [iPhone]
+200 https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx
+<title>
+href="//6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/min/css/medianews.min.css?version=20261208"
+href="/MediaNews/Highlight/List.aspx"
+href="/MediaNews/News/BreakingNews/List.aspx"
+href="/MediaNews/News/Interview/List.aspx"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62608"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62611"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62612"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62613"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62617"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62620"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62621"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62624"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62625"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62626"
+href="/MediaNews/News/KboPhoto/List.aspx"
+3
+location.href = "https://m.koreabaseball.com"
+location.href = "/Player/Search.aspx?searchWord=" + searchWord
+location.href = link
+== https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx [Window]
+200 https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx
+<title>
+href="//6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/min/css/medianews.min.css?version=20261208"
+href="/MediaNews/Highlight/List.aspx"
+href="/MediaNews/News/BreakingNews/List.aspx"
+href="/MediaNews/News/Interview/List.aspx"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62608"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62611"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62612"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62613"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62617"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62620"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62621"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62624"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62625"
+href="/MediaNews/News/Interview/View.aspx?bdSe=62626"
+href="/MediaNews/News/KboPhoto/List.aspx"
+3
+location.href = "https://m.koreabaseball.com"
+location.href = "/Player/Search.aspx?searchWord=" + searchWord
+location.href = link
+== https://www.koreabaseball.com/MediaNews/News/Interview/List.aspx [iPhone]
+200 https://www.koreabaseball.com/MediaNews/News/Interview/List.aspx
+<title>
+href="//6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/min/css/medianews.min.css?version=20261208"
+href="/MediaNews/Highlight/List.aspx"
+href="/MediaNews/News/BreakingNews/List.aspx"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62579"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62586"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62592"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62597"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62602"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62606"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62610"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62615"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62619"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62623"
+href="/MediaNews/News/KboPhoto/List.aspx"
+href="/MediaNews/News/KboPhoto/View.aspx?bdSe=560037"
+15
+location.href = "https://m.koreabaseball.com"
+location.href = "/Player/Search.aspx?searchWord=" + searchWord
+location.href = link
+== https://www.koreabaseball.com/MediaNews/News/Interview/List.aspx [Window]
+200 https://www.koreabaseball.com/MediaNews/News/Interview/List.aspx
+<title>
+href="//6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/min/css/medianews.min.css?version=20261208"
+href="/MediaNews/Highlight/List.aspx"
+href="/MediaNews/News/BreakingNews/List.aspx"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62579"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62586"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62592"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62597"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62602"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62606"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62610"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62615"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62619"
+href="/MediaNews/News/BreakingNews/View.aspx?bdSe=62623"
+href="/MediaNews/News/KboPhoto/List.aspx"
+href="/MediaNews/News/KboPhoto/View.aspx?bdSe=560037"
+15
+location.href = "https://m.koreabaseball.com"
+location.href = "/Player/Search.aspx?searchWord=" + searchWord
+location.href = link
+== https://m.koreabaseball.com/ [iPhone]
+200 https://m.koreabaseball.com/
+<title>
+href="/News/Notice/List.aspx"
+href="/News/Notice/View.aspx?bd_se=7434"
+href="/News/Press/Press.aspx"
+href="News/Notice_detail.html"
+3
+location.href = "https://www.koreabaseball.com"
+location.href = url
+location.href = "/Kbo/Search.aspx"
+== https://m.koreabaseball.com/ [Window]
+200 https://m.koreabaseball.com/
+<title>
+href="/News/Notice/List.aspx"
+href="/News/Notice/View.aspx?bd_se=7434"
+href="/News/Press/Press.aspx"
+href="News/Notice_detail.html"
+3
+location.href = "https://www.koreabaseball.com"
+location.href = url
+location.href = "/Kbo/Search.aspx"
+== https://m.koreabaseball.com/Kbo/News/List.aspx [iPhone]
+200 https://m.koreabaseball.com/Error/Error.html?aspxerrorpath=/Kbo/News/List.aspx
+<title>에러 | KBO 
+0
+== https://m.koreabaseball.com/Kbo/News/List.aspx [Window]
+200 https://m.koreabaseball.com/Error/Error.html?aspxerrorpath=/Kbo/News/List.aspx
+<title>에러 | KBO 
+0
+== https://m.koreabaseball.com/News/List.aspx [iPhone]
+200 https://m.koreabaseball.com/Error/Error.html?aspxerrorpath=/News/List.aspx
+<title>에러 | KBO 
+0
+== https://m.koreabaseball.com/News/List.aspx [Window]
+200 https://m.koreabaseball.com/Error/Error.html?aspxerrorpath=/News/List.aspx
+<title>에러 | KBO 
+0
