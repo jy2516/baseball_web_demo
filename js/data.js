@@ -150,3 +150,6 @@ const HOME_LINKS = [
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
 ];
+const LINKS2 = [
+  {name:'피드백 수집용 구글폼', url:'https://docs.google.com/forms/d/e/1FAIpQLSfYm_xrNigNep0qAMrRDUETcgGU7ZVrwpG3kn6EMAa0UFPtIw/viewform?usp=dialog'},
+];
