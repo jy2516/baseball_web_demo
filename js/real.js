@@ -37,7 +37,8 @@ async function loadBase(){
   UPCOMING.splice(0,UPCOMING.length,...index.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})),...keep);
 
   const b=document.querySelector('.badge');
-  if(b&&meta.updated_at){const d=new Date(meta.updated_at);b.textContent=`실데이터 · ${d.getMonth()+1}/${d.getDate()} 갱신`;b.title='KBO 공식 사이트 기준';}
+  if(b&&(meta.checked_at||meta.updated_at)){const [y,m,d]=(meta.checked_at||meta.updated_at).slice(0,10).split('-').map(Number); // 마지막으로 수집이 돈 날(한국 시간). 데이터가 그대로여도 그날 확인한 것 (해외 접속해도 같은 날짜)
+    b.textContent=`${y}.${m}.${d}.`;b.title=b.ariaLabel=`데이터 갱신 ${y}년 ${m}월 ${d}일 · KBO 공식 사이트 기준`;}
 }
 
 /* 구단 상세 기록 불러오기 (한 번만) */

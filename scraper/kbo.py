@@ -687,6 +687,27 @@ def build_ranks(out, leaders, this_year):
                 "all": [{k: r[k] for k in ("r", "id", "name", "team", "v")} for r in _ranked(a_rows, high)]}
         if save(out / "ranks" / f"{key}.json", data):
             changed.append(f"ranks/{key}.json")
+    return changed + build_career_ranks(out, this_year)
+
+
+# 통산 순위: 지금 등록된 선수(1군·2군 모두 = 현역)의 KBO 1군 통산 누적 기록. 은퇴 선수는 빠져요
+CAREER_STATS = [("C_W", "p", "W"), ("C_HLD", "p", "HLD"), ("C_SV", "p", "SV"), ("C_HR", "h", "HR"), ("C_SB", "h", "SB")]
+
+
+def build_career_ranks(out, this_year):
+    players = []
+    for d in sorted((out / "teams").iterdir()):
+        for p in load(d / "players.json").get("players", []):
+            if p.get("career"):
+                players.append((d.name, p))
+    changed = []
+    for key, kind, ckey in CAREER_STATS:
+        rows = [{"id": p["id"], "name": p["name"], "team": t, "v": p["career"].get(ckey)}
+                for t, p in players if (p["pos"] == "투수") == (kind == "p") and p["career"].get(ckey)]
+        data = {"season": this_year, "key": key, "kind": kind, "high": True, "rate": False, "career": True, "min": None,
+                "qualified": None, "all": [{k: r[k] for k in ("r", "id", "name", "team", "v")} for r in _ranked(rows, True)]}
+        if save(out / "ranks" / f"{key}.json", data):
+            changed.append(f"ranks/{key}.json")
     return changed
 
 
@@ -791,14 +812,14 @@ def main():
     if save(out / "index.json", build_index(out)):
         changed.append("index.json")
 
-    # 데이터가 바뀌었거나 월요일이면 시각을 남겨요 (60일 동안 커밋이 없으면 GitHub가 예약 실행을 멈춰서).
+    # 수집이 돌 때마다 확인 시각을 남겨요. 사이트 오른쪽 위 날짜가 이 값이에요 (데이터가 그대로여도 그날 확인했다는 뜻).
+    # 매번 커밋이 생겨서, 60일 동안 커밋이 없으면 예약 실행을 멈추는 GitHub 규칙에도 걸리지 않아요.
     meta = load(out / "meta.json")
     meta["checked_at"] = now.isoformat(timespec="seconds")
     if changed:
         meta["updated_at"] = meta["checked_at"]
         meta["changed"] = changed
-    if changed or now.weekday() == 0 or not (out / "meta.json").exists():
-        save(out / "meta.json", meta)
+    save(out / "meta.json", meta)
     print("바뀐 파일:", ", ".join(changed) if changed else "없음")
 
 
