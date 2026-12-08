@@ -8,6 +8,7 @@
   data/schedule.json        올해 경기 일정·결과·구장              ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
+  data/teams/sangmu/players.json 상무 복무 선수 (원소속 구단·전역 예정 달)
   data/meta.json            마지막 확인 시각, 마지막 변경 시각
 
 사용법:
@@ -427,7 +428,8 @@ def futures_season(k, pid, is_pitcher):
     return photo_of(doc), season, parse_game_rows(doc, futures=True)
 
 
-def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=(), roster=None):
+def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=(), roster=None,
+                    first_ids=None):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
     - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
@@ -437,8 +439,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
         roster = collect_roster(k, kbo_code)
         as_of, first = collect_first_squad(k, kbo_code, game_days)
         print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
-    else:  # 구단 명단 밖 선수(FA 미계약 등): 퓨처스 기록은 받지 않고 1군 기록만
-        as_of, first = None, set(roster)
+    else:  # 구단 명단 밖 선수(FA 미계약 등): 퓨처스 기록은 받지 않고 1군 기록만. 상무 선수는 first_ids=set()으로 퓨처스 기록도
+        as_of, first = None, set(roster) if first_ids is None else first_ids
     cached = {p["id"]: p for p in old}
     out, fetched = [], 0
     for i, (pid, p) in enumerate(sorted(roster.items(), key=lambda x: (x[1]["pos"], x[1]["name"]))):
@@ -472,7 +474,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                 recent = daily_games(k, pid, is_pitcher) if cur else []
                 recent_level = "1군"
                 if pid not in first:  # 2군 선수는 올해 퓨처스 기록도 함께
-                    _, fut, fut_games = futures_season(k, pid, is_pitcher)
+                    fphoto, fut, fut_games = futures_season(k, pid, is_pitcher)
+                    photo = photo or fphoto  # 1군 기록이 없는 선수(상무 등)는 퓨처스 페이지 사진
                     md = lambda g: tuple(int(x) for x in g["date"].split("."))
                     if fut_games and (not recent or md(fut_games[-1]) > md(recent[-1])):  # 더 최근에 뛴 쪽
                         recent, recent_level = fut_games, "퓨처스"
@@ -536,7 +539,7 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
     보여줄 소속(club): 공시된 FA 승인 선수(fa_list.txt)면 None(FA), 아니면 올해 마지막 1군 소속팀.
     다시 어느 구단 명단에 오르면 여기서 저절로 빠져요."""
     on_roster = set()
-    for t in TEAMS:
+    for t in [*TEAMS, SANGMU_CODE]:  # 상무 선수는 명단 밖(FA) 선수가 아니에요
         on_roster |= {p["id"] for p in load(out / "teams" / t / "players.json").get("players", [])}
     old = load(out / "teams" / FA_CODE / "players.json").get("players", [])
     cand = {pid: (r.get("name"), kind == "pitcher") for kind in ("hitter", "pitcher")
@@ -568,6 +571,161 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
         for key, v in _profile_fields(p["id"]).items():  # 이번에 프로필을 새로 읽은 선수만 값이 있어요
             if v and (key != "pos" or p["pos"] != "투수"):
                 p[key] = v
+    return players
+
+
+# ---------- 상무(국군체육부대) 복무 선수 ----------
+# 상무는 퓨처스리그에만 있는 팀이에요. 입대한 선수는 KBO '군보류'로 원소속 구단 명단(선수 조회)에서 빠져요.
+# 그래서 data/teams/sangmu 에 따로 모으고, 원소속 구단(club)과 전역 예정 달(military.until)을 붙여요.
+SANGMU_CODE = "sangmu"
+SANGMU_LIST = Path(__file__).with_name("sangmu_list.txt")  # 퓨처스 등록 현황에 아직 안 나온 입대 선수 id (12월 입대 등, 직접 적어요)
+SANGMU_DONE = Path(__file__).with_name("sangmu_done.txt")  # 기사로 전역·복귀가 확인된 선수 id (구단 명단에 오르기 전까지 원소속 구단 2군에 보여요)
+FUTURES_REGISTER = "/Futures/Player/Register.aspx"  # 퓨처스 등록 현황 (공식). 팀 코드 SM = 상무
+TRADE_WS = "/ws/Player.asmx/GetTradeList"  # 선수 이동 현황 (공식). 항목 2 = 군보류
+SERVICE_MONTHS = 18  # 상무(육군) 복무 기간. 군보류 공시 달 + 18개월 = 전역 예정 달 (예: 2026-12 입대 → 2028-06)
+
+
+def _sangmu_list():
+    """sangmu_list.txt: 한 줄에 '선수id [구단코드]'. 구단코드는 군보류 공시에서 못 찾을 때만 적어요."""
+    out = {}
+    if SANGMU_LIST.exists():
+        for line in SANGMU_LIST.read_text(encoding="utf-8").splitlines():
+            parts = line.split("#")[0].split()
+            if parts:
+                out[parts[0]] = parts[1] if len(parts) > 1 else None
+    return out
+
+
+def collect_military(k, this_year):
+    """선수 이동 현황의 '군보류' 공시 (최근 3년). [{date, team(구단 코드), name, pos}] 최근 순.
+    군보류에는 현역·사회복무 입대도 섞여 있어서, 상무 선수인지는 여기서 정하지 않고 원소속 구단·입대 날짜만 찾아요."""
+    rows = []
+    for y in (this_year, this_year - 1, this_year - 2):
+        for page in range(1, 20):
+            r = k.ws(TRADE_WS, {"seasonId": y, "monthId": "0", "bdSc": "2", "teamName": "", "searchIf": "",
+                                "pageNo": page, "listCount": 20}, referer="/Player/Trade.aspx")
+            got = r.get("rows") or []
+            for row in got:
+                c = [re.sub(r"<[^>]+>", "", str(x.get("Text") or "")).strip() for x in row.get("row", [])]
+                m = re.match(r"(.+?)\((투수|포수|내야수|외야수)\)$", c[3] if len(c) > 3 else "")
+                if m and c[1] == "군보류" and NAME_TO_CODE.get(c[2]):
+                    rows.append({"date": c[0], "team": NAME_TO_CODE[c[2]], "name": m.group(1), "pos": m.group(2)})
+            if len(got) < 20:
+                break
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
+def collect_sangmu_register(k):
+    """퓨처스 등록 현황에서 상무 선수 (그 날짜에 등록된 선수 + 그날 등록·말소 표). {id: 명단 항목}"""
+    html = k.get(FUTURES_REGISTER)
+    doc = soup(k.postback(FUTURES_REGISTER, html, {P + "hfSearchTeam": "SM", P + "btnCalendarSelect": ""}))
+    if (doc.select_one("[id$=hfSearchTeam]") or {}).get("value") != "SM":
+        print("  ! 퓨처스 등록 현황에서 상무를 못 골랐어요")
+        return {}, None
+    as_of = (doc.select_one("[id$=hfSearchDate]") or {}).get("value")
+    out = {}
+    for t in doc.find_all("table"):
+        head = [th.get_text(strip=True) for th in t.find("thead").find_all("th")] if t.find("thead") else []
+        for tr in t.select("tbody tr"):
+            a = tr.find("a")
+            m = re.search(r"playerId=(\d+)", a.get("href", "")) if a else None
+            if not m or "/Retire/" in a["href"]:  # 감독·코치는 은퇴 선수 페이지로 이어져요
+                continue
+            c = cells(tr)
+            if len(head) > 1 and head[1] in POS:  # 투수/포수/내야수/외야수 표: 등번호 | 이름 | 투타 | 생년월일 | 체격
+                pos, no, name, bd, body = head[1], c[0], c[1], c[3], c[4] if len(c) > 4 else None
+            elif head[:2] == ["포지션", "이름"]:  # 그날 등록·말소 표: 포지션 | 이름 | 등번호 | 투타
+                pos, name, no, bd, body = c[0], c[1], c[2], None, None
+            else:
+                continue
+            pid = m.group(1)
+            prev = out.get(pid, {})
+            out[pid] = {"id": pid, "no": no or prev.get("no"), "name": name, "pos": POS.get(pos, pos),
+                        "birthday": bd or prev.get("birthday"), "body": body or prev.get("body"), "school": None,
+                        # 1군 기록 페이지로 받아요: 1군 기록이 있으면 통산·연도별 1군 기록까지, 없으면 퓨처스 기록만 남아요
+                        "link": f"/Record/Player/{'PitcherDetail' if POS.get(pos) == '투수' else 'HitterDetail'}/Basic.aspx?playerId={pid}"}
+    return out, as_of
+
+
+def _month_add(ym, n):
+    y, m = int(ym[:4]), int(ym[5:7]) + n
+    return f"{y + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
+
+
+def collect_sangmu(k, out, this_year, season_over, now):
+    """상무 복무 선수 = 퓨처스 등록 현황(상무) + sangmu_list.txt + 지난번 목록.
+    전역 예정 달이 지나도 '확실한 전역'(KBO 구단 명단에 다시 오름 = 공식, 또는 sangmu_done.txt = 기사)이 뜨기 전까진 그대로 둬요.
+    구단 명단에 다시 오르면 여기서 빠지고 구단 선수로 보여요.
+    원소속 구단: 군보류 공시(이름·포지션이 같은 가장 최근 줄) → sangmu_list.txt의 구단코드 → 마지막 1군 소속팀."""
+    reg, as_of = collect_sangmu_register(k)
+    listed = _sangmu_list()
+    military = collect_military(k, this_year)
+    print(f"  퓨처스 등록 현황(상무, {as_of}) {len(reg)}명, 직접 적은 입대 선수 {len(listed)}명, 군보류 공시 {len(military)}줄")
+    known = {}  # 다른 묶음에 이미 저장된 선수 정보 (직접 적은 선수의 이름·포지션 찾기)
+    for d in sorted((out / "teams").iterdir()) if (out / "teams").exists() else []:
+        for p in load(d / "players.json").get("players", []):
+            known.setdefault(p["id"], p)
+    old = load(out / "teams" / SANGMU_CODE / "players.json").get("players", [])
+    for p in old:
+        known[p["id"]] = p
+    on_team = set()  # 지금 KBO 구단 명단(선수 조회)에 있는 선수
+    for t in TEAMS:
+        on_team |= {p["id"] for p in load(out / "teams" / t / "players.json").get("players", [])}
+    done = _id_file(SANGMU_DONE)
+    roster = dict(reg)
+    for pid in [*listed, *(p["id"] for p in old)]:  # 지난번 목록의 선수는 확실한 전역 전까지 이어서 둬요
+        if pid in roster:
+            continue
+        p = known.get(pid)
+        if not p:
+            print(f"  ! sangmu_list.txt의 {pid}: 저장된 선수 정보가 없어 건너뛰어요")
+            continue
+        kind = "PitcherDetail" if p["pos"] == "투수" else "HitterDetail"
+        has_first = any(s.get("level") == "1군" for s in p.get("seasons") or [])
+        roster[pid] = {"id": pid, "no": p.get("no"), "name": p["name"], "pos": p["pos"], "birthday": p.get("birthday"),
+                       "body": p.get("body"), "school": p.get("school"),
+                       "link": f"/Record/Player/{kind}/Basic.aspx?playerId={pid}" if has_first
+                               else f"/Futures/Player/{kind}.aspx?playerId={pid}"}
+    this_month = now.strftime("%Y-%m")
+    info = {}
+    for pid, r in roster.items():
+        same = [m for m in military if m["name"] == r["name"] and m["pos"] == r["pos"]]
+        if listed.get(pid):  # 직접 적은 구단코드가 있으면 그 구단 줄만
+            same = [m for m in same if m["team"] == listed[pid]] or same
+        if len({m["team"] for m in same}) > 1:  # 이름·포지션이 같은 군보류가 여러 구단에 있으면 마지막 1군 소속팀과 같은 줄
+            last = [s["team"] for s in (known.get(pid) or {}).get("seasons") or [] if s.get("level") == "1군" and s.get("team")]
+            same = [m for m in same if last and m["team"] == NAME_TO_CODE.get(last[-1])] or same[:1]
+            print(f"  ? {r['name']}({pid}) 같은 이름 군보류가 여러 줄 → {same[0]['team']} {same[0]['date']}로 골랐어요")
+        hit = same[0] if same else None
+        until = _month_add(hit["date"][:7], SERVICE_MONTHS) if hit else None
+        past = bool(until and until < this_month)
+        if past and pid in on_team:  # 공식: 전역 뒤 구단 명단에 다시 올랐어요 → 구단 선수로
+            print(f"  {r['name']}({pid}) 전역({until}) 뒤 구단 명단에 올라 구단 선수로 옮겨요")
+            continue
+        if past:
+            print(f"  {r['name']}({pid}) 전역 예정 {until} 지남, 구단 명단 등록 전" + (" (기사로 전역 확인)" if pid in done else ""))
+        old_m = (known.get(pid) or {}).get("military") or {}
+        info[pid] = {"since": hit["date"] if hit else old_m.get("since"), "until": until or old_m.get("until"),
+                     "club": hit["team"] if hit else listed.get(pid) or (known.get(pid) or {}).get("club"),
+                     "done": pid in done}
+    roster = {pid: r for pid, r in roster.items() if pid in info}
+    if not roster:
+        return []
+    _, players = collect_players(k, SANGMU_CODE, None, this_year, old, season_over, now,
+                                 refresh_day=len(TEAMS) + 2, roster=roster, first_ids=set())
+    for p in players:
+        i = info[p["id"]]
+        club = i["club"]
+        if not club:  # 군보류 공시에서 못 찾으면 마지막 1군 소속팀
+            last = [s for s in p["seasons"] if s.get("level") == "1군" and s.get("team")]
+            club = NAME_TO_CODE.get(last[-1]["team"]) if last else None
+        p["club"] = club
+        p["squad"] = "상무"
+        p["military"] = {"unit": "상무", "since": i["since"], "until": i["until"],
+                         **({"done": True} if i["done"] else {})}  # done: 기사로 전역 확인 (구단 명단 등록 전)
+        if not club:
+            print(f"  ! {p['name']}({p['id']}) 원소속 구단을 못 찾았어요")
+    print(f"  상무 선수 {len(players)}명: " + ", ".join(f"{p['name']}({p['club'] or '?'}·{p['military']['until'] or '?'})" for p in players))
     return players
 
 
@@ -693,6 +851,8 @@ def build_index(out):
         for p in load(pf)["players"]:
             last = next((s for s in reversed(p["seasons"]) if s.get("level") == "1군"), None) or (p["seasons"] or [None])[-1]
             index["players"][p["id"]] = {"team": d.name, **({"club": p["club"]} if "club" in p else {}),
+                                         **({"until": p["military"]["until"]} if p.get("military") else {}),
+                                         **({"done": True} if (p.get("military") or {}).get("done") else {}),
                                          "name": p["name"], "pos": p["pos"], "squad": p["squad"],
                                          "no": p["no"], "photo": p["photo"],
                                          "last": {k: last.get(k) for k in ("y", "ERA", "AVG")} if last else None}
@@ -954,6 +1114,30 @@ def main():
             team["manager"] = mgr
         if save(out / "teams" / t / "team.json", team):
             changed.append(f"teams/{t}/team.json")
+
+    print("상무 복무 선수 수집")
+    try:
+        sangmu = collect_sangmu(k, out, this_year, season_over, now)
+    except Exception as e:  # 상무 쪽이 실패해도 나머지는 계속. 지난번 목록을 그대로 둬요
+        print(f"  ! 상무 수집 실패: {e}")
+        sangmu = load(out / "teams" / SANGMU_CODE / "players.json").get("players", [])
+    sangmu_ids = {p["id"] for p in sangmu}
+    calc.add_features(sangmu, leaders, this_year, calc.upcoming(sangmu))
+    for p in sangmu:  # '상무 묶음' 안 팀 내 순위는 뜻이 없어요
+        if (p["features"].get("top") or {}).get("scope") == "팀":
+            p["features"]["top"] = None
+    for t in TEAMS:  # 입대 직후엔 KBO 구단 명단에 며칠 더 남아 있을 수 있어요. 상무 쪽에만 보이게 구단 명단에서 빼요
+        path = out / "teams" / t / "players.json"
+        data = load(path)
+        if data and any(p["id"] in sangmu_ids for p in data.get("players", [])):
+            data["players"] = [p for p in data["players"] if p["id"] not in sangmu_ids]
+            if save(path, data):
+                changed.append(f"teams/{t}/players.json")
+    if save(out / "teams" / SANGMU_CODE / "players.json", {"team": SANGMU_CODE, "first_squad_as_of": None, "players": sangmu}):
+        changed.append(f"teams/{SANGMU_CODE}/players.json")
+    if save(out / "teams" / SANGMU_CODE / "team.json", {"team": SANGMU_CODE, "season": None, "monthly": [], "tenYears": [],
+                                                       "upcoming": calc.upcoming(sangmu)}):
+        changed.append(f"teams/{SANGMU_CODE}/team.json")
 
     print("구단 명단 밖 선수 수집")
     fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now)
