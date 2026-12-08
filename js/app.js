@@ -36,7 +36,7 @@ const faceHtml=p=>p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" oner
 const EMBLEM_BASE='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular/';
 const EMBLEM={lg:'2022/LG',doosan:'2025/OB',kia:'2022/HT',samsung:'2022/SS',lotte:'2022/LT',hanwha:'2025/HH',ssg:'2024/SK',nc:'2022/NC',kt:'2022/KT',kiwoom:'2022/WO'};
 for(const k in EMBLEM) EMBLEM[k]=EMBLEM_BASE+EMBLEM[k]+'.png';
-// 상무 엠블럼: KBO 퓨처스 등록 현황에 쓰는 공식 이미지 (구단 목록 EMBLEM에는 넣지 않아요)
+// 상무 엠블럼: KBO 퓨처스 등록 현황에 쓰는 공식 이미지 (구단 목록 EMBLEM에는 넣지 않아요). 못 불러오면 저장된 assets/logos/sangmu.png
 const SANGMU_EMBLEM='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblemF_SM.png';
 // KBO 공식 사이트는 휴대폰으로 www 주소를 열면 모바일 첫 화면으로 보내서, 휴대폰에서는 모바일 주소(murl)로 바로 열어요
 const IS_PHONE=/iphone|android/i.test(navigator.userAgent)&&/mobile/i.test(navigator.userAgent);
@@ -261,7 +261,7 @@ function searchAll(){
   if(!q){ // 검색 전 화면
     // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
     box.innerHTML=`<div class="sub-h">구단 선택</div>
-      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}${milOf().length?`<a href="#/records/sangmu" aria-label="상무 복무 선수"><img src="${SANGMU_EMBLEM}" alt=""><span>상무</span></a>`:''}</div> <!-- 상무 복무 선수 (원소속 구단별) -->
+      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}${milOf().length?`<a href="#/records/sangmu" aria-label="상무 복무 선수"><img src="${SANGMU_EMBLEM}" alt="" onerror="this.onerror=null;this.src='assets/logos/sangmu.png'"><span>상무</span></a>`:''}</div> <!-- 상무 복무 선수 (원소속 구단별) -->
       <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
       <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
       <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
