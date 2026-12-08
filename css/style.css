@@ -246,3 +246,4 @@ a.tn{color:inherit}
 /* [SEARCH-03] 선수 페이지 올해 기록 숫자 → 순위 */
 .rk-num{display:inline-flex;align-items:center;gap:1px;font-weight:700;padding:2px 4px;margin:-2px -4px;border-radius:6px}.rk-num i{font-style:normal;color:#aaa;font-size:13px}.rk-num:active{background:#ececec}
 .rk-hint{font-size:12px;color:#888;margin:0 0 6px}
+.tn-go{font-style:normal;color:#aaa;margin-left:1px}
