@@ -110,8 +110,14 @@ function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml(
 
 /* ---------- 플레이북 ---------- */
 function playbook(sec,item){
-  if(!sec){ // [PB-01]
-    page('플레이북',`<p class="muted">특정 선수나 경기가 아닌, 야구를 더 깊게 보기 위한 공부 공간이에요.</p>
+  if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
+    const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title})));
+    const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
+      <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
+      <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
+    page('플레이북',`<h2 style="margin-top:4px">볼만한 자료</h2>
+      ${feed.length?art(feed[0],true)+`<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'<p class="muted">곧 채울 예정이에요.</p>'}
+      <h2>용어·개념 정리</h2><p class="muted" style="margin-top:-4px">특정 선수나 경기가 아닌, 야구를 더 깊게 보기 위한 공부 공간이에요.</p>
       <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
