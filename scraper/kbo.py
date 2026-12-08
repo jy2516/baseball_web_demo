@@ -570,6 +570,63 @@ def build_index(out):
     return index
 
 
+# ---------- 수상 (KBO 공식 수상 현황) ----------
+AWARD_PAGES = [  # (페이지, 표 열 이름 → 상 이름). 열 이름이 포지션이면 그 포지션의 상
+    ("/Player/Awards/PlayerPrize.aspx", {"KBO MVP": "MVP", "KBO 신인상": "신인상"}),
+    ("/Player/Awards/GoldenGlove.aspx", "골든글러브"),
+    ("/Player/Awards/DefensePrize.aspx", "KBO 수비상"),
+]
+AWARD_POS = {"투수", "포수", "내야수", "외야수", "지명타자"}
+
+
+def _award_people(td):
+    """'구자욱 삼성 레이예스 롯데' / '김도영 KIA 내야수' → [(이름, 구단)]"""
+    words = [w for w in td.get_text(" ", strip=True).split() if w not in AWARD_POS and w != "-"]
+    return [(words[i], words[i + 1]) for i in range(0, len(words) - 1, 2)]
+
+
+def collect_awards(k):
+    """MVP·신인상·골든글러브·KBO 수비상 역대 수상자. 표에 선수 번호가 없어서 이름·구단·연도로 남겨요."""
+    out = []
+    for path, label in AWARD_PAGES:
+        doc = soup(k.get(path))
+        t = doc.select_one("table.tData.award")
+        if not t:
+            print(f"  ! 수상 표를 못 찾았어요: {path}")
+            continue
+        rows = t.select("tr")
+        head = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])][1:]
+        for tr in rows[1:]:
+            tds = tr.find_all("td")
+            if not tds or not tds[0].get_text(strip=True).isdigit():
+                continue
+            y = int(tds[0].get_text(strip=True))
+            for col, td in zip(head, tds[1:]):
+                award, pos = (label.get(col), None) if isinstance(label, dict) else (label, col)
+                if not award:
+                    continue
+                for name, team in _award_people(td):
+                    out.append({"y": y, "award": award, "pos": pos, "name": name, "team": team})
+    return sorted(out, key=lambda a: (a["y"], a["award"]))
+
+
+def match_awards(out, awards):
+    """우리 선수 목록과 이름 + 그 해 소속 구단으로 짝지어요. → {선수 번호: [{y, a, pos}]}"""
+    people = []
+    for d in sorted((out / "teams").iterdir()):
+        for p in load(d / "players.json").get("players", []):
+            people.append(p)
+    by = {}
+    for a in awards:
+        same = [p for p in people if p["name"] == a["name"]]
+        hit = [p for p in same if any(s.get("y") == a["y"] and s.get("team") == a["team"] for s in p["seasons"])]
+        if len(hit) != 1:
+            hit = same if len(same) == 1 and not hit else hit
+        if len(hit) == 1:
+            by.setdefault(hit[0]["id"], []).append({"y": a["y"], "a": a["award"], "pos": a["pos"]})
+    return by
+
+
 # ---------- 기록별 순위 (검색 탭) ----------
 # [키, 투수/타자, 시즌 기록 키, 규정 목록(leaders) 키, 높을수록 좋음, 비율 기록(규정 충족/전체 전환)]
 RANK_STATS = [
@@ -721,6 +778,16 @@ def main():
             changed.append(f"teams/{t}/team.json")
 
     changed += build_ranks(out, leaders, this_year)
+    # 수상: 시상식이 있는 11~12월엔 매번, 나머지는 매달 1일에만 확인해요
+    old_aw = load(out / "awards.json")
+    if not old_aw or now.month in (11, 12) or now.day == 1:
+        print("수상 수집")
+        awards = collect_awards(k) or old_aw.get("awards", [])
+    else:
+        awards = old_aw.get("awards", [])
+    if awards and save(out / "awards.json", {"awards": awards, "byPlayer": match_awards(out, awards),
+                                             "source": BASE + "/Player/Awards/PlayerPrize.aspx"}):
+        changed.append("awards.json")
     if save(out / "index.json", build_index(out)):
         changed.append("index.json")
 

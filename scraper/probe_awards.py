@@ -1,16 +1,17 @@
-import sys; sys.path.insert(0, "scraper")
-import kbo, re
+import sys, json; sys.path.insert(0, "scraper")
+import kbo
+from pathlib import Path
 k = kbo.Kbo()
-for path in ["/Player/Awards/PlayerPrize.aspx", "/Player/Awards/GoldenGlove.aspx", "/Player/Awards/DefensePrize.aspx", "/Player/Awards/SeriesPrize.aspx"]:
-    html = k.get(path); d = kbo.soup(html)
-    print("=====", path, len(html))
-    for a in d.select("a[href*='/Player/Awards/']"):
-        print("  LINK", a.get_text(" ", strip=True), a["href"])
-    for s in d.select("select"):
-        print("  SELECT", s.get("name"), [o.get("value") for o in s.find_all("option")][:8], "...", len(s.find_all("option")))
-    for i, t in enumerate(d.find_all("table")):
-        print("  TABLE", i, t.get("class"), "| head:", t.find("thead").get_text(" | ", strip=True) if t.find("thead") else None)
-        for tr in t.select("tr")[:6]:
-            print("    ROW", " | ".join(c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"]))[:300], [a["href"] for a in tr.select("a[href]")][:3])
-    for div in d.select("[class*=tab] a, ul.tab li, .tab-depth2 a")[:20]:
-        print("  TAB", div.get_text(" ", strip=True), div.get("href"))
+aw = kbo.collect_awards(k)
+print("수상", len(aw), aw[:3], aw[-3:])
+by = kbo.match_awards(Path("data"), aw)
+print("매칭 선수", len(by)); print(json.dumps({i: by[i] for i in list(by)[:8]}, ensure_ascii=False))
+for name in ["오지환", "양의지", "김도영", "구자욱", "최정"]:
+    ids = [i for i, x in json.load(open("data/index.json"))["players"].items() if x["name"] == name]
+    print(name, [by.get(i) for i in ids])
+for path in ["/Futures/Top/North.aspx", "/Futures/Top/South.aspx"]:
+    d = kbo.soup(k.get(path)); print("=====", path)
+    for s in d.select("select"): print("  SELECT", s.get("name"), [o.get("value") for o in s.find_all("option")][:6])
+    for i, t in enumerate(d.find_all("table")[:4]):
+        for tr in t.select("tr")[:4]: print("   ", i, " | ".join(c.get_text(" ", strip=True) for c in tr.find_all(["td","th"]))[:200])
+    for h in d.select("h4, h5, .tit, strong")[:12]: print("  H", h.get_text(" ", strip=True)[:60])
