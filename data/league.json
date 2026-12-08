@@ -1840,5 +1840,11 @@
    }
   ]
  },
- "source": "https://www.koreabaseball.com/Record/TeamRank/TeamRank.aspx"
+ "source": "https://www.koreabaseball.com/Record/TeamRank/TeamRank.aspx",
+ "fip": {
+  "season": 2026,
+  "const": 3.553,
+  "lgERA": 4.66,
+  "source": "https://www.koreabaseball.com/Record/Team/Pitcher/Basic1.aspx"
+ }
 }

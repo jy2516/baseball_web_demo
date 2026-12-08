@@ -135,6 +135,21 @@ def parse_rank_table(html):
     return out
 
 
+TEAM_PITCHER_PAGE = "/Record/Team/Pitcher/Basic1.aspx"
+
+
+def collect_league_pitching(k):
+    """팀 투수 기록 페이지 맨 아래 '합계' 줄 = 올해 리그 전체 투수 기록 (FIP 상수 계산용)."""
+    doc = soup(k.get(TEAM_PITCHER_PAGE))
+    t = doc.find("table")
+    if not t or not t.find("tfoot") or not t.find("thead"):
+        return None
+    head = [th.get_text(strip=True) for th in t.find("thead").find_all("th")]
+    row = cells(t.find("tfoot").find("tr"))
+    # 합계 칸이 '순위·팀명' 두 칸을 차지해서 숫자는 세 번째 머리글부터 맞춰요
+    return {h: (num(v) if h != "IP" else v) for h, v in zip(head[2:], row[1:])}
+
+
 def collect_standings(k, old):
     """연도별 최종 순위. 끝난 시즌은 한 번 받으면 다시 받지 않아요."""
     first = k.get(RANK_PAGE)
@@ -348,17 +363,25 @@ def first_team_seasons(k, pid, is_pitcher):
     return photo_of(doc), seasons, career
 
 
-def hitter_basic_this_year(k, pid):
-    """1군 기본기록 페이지(올해): 희생번트(SAC)·희생플라이(SF) 등. BABIP 계산에 필요해요."""
-    doc = soup(k.get(f"/Record/Player/HitterDetail/Basic.aspx?playerId={pid}"))
+def basic_this_year(k, pid, is_pitcher=False):
+    """1군 기본기록 페이지(올해). 통산기록 페이지에 없는 항목이 있어요.
+    타자: 희생번트(SAC)·희생플라이(SF)·고의4구(IBB) → BABIP 계산에 필요
+    투수: 투구수(NP)·피안타율(AVG)·퀄리티스타트(QS)·블론세이브(BSV)·고의4구·폭투·보크 (공식 값 그대로)"""
+    kind = "PitcherDetail" if is_pitcher else "HitterDetail"
+    doc = soup(k.get(f"/Record/Player/{kind}/Basic.aspx?playerId={pid}"))
     merged = {}
+    keys = ("NP", "QS", "BSV", "SF") if is_pitcher else ("SF", "IBB")
     for t in doc.find_all("table"):
         if not t.find("thead"):
             continue
         rows = table_rows(t)
-        if rows and ("SF" in rows[0] or "IBB" in rows[0]):
-            merged.update({h: num(v) for h, v in rows[0].items()})
+        if rows and any(key in rows[0] for key in keys):
+            merged.update({h: num(v) if h != "IP" else v for h, v in rows[0].items()})
     return merged
+
+
+# 투수 올해 1군 기록에 기본기록 페이지에서 더해 넣는 항목
+PITCHER_EXTRA = ("NP", "AVG", "QS", "BSV", "IBB", "WP", "BK", "SAC", "SF", "2B", "3B")
 
 
 def parse_game_rows(doc, futures=False):
@@ -420,6 +443,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
         c = cached.get(pid)
         fresh = (c is None or now.day == refresh_day or c.get("pos") != p["pos"]
                  or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
+                 or (is_pitcher and any(s.get("y") == this_year and s.get("level") == "1군" and "QS" not in s
+                                        for s in c.get("seasons") or []))  # 투수 추가 항목(QS 등)이 없으면 한 번 새로
                  or (not season_over and (pid in first or now.weekday() == 0)))
         if not fresh:
             if "joined" not in c:  # 입단년도를 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만)
@@ -436,10 +461,10 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                 photo, seasons, career = first_team_seasons(k, pid, is_pitcher)
                 seasons = [s for s in seasons if isinstance(s["y"], int)]  # 데뷔 이후 1군 기록 전부
                 cur = [s for s in seasons if s["y"] == this_year]
-                if cur and not is_pitcher:
-                    extra = hitter_basic_this_year(k, pid)
-                    for key in ("SAC", "SF", "IBB"):
-                        if key in extra and len(cur) == 1:
+                if cur and len(cur) == 1:  # 올해 한 팀에서만 뛴 경우 (이적하면 줄이 나뉘어서 합계와 안 맞아요)
+                    extra = basic_this_year(k, pid, is_pitcher)
+                    for key in (PITCHER_EXTRA if is_pitcher else ("SAC", "SF", "IBB")):
+                        if key in extra:
                             cur[0][key] = extra[key]
                 recent = daily_games(k, pid, is_pitcher) if cur else []
                 recent_level = "1군"
@@ -764,8 +789,18 @@ def main():
     this_year, standings = collect_standings(k, old_league)
     monthly = collect_monthly(k, this_year, now.date(),
                              old_league.get("monthly", {}) if old_league.get("season") == this_year else {})
-    if save(out / "league.json", {"season": this_year, "standings": standings, "monthly": monthly,
-                                  "source": BASE + RANK_PAGE}):
+    league = {"season": this_year, "standings": standings, "monthly": monthly, "source": BASE + RANK_PAGE}
+    # FIP 상수: 올해 리그 합계로 계산해요. 못 받으면 전에 저장한 값을 그대로 둬요
+    try:
+        fip = calc.fip_constant(collect_league_pitching(k), this_year)
+    except Exception as e:
+        print(f"  ! 리그 투수 합계 실패: {e}")
+        fip = None
+    if not fip and (old_league.get("fip") or {}).get("season") == this_year:
+        fip = old_league["fip"]
+    if fip:
+        league["fip"] = {**fip, "source": BASE + TEAM_PITCHER_PAGE}
+    if save(out / "league.json", league):
         changed.append("league.json")
 
     print("일정 수집")
