@@ -348,18 +348,26 @@ function loadAwards(){if(AWARDS||loadAwards.p||typeof getJSON==='undefined')retu
 function honorBadges(p){
   const aw=awardsOf(p.id), ac=achieved(p), cnt={};
   aw.forEach(a=>cnt[a.a]=(cnt[a.a]||0)+1);
-  const chips=Object.entries(cnt).sort((a,b)=>AWARD_ORDER.indexOf(a[0])-AWARD_ORDER.indexOf(b[0])).map(([a,n])=>`<span class="hb"><i class="hb-ic">${HONOR_IC}</i>${a}${n>1?` <b>${n}</b>`:''}</span>`);
-  if(ac.length) chips.push(`<span class="hb"><i class="hb-ic">${MILE_IC}</i>달성 기록 <b>${ac.length}</b></span>`);
-  return chips.length?`<a class="hbs" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();location.replace(this.href)">${chips.join('')}<em>›</em></a>`:'';
+  // [REC-13] 배지를 누르면 수상·달성 탭으로 가서 그 항목까지 내려가고 잠깐 강조해요
+  const go=(key,inner)=>`<a class="hb" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();honorFocus('${key}',this.href)">${inner}</a>`;
+  const chips=Object.entries(cnt).sort((a,b)=>AWARD_ORDER.indexOf(a[0])-AWARD_ORDER.indexOf(b[0])).map(([a,n])=>go('aw-'+AWARD_ORDER.indexOf(a),`<i class="hb-ic">${HONOR_IC}</i>${a}${n>1?` <b>${n}</b>`:''}<em>›</em>`));
+  if(ac.length) chips.push(go('mile',`<i class="hb-ic">${MILE_IC}</i>달성 기록 <b>${ac.length}</b><em>›</em>`));
+  return chips.length?`<div class="hbs">${chips.join('')}</div>`:'';
 }
 const HONOR_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v4M8 20h8M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg>';
 const MILE_IC='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+let HONOR_FOCUS=null;
+function honorFocus(key,href){HONOR_FOCUS=key;if(location.href.endsWith(href.slice(href.indexOf('#'))))route();else location.replace(href)}
+function showHonorFocus(){ // 수상·달성 탭이 그려진 뒤 그 항목으로 스크롤
+  if(!HONOR_FOCUS)return;const el=document.getElementById('hn-'+HONOR_FOCUS);HONOR_FOCUS=null;if(!el)return;
+  const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});
+  el.classList.add('hn-flash');setTimeout(()=>el.classList.remove('hn-flash'),1600)}
 function honorsHtml(p){
   const aw=awardsOf(p.id), ac=achieved(p), by={};
   AWARD_ORDER.forEach(k=>aw.some(a=>a.a===k)&&(by[k]=[]));aw.forEach(a=>(by[a.a]=by[a.a]||[]).push(a));
   return `<h3 class="hn-h">수상 <span class="muted">MVP · 신인상 · 골든글러브 · KBO 수비상</span></h3>
-    ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록이 없어요.</p>'}
-    <h3 class="hn-h">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
+    ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row" id="hn-aw-${AWARD_ORDER.indexOf(a)}"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록이 없어요.</p>'}
+    <h3 class="hn-h" id="hn-mile">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록이 없어요.</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)이에요.</div>`;
 }
@@ -414,6 +422,7 @@ function playerDetail(id,sub='basic'){
   `,{tab:'records',back:true,teamCode:p.team});
   $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
+  showHonorFocus();
 }
 
 const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
