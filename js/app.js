@@ -461,7 +461,9 @@ function playerDetail(id,sub='basic'){
     body=honorsHtml(p);
   }else{ // [REC-08]
     const u=UPCOMING.filter(x=>x.player===id);
-    body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:'<p class="muted">곧 달성할 기록이 없어요.</p>';
+    const goals=UP_GOALS[isP?'p':'h'], n=v=>v.toLocaleString('ko-KR');
+    const rule=`<p class="up-rule">통산 기록이 다음 목표에 가까워지면 여기에 알려드려요.<br>${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 보여요.</p>`;
+    body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:rule;
   }
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
@@ -484,6 +486,9 @@ function playerDetail(id,sub='basic'){
   showHonorFocus();
 }
 
+// 다가오는 기록 기준: scraper/calc.py의 HITTER_GOALS·PITCHER_GOALS와 같아야 해요 (이름, 단위, 목표, 얼마나 남았을 때 보여줄지)
+const UP_GOALS={h:[['안타','개',[500,1000,1500,2000,2500,3000],50],['홈런','개',[100,150,200,250,300,350,400,450,500],10],['타점','개',[500,1000,1500],30],['도루','개',[100,200,300,400,500],10],['경기 출장','경기',[500,1000,1500,2000,2500],30]],
+  p:[['승','승',[50,100,150,200],5],['탈삼진','개',[500,1000,1500,2000],50],['세이브','세이브',[100,200,300,400],10],['홀드','홀드',[100,150,200,250,300],10],['경기 등판','경기',[300,400,500,600,700,800,900,1000],20]]};
 const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0));
 function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
   const list=upSorted();
