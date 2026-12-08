@@ -255,7 +255,7 @@ a.tn{color:inherit}
 .hb b{font-weight:800}.hb-ic{display:inline-flex;font-style:normal}.hbs em{font-style:normal;opacity:.8;margin-left:2px}
 .hn-h{font-size:15px;margin:6px 0 8px}.hn-h .muted{font-weight:400;font-size:12px}
 .hn-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.hn-row:last-child{border-bottom:0}
-.hn-row small{display:block;font-size:12px;color:#666;margin-top:2px}
+.hn-row small{display:block;font-size:12px;color:#666;margin-top:10px}
 .hn-ic{flex:none;width:30px;height:30px;border:1.5px solid #111;border-radius:8px;display:flex;align-items:center;justify-content:center}
 .hn-tl{padding:6px 12px}.hn-t{display:grid;grid-template-columns:40px 14px 1fr;align-items:center;gap:6px;padding:7px 0;font-size:14px}
 .hn-y{color:#666;font-variant-numeric:tabular-nums}.hn-t i{width:9px;height:9px;border-radius:50%;border:2px solid var(--team);background:#fff;justify-self:center}
@@ -269,7 +269,7 @@ a.tn{color:inherit}
 .dr-tgrid>*{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:#111;text-decoration:none}
 .dr-tgrid img{width:28px;height:28px;object-fit:contain}
 .dr-tgrid .on{border:2px solid #111;font-weight:700}.dr-tgrid .off{opacity:.4}
-.qchips .qh{font-size:12px;color:#777;font-weight:400;width:100%;margin-top:2px}
+.qchips .qh{font-size:12px;color:#777;font-weight:400;width:100%;margin-top:10px}
 /* 누르는 영역을 44×44px 이상으로 (Apple HIG 최소 터치 크기). 뒤로가기와 ☰가 나란히 있어도 잘못 눌리지 않게 */
 #back,#menu{min-width:44px;height:44px;text-align:center}#back{margin-left:-6px}
 #menu{margin-right:-6px;order:3;margin-left:auto}
@@ -279,7 +279,7 @@ a.tn{color:inherit}
 .t-logo img{width:48px;height:48px;object-fit:contain}
 .hero .stats{margin-top:14px}
 .t-mgr{margin-top:10px;font-size:13px;opacity:.85}.t-mgr b{font-size:14px;opacity:1;margin-left:4px}
-.p-body{font-size:12px;opacity:.7;margin-top:2px}
+.p-body{font-size:12px;opacity:.7;margin-top:10px}
 /* 큐런 마크: 모든 화면 맨 위 왼쪽 (뒤로가기가 있으면 그 오른쪽). 누르면 홈. 구단 색 상단바에서도 보이게 크림색 원 안에 */
 #brand{flex:none;width:32px;height:32px;border-radius:50%;background:#FBF6EA;display:flex;align-items:center;justify-content:center}
 #brand img{width:24px;height:24px;display:block}
@@ -344,3 +344,6 @@ body.team #topbar h1{color:inherit}
 .md li{margin:3px 0}
 .md code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
 .md a{text-decoration:underline}
+
+/* [MORE-09] 누적 조회수: 푸터 안에 작게 */
+.site-foot .view-count{font-size:11px;color:#aaa;margin-top:10px}
