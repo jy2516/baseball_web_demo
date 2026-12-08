@@ -358,3 +358,10 @@ body.team #topbar h1{color:inherit}
 .pb-intro{margin:4px 2px 14px;font-size:13px;color:#666;line-height:1.7}
 .pb-formula{display:block;margin:8px 0 2px;padding:6px 10px;border-radius:8px;background:#f2f1ec;font-size:13px;font-weight:600;color:#1a1a3a;line-height:1.5}
 .sub-h+.qchips .qh{margin-top:0}.sub-h.sub-gap{margin-top:30px}
+.a2hs{position:relative;display:flex;gap:14px;align-items:flex-start;margin:22px 0 8px;padding:16px 16px 16px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.a2hs img{flex:none;border-radius:12px}
+.a2hs div{display:flex;flex-direction:column;gap:4px;padding-right:18px}
+.a2hs b{font-size:15px}.a2hs span{font-size:13px;color:#555}
+.a2hs small{margin-top:6px;font-size:12px;color:#777;line-height:1.6}.a2hs small b{font-size:12px;color:#333}
+.a2hs-go{align-self:flex-start;margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:13px}
+.a2hs-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:none;font-size:20px;color:#999}
