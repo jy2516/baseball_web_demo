@@ -526,7 +526,7 @@ function playerDetail(id,sub='basic'){
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${p.team==='sangmu'?`<div class="mil-badges"><span class="mil-on">상무 복무 중</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)} 전역 예정</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'?`${t.full} · ${p.pos}`:p.team==='sangmu'?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
-        const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}.`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
+        const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
         return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
       <button class="chip" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
