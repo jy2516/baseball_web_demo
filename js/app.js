@@ -366,9 +366,10 @@ function careerPath(p){
   const club=n=>SAME_CLUB[n]||n, steps=[];
   const j=/^(\d{2})\s*(.+)$/.exec(p.joined||'');
   if(j){const yy=+j[1],y=(yy<=new Date().getFullYear()%100?2000:1900)+yy;steps.push({y,t:club(j[2].trim()),k:'입단'})}
-  const seq=(p.seasons||[]).filter(s=>s.team&&!NOT_CLUB.test(s.team)).map(s=>({y:s.y,t:club(s.team)})).sort((a,b)=>a.y-b.y);
+  // 이적은 1군 기록의 소속팀으로 (퓨처스만 뛴 선수는 입단만)
+  const seq=(p.seasons||[]).filter(s=>s.level==='1군'&&s.team&&!NOT_CLUB.test(s.team)).map(s=>({y:s.y,t:club(s.team)})).sort((a,b)=>a.y-b.y);
   for(const s of seq){const last=steps[steps.length-1];
-    if(!last){steps.push({y:s.y,t:s.t,k:'데뷔'});continue}
+    if(!last){steps.push({y:s.y,t:s.t,k:'1군 데뷔'});continue}
     if(s.t!==last.t&&s.y>=last.y) steps.push({y:s.y,t:s.t,k:'이적'})}
   const now=team(p.team)?.name, last=steps[steps.length-1];
   if(now&&last&&club(now)!==last.t) steps.push({y:null,t:now,k:'이적'});
