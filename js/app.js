@@ -462,8 +462,7 @@ function playerDetail(id,sub='basic'){
   }else{ // [REC-08]
     const u=UPCOMING.filter(x=>x.player===id);
     const goals=UP_GOALS[isP?'p':'h'], n=v=>v.toLocaleString('ko-KR');
-    const rule=`<h2>다가오는 기록 기준</h2><div class="card">${goals.map(([nm,un,ts,near])=>`<div class="row"><span style="min-width:0">통산 ${nm}<br><small class="muted">${ts.map(n).join(' · ')}${un}</small></span><b style="white-space:nowrap;padding-left:12px">${n(near)}${un} 전부터</b></div>`).join('')}</div>
-      <div class="note">KBO 공식 통산 기록(1군)이 다음 목표까지 이만큼 남으면 여기에 나와요.</div>`;
+    const rule=`<p class="up-rule">통산 기록이 다음 목표에 가까워지면 여기에 알려드려요.<br>${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 보여요.</p>`;
     body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:rule;
   }
   page(p.name,`
