@@ -438,5 +438,5 @@ i.tlogo{display:inline-block}
 /* [NAV-01] 가운데 검색 버튼: 큐런 로고의 돋보기 렌즈(야구공)를 크게, 탭바 위로 살짝 띄워요. 아래 '검색' 글자는 다른 탭과 같은 줄 */
 #tabbar a.tab-fab{position:relative}
 #tabbar a.tab-fab:before{content:'';height:22px}
-#tabbar a.tab-fab .fab{position:absolute;left:50%;bottom:29px;transform:translateX(-50%);width:54px;height:54px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
-#tabbar a.tab-fab .fab svg{width:54px;height:54px;display:block}
+#tabbar a.tab-fab .fab{position:absolute;left:50%;bottom:31px;transform:translateX(-50%);width:50px;height:50px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+#tabbar a.tab-fab .fab svg{width:50px;height:50px;display:block}
