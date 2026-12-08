@@ -192,7 +192,7 @@ function searchAll(){
       <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
       <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
       <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
-      <div class="sub-h">통산 <span class="muted">현역 선수만</span></div>
+      <div class="sub-h sub-gap">통산 <span class="muted">현역 선수만</span></div>
       <div class="qchips">${CAREER_META.map(rkChip).join('')}</div>
       <a class="up-btn" style="margin-top:16px" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>달성이 코앞인 통산 기록 ${UPCOMING.length}개</small></span><em aria-hidden="true">›</em></a>`;
     return;
