@@ -322,3 +322,11 @@ body.team #topbar{background:var(--team)}
 #brand img{width:28px;height:28px}
 #title .tw{font-size:20px;font-weight:700;letter-spacing:-.5px;color:#12224A}
 #title .th{font-size:17px;font-weight:600;color:#666;margin-left:6px}
+/* 홈 상단: 마크가 Q 역할 → 마크를 키우고 손잡이가 'r' 밑으로 살짝 겹치게 (시안 2) */
+#brand{width:34px;height:34px;margin-right:-14px}
+#brand img{width:34px;height:34px}
+#title .tw{font-size:25px;letter-spacing:-.7px;line-height:1;position:relative;top:4px}
+#title .th{margin-left:8px}
+/* 다른 탭 제목도 홈의 '홈' 글씨와 같은 스타일. 구단 색 상단바는 흰 글씨 그대로 */
+#topbar h1{font-size:17px;font-weight:600;color:#666}
+body.team #topbar h1{color:inherit}
