@@ -371,3 +371,8 @@ body.team #topbar h1{color:inherit}
 #app{padding-bottom:calc(64px + var(--sab))}
 #drawer{padding-bottom:var(--sab)}
 .avatar-frame{height:calc(100vh - 52px - 60px - var(--sab))}
+.pct-q{text-decoration:none;color:inherit}.pct-q i{font-style:normal;margin-left:2px}
+.qual table{font-size:13px}.qual th{cursor:pointer;white-space:nowrap}.qual th.on{color:#111}.qual td.on{font-weight:700}
+.qual td.n{color:#999}.qual .qn{white-space:nowrap}.qual .qn small{display:block;color:#888;font-size:11px}
+.qual tr.me td{background:#fff6d6}
+.qual td{white-space:nowrap}

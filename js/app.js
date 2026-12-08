@@ -605,6 +605,7 @@ function route(){
     else if(b==='player') playerDetail(c,d);
     else if(b==='upcoming') upcomingAll();
     else if(b==='rank') rankPage(c,d&&d!=='-'?d:null,e);
+    else if(b==='qual'&&window.qualPage) qualPage(c,d||null);
   }
   else if(a==='more') more(b);
   if(y!=null) window.scrollTo(0,y==='tab'?(subTopY()??0):y);
