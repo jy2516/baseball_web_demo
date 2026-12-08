@@ -317,3 +317,8 @@ body.team #topbar{background:var(--team)}
 #termtip{position:fixed;z-index:20;background:#12224A;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
 #termtip b{font-size:13px}
 #termtip a{color:#BFD0FF;font-size:12px;margin-top:2px;align-self:flex-end}
+/* 홈 상단: 원 배경 없이 마크를 키워 'Qrun 홈'과 한 덩어리로 (시안 A) */
+#brand{width:28px;height:28px;background:none;border-radius:0;margin-right:-2px}
+#brand img{width:28px;height:28px}
+#title .tw{font-size:20px;font-weight:700;letter-spacing:-.5px;color:#12224A}
+#title .th{font-size:17px;font-weight:600;color:#666;margin-left:6px}
