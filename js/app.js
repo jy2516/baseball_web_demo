@@ -441,7 +441,7 @@ function playerDetail(id,sub='basic'){
       // FIP: 올해만. 상수는 KBO 팀 투수 기록 합계(리그 전체)로 구한 값(league.json의 fip)
       const F=typeof REAL!=='undefined'&&REAL?.league?.fip, fipOk=F&&F.season===cur.y&&cur.ip>0&&[cur.HR,cur.BB,cur.HBP,cur.SO].every(v=>typeof v==='number');
       const fip=fipOk?(13*cur.HR+3*(cur.BB+cur.HBP)-2*cur.SO)/cur.ip+F.const:null;
-      const items=[[sterm('fip','FIP'),fip!=null?fip.toFixed(2):'-',fip!=null?`평균자책점 ${fx(cur.ERA,2)} · 리그 평균 ${F.lgERA.toFixed(2)}`:'올해 기록이 있을 때만 계산해요'],[sterm('oavg','피안타율'),fx(cur.AVG,3),'상대 타자 타율. 낮을수록 좋아요'],[sterm('qs','퀄리티스타트'),cur.QS??'-','선발 6이닝 이상 3자책 이하'],['블론세이브',cur.BSV??'-','리드를 지키지 못한 구원 등판'],['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-','올해 던진 공 수'],['이닝당 투구수',pip!=null?pip.toFixed(1):'-','적을수록 효율적이에요']];
+      const items=[[sterm('fip','FIP'),fip!=null?fip.toFixed(2):'-',fip!=null?`평균자책점 ${fx(cur.ERA,2)} · 리그 평균 ${F.lgERA.toFixed(2)}`:'올해 기록이 있을 때만 계산해요'],[term('oavg','피안타율'),fx(cur.AVG,3),'상대 타자 타율. 낮을수록 좋아요'],[term('qs','퀄리티스타트'),cur.QS??'-','선발 6이닝 이상 3자책 이하'],['블론세이브',cur.BSV??'-','리드를 지키지 못한 구원 등판'],['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-','올해 던진 공 수'],['이닝당 투구수',pip!=null?pip.toFixed(1):'-','적을수록 효율적이에요']];
       body+=`<h2>${cur.y} 추가 기록</h2><div class="card p-extra">${items.map(([n,v,d])=>`<div class="pe"><small>${n}</small><b>${v}</b>${d?`<i>${d}</i>`:''}</div>`).join('')}</div>
       <div class="note">${has?'피안타율부터는 KBO 공식 기본기록 값이에요.':'피안타율부터는 다음 데이터 갱신(매일 새벽) 때 채워져요.'} FIP는 KBO 공식 기록으로 계산했고, 상수(${F?F.const.toFixed(2):'-'})는 올해 리그 전체 합계로 구해서 다른 사이트와 조금 다를 수 있어요.</div>`}
     body+=detail;
