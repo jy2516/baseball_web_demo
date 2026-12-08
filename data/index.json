@@ -1,6 +1,7 @@
 {
  "teams": [
   "doosan",
+  "fa",
   "hanwha",
   "kia",
   "kiwoom",
@@ -1229,6 +1230,76 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.24
+   }
+  },
+  "68525": {
+   "team": "fa",
+   "club": "lotte",
+   "name": "한동희",
+   "pos": "내야수",
+   "squad": "명단 외",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68525.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.306
+   }
+  },
+  "66108": {
+   "team": "fa",
+   "club": null,
+   "name": "홍창기",
+   "pos": "외야수",
+   "squad": "FA",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66108.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.239
+   }
+  },
+  "50500": {
+   "team": "fa",
+   "club": "lotte",
+   "name": "황성빈",
+   "pos": "외야수",
+   "squad": "명단 외",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50500.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.289
+   }
+  },
+  "56034": {
+   "team": "fa",
+   "club": "kt",
+   "name": "힐리어드",
+   "pos": "내야수",
+   "squad": "명단 외",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56034.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.304
+   }
+  },
+  "53375": {
+   "team": "fa",
+   "club": "samsung",
+   "name": "후라도",
+   "pos": "투수",
+   "squad": "명단 외",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53375.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 3.54,
+    "AVG": 0.265
    }
   },
   "68050": {
@@ -12753,6 +12824,15 @@
    "target": 150,
    "left": "5개",
    "team": "kt"
+  },
+  {
+   "player": "53375",
+   "title": "통산 50승",
+   "key": "W",
+   "now": 45,
+   "target": 50,
+   "left": "5승",
+   "team": "fa"
   },
   {
    "player": "65516",
