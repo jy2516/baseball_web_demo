@@ -504,6 +504,13 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
 
 # ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
 FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
+FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # FA로 보여주지 않을 선수 id (은퇴 등, 직접 적어요)
+
+
+def fa_excluded():
+    if not FA_EXCLUDE.exists():
+        return set()
+    return {line.split("#")[0].strip() for line in FA_EXCLUDE.read_text(encoding="utf-8").splitlines()} - {""}
 
 
 def _profile_fields(pid):
@@ -531,9 +538,9 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
     for p in old:
         cand.setdefault(p["id"], (p["name"], p["pos"] == "투수"))
     cached = {p["id"]: p for p in old}
-    roster = {}
+    roster, skip = {}, fa_excluded()
     for pid, (name, is_p) in cand.items():
-        if pid in on_roster or not name:
+        if pid in on_roster or pid in skip or not name:
             continue
         c = cached.get(pid, {})
         kind = "PitcherDetail" if is_p else "HitterDetail"
