@@ -429,7 +429,7 @@ def futures_season(k, pid, is_pitcher):
 
 
 def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=(), roster=None,
-                    first_ids=None):
+                    first_ids=None, drop=(), extra=None):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
     - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
@@ -439,6 +439,10 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
         roster = collect_roster(k, kbo_code)
         as_of, first = collect_first_squad(k, kbo_code, game_days)
         print(f"  명단 {len(roster)}명, 1군 엔트리 {len(first)}명 ({as_of} 기준)")
+        for pid in drop:  # FA 미계약·다른 팀과 계약한 선수: KBO 명단에 남아 있어도 이 구단에서는 빼요 (data/fa_market.json)
+            roster.pop(pid, None)
+        for pid, e in (extra or {}).items():  # 이 구단과 FA 계약했는데 KBO 명단에 아직 없는 선수
+            roster.setdefault(pid, e)
     else:  # 구단 명단 밖 선수(FA 미계약 등): 퓨처스 기록은 받지 않고 1군 기록만. 상무 선수는 first_ids=set()으로 퓨처스 기록도
         as_of, first = None, set(roster) if first_ids is None else first_ids
     cached = {p["id"]: p for p in old}
@@ -508,7 +512,29 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
 # ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
 FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
 FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴 등, 직접 적어요)
-FA_LIST = Path(__file__).with_name("fa_list.txt")  # KBO가 공시한 FA 승인 선수 id (매년 11월 공시 때 채워요)
+FA_MARKET = "fa_market.json"  # data/ 안에 직접 적는 FA 명단 (홈 FA 카드와 같은 파일). 승인 공시 선수 + 계약 내용
+
+
+def fa_market(out):
+    """data/fa_market.json → (미계약 {id: 명단 줄}, 다른 팀과 계약 {id: {from, to, term, date}}).
+    KBO 선수 조회에는 FA를 신청한 뒤에도 원소속 구단 선수로 남아 있거나, 다른 팀과 계약한 뒤에도 한동안 예전 팀에 남아 있어요.
+    그래서 이 명단을 기준으로 미계약 선수는 FA로, 이적 계약 선수는 새 팀으로 보여줘요."""
+    unsigned, moved = {}, {}
+    for p in load(out / FA_MARKET).get("players", []):
+        s = p.get("signed")
+        if not s:
+            unsigned[str(p["id"])] = p
+        elif s.get("to") and s["to"] != p.get("from"):
+            moved[str(p["id"])] = {"from": p.get("from"), **s}
+    return unsigned, moved
+
+
+def _roster_entry(rec):
+    """저장해 둔 선수 기록 → 구단 명단 한 줄 모양 (등번호는 새 팀에서 모르니 비워요)"""
+    kind = "PitcherDetail" if rec["pos"] == "투수" else "HitterDetail"
+    return {"id": rec["id"], "no": None, "name": rec["name"], "pos": rec["pos"], "birthday": rec.get("birthday"),
+            "body": rec.get("body"), "school": rec.get("school"),
+            "link": f"/Record/Player/{kind}/Basic.aspx?playerId={rec['id']}"}
 
 
 def _id_file(path):
@@ -533,17 +559,24 @@ def _profile_fields(pid):
             "school": info.get("경력") or None}
 
 
-def collect_free_agents(k, out, leaders, this_year, season_over, now):
+def collect_free_agents(k, out, leaders, this_year, season_over, now, unsigned=None, prev=None):
     """올해 규정 기록 목록(또는 지난번 목록)에 있는데 10개 구단 명단 어디에도 없는 선수.
     비시즌엔 계약 중인 선수도 KBO 선수 조회에서 잠깐 빠져요. 구단 명단에는 넣지 않고 data/teams/fa 에 따로 모아요.
-    보여줄 소속(club): 공시된 FA 승인 선수(fa_list.txt)면 None(FA), 아니면 올해 마지막 1군 소속팀.
+    FA 미계약 선수(data/fa_market.json)는 구단 명단에 남아 있어도 여기로 와요.
+    보여줄 소속(club): FA 미계약 선수면 None(FA), 아니면 올해 마지막 1군 소속팀.
     다시 어느 구단 명단에 오르면 여기서 저절로 빠져요."""
     on_roster = set()
     for t in [*TEAMS, SANGMU_CODE]:  # 상무 선수는 명단 밖(FA) 선수가 아니에요
         on_roster |= {p["id"] for p in load(out / "teams" / t / "players.json").get("players", [])}
     old = load(out / "teams" / FA_CODE / "players.json").get("players", [])
+    have = {p["id"] for p in old}  # 구단 명단에서 옮겨 온 FA 선수는 예전 팀에서 받아 둔 기록을 그대로 써요
+    old += [{**(prev or {})[pid], "team": FA_CODE} for pid in (unsigned or {}) if pid in (prev or {}) and pid not in have]
     cand = {pid: (r.get("name"), kind == "pitcher") for kind in ("hitter", "pitcher")
             for pid, r in (leaders.get(kind) or {}).items()}
+    unsigned = unsigned or {}
+    on_roster -= set(unsigned)  # 구단 명단 쪽에서 이미 뺐지만, 혹시 남아 있어도 FA 쪽에 보여요
+    for pid, m in unsigned.items():
+        cand[pid] = (m["name"], m.get("pos") == "투수")
     for p in old:
         cand.setdefault(p["id"], (p["name"], p["pos"] == "투수"))
     cached = {p["id"]: p for p in old}
@@ -554,7 +587,7 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
         c = cached.get(pid, {})
         kind = "PitcherDetail" if is_p else "HitterDetail"
         roster[pid] = {"id": pid, "no": None, "name": name,
-                       "pos": "투수" if is_p else (c.get("pos") or "타자"),
+                       "pos": "투수" if is_p else (c.get("pos") or (unsigned.get(pid) or {}).get("pos") or "타자"),
                        "birthday": c.get("birthday"), "body": c.get("body"), "school": c.get("school"),
                        "link": f"/Record/Player/{kind}/Basic.aspx?playerId={pid}"}
     print(f"  구단 명단 밖 선수 {len(roster)}명: {', '.join(p['name'] for p in roster.values()) or '없음'}")
@@ -562,7 +595,7 @@ def collect_free_agents(k, out, leaders, this_year, season_over, now):
         return []
     _, players = collect_players(k, FA_CODE, None, this_year, old, season_over, now,
                                  refresh_day=len(TEAMS) + 1, roster=roster)
-    fa = _id_file(FA_LIST)
+    fa = set(unsigned)
     for p in players:
         cur = [s for s in p["seasons"] if s.get("y") == this_year and s.get("level") == "1군" and s.get("team")]
         last = cur[-1]["team"] if cur else (leaders.get("pitcher" if p["pos"] == "투수" else "hitter", {}).get(p["id"]) or {}).get("team")
@@ -1086,8 +1119,15 @@ def main():
     skip = new[args.max_new:]
     if skip:
         print("다음 실행으로 미루는 구단:", ", ".join(skip))
+    fa_unsigned, fa_moved = fa_market(out)
+    prev = {}  # 지난번 저장한 선수 기록 (다른 팀과 계약한 선수를 새 팀 명단에 넣을 때 써요)
+    for t in [*TEAMS, FA_CODE]:
+        for p in load(out / "teams" / t / "players.json").get("players", []):
+            prev.setdefault(p["id"], p)
     for t in [t for t in teams if t not in skip]:
         kbo_code = TEAMS[t][0]
+        drop = set(fa_unsigned) | {pid for pid, s in fa_moved.items() if s["to"] != t}
+        extra = {pid: _roster_entry(prev[pid]) for pid, s in fa_moved.items() if s["to"] == t and pid in prev}
         print(f"{t} 선수 수집")
         old_players = load(out / "teams" / t / "players.json").get("players", [])
         # 매달 전체 새로고침 날짜를 구단마다 다르게 (1일 LG, 2일 두산 …) 해서 하루에 몰리지 않게 해요
@@ -1095,7 +1135,16 @@ def main():
         # 그 구단이 경기를 치른 날(취소 제외), 최근 순. 1군 명단이 비어 나올 때 이 날짜로 다시 찾아요
         game_days = [d.replace("-", "") for d, day in sorted(games.items(), reverse=True)
                      if d <= today and any(t in (g["away"], g["home"]) and g["score"] for g in day)]
-        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day, game_days)
+        have = {p["id"] for p in old_players}  # 예전 팀에서 받아 둔 기록을 그대로 써서 다시 받지 않아요
+        old_players = old_players + [{**prev[pid], "team": t} for pid in extra if pid not in have]
+        as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day, game_days,
+                                         drop=drop, extra=extra)
+        for p in players:  # FA로 이 팀에 온 선수: 계약 내용을 붙이고, KBO 명단에 오르기 전엔 예전 1군/2군 구분을 그대로
+            s = fa_moved.get(p["id"])
+            if s and s["to"] == t:
+                p["fa"] = {"from": s["from"], "term": s.get("term"), "date": s.get("date")}
+                if p["no"] is None and p["id"] in prev:
+                    p["squad"] = prev[p["id"]].get("squad", p["squad"])
         calc.add_features(players, leaders, this_year, calc.upcoming(players))
         if save(out / "teams" / t / "players.json", {"team": t, "first_squad_as_of": as_of, "players": players}):
             changed.append(f"teams/{t}/players.json")
@@ -1140,7 +1189,7 @@ def main():
         changed.append(f"teams/{SANGMU_CODE}/team.json")
 
     print("구단 명단 밖 선수 수집")
-    fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now)
+    fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now, fa_unsigned, prev)
     calc.add_features(fa_players, leaders, this_year, calc.upcoming(fa_players))
     for p in fa_players:  # 'FA 선수끼리' 순위는 뜻이 없어서 팀 내 순위는 빼요 (리그 순위만)
         if (p["features"].get("top") or {}).get("scope") == "팀":  # 'FA 묶음' 안 순위라 뜻이 없어요
