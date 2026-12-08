@@ -1,0 +1,39 @@
+# PR이 main에 머지되면 CHANGELOG.md(개발 기록)에 한 줄을 자동으로 붙여요.
+# 되돌린 PR(Revert)도 "↩ 되돌림"으로 남겨서, 언제 넣고 언제 뺐는지 기록돼요.
+name: 개발 기록 자동 추가
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect   # 데이터 수집과 동시에 main에 쓰지 않도록 같은 줄에 세워요
+  cancel-in-progress: false
+
+jobs:
+  changelog:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: CHANGELOG.md에 한 줄 추가
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_MERGED_AT: ${{ github.event.pull_request.merged_at }}
+        run: python3 scripts/changelog.py
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git commit -m "개발 기록: PR #${{ github.event.pull_request.number }}"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
