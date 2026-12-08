@@ -299,3 +299,21 @@ body.team #topbar{background:var(--team)}
 .p-path{font-size:12px;opacity:.7;margin-top:1px}
 /* 선수 화면 탭 내용: 내용이 짧아도 탭 줄이 위에 붙은 자리를 지킬 만큼 높이를 둬요 */
 .sub-body{margin-top:12px;min-height:calc(100vh - 180px)}
+/* 플레이북 첫 화면: 볼만한 자료를 기사 카드처럼 */
+.pb-art{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pb-feed .pb-art:last-child{border-bottom:0}
+.pb-th{flex:0 0 84px;height:64px;border-radius:10px;background:linear-gradient(135deg,#12224A,#2E4A8C);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center}
+.pb-tx{display:flex;flex-direction:column;gap:3px;min-width:0;word-break:keep-all}
+.pb-tx b{font-size:15px;line-height:1.35}
+.pb-cat{font-size:11px;font-weight:700;color:#2E4A8C}
+.pb-src{font-size:11px;color:var(--sub)}
+.pb-desc{font-size:13px;color:#444}
+.pb-art.big{flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;margin-bottom:4px}
+.pb-art.big .pb-th{flex:none;width:100%;height:150px;border-radius:0;font-size:56px}
+.pb-art.big .pb-tx{padding:12px 14px 14px}
+.pb-art.big b{font-size:18px}
+.pb-feed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
+/* 기록 화면 용어 한 줄 설명 */
+#termtip{position:fixed;z-index:20;background:#12224A;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
+#termtip b{font-size:13px}
+#termtip a{color:#BFD0FF;font-size:12px;margin-top:2px;align-self:flex-end}

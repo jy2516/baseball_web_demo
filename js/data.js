@@ -108,9 +108,9 @@ const PLAYBOOK = {
     {id:'changeup',  name:'체인지업', body:'직구처럼 던지지만 느리게 가라앉는 공. 반대 손 타자에게 많이 써요.'},
     {id:'fork',      name:'포크볼 (스플리터)', body:'검지·중지를 벌려 잡아 홈플레이트 앞에서 뚝 떨어지는 공.'},
   ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
-    {name:'Baseball Savant 일러스트레이터', url:'https://baseballsavant.mlb.com/illustrator', desc:'MLB 공식 데이터로 구종별 공 궤적을 겹쳐 보는 도구 (영문)'},
-    {name:'공이 휘는 이유 (Why pitches curve)', url:'https://skill-vis.github.io/MyTrajectorySimulator/article/why-pitches-curve-en.html', desc:'회전을 바꾸면 궤적이 바뀌는 인터랙티브 글 (영문)'},
-    {name:'ESPN 투구 해부 (Anatomy of a Pitch)', url:'https://www.viget.com/work/anatomy-of-a-pitch', desc:'투구 한 개를 단계별로 쪼개 보여준 ESPN 인터랙티브 소개 (영문)'},
+    {name:'Baseball Savant 일러스트레이터', head:'MLB 투수들의 공, 한 화면에 겹쳐 보면 이렇게 다르다', src:'Baseball Savant', ic:'◎', url:'https://baseballsavant.mlb.com/illustrator', desc:'MLB 공식 데이터로 구종별 공 궤적을 겹쳐 보는 도구 (영문)'},
+    {name:'공이 휘는 이유 (Why pitches curve)', head:'커브는 왜 휠까? 회전을 직접 바꿔 보며 이해하는 구종', src:'Trajectory Simulator', ic:'↷', url:'https://skill-vis.github.io/MyTrajectorySimulator/article/why-pitches-curve-en.html', desc:'회전을 바꾸면 궤적이 바뀌는 인터랙티브 글 (영문)'},
+    {name:'ESPN 투구 해부 (Anatomy of a Pitch)', head:'0.4초의 승부, 공 하나를 단계별로 해부하다', src:'ESPN · Viget', ic:'⏱', url:'https://www.viget.com/work/anatomy-of-a-pitch', desc:'투구 한 개를 단계별로 쪼개 보여준 ESPN 인터랙티브 소개 (영문)'},
   ]},
   tactic: {title:'작전 분석', items:[
     {id:'bunt',     name:'희생번트', body:'타자가 아웃되는 대신 주자를 한 베이스 보내는 작전.'},
@@ -118,13 +118,14 @@ const PLAYBOOK = {
     {id:'steal',    name:'도루', body:'투수가 던지는 사이 다음 베이스를 훔치는 플레이.'},
     {id:'shift',    name:'수비 시프트', body:'타자의 타구 방향에 맞춰 수비 위치를 옮기는 전략.'},
   ], links:[
-    {name:'Baseball Savant 피치 플링코 (Pitch Plinko)', url:'https://baseballsavant.mlb.com/visuals/pitch-plinko', desc:'볼카운트마다 결과가 어떻게 갈라지는지 눌러 보는 도구 (영문)'},
+    {name:'Baseball Savant 피치 플링코 (Pitch Plinko)', head:'볼카운트 하나에 승부가 갈린다, 눌러 보는 카운트별 결과', src:'Baseball Savant', ic:'⋮', url:'https://baseballsavant.mlb.com/visuals/pitch-plinko', desc:'볼카운트마다 결과가 어떻게 갈라지는지 눌러 보는 도구 (영문)'},
   ]},
   concept: {title:'야구 사전', items:[
     {id:'era',  name:'평균자책점 (ERA)', body:'9이닝 동안 투수가 내준 평균 자책점. 낮을수록 좋아요.'},
     {id:'k9',   name:'9이닝당 탈삼진 (K/9)', body:'9이닝 기준 탈삼진 수. 투수가 스스로 아웃을 잡는 힘을 보여줘요.'},
     {id:'ip',   name:'이닝 (IP)', body:'투수가 던진 이닝 수. 아웃 하나가 1/3이닝이라, 5 1/3은 5이닝에 아웃 하나를 더 잡았다는 뜻이에요 (KBO 공식 표기).'},
     {id:'avg',  name:'타율 (AVG)', body:'안타 ÷ 타수. 가장 익숙한 타격 지표.'},
+    {id:'iso',  name:'순장타율 (ISO)', body:'장타율 − 타율. 단타를 빼고 2루타·3루타·홈런으로 얼마나 멀리 치는지만 보여줘요. 0.200이 넘으면 장타력이 좋은 편이에요.'},
     {id:'ops',  name:'OPS', body:'출루율 + 장타율. 출루 능력과 장타력을 한 번에 보여줘요.'},
     {id:'hr',   name:'홈런 (HR)', body:'타구가 담장을 넘겨 한 번에 홈까지 들어오는 안타.'},
     {id:'war',  name:'WAR', body:'대체 선수보다 팀에 몇 승을 더 안겼는지 나타내는 종합 지표.'},
@@ -137,13 +138,13 @@ const PLAYBOOK = {
 const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.com/', kia:'http://www.tigers.co.kr/', samsung:'http://www.samsunglions.com/',
   lotte:'http://www.giantsclub.com/html/', hanwha:'http://www.hanwhaeagles.co.kr/', ssg:'http://www.ssglanders.com/', nc:'https://www.ncdinos.com/',
   kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
-/* 홈 '야구 커뮤니티·뉴스' 링크 (새 창) */
+/* 홈 '야구 뉴스·커뮤니티' 링크 (새 창): KBO 공식 → 네이버 → 다음 → 야구공작소 → 엠팍 */
 const HOME_LINKS = [
-  {name:'MLB파크 한국야구 게시판', url:'https://mlbpark.donga.com/mp/b.php?b=kbotown', desc:'엠팍 · 국내 야구 커뮤니티'},
-  {name:'야구공작소', url:'https://yagongso.com/', desc:'세이버메트릭스·분석 칼럼'},
+  {name:'KBO 공식 최신 뉴스', url:'https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx', murl:'https://m.koreabaseball.com/News/BreakingNews/List.aspx', desc:'KBO 공식 홈페이지 뉴스'},
   {name:'네이버 스포츠 야구', url:'https://sports.news.naver.com/kbaseball/index', desc:'KBO 뉴스·중계·기록'},
   {name:'다음 스포츠 야구', url:'https://sports.daum.net/baseball', desc:'KBO 뉴스·일정'},
-  {name:'KBO 공식 최신 뉴스', url:'https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx', desc:'KBO 공식 홈페이지 뉴스'},
+  {name:'야구공작소', url:'https://yagongso.com/', desc:'세이버메트릭스·분석 칼럼'},
+  {name:'MLB파크 한국야구 게시판', url:'https://mlbpark.donga.com/mp/b.php?b=kbotown', desc:'엠팍 · 국내 야구 커뮤니티'},
 ];
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
