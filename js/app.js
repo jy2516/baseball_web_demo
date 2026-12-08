@@ -309,7 +309,7 @@ function achieved(p){ // [{y, title}] 시즌별로 누적해서 처음 넘은 �
   const out=[], S=p.seasons.filter(s=>s.level==='1군').sort((a,b)=>a.y-b.y);
   for(const [k,name,unit,steps] of GOALS[p.pos==='투수'?'p':'h']){let sum=0;const hit=new Set();
     for(const s of S){sum+=+s[k]||0;for(const t of steps) if(sum>=t&&!hit.has(t)){hit.add(t);out.push({y:s.y,title:`통산 ${t}${name}`,k,t})}}}
-  return out.sort((a,b)=>a.y-b.y||a.t-b.t);
+  return out.sort((a,b)=>b.y-a.y||b.t-a.t); // 최근 달성부터
 }
 let AWARDS=null; // data/awards.json 의 byPlayer (수집이 KBO 수상 현황에서 만들어요)
 const AWARD_ORDER=['MVP','신인상','골든글러브','KBO 수비상'];
@@ -328,7 +328,7 @@ function honorsHtml(p){
   const aw=awardsOf(p.id), ac=achieved(p), by={};
   AWARD_ORDER.forEach(k=>aw.some(a=>a.a===k)&&(by[k]=[]));aw.forEach(a=>(by[a.a]=by[a.a]||[]).push(a));
   return `<h3 class="hn-h">수상 <span class="muted">MVP · 신인상 · 골든글러브 · KBO 수비상</span></h3>
-    ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.map(x=>x.y+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록이 없어요.</p>'}
+    ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록이 없어요.</p>'}
     <h3 class="hn-h">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록이 없어요.</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)이에요.</div>`;
