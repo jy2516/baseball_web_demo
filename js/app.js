@@ -14,6 +14,11 @@ const thisYM=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().s
 const milPast=p=>{const u=p&&(p.military?.until||p.until);return !!u&&u<thisYM()};
 const milDone=p=>!!(p&&(p.military?.done||p.done));
 const inSangmu=p=>p&&p.team==='sangmu'&&!milDone(p);
+// 그 구단의 상무 복무 선수 (기사로 전역 확인된 선수 제외), 전역 빠른 순
+const milOf=code=>(TEAM_DATA.sangmu?.players||[]).filter(p=>(!code||p.club===code)&&!milDone(p))
+  .sort((a,b)=>(a.military?.until||a.until||'9').localeCompare(b.military?.until||b.until||'9')||a.name.localeCompare(b.name,'ko'));
+const milCell=p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${esc(p.name)}<small>${untilOf(p)?untilOf(p)+' 전역':'상무'}</small></a>`;
+let rosterTab={code:null,tab:'1군'}; // 구단 화면 선수 탭
 // 연도별 기록 줄 이름 옆 꼬리표: 다른 구단 1군이면 그 구단, 퓨처스면 '퓨처스' (상무에서 뛴 퓨처스는 '상무')
 const seasonTag=(s,t)=>s.level==='퓨처스'?` <small class="muted">${s.team==='상무'?'상무 퓨처스':'퓨처스'}</small>`:s.team&&s.team!==t.name?' <small class="muted">'+s.team+'</small>':'';
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
@@ -31,6 +36,8 @@ const faceHtml=p=>p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" oner
 const EMBLEM_BASE='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular/';
 const EMBLEM={lg:'2022/LG',doosan:'2025/OB',kia:'2022/HT',samsung:'2022/SS',lotte:'2022/LT',hanwha:'2025/HH',ssg:'2024/SK',nc:'2022/NC',kt:'2022/KT',kiwoom:'2022/WO'};
 for(const k in EMBLEM) EMBLEM[k]=EMBLEM_BASE+EMBLEM[k]+'.png';
+// 상무 엠블럼: KBO 퓨처스 등록 현황에 쓰는 공식 이미지 (구단 목록 EMBLEM에는 넣지 않아요). 못 불러오면 저장된 assets/logos/sangmu.png
+const SANGMU_EMBLEM='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblemF_SM.png';
 // KBO 공식 사이트는 휴대폰으로 www 주소를 열면 모바일 첫 화면으로 보내서, 휴대폰에서는 모바일 주소(murl)로 바로 열어요
 const IS_PHONE=/iphone|android/i.test(navigator.userAgent)&&/mobile/i.test(navigator.userAgent);
 const term=(id,label)=>`<a class="term" href="#/playbook/concept/${id}" onclick="return termTip(event,this,'concept','${id}')">${label}</a>`;
@@ -254,7 +261,7 @@ function searchAll(){
   if(!q){ // 검색 전 화면
     // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
     box.innerHTML=`<div class="sub-h">구단 선택</div>
-      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}</div>
+      <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}${milOf().length?`<a href="#/records/sangmu" aria-label="상무 복무 선수"><img src="${SANGMU_EMBLEM}" alt="" onerror="this.onerror=null;this.src='assets/logos/sangmu.png'"><span>상무</span></a>`:''}</div> <!-- 상무 복무 선수 (원소속 구단별) -->
       <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
       <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
       <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
@@ -398,10 +405,14 @@ function teamDetail(code){
       return ups.length?`<h2>다가오는 기록</h2><div class="card list">${ups.map(u=>{const p=findPlayer(u.player);
         return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
         <a class="more-link" href="#/records/upcoming">전체 구단 다가오는 기록 보기 ›</a>`:''})()}
-    <h2>1군 선수 <span class="muted">${s.year} 시즌</span></h2>${grid('1군')} <!-- [REC-03] -->
-    <h2>2군 선수 <span class="muted">${s.year} 퓨처스</span></h2>${grid('2군')} <!-- [REC-04] -->
-    ${(()=>{const ps=(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code&&!milDone(p)).sort((a,b)=>(a.military?.until||a.until||'9').localeCompare(b.military?.until||b.until||'9')||a.name.localeCompare(b.name,'ko')); // 상무 복무 선수: 전역 빠른 순
-      return ps.length?`<h2>군 복무 <span class="muted">상무 · ${ps.length}명</span></h2><div class="players mil">${ps.map(p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${esc(p.name)}<small>${untilOf(p)?untilOf(p)+' 전역':'상무'}</small></a>`).join('')}</div>`:''})()}
+    ${(()=>{ // [REC-03·04] 선수 명단: 1군 · 2군 · 군 복무(상무) 탭. 처음엔 1군, 구단을 바꾸면 다시 1군
+      const mil=milOf(code), n={'1군':d.players.filter(p=>p.squad==='1군').length,'2군':d.players.filter(p=>p.squad==='2군').length+(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code&&milDone(p)).length,mil:mil.length};
+      if(rosterTab.code!==code) rosterTab={code,tab:'1군'};
+      const tab=rosterTab.tab==='mil'&&!mil.length?'1군':rosterTab.tab;
+      const tabs=[['1군','1군'],['2군','2군'],...(mil.length?[['mil','군 복무']]:[])];
+      const body=tab==='1군'?`<p class="note" style="margin:0 0 8px">${s.year} 시즌</p>${grid('1군')}`:tab==='2군'?`<p class="note" style="margin:0 0 8px">${s.year} 퓨처스</p>${grid('2군')}`
+        :`<p class="note" style="margin:0 0 8px">상무(국군체육부대)에서 복무 중인 선수예요. 전역 빠른 순.</p><div class="players mil">${mil.map(milCell).join('')}</div><a class="more-link" href="#/records/sangmu">전체 구단 상무 선수 보기 ›</a>`;
+      return `<h2 id="roster">선수</h2><div class="seg2 roster-seg">${tabs.map(([k,l])=>`<a class="${k===tab?'on':''}" href="javascript:void 0" onclick="rosterTab={code:'${code}',tab:'${k}'};const y=window.scrollY;route();window.scrollTo(0,y)">${l} <small>${n[k]}</small></a>`).join('')}</div>${body}`})()}
   `,{tab:'records',menu:true,teamCode:code});
 }
 
@@ -663,6 +674,15 @@ function more(sub){
   }
 }
 
+/* [REC-15] 상무 복무 선수 전체: 원소속 구단별 (기록검색 → 상무 바로가기) */
+function sangmuAll(){
+  const all=milOf(), groups=teamOrder().map(t=>[t,all.filter(p=>p.club===t.code)]).filter(([,ps])=>ps.length), none=all.filter(p=>!team(p.club));
+  page('상무 복무 선수',`<p class="rk-desc">상무(국군체육부대)에서 복무 중인 선수 ${all.length}명이에요. 원소속 구단별로, 전역 빠른 순으로 모았어요. 전역은 KBO 군보류 공시 달 + 18개월로 계산해 달까지만 보여요.</p>
+    ${groups.map(([t,ps])=>`<a class="mil-team" href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b><span>${ps.length}명 ›</span></a><div class="players mil">${ps.map(milCell).join('')}</div>`).join('')}
+    ${none.length?`<div class="mil-team"><b>원소속 구단 확인 중</b><span>${none.length}명</span></div><div class="players mil">${none.map(milCell).join('')}</div>`:''}
+    ${all.length?'':'<p class="muted">지금 상무 복무 선수 정보가 없어요.</p>'}`,{tab:'records',back:true,teamCode:'sangmu'});
+}
+
 /* ---------- 라우터 ---------- */
 function route(){
   const [, a='home', b, c, d, e]=(location.hash||'#/home').split('/');
@@ -675,6 +695,7 @@ function route(){
     else if(b==='team') teamDetail(c);
     else if(b==='player') playerDetail(c,d);
     else if(b==='upcoming') upcomingAll();
+    else if(b==='sangmu') sangmuAll();
     else if(b==='rank') rankPage(c,d&&d!=='-'?d:null,e);
     else if(b==='qual'&&window.qualPage) qualPage(c,d||null);
   }

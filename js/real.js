@@ -67,6 +67,7 @@ function loadTeam(code){
 function neededTeams(){
   const [, a, b, c]=(location.hash||'#/home').split('/');
   if(a==='records'&&b==='team'&&c) return [c];
+  if(a==='records'&&b==='sangmu') return INDEX?.teams.includes('sangmu')?['sangmu']:[];
   if(a==='records'&&b==='player'&&c){const x=INDEX?.players[c];return x?[x.team]:[]}
   return [];
 }
