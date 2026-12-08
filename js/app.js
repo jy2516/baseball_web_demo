@@ -225,7 +225,7 @@ async function rankPage(key,hl,mode){
 let drawerTeam=null;
 function openDrawer(){
   const cur=drawerTeam, favs=fav.get().teams;
-  document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름 검색 (초성도 돼요)" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
+  document.getElementById('drawer').innerHTML=`<div class="dr-search"><input id="psearch" type="search" placeholder="선수 이름·초성·등번호로 검색" autocomplete="off" aria-label="선수 이름 검색" oninput="searchPlayers(this.value)"><div id="presults" role="listbox"></div></div>
     <div class="dr-h">구단 선택</div>
     <div class="dr-tgrid">${teamOrder().map(t=>{const inner=`<img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${favs.includes(t.code)?' ★':''}</span>`;
       return t.active?`<a class="${t.code===cur?'on':''}" href="#/records/team/${t.code}">${inner}</a>`:`<div class="off">${inner}</div>`}).join('')}</div>
@@ -250,8 +250,11 @@ function searchList(){
 function searchPlayers(q,boxId='presults'){
   const box=document.getElementById(boxId); q=q.trim().replace(/\s+/g,'');
   if(!q){box.innerHTML='';return}
-  const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q);
-  const hits=searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
+  const jamoOnly=/^[ㄱ-ㅎ]+$/.test(q), num=/^\d{1,3}$/.test(q); // 숫자만 넣으면 등번호 검색 (1군 먼저, 구단 순)
+  const order=teamOrder().map(t=>t.code);
+  const hits=num?searchList().filter(p=>p.no!=null&&String(p.no).trim()!==''&&String(+p.no)===String(+q))
+      .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team))
+    :searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
   box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(p.team)?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 있어요. 더 입력해 보세요.</div>`:'')
     :'<div class="ps-more">찾는 선수가 없어요.</div>';
