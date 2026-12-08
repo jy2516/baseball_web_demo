@@ -570,6 +570,69 @@ def build_index(out):
     return index
 
 
+# ---------- 기록별 순위 (검색 탭) ----------
+# [키, 투수/타자, 시즌 기록 키, 규정 목록(leaders) 키, 높을수록 좋음, 비율 기록(규정 충족/전체 전환)]
+RANK_STATS = [
+    ("AVG", "h", "AVG", "AVG", True, True), ("OBP", "h", "OBP", "OBP", True, True), ("OPS", "h", "ops", "OPS", True, True),
+    ("HR", "h", "HR", "HR", True, False), ("RBI", "h", "RBI", "RBI", True, False), ("SB", "h", "SB", None, True, False),
+    ("ERA", "p", "ERA", "ERA", False, True), ("WHIP", "p", "whip", "WHIP", False, True),
+    ("W", "p", "W", "W", True, False), ("SO", "p", "SO", "SO", True, False),
+    ("SV", "p", "SV", "SV", True, False), ("HLD", "p", "HLD", "HLD", True, False),
+]
+MIN_PA, MIN_IP = 100, 30  # '전체' 순위에 넣는 최소 타석·이닝 (1타석 1안타 타율 1.000 같은 경우를 빼려고요)
+
+
+def _ranked(rows, high):
+    rows = sorted((r for r in rows if r["v"] is not None), key=lambda r: -r["v"] if high else r["v"])
+    rank, prev = 0, object()
+    for i, r in enumerate(rows):
+        if r["v"] != prev:
+            rank, prev = i + 1, r["v"]
+        r["r"] = rank
+    return rows
+
+
+def build_ranks(out, leaders, this_year):
+    """기록별 리그 순위를 미리 계산해 data/ranks/<기록>.json 으로 둬요. 매 수집 때 새로 만들어요.
+    규정 충족 = KBO 공식 규정타석·규정이닝 충족 목록, 전체 = 지금 등록 선수 중 최소 타석·이닝 이상."""
+    season = {}  # id -> (팀 코드, 이름, 투수 여부, 올해 1군 기록)
+    for d in sorted((out / "teams").iterdir()):
+        for p in load(d / "players.json").get("players", []):
+            s = next((x for x in p["seasons"] if x.get("y") == this_year and x.get("level") == "1군"), None)
+            if s:
+                season[p["id"]] = (d.name, p["name"], p["pos"] == "투수", s)
+    changed = []
+    for key, kind, skey, lkey, high, rate in RANK_STATS:
+        qual = leaders.get("hitter" if kind == "h" else "pitcher", {})
+        q_rows = []
+        for pid, r in qual.items():
+            if pid in season:
+                t, name, _, s = season[pid]
+                v = s.get(skey) if s.get(skey) is not None else (r.get(lkey) if lkey else None)
+            else:
+                t, name, v = NAME_TO_CODE.get(r.get("team"), r.get("team")), r.get("name"), r.get(lkey) if lkey else None
+            q_rows.append({"id": pid, "name": name, "team": t, "v": v})
+        a_rows = []
+        for pid, (t, name, is_p, s) in season.items():
+            if is_p != (kind == "p"):
+                continue
+            if rate and not (s.get("ip", 0) >= MIN_IP if kind == "p" else (s.get("PA") or 0) >= MIN_PA):
+                continue
+            if not rate and not s.get(skey):
+                continue
+            a_rows.append({"id": pid, "name": name, "team": t, "v": s.get(skey)})
+        if not rate:  # 누적 기록은 규정과 상관없이 모두 줄 세워요 (KBO 기록실과 같은 방식). 규정 목록에만 있는 선수도 합쳐요
+            seen = {r["id"] for r in a_rows}
+            a_rows += [r for r in q_rows if r["id"] not in seen and r["v"]]
+        data = {"season": this_year, "key": key, "kind": kind, "high": high, "rate": rate,
+                "min": (MIN_IP if kind == "p" else MIN_PA) if rate else None,
+                "qualified": [{k: r[k] for k in ("r", "id", "name", "team", "v")} for r in _ranked(q_rows, high)] if rate else None,
+                "all": [{k: r[k] for k in ("r", "id", "name", "team", "v")} for r in _ranked(a_rows, high)]}
+        if save(out / "ranks" / f"{key}.json", data):
+            changed.append(f"ranks/{key}.json")
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", action="append", default=[], help="구단 코드 (여러 번 가능). 예: --team lg")
@@ -657,6 +720,7 @@ def main():
         if save(out / "teams" / t / "team.json", team):
             changed.append(f"teams/{t}/team.json")
 
+    changed += build_ranks(out, leaders, this_year)
     if save(out / "index.json", build_index(out)):
         changed.append("index.json")
 
