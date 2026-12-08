@@ -91,6 +91,7 @@ function home(){ // [HOME-01]
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>
+    ${faMarketHtml()}
     <h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
     ${TOP?`<h2>선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
@@ -100,6 +101,32 @@ function home(){ // [HOME-01]
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
     ${a2hsHtml()}
   `,{tab:'home'});
+}
+
+/* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 개막 전). data/fa_market.json은 직접 적는 파일이에요.
+   미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기' */
+let FA_MKT=null;
+function faMarketHtml(){
+  const m=FA_MKT;if(!m||!m.players?.length)return'';
+  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10); // 한국 날짜
+  if(today<m.announced||(m.until&&today>=m.until))return'';
+  const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
+  const lg=c=>EMBLEM[c]?`<img class="fa-lg" src="${EMBLEM[c]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
+  const nm=c=>team(c)?.name||c;
+  const un=m.players.filter(p=>!p.signed),done=m.players.filter(p=>p.signed).sort((a,b)=>b.signed.date.localeCompare(a.signed.date));
+  const md=d=>d.slice(5).split('-').map(Number).join('.');
+  const row=(p,i)=>{const s=p.signed,mv=s.to!==p.from;
+    return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
+      <small>${lg(s.to)}${mv?nm(p.from)+' → '+nm(s.to):nm(s.to)} · ${esc(s.term)}</small></span><span class="dt">${md(s.date)}</span></a>`};
+  return`<h2 class="fa-h">FA 시장 <span class="muted">${m.season} FA 승인 ${m.players.length}명 · 계약 ${done.length}명</span></h2>
+  <div class="card fa-card" id="fa-card">
+    ${un.length?`<div class="fa-sec"><b>미계약 ${un.length}명</b><span>원소속 · 포지션</span></div>
+    <div class="fa-grid">${un.map(p=>`<a class="fa-r" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><small>${lg(p.from)}${nm(p.from)} · ${esc(p.pos)}</small></span></a>`).join('')}</div>`:''}
+    ${done.length?`${un.length?'<div class="fa-gap"></div>':''}<div class="fa-sec"><b>계약 완료 ${done.length}명</b><span>최근 계약 순</span></div>
+    ${done.map(row).join('')}
+    ${done.length>3?`<button class="fa-more" onclick="this.closest('.fa-card').classList.toggle('open')"><span class="o">계약 ${done.length-3}명 더 보기 ⌄</span><span class="c">접기 ⌃</span></button>`:''}`:''}
+    <div class="note" style="margin-bottom:0">FA 승인 명단은 KBO 공시(${md(m.announced)}) 기준 · 계약 내용은 구단 공식 발표 기준이에요.</div>
+  </div>`;
 }
 
 /* [APP-01] 홈 화면에 추가 안내: 폰에서만, 이미 앱으로 열었거나 닫은 적이 있으면 안 보여요.
