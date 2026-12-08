@@ -25,7 +25,8 @@ const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],p
 const isSeason=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=10};
 let demoSeason=null; // 구단 화면 그래프: 최근 10년(false) / 올해 시즌(true). null이면 날짜로 자동
 const fx=(v,d)=>typeof v==='number'?v.toFixed(d):'-'; // 기록이 없으면 '-'
-const faceHtml=p=>p.photo?`<img src="${p.photo}" alt="" loading="lazy">`:'👤';
+// 사진이 없거나 못 불러오면 img를 지워서 .face/.ps-face 배경의 큐런 로고가 보이게 해요
+const faceHtml=p=>p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:'';
 /* 구단 메뉴 로고: KBO 공식 엠블럼(투명 배경). 못 불러오면 저장된 로고로 */
 const EMBLEM_BASE='https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular/';
 const EMBLEM={lg:'2022/LG',doosan:'2025/OB',kia:'2022/HT',samsung:'2022/SS',lotte:'2022/LT',hanwha:'2025/HH',ssg:'2024/SK',nc:'2022/NC',kt:'2022/KT',kiwoom:'2022/WO'};
