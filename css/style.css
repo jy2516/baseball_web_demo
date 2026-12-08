@@ -269,7 +269,7 @@ a.tn{color:inherit}
 .dr-tgrid>*{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:#111;text-decoration:none}
 .dr-tgrid img{width:28px;height:28px;object-fit:contain}
 .dr-tgrid .on{border:2px solid #111;font-weight:700}.dr-tgrid .off{opacity:.4}
-.qchips .qh{font-size:12px;color:#777;font-weight:400;align-self:center;min-width:28px}
+.qchips .qh{font-size:12px;color:#777;font-weight:400;width:100%;margin-top:2px}
 /* 누르는 영역을 44×44px 이상으로 (Apple HIG 최소 터치 크기). 뒤로가기와 ☰가 나란히 있어도 잘못 눌리지 않게 */
 #back,#menu{min-width:44px;height:44px;text-align:center}#back{margin-left:-6px}
 #menu{margin-right:-6px;order:3;margin-left:auto}
