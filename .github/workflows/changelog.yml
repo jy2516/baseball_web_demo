@@ -10,9 +10,9 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: collect   # 데이터 수집과 동시에 main에 쓰지 않도록 같은 줄에 세워요
-  cancel-in-progress: false
+# 동시 실행 묶음(concurrency)은 쓰지 않아요. 묶으면 기다리는 실행이 하나만 남고
+# 나머지는 취소돼서, 수집 중에 PR을 여러 개 머지하면 기록이 빠졌어요 (2026-12-08 PR 44~48).
+# 대신 아래 커밋 단계가 main의 최신 상태를 받아(rebase) 다시 올리기를 여러 번 시도해요.
 
 jobs:
   changelog:
@@ -35,5 +35,5 @@ jobs:
           git add CHANGELOG.md
           git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
           git commit -m "개발 기록: PR #${{ github.event.pull_request.number }}"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*5)); done
           exit 1
