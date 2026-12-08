@@ -386,3 +386,11 @@ body.fa .bar i,body.fa .pct-bar .hi,body.fa .chip.on{background:#111;border-colo
 body.fa .feat{border-left-color:#111}
 body.fa .hn-t i{border-color:#111}
 i.tlogo{display:inline-block}
+/* 상무 복무 선수: 선수 화면은 상무 초록색. 이름 아래 '상무 복무 중'·'전역 예정' 배지와 원소속 구단 */
+.mil-badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.mil-badges span{font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.mil-on{background:#fff;color:#0b5a36;font-weight:800}
+.mil-until{border:1px solid rgba(255,255,255,.6)}
+.mil-club{display:block;color:inherit;text-decoration:none;font-size:12px;opacity:.9;margin:4px 0 2px}
+.players.mil .face{border-color:#0b5a36}
+.players.mil small{color:#0b5a36;font-weight:700}
