@@ -619,33 +619,52 @@ SERVICE_MONTHS = 18  # 상무(육군) 복무 기간. 군보류 공시 달 + 18�
 
 
 def _sangmu_list():
-    """sangmu_list.txt: 한 줄에 '선수id [구단코드]'. 구단코드는 군보류 공시에서 못 찾을 때만 적어요."""
+    """sangmu_list.txt: 한 줄에 '선수id [구단코드] [전역 달 YYYY-MM]'. 둘 다 군보류 공시에서 못 찾을 때만 적어요.
+    → {id: (구단코드 또는 None, 전역 달 또는 None)}"""
     out = {}
     if SANGMU_LIST.exists():
         for line in SANGMU_LIST.read_text(encoding="utf-8").splitlines():
             parts = line.split("#")[0].split()
             if parts:
-                out[parts[0]] = parts[1] if len(parts) > 1 else None
+                club = next((x for x in parts[1:] if x in TEAMS), None)
+                until = next((x for x in parts[1:] if re.fullmatch(r"\d{4}-\d{2}", x)), None)
+                out[parts[0]] = (club, until)
     return out
 
 
-def collect_military(k, this_year):
-    """선수 이동 현황의 '군보류' 공시 (최근 3년). [{date, team(구단 코드), name, pos}] 최근 순.
-    군보류에는 현역·사회복무 입대도 섞여 있어서, 상무 선수인지는 여기서 정하지 않고 원소속 구단·입대 날짜만 찾아요."""
+def _trade_rows(k, this_year, section):
+    """선수 이동 현황 공시 (최근 3년, 항목 하나). [{date, kind, team(구단 코드), name, pos, note}] 최근 순."""
     rows = []
     for y in (this_year, this_year - 1, this_year - 2):
         for page in range(1, 20):
-            r = k.ws(TRADE_WS, {"seasonId": y, "monthId": "0", "bdSc": "2", "teamName": "", "searchIf": "",
+            r = k.ws(TRADE_WS, {"seasonId": y, "monthId": "0", "bdSc": section, "teamName": "", "searchIf": "",
                                 "pageNo": page, "listCount": 20}, referer="/Player/Trade.aspx")
             got = r.get("rows") or []
             for row in got:
                 c = [re.sub(r"<[^>]+>", "", str(x.get("Text") or "")).strip() for x in row.get("row", [])]
                 m = re.match(r"(.+?)\((투수|포수|내야수|외야수)\)$", c[3] if len(c) > 3 else "")
-                if m and c[1] == "군보류" and NAME_TO_CODE.get(c[2]):
-                    rows.append({"date": c[0], "team": NAME_TO_CODE[c[2]], "name": m.group(1), "pos": m.group(2)})
+                if m and NAME_TO_CODE.get(c[2]):
+                    rows.append({"date": c[0], "kind": c[1], "team": NAME_TO_CODE[c[2]], "name": m.group(1), "pos": m.group(2),
+                                 "note": c[4] if len(c) > 4 else ""})
             if len(got) < 20:
                 break
     return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
+def collect_military(k, this_year):
+    """'군보류' 공시. 군보류에는 현역·사회복무 입대도 섞여 있어서, 상무 선수인지는 여기서 정하지 않고 원소속 구단·입대 날짜만 찾아요."""
+    return [r for r in _trade_rows(k, this_year, "2") if r["kind"] == "군보류"]
+
+
+MOVE_SECTIONS = ("11", "12", "15")  # 트레이드, 트레이드(웨이버), 2차 드래프트. 군보류 선수도 구단끼리 옮길 수 있어요
+
+
+def collect_moves(k, this_year):
+    """구단을 옮긴 공시 (팀 = 옮겨 간 구단, 비고 = 'A→B'). 날짜순."""
+    rows = []
+    for sec in MOVE_SECTIONS:
+        rows += _trade_rows(k, this_year, sec)
+    return sorted(rows, key=lambda r: r["date"])
 
 
 def collect_sangmu_register(k):
@@ -735,6 +754,11 @@ def collect_sangmu(k, out, this_year, season_over, now):
         reg.setdefault(pid, r)
     listed = _sangmu_list()
     military = collect_military(k, this_year)
+    try:
+        moves = collect_moves(k, this_year)
+    except Exception as e:
+        print(f"  ! 트레이드 공시 실패: {e}")
+        moves = []
     print(f"  퓨처스 등록 현황(상무, {as_of}) + 올해 퓨처스 기록(상무) {len(reg)}명, 직접 적은 입대 선수 {len(listed)}명, 군보류 공시 {len(military)}줄")
     known = {}  # 다른 묶음에 이미 저장된 선수 정보 (직접 적은 선수의 이름·포지션 찾기)
     for d in sorted((out / "teams").iterdir()) if (out / "teams").exists() else []:
@@ -765,14 +789,15 @@ def collect_sangmu(k, out, this_year, season_over, now):
     info = {}
     for pid, r in roster.items():
         same = [m for m in military if m["name"] == r["name"] and m["pos"] == r["pos"]]
-        if listed.get(pid):  # 직접 적은 구단코드가 있으면 그 구단 줄만
-            same = [m for m in same if m["team"] == listed[pid]] or same
+        l_club, l_until = listed.get(pid) or (None, None)
+        if l_club:  # 직접 적은 구단코드가 있으면 그 구단 줄만
+            same = [m for m in same if m["team"] == l_club] or same
         if len({m["team"] for m in same}) > 1:  # 이름·포지션이 같은 군보류가 여러 구단에 있으면 마지막 1군 소속팀과 같은 줄
             last = [s["team"] for s in (known.get(pid) or {}).get("seasons") or [] if s.get("level") == "1군" and s.get("team")]
             same = [m for m in same if last and m["team"] == NAME_TO_CODE.get(last[-1])] or same[:1]
             print(f"  ? {r['name']}({pid}) 같은 이름 군보류가 여러 줄 → {same[0]['team']} {same[0]['date']}로 골랐어요")
         hit = same[0] if same else None
-        until = _month_add(hit["date"][:7], SERVICE_MONTHS) if hit else None
+        until = l_until or (_month_add(hit["date"][:7], SERVICE_MONTHS) if hit else None)
         past = bool(until and until < this_month)
         if past and pid in on_team:  # 공식: 전역 뒤 구단 명단에 다시 올랐어요 → 구단 선수로
             print(f"  {r['name']}({pid}) 전역({until}) 뒤 구단 명단에 올라 구단 선수로 옮겨요")
@@ -780,9 +805,14 @@ def collect_sangmu(k, out, this_year, season_over, now):
         if past:
             print(f"  {r['name']}({pid}) 전역 예정 {until} 지남, 구단 명단 등록 전" + (" (기사로 전역 확인)" if pid in done else ""))
         old_m = (known.get(pid) or {}).get("military") or {}
-        info[pid] = {"since": hit["date"] if hit else old_m.get("since"), "until": until or old_m.get("until"),
-                     "club": hit["team"] if hit else listed.get(pid) or (known.get(pid) or {}).get("club"),
-                     "done": pid in done}
+        club = l_club or (hit["team"] if hit else (known.get(pid) or {}).get("club"))
+        since = hit["date"] if hit else old_m.get("since")
+        for mv in moves:  # 입대 뒤 트레이드·2차 드래프트로 옮겼으면 옮겨 간 구단 (비고 'A→B'의 A가 지금 구단일 때)
+            src = NAME_TO_CODE.get(mv["note"].split("→")[0].strip()) if "→" in mv["note"] else None
+            if mv["name"] == r["name"] and mv["pos"] == r["pos"] and src and src == club and (not since or mv["date"] >= since):
+                print(f"  {r['name']}({pid}) {mv['date']} {mv['kind']}: {club} → {mv['team']}")
+                club = mv["team"]
+        info[pid] = {"since": since, "until": until or old_m.get("until"), "club": club, "done": pid in done}
     roster = {pid: r for pid, r in roster.items() if pid in info}
     if not roster:
         return []
