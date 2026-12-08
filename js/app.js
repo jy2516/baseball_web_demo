@@ -26,7 +26,8 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   $title.textContent=title;$view.innerHTML=html;
   // [SEARCH-07] 기록 화면(선수·순위·다가오는 기록)에서는 뒤로가기 ‹ 옆에 ☰도 둬서 다른 구단·기록으로 바로 넘어가요
   const both=!menu&&back&&tab==='records';
-  $menu.style.display=menu||both?'block':'none';$back.style.order=both?-2:0;$menu.style.order=both?-1:0;$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
+  $menu.style.display=menu||both?'block':'none';// ☰는 항상 오른쪽 끝, 메뉴도 오른쪽에서 열려요. 뒤로가기 ‹는 왼쪽 (서로 멀리)
+  $title.classList.remove('ts');$back.style.display=menu?'none':'block';$back.style.visibility=back?'visible':'hidden';closeDrawer();
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
@@ -256,6 +257,8 @@ function searchPlayers(q,boxId='presults'){
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
 $menu.onclick=openDrawer;
+function titleOnScroll(){if(!$title.classList.contains('ts'))return;const h=document.querySelector('#view .hero');$title.classList.toggle('show',!!h&&h.getBoundingClientRect().bottom<60)}
+window.addEventListener('scroll',titleOnScroll,{passive:true});
 // [SEARCH-06] 아래 기록검색 탭을 누르면 이전 검색어 없이 항상 기본 검색 화면
 document.querySelector('#tabbar [data-tab="records"]')?.addEventListener('click',()=>{searchQ='';if(location.hash==='#/records')route()});
 document.getElementById('drawer-bg').onclick=closeDrawer;
@@ -400,6 +403,7 @@ function playerDetail(id,sub='basic'){
     <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div style="margin-top:12px">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
+  $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
 }
 

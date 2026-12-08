@@ -88,7 +88,7 @@ body.team .bar i{background:var(--team)}
 
 /* 기록 탭 구단 메뉴(왼쪽 서랍) */
 #menu{display:none;border:0;background:none;font-size:22px;line-height:1;padding:0 4px;cursor:pointer;color:inherit}
-#drawer{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 240px));width:270px;background:#fff;z-index:20;transform:translateX(-110%);transition:transform .2s;overflow-y:auto;box-shadow:2px 0 12px rgba(0,0,0,.2);visibility:hidden}
+#drawer{position:fixed;top:0;bottom:0;right:max(0px,calc(50% - 240px));width:270px;background:#fff;z-index:20;transform:translateX(110%);transition:transform .2s;overflow-y:auto;box-shadow:-2px 0 12px rgba(0,0,0,.2);visibility:hidden}
 body.drawer-open #drawer{transform:none;visibility:visible}
 #drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19}
 .dr-h{font-weight:800;padding:16px 14px 10px;border-bottom:2px solid #111}
@@ -270,3 +270,7 @@ a.tn{color:inherit}
 .dr-tgrid img{width:28px;height:28px;object-fit:contain}
 .dr-tgrid .on{border:2px solid #111;font-weight:700}.dr-tgrid .off{opacity:.4}
 .qchips .qh{font-size:12px;color:#777;font-weight:400;align-self:center;min-width:28px}
+/* 누르는 영역을 44×44px 이상으로 (Apple HIG 최소 터치 크기). 뒤로가기와 ☰가 나란히 있어도 잘못 눌리지 않게 */
+#back,#menu{min-width:44px;height:44px;text-align:center}#back{margin-left:-6px}
+#menu{margin-right:-6px;order:3;margin-left:auto}
+#title.ts{opacity:0;transition:opacity .15s}#title.ts.show{opacity:1}
