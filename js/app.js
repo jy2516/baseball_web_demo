@@ -26,7 +26,7 @@ function termTip(ev,el,sec,id){
   const old=document.getElementById('termtip');if(old){const same=old.dataset.k===sec+id;old.remove();if(same)return false}
   const it=(PLAYBOOK[sec]?.items||[]).find(i=>i.id===id);if(!it){location.hash='#/playbook/'+sec+'/'+id;return false}
   const t=document.createElement('div');t.id='termtip';t.dataset.k=sec+id;
-  t.innerHTML=`<b>${it.name}</b><span>${it.body}</span><a href="#/playbook/${sec}/${id}">플레이북에서 자세히 ›</a>`;
+  t.innerHTML=`<b>${it.name}</b>${it.formula?`<span class="pb-formula">${it.formula}</span>`:''}<span>${it.body}</span><a href="#/playbook/${sec}/${id}">플레이북에서 자세히 ›</a>`;
   document.body.appendChild(t);
   const r=el.getBoundingClientRect(),w=Math.min(300,window.innerWidth-24),app=document.getElementById('app').getBoundingClientRect();
   t.style.width=w+'px';t.style.left=Math.max(app.left+12,Math.min(r.left,app.right-w-12))+'px';
@@ -143,7 +143,7 @@ function playbook(sec,item){
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료가 없어요. 기사와 자료를 모아 곧 채울 예정이에요.</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료가 없어요. 기사와 자료를 모아 곧 채울 예정이에요.</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}<p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
     `<div class="note">기록 화면에서 ⓘ 용어 설명의 '플레이북에서 자세히 ›'를 누르면 이 화면의 해당 설명으로 와요.</div>`,{tab:'playbook',back:true});
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
