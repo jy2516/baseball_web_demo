@@ -437,8 +437,8 @@ function playerDetail(id,sub='trend'){
       <h2 style="margin-top:0">선수 특징</h2>
       ${featureHtml(p,isP)}
     </section>
-    <div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
-    <div style="margin-top:12px">${body}</div>
+    <i id="subtop"></i><div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();keepSubY();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
+    <div class="sub-body">${body}</div>
   `,{tab:'records',back:true,teamCode:p.team});
   $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
@@ -493,6 +493,7 @@ function more(sub){
 /* ---------- 라우터 ---------- */
 function route(){
   const [, a='home', b, c, d, e]=(location.hash||'#/home').split('/');
+  const y=subY;subY=null;
   window.scrollTo(0,0);
   if(a==='home') home();
   else if(a==='playbook') playbook(b,c);
@@ -504,6 +505,12 @@ function route(){
     else if(b==='rank') rankPage(c,d&&d!=='-'?d:null,e);
   }
   else if(a==='more') more(b);
+  if(y!=null) window.scrollTo(0,y==='tab'?(subTopY()??0):y);
 }
+// 선수 화면 탭을 바꿀 때는 맨 위로 올라가지 않고 탭 줄 위치를 그대로 둬요.
+// 탭 줄 아래까지 내려와 있었으면 탭 줄이 화면 위에 붙은 자리에서 새 탭 내용이 시작돼요.
+let subY=null;
+const subTopY=()=>{const m=document.getElementById('subtop');return m?Math.max(0,m.getBoundingClientRect().top+window.scrollY-52):null};
+function keepSubY(){const t=subTopY();subY=t==null?null:window.scrollY>=t?'tab':window.scrollY}
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;route()});
 route();

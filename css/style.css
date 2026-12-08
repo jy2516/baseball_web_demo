@@ -297,3 +297,5 @@ body.team #topbar{background:var(--team)}
 .hn-flash{animation:hnflash 1.6s ease}
 @keyframes hnflash{0%,40%{background:rgba(0,0,0,.08);box-shadow:0 0 0 6px rgba(0,0,0,.08)}100%{background:transparent;box-shadow:none}}
 .p-path{font-size:12px;opacity:.7;margin-top:1px}
+/* 선수 화면 탭 내용: 내용이 짧아도 탭 줄이 위에 붙은 자리를 지킬 만큼 높이를 둬요 */
+.sub-body{margin-top:12px;min-height:calc(100vh - 180px)}
