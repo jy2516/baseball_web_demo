@@ -355,3 +355,5 @@ body.team #topbar h1{color:inherit}
 .p-extra .pe b{display:block;font-size:18px;margin:1px 0}
 .p-extra .pe i{display:block;font-style:normal;font-size:10.5px;color:#999;line-height:1.3}
 .up-rule{margin:24px 0 8px;font-size:12px;color:#888;line-height:1.7;text-align:center}
+.pb-intro{margin:4px 2px 14px;font-size:13px;color:#666;line-height:1.7}
+.pb-formula{display:block;margin:8px 0 2px;padding:6px 10px;border-radius:8px;background:#f2f1ec;font-size:13px;font-weight:600;color:#1a1a3a;line-height:1.5}
