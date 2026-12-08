@@ -346,6 +346,26 @@ body.team #topbar h1{color:inherit}
 .md li{margin:3px 0}
 .md code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
 .md a{text-decoration:underline}
+/* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
+.fold{border-bottom:1px solid var(--line)}
+.fold summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;list-style:none;font-size:15px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary b{flex:1}
+.fold summary span{color:var(--sub);font-size:12px}
+.fold summary:after{content:"›";color:#bbb;font-size:18px;transform:rotate(90deg);transition:transform .15s}
+.fold[open] summary:after{transform:rotate(-90deg)}
+.fold-b{padding:0 2px 10px}
+.fold-b ul{margin-top:0}
+/* [MORE-12] 날짜별 PR 수 그래프 */
+.prc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;margin:0 0 14px}
+.prc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.prc-h span{color:var(--sub);font-size:12px}
+.prc-bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:16px}
+.prc-c{flex:1;max-width:48px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.prc-c i{font-style:normal;font-size:11px;font-weight:700;margin-bottom:2px}
+.prc-b{width:100%;min-height:2px;background:#12224A;border-radius:4px 4px 0 0}
+.prc-c em{font-style:normal;font-size:11px;color:var(--sub);margin-top:4px;position:absolute;bottom:-18px}
+.prc-bars{margin-bottom:18px}
 
 /* [MORE-09] 누적 조회수: 푸터 안에 작게 */
 .site-foot .view-count{font-size:11px;color:#aaa;margin-top:10px}

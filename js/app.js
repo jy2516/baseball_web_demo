@@ -629,6 +629,33 @@ function mdHtml(t){
   }
   close(0);return out;
 }
+// [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
+function mdFold(t,unit){
+  const parts=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').split(/^## /m), intro=parts.shift().trim();
+  const secs=parts.map(x=>{const i=x.indexOf('\n');return {h:(i<0?x:x.slice(0,i)).trim(),body:i<0?'':x.slice(i+1)}});
+  const day=h=>(h.match(/^\d{4}-\d\d-\d\d/)||[''])[0];
+  secs.sort((a,b)=>day(b.h).localeCompare(day(a.h)));
+  const cnt=b=>(b.match(/^- /gm)||[]).length;
+  return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
+}
+// [MORE-12] 개발 기록 맨 위: 날짜별 PR 수 막대그래프 (최근 14일, 왼쪽이 오래된 날)
+function prChart(t){
+  const days=[];let cur=null;
+  for(const l of t.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){cur={d:m[1],n:0};days.push(cur)}else if(cur&&/^- \*\*PR /.test(l))cur.n++}
+  days.sort((a,b)=>a.d.localeCompare(b.d));
+  const show=days.slice(-14),max=Math.max(1,...show.map(x=>x.n)),total=days.reduce((a,x)=>a+x.n,0);
+  if(!show.length)return'';
+  return `<div class="prc"><div class="prc-h"><b>날짜별 PR 수</b><span>지금까지 ${total}개</span></div>
+    <div class="prc-bars">${show.map(x=>`<div class="prc-c"><i>${x.n}</i><div class="prc-b" style="height:${Math.round(x.n/max*100)}%"></div><em>${+x.d.slice(5,7)}/${+x.d.slice(8)}</em></div>`).join('')}</div></div>`;
+}
+// 마크다운 파일을 불러와 접는 목록으로 그려요 (개발 기록·공지사항)
+function mdPage(title,file,unit,empty,chart){
+  page(title,'<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
+  fetch(file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
+    box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
+}
 let favPick=null;
 function more(sub){
   if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
@@ -638,7 +665,7 @@ function more(sub){
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
       <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>
       <div class="section-h">기타</div> <!-- [MORE-07] -->
-      <div class="card list"><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
+      <div class="card list"><a class="row" href="#/more/notice"><span>공지사항</span></a><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
       <footer class="site-foot"> <!-- [MORE-06] -->
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
         <p>기록 출처: KBO 공식 홈페이지</p>
@@ -664,11 +691,10 @@ function more(sub){
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열려요.</div>`,{tab:'more',back:true});
-  }else if(sub==='log'){ // [MORE-07] CHANGELOG.md(개발 기록)를 그대로 불러와 보여줘요. PR이 머지될 때마다 자동으로 한 줄씩 늘어나요
-    page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
-    fetch('CHANGELOG.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-      const box=$view.querySelector('.md');if(box){box.classList.remove('muted');box.innerHTML=mdHtml(t.replace(/^# .*\n/,''))}
-    }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
+  }else if(sub==='notice'){ // [MORE-11] NOTICES.md(공지사항)를 불러와 보여줘요. 저장소에서 파일을 고치면 바로 반영돼요
+    mdPage('공지사항','NOTICES.md','','아직 올라온 공지가 없어요.');
+  }else if(sub==='log'){ // [MORE-07] CHANGELOG.md(개발 기록). PR이 머지될 때마다 자동으로 한 줄씩 늘어나요. 날짜를 누르면 펼쳐져요 [MORE-10]
+    mdPage('개발 기록','CHANGELOG.md','개','아직 기록이 없어요.',true);
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
   }
