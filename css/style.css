@@ -216,3 +216,33 @@ a.tn{color:inherit}
 /* [MORE-06] 하단 안내 */
 .site-foot{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#888;line-height:1.7;text-align:center}
 .site-foot p{margin:0}.site-foot a{color:#555;text-decoration:underline}
+
+/* [SEARCH-01] 검색 탭 */
+.sbox{margin:6px 0 16px}.sbox .in{position:relative}
+.sbox input{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px 12px 40px;border:2px solid #111;border-radius:12px;outline:none;background:#fff;-webkit-appearance:none}
+.sbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.sub-h{font-size:13px;color:#666;margin:14px 0 8px}.sub-h .muted{font-size:11px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.qchips .chip{padding:6px 12px}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tgrid a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;font-size:11px}
+.tgrid img{width:34px;height:28px;object-fit:contain}.tgrid a:active{background:#f0f0f0}
+.grp{margin:0 0 18px}.grp-h{display:flex;align-items:baseline;gap:6px;font-weight:700;font-size:14px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid #111}.grp-h span{font-weight:400;font-size:12px;color:#888}
+.rrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:44px}.rrow:active{background:#f2f2f2}
+.nm{display:inline-flex;align-items:center;gap:3px}.nm i{font-style:normal;color:#aaa}
+.rrow small{display:block;font-size:12px;color:#888}.rrow .rv{margin-left:auto;text-align:right;font-size:12px;color:#666;white-space:nowrap}
+.rec-ic{flex:none;width:36px;height:36px;border-radius:8px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
+/* [SEARCH-02] 기록별 순위 */
+.rk-top{display:flex;align-items:center;gap:8px;margin:4px 0}.rk-top b{font-size:20px}
+.rk-desc{font-size:12px;color:#777;margin:0 0 10px;line-height:1.5}
+.seg2{display:flex;border:1.5px solid #111;border-radius:10px;overflow:hidden;margin:0 0 10px}.seg2 a{flex:1;text-align:center;padding:8px 2px;font-size:13px}.seg2 a.on{background:#111;color:#fff;font-weight:700}
+.from{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:10px;color:#444}
+.rk-card{padding:4px 8px}
+.rl{width:100%;border-collapse:collapse}.rl td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}.rl tr:last-child td{border-bottom:0}
+.rl .n{width:28px;text-align:center;color:#555}.rl .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rl tr.me td{background:#111;color:#fff}.rl tr.me .n,.rl tr.me .muted,.rl tr.me .to-p i{color:#ddd}
+.rl tr.me td:first-child{border-radius:8px 0 0 8px}.rl tr.me td:last-child{border-radius:0 8px 8px 0}
+.rl .gap td{text-align:center;color:#aaa;font-size:12px;padding:4px}
+.more-rk{display:block;margin:8px auto 6px}
+/* [SEARCH-03] 선수 페이지 올해 기록 숫자 → 순위 */
+.rk-num{display:inline-flex;align-items:center;gap:1px;font-weight:700;padding:2px 4px;margin:-2px -4px;border-radius:6px}.rk-num i{font-style:normal;color:#aaa;font-size:13px}.rk-num:active{background:#ececec}
+.rk-hint{font-size:12px;color:#888;margin:0 0 6px}
