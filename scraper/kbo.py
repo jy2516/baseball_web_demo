@@ -689,7 +689,7 @@ def match_awards(out, awards):
 # [키, 투수/타자, 시즌 기록 키, 규정 목록(leaders) 키, 높을수록 좋음, 비율 기록(규정 충족/전체 전환)]
 RANK_STATS = [
     ("AVG", "h", "AVG", "AVG", True, True), ("OBP", "h", "OBP", "OBP", True, True), ("OPS", "h", "ops", "OPS", True, True),
-    ("HR", "h", "HR", "HR", True, False), ("RBI", "h", "RBI", "RBI", True, False), ("SB", "h", "SB", None, True, False),
+    ("HR", "h", "HR", "HR", True, False), ("H", "h", "H", "H", True, False), ("RBI", "h", "RBI", "RBI", True, False), ("SB", "h", "SB", None, True, False),
     ("ERA", "p", "ERA", "ERA", False, True), ("WHIP", "p", "whip", "WHIP", False, True),
     ("W", "p", "W", "W", True, False), ("SO", "p", "SO", "SO", True, False),
     ("SV", "p", "SV", "SV", True, False), ("HLD", "p", "HLD", "HLD", True, False),
@@ -705,6 +705,20 @@ def _ranked(rows, high):
             rank, prev = i + 1, r["v"]
         r["r"] = rank
     return rows
+
+
+# 홈 타자 순위의 안타·타점 탭: 위에서 만든 기록별 순위(ranks/H.json·RBI.json)의 상위 TOP_N명을 그대로 써요.
+# 끝난 시즌에도 매번 새로 만들어서, 탭을 늘려도 다음 수집 때 바로 채워져요
+TOP_FROM_RANKS = [("hitter", "H"), ("hitter", "RBI")]
+
+
+def top_with_ranks(out, this_year, leaders):
+    top = {"season": this_year, "final": leaders["final"], **{k: dict(v) for k, v in leaders["top"].items()}}
+    for kind, key in TOP_FROM_RANKS:
+        rows = load(out / "ranks" / f"{key}.json").get("all") or []
+        top[kind][key] = [{"rank": r["r"], "id": r["id"], "name": r["name"], "team": r["team"], "value": r["v"]}
+                          for r in rows if r["r"] <= TOP_N]
+    return top
 
 
 def build_ranks(out, leaders, this_year):
@@ -832,9 +846,7 @@ def main():
         leaders["top"] = collect_top(k, leaders)
     if save(out / "leaders.json", leaders):
         changed.append("leaders.json")
-    # 홈 화면은 순위표만 필요해서 작은 파일로 따로 둬요
-    if save(out / "top.json", {"season": this_year, "final": leaders["final"], **leaders["top"]}):
-        changed.append("top.json")
+    # 홈 화면 순위표(top.json)는 선수 기록을 모은 뒤 기록별 순위와 함께 만들어요 (아래 top_with_ranks)
 
     # 처음 받는 구단은 한 번에 max_new개까지만 (KBO 서버 부담을 나누려고요). 나머지는 다음 실행 때.
     new = [t for t in teams if not (out / "teams" / t / "players.json").exists()]
@@ -871,6 +883,8 @@ def main():
             changed.append(f"teams/{t}/team.json")
 
     changed += build_ranks(out, leaders, this_year)
+    if save(out / "top.json", top_with_ranks(out, this_year, leaders)):
+        changed.append("top.json")
     # 수상: 시상식이 있는 11~12월엔 매번, 나머지는 매달 1일에만 확인해요
     old_aw = load(out / "awards.json")
     if not old_aw or now.month in (11, 12) or now.day == 1:

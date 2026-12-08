@@ -111,7 +111,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 let TOP=null;
 /* 순위표 팀 이름 옆 작은 로고 */
 const tlogo=c=>EMBLEM[c]?`<img class="tlogo" src="${EMBLEM[c]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${c}.png'">`:'';
-const RK_ITEMS={pitcher:[['W','승리'],['K9','9이닝당 탈삼진'],['ERA','평균자책점']],hitter:[['OPS','OPS'],['HR','홈런'],['SB','도루']]};
+const RK_ITEMS={pitcher:[['W','승리'],['K9','9이닝당 탈삼진'],['ERA','평균자책점']],hitter:[['OPS','OPS'],['HR','홈런'],['H','안타'],['RBI','타점'],['SB','도루']]};
 const RK_NOTE={K9:'규정이닝 충족 투수',ERA:'규정이닝 충족 투수',OPS:'규정타석 충족 타자'};
 const rkSel={pitcher:'W',hitter:'OPS'};
 const rkFmt=(k,v)=>v==null?'-':k==='ERA'||k==='K9'?Number(v).toFixed(2):k==='OPS'?Number(v).toFixed(3):v;

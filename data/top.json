@@ -442,6 +442,150 @@
     "team": "hanwha",
     "value": 0.901
    }
+  ],
+  "H": [
+   {
+    "rank": 1,
+    "id": "54529",
+    "name": "레이예스",
+    "team": "lotte",
+    "value": 211
+   },
+   {
+    "rank": 2,
+    "id": "66606",
+    "name": "최원준",
+    "team": "kt",
+    "value": 208
+   },
+   {
+    "rank": 3,
+    "id": "53123",
+    "name": "오스틴",
+    "team": "lg",
+    "value": 180
+   },
+   {
+    "rank": 4,
+    "id": "67893",
+    "name": "박성한",
+    "team": "ssg",
+    "value": 175
+   },
+   {
+    "rank": 5,
+    "id": "56034",
+    "name": "힐리어드",
+    "team": "kt",
+    "value": 171
+   },
+   {
+    "rank": 6,
+    "id": "54400",
+    "name": "디아즈",
+    "team": "samsung",
+    "value": 165
+   },
+   {
+    "rank": 7,
+    "id": "76290",
+    "name": "김현수",
+    "team": "kt",
+    "value": 159
+   },
+   {
+    "rank": 8,
+    "id": "62404",
+    "name": "구자욱",
+    "team": "samsung",
+    "value": 156
+   },
+   {
+    "rank": 9,
+    "id": "62907",
+    "name": "박민우",
+    "team": "nc",
+    "value": 155
+   },
+   {
+    "rank": 10,
+    "id": "62947",
+    "name": "나성범",
+    "team": "kia",
+    "value": 154
+   }
+  ],
+  "RBI": [
+   {
+    "rank": 1,
+    "id": "56034",
+    "name": "힐리어드",
+    "team": "kt",
+    "value": 139
+   },
+   {
+    "rank": 2,
+    "id": "54400",
+    "name": "디아즈",
+    "team": "samsung",
+    "value": 129
+   },
+   {
+    "rank": 3,
+    "id": "53123",
+    "name": "오스틴",
+    "team": "lg",
+    "value": 127
+   },
+   {
+    "rank": 4,
+    "id": "68050",
+    "name": "강백호",
+    "team": "hanwha",
+    "value": 118
+   },
+   {
+    "rank": 4,
+    "id": "52605",
+    "name": "김도영",
+    "team": "kia",
+    "value": 118
+   },
+   {
+    "rank": 6,
+    "id": "54529",
+    "name": "레이예스",
+    "team": "lotte",
+    "value": 109
+   },
+   {
+    "rank": 7,
+    "id": "72443",
+    "name": "최형우",
+    "team": "samsung",
+    "value": 106
+   },
+   {
+    "rank": 8,
+    "id": "62404",
+    "name": "구자욱",
+    "team": "samsung",
+    "value": 102
+   },
+   {
+    "rank": 9,
+    "id": "53827",
+    "name": "에레디아",
+    "team": "ssg",
+    "value": 98
+   },
+   {
+    "rank": 10,
+    "id": "62947",
+    "name": "나성범",
+    "team": "kia",
+    "value": 97
+   }
   ]
  }
 }
