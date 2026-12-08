@@ -125,6 +125,7 @@ const PLAYBOOK = {
     {id:'k9',   name:'9이닝당 탈삼진 (K/9)', body:'9이닝 기준 탈삼진 수. 투수가 스스로 아웃을 잡는 힘을 보여줘요.'},
     {id:'ip',   name:'이닝 (IP)', body:'투수가 던진 이닝 수. 아웃 하나가 1/3이닝이라, 5 1/3은 5이닝에 아웃 하나를 더 잡았다는 뜻이에요 (KBO 공식 표기).'},
     {id:'avg',  name:'타율 (AVG)', body:'안타 ÷ 타수. 가장 익숙한 타격 지표.'},
+    {id:'iso',  name:'순장타율 (ISO)', body:'장타율 − 타율. 단타를 빼고 2루타·3루타·홈런으로 얼마나 멀리 치는지만 보여줘요. 0.200이 넘으면 장타력이 좋은 편이에요.'},
     {id:'ops',  name:'OPS', body:'출루율 + 장타율. 출루 능력과 장타력을 한 번에 보여줘요.'},
     {id:'hr',   name:'홈런 (HR)', body:'타구가 담장을 넘겨 한 번에 홈까지 들어오는 안타.'},
     {id:'war',  name:'WAR', body:'대체 선수보다 팀에 몇 승을 더 안겼는지 나타내는 종합 지표.'},
@@ -137,13 +138,13 @@ const PLAYBOOK = {
 const HOMEPAGES = {lg:'http://www.lgtwins.com/', doosan:'http://www.doosanbears.com/', kia:'http://www.tigers.co.kr/', samsung:'http://www.samsunglions.com/',
   lotte:'http://www.giantsclub.com/html/', hanwha:'http://www.hanwhaeagles.co.kr/', ssg:'http://www.ssglanders.com/', nc:'https://www.ncdinos.com/',
   kt:'http://www.ktwiz.co.kr/sports/site/baseball/main.do', kiwoom:'http://www.heroesbaseball.co.kr/index.do'};
-/* 홈 '야구 커뮤니티·뉴스' 링크 (새 창) */
+/* 홈 '야구 뉴스·커뮤니티' 링크 (새 창): KBO 공식 → 네이버 → 다음 → 야구공작소 → 엠팍 */
 const HOME_LINKS = [
-  {name:'MLB파크 한국야구 게시판', url:'https://mlbpark.donga.com/mp/b.php?b=kbotown', desc:'엠팍 · 국내 야구 커뮤니티'},
-  {name:'야구공작소', url:'https://yagongso.com/', desc:'세이버메트릭스·분석 칼럼'},
+  {name:'KBO 공식 최신 뉴스', url:'https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx', murl:'https://m.koreabaseball.com/News/BreakingNews/List.aspx', desc:'KBO 공식 홈페이지 뉴스'},
   {name:'네이버 스포츠 야구', url:'https://sports.news.naver.com/kbaseball/index', desc:'KBO 뉴스·중계·기록'},
   {name:'다음 스포츠 야구', url:'https://sports.daum.net/baseball', desc:'KBO 뉴스·일정'},
-  {name:'KBO 공식 최신 뉴스', url:'https://www.koreabaseball.com/MediaNews/News/BreakingNews/List.aspx', desc:'KBO 공식 홈페이지 뉴스'},
+  {name:'야구공작소', url:'https://yagongso.com/', desc:'세이버메트릭스·분석 칼럼'},
+  {name:'MLB파크 한국야구 게시판', url:'https://mlbpark.donga.com/mp/b.php?b=kbotown', desc:'엠팍 · 국내 야구 커뮤니티'},
 ];
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},

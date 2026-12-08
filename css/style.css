@@ -313,3 +313,7 @@ body.team #topbar{background:var(--team)}
 .pb-art.big .pb-tx{padding:12px 14px 14px}
 .pb-art.big b{font-size:18px}
 .pb-feed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
+/* 기록 화면 용어 한 줄 설명 */
+#termtip{position:fixed;z-index:20;background:#12224A;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
+#termtip b{font-size:13px}
+#termtip a{color:#BFD0FF;font-size:12px;margin-top:2px;align-self:flex-end}
