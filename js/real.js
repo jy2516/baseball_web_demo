@@ -10,7 +10,7 @@ const SAMPLE={}, LOADING={};
 const getJSON=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
 
 /* 선수 목록용 가벼운 선수 정보 (상세 기록은 구단을 열 때) */
-const stubPlayer=(id,x)=>({id,team:x.team,name:x.name,pos:x.pos,squad:x.squad,no:x.no??'-',photo:x.photo,pitchMix:null,
+const stubPlayer=(id,x)=>({id,team:x.team,club:x.club,name:x.name,pos:x.pos,squad:x.squad,no:x.no??'-',photo:x.photo,pitchMix:null,
   seasons:x.last?[{y:x.last.y,era:x.last.ERA,avg:x.last.AVG}]:[]});
 
 async function loadBase(){

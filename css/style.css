@@ -376,3 +376,13 @@ body.team #topbar h1{color:inherit}
 .qual td.n{color:#999}.qual .qn{white-space:nowrap}.qual .qn small{display:block;color:#888;font-size:11px}
 .qual tr.me td{background:#fff6d6}
 .qual td{white-space:nowrap}
+/* FA 미계약 선수: 상징색은 하얀색. 위 막대·이름 칸은 흰 바탕에 검은 글씨, 강조(탭·막대)는 검정으로 */
+body.team.fa{--team-fg:#111}
+body.team.fa #topbar{border-bottom:1px solid var(--line)}
+body.fa .hero{border-bottom:1px solid var(--line)}
+body.fa .hero .face{border-color:var(--line)!important}
+body.fa .seg a.on{background:#111;color:#fff}
+body.fa .bar i,body.fa .pct-bar .hi,body.fa .chip.on{background:#111;border-color:#111}
+body.fa .feat{border-left-color:#111}
+body.fa .hn-t i{border-color:#111}
+i.tlogo{display:inline-block}
