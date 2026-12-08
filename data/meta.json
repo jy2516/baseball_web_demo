@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-08T16:12:10+09:00",
- "updated_at": "2026-12-08T16:12:10+09:00",
+ "checked_at": "2026-12-08T20:52:57+09:00",
+ "updated_at": "2026-12-08T20:52:57+09:00",
  "changed": [
   "teams/lg/players.json",
   "teams/doosan/players.json",
@@ -11,6 +11,8 @@
   "teams/ssg/players.json",
   "teams/nc/players.json",
   "teams/kt/players.json",
-  "teams/kiwoom/players.json"
+  "teams/kiwoom/players.json",
+  "awards.json",
+  "index.json"
  ]
 }
