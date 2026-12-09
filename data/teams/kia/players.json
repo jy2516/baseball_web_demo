@@ -274,7 +274,8 @@
     },
     "note": "2026 타점 커리어 하이 (27개)"
    },
-   "joined": "17KIA"
+   "joined": "17KIA",
+   "salary": "9000만원"
   },
   {
    "id": "52605",
@@ -490,7 +491,8 @@
     },
     "note": "통산 500경기 출장까지 7경기"
    },
-   "joined": "22KIA"
+   "joined": "22KIA",
+   "salary": "25000만원"
   },
   {
    "id": "78603",
@@ -1083,7 +1085,8 @@
     },
     "note": null
    },
-   "joined": "08KIA"
+   "joined": "08KIA",
+   "salary": "60000만원"
   },
   {
    "id": "53619",
@@ -1150,7 +1153,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56632",
@@ -1270,7 +1274,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "70000달러"
   },
   {
    "id": "50657",
@@ -1515,7 +1520,8 @@
     },
     "note": "2026 안타 커리어 하이 (35개)"
    },
-   "joined": "20KIA"
+   "joined": "20KIA",
+   "salary": "5500만원"
   },
   {
    "id": "52634",
@@ -1635,7 +1641,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "56634",
@@ -1702,7 +1709,8 @@
     },
     "note": null
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "69727",
@@ -1943,7 +1951,8 @@
     },
     "note": null
    },
-   "joined": "19한화"
+   "joined": "19한화",
+   "salary": "6500만원"
   },
   {
    "id": "51767",
@@ -2010,7 +2019,8 @@
     },
     "note": null
    },
-   "joined": "21한화"
+   "joined": "21한화",
+   "salary": "3100만원"
   },
   {
    "id": "56613",
@@ -2110,7 +2120,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "50000달러"
   },
   {
    "id": "55631",
@@ -2230,7 +2241,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "69636",
@@ -2524,7 +2536,8 @@
     },
     "note": null
    },
-   "joined": "19KIA"
+   "joined": "19KIA",
+   "salary": "12000만원"
   },
   {
    "id": "68614",
@@ -2591,7 +2604,8 @@
     },
     "note": null
    },
-   "joined": "19KIA"
+   "joined": "19KIA",
+   "salary": "3000만원"
   },
   {
    "id": "51602",
@@ -2658,7 +2672,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "68504",
@@ -2928,7 +2943,8 @@
     },
     "note": "2026년 KT → KIA 이적"
    },
-   "joined": "18롯데"
+   "joined": "18롯데",
+   "salary": "7000만원"
   },
   {
    "id": "51603",
@@ -2995,7 +3011,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "55926",
@@ -3120,7 +3137,8 @@
     },
     "note": null
    },
-   "joined": "25NC"
+   "joined": "25NC",
+   "salary": "5500만원"
   },
   {
    "id": "56636",
@@ -3187,7 +3205,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "65464",
@@ -3536,7 +3555,8 @@
     },
     "note": null
    },
-   "joined": "15삼성"
+   "joined": "15삼성",
+   "salary": "4500만원"
   },
   {
    "id": "62700",
@@ -4009,7 +4029,8 @@
     },
     "note": "2026년 한화 → KIA 이적"
    },
-   "joined": "12한화"
+   "joined": "12한화",
+   "salary": "20000만원"
   },
   {
    "id": "56619",
@@ -4076,7 +4097,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "61353",
@@ -4573,7 +4595,8 @@
     },
     "note": "통산 1000안타까지 8개"
    },
-   "joined": "11넥센"
+   "joined": "11넥센",
+   "salary": "10000만원"
   },
   {
    "id": "56638",
@@ -4640,7 +4663,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56637",
@@ -4740,7 +4764,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "69627",
@@ -4807,7 +4832,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "67610",
@@ -5040,7 +5066,8 @@
     },
     "note": null
    },
-   "joined": "17KIA"
+   "joined": "17KIA",
+   "salary": "5500만원"
   },
   {
    "id": "62947",
@@ -5517,7 +5544,8 @@
     },
     "note": null
    },
-   "joined": "12NC"
+   "joined": "12NC",
+   "salary": "80000만원"
   },
   {
    "id": "55636",
@@ -5646,7 +5674,8 @@
     },
     "note": null
    },
-   "joined": "25KIA"
+   "joined": "25KIA",
+   "salary": "5000만원"
   },
   {
    "id": "67609",
@@ -5887,7 +5916,8 @@
     },
     "note": "2026 안타 커리어 하이 (38개)"
    },
-   "joined": "21KIA"
+   "joined": "21KIA",
+   "salary": "6000만원"
   },
   {
    "id": "55637",
@@ -5954,7 +5984,8 @@
     },
     "note": null
    },
-   "joined": "25KIA"
+   "joined": "25KIA",
+   "salary": "3500만원"
   },
   {
    "id": "51605",
@@ -6021,7 +6052,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "64560",
@@ -6431,7 +6463,8 @@
     },
     "note": null
    },
-   "joined": "14롯데"
+   "joined": "14롯데",
+   "salary": "9000만원"
   },
   {
    "id": "53659",
@@ -6548,7 +6581,8 @@
     },
     "note": null
    },
-   "joined": "23KIA"
+   "joined": "23KIA",
+   "salary": "5000만원"
   },
   {
    "id": "56639",
@@ -6615,7 +6649,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56626",
@@ -6715,7 +6750,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "700000달러"
   },
   {
    "id": "52628",
@@ -6835,7 +6871,8 @@
     },
     "note": "2026 1군 첫 시즌"
    },
-   "joined": "24상무"
+   "joined": "24상무",
+   "salary": "3100만원"
   },
   {
    "id": "67604",
@@ -6904,7 +6941,8 @@
     },
     "note": null
    },
-   "joined": "19KIA"
+   "joined": "19KIA",
+   "salary": "3000만원"
   },
   {
    "id": "51143",
@@ -7082,7 +7120,8 @@
     },
     "note": null
    },
-   "joined": "21LG"
+   "joined": "21LG",
+   "salary": "4300만원"
   },
   {
    "id": "53609",
@@ -7277,7 +7316,8 @@
      "era": 10.8
     },
     "note": null
-   }
+   },
+   "salary": "9000만원"
   },
   {
    "id": "76225",
@@ -7646,7 +7686,8 @@
      "era": 0.46
     },
     "note": null
-   }
+   },
+   "salary": "6500만원"
   },
   {
    "id": "55618",
@@ -7715,7 +7756,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "69620",
@@ -8024,7 +8066,8 @@
      "era": 5.61
     },
     "note": null
-   }
+   },
+   "salary": "6500만원"
   },
   {
    "id": "60337",
@@ -8382,7 +8425,8 @@
     },
     "note": null
    },
-   "joined": "10넥센"
+   "joined": "10넥센",
+   "salary": "7000만원"
   },
   {
    "id": "69745",
@@ -8604,7 +8648,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "19한화"
+   "joined": "19한화",
+   "salary": "13000만원"
   },
   {
    "id": "65769",
@@ -9039,7 +9084,8 @@
      "era": 5.79
     },
     "note": "2026년 한화 → KIA 이적"
-   }
+   },
+   "salary": "40000만원"
   },
   {
    "id": "63894",
@@ -9277,7 +9323,8 @@
     },
     "note": null
    },
-   "joined": "15SK"
+   "joined": "15SK",
+   "salary": "4000만원"
   },
   {
    "id": "56621",
@@ -9346,7 +9393,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "53637",
@@ -9368,7 +9416,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "23KIA"
+   "joined": "23KIA",
+   "salary": "3000만원"
   },
   {
    "id": "68928",
@@ -9617,7 +9666,8 @@
      "era": 6.48
     },
     "note": null
-   }
+   },
+   "salary": "11000만원"
   },
   {
    "id": "50613",
@@ -9686,7 +9736,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "55646",
@@ -9804,7 +9855,8 @@
     },
     "note": null
    },
-   "joined": "25KIA"
+   "joined": "25KIA",
+   "salary": "3300만원"
   },
   {
    "id": "52661",
@@ -9873,7 +9925,8 @@
     },
     "note": null
    },
-   "joined": "22KIA"
+   "joined": "22KIA",
+   "salary": "3000만원"
   },
   {
    "id": "54609",
@@ -9895,7 +9948,8 @@
     "recent": null,
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": null
   },
   {
    "id": "55610",
@@ -10026,7 +10080,8 @@
      "era": 5.18
     },
     "note": null
-   }
+   },
+   "salary": "6000만원"
   },
   {
    "id": "56664",
@@ -10095,7 +10150,8 @@
     },
     "note": null
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "69516",
@@ -10376,7 +10432,8 @@
      "era": 0.0
     },
     "note": null
-   }
+   },
+   "salary": "5500만원"
   },
   {
    "id": "55629",
@@ -10445,7 +10502,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "54640",
@@ -10610,7 +10668,8 @@
      "era": 2.79
     },
     "note": "2026 승 커리어 하이 (13승)"
-   }
+   },
+   "salary": "1600000달러"
   },
   {
    "id": "67640",
@@ -10632,7 +10691,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "17KIA"
+   "joined": "17KIA",
+   "salary": "3800만원"
   },
   {
    "id": "54610",
@@ -10767,7 +10827,8 @@
      "era": 5.62
     },
     "note": null
-   }
+   },
+   "salary": "12000만원"
   },
   {
    "id": "54843",
@@ -10902,7 +10963,8 @@
      "era": 4.04
     },
     "note": "2026년 두산 → KIA 이적"
-   }
+   },
+   "salary": "40000달러"
   },
   {
    "id": "77637",
@@ -11547,7 +11609,8 @@
      "era": 4.66
     },
     "note": "통산 200승까지 2승"
-   }
+   },
+   "salary": "80000만원"
   },
   {
    "id": "50622",
@@ -11569,7 +11632,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "55633",
@@ -11704,7 +11768,8 @@
      "era": 2.89
     },
     "note": null
-   }
+   },
+   "salary": "700000달러"
   },
   {
    "id": "50604",
@@ -11852,7 +11917,8 @@
     },
     "note": null
    },
-   "joined": "20KIA"
+   "joined": "20KIA",
+   "salary": "3500만원"
   },
   {
    "id": "53613",
@@ -12030,7 +12096,8 @@
     },
     "note": null
    },
-   "joined": "23KIA"
+   "joined": "23KIA",
+   "salary": "10000만원"
   },
   {
    "id": "68619",
@@ -12268,7 +12335,8 @@
     },
     "note": null
    },
-   "joined": "21KIA"
+   "joined": "21KIA",
+   "salary": "6000만원"
   },
   {
    "id": "53615",
@@ -12386,7 +12454,8 @@
     },
     "note": null
    },
-   "joined": "25KIA"
+   "joined": "25KIA",
+   "salary": "5000만원"
   },
   {
    "id": "55632",
@@ -12504,7 +12573,8 @@
     },
     "note": null
    },
-   "joined": "25KIA"
+   "joined": "25KIA",
+   "salary": "3300만원"
   },
   {
    "id": "53663",
@@ -12573,7 +12643,8 @@
     },
     "note": null
    },
-   "joined": "23KIA"
+   "joined": "23KIA",
+   "salary": "3000만원"
   },
   {
    "id": "51668",
@@ -12595,7 +12666,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "21KIA"
+   "joined": "21KIA",
+   "salary": "3600만원"
   },
   {
    "id": "51648",
@@ -12850,7 +12922,8 @@
      "era": 3.52
     },
     "note": "2026 세이브 커리어 하이 (6개)"
-   }
+   },
+   "salary": "13000만원"
   },
   {
    "id": "65665",
@@ -13178,7 +13251,8 @@
     },
     "note": null
    },
-   "joined": "15KIA"
+   "joined": "15KIA",
+   "salary": "20000만원"
   },
   {
    "id": "60768",
@@ -13669,7 +13743,8 @@
      "era": 0.0
     },
     "note": "2026년 한화 → KIA 이적"
-   }
+   },
+   "salary": "27000만원"
   },
   {
    "id": "56624",
@@ -13738,7 +13813,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "51665",
@@ -13760,7 +13836,8 @@
     "recent": null,
     "note": null
    },
-   "joined": "21KIA"
+   "joined": "21KIA",
+   "salary": "3500만원"
   },
   {
    "id": "50641",
@@ -13979,7 +14056,8 @@
      "era": 5.79
     },
     "note": "2026 탈삼진 커리어 하이 (5개)"
-   }
+   },
+   "salary": "3400만원"
   },
   {
    "id": "66609",
@@ -14354,7 +14432,8 @@
      "era": 0.73
     },
     "note": null
-   }
+   },
+   "salary": "31000만원"
   },
   {
    "id": "56627",
@@ -14376,7 +14455,8 @@
     "recent": null,
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56645",
@@ -14445,7 +14525,8 @@
     },
     "note": null
    },
-   "joined": "26KIA"
+   "joined": "26KIA",
+   "salary": "3000만원"
   },
   {
    "id": "56612",
@@ -14514,7 +14595,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "63342",
@@ -14919,7 +15001,8 @@
      "era": 3.38
     },
     "note": "통산 500경기 등판까지 13경기"
-   }
+   },
+   "salary": "40000만원"
   },
   {
    "id": "56633",
@@ -15048,7 +15131,8 @@
      "era": 4.95
     },
     "note": "2026 1군 첫 시즌"
-   }
+   },
+   "salary": "3000만원"
   },
   {
    "id": "55628",
@@ -15117,7 +15201,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56647",
@@ -15186,7 +15271,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "52639",
@@ -15407,7 +15493,8 @@
      "era": 14.85
     },
     "note": null
-   }
+   },
+   "salary": "10000만원"
   },
   {
    "id": "54611",
@@ -15429,7 +15516,8 @@
     "recent": null,
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "61643",
@@ -15918,7 +16006,8 @@
      "era": 4.5
     },
     "note": "통산 500경기 등판까지 8경기"
-   }
+   },
+   "salary": "65000만원"
   },
   {
    "id": "51640",
@@ -16064,7 +16153,8 @@
     },
     "note": null
    },
-   "joined": "21KIA"
+   "joined": "21KIA",
+   "salary": "3200만원"
   },
   {
    "id": "51604",
@@ -16131,7 +16221,8 @@
     },
     "note": null
    },
-   "joined": "22KIA"
+   "joined": "22KIA",
+   "salary": "3100만원"
   },
   {
    "id": "78122",
@@ -16720,7 +16811,8 @@
     },
     "note": null
    },
-   "joined": "08LG"
+   "joined": "08LG",
+   "salary": "60000만원"
   },
   {
    "id": "52642",
@@ -16787,7 +16879,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "56635",
@@ -16854,7 +16947,8 @@
     },
     "note": null
    },
-   "joined": null
+   "joined": null,
+   "salary": "3000만원"
   },
   {
    "id": "66354",
@@ -17153,7 +17247,8 @@
     },
     "note": null
    },
-   "joined": "16넥센"
+   "joined": "16넥센",
+   "salary": "5500만원"
   },
   {
    "id": "68646",
@@ -17365,7 +17460,8 @@
     },
     "note": "2026 안타 커리어 하이 (89개)"
    },
-   "joined": "18KIA"
+   "joined": "18KIA",
+   "salary": "10000만원"
   }
  ]
 }
