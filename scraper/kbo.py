@@ -1013,19 +1013,23 @@ def collect_awards(k):
 
 
 def match_awards(out, awards):
-    """우리 선수 목록과 이름 + 그 해 소속 구단으로 짝지어요. → {선수 번호: [{y, a, pos}]}"""
+    """수상 기록을 우리 선수와 짝지어요. → {선수 번호: [{y, a, pos, team}]}
+    KBO 수상표에는 선수 번호가 없고 이름과 수상 당시 구단만 있어요.
+    그래서 이름 + 그 해 1군 기록으로 짝짓고, 같은 이름이 여럿일 때만 구단으로 가려요.
+    이적 선수도 선수를 따라가고, 구단은 KBO가 적은 수상 당시 구단 그대로 남겨요."""
     people = []
     for d in sorted((out / "teams").iterdir()):
         for p in load(d / "players.json").get("players", []):
             people.append(p)
     by = {}
     for a in awards:
-        same = [p for p in people if p["name"] == a["name"]]
-        # 같은 이름의 옛 선수와 헷갈리지 않게, 그 해 그 구단 1군 기록이 있는 선수만
-        hit = [p for p in same if any(s.get("y") == a["y"] and s.get("team") == a["team"] and s.get("level") == "1군"
-                                      for s in p["seasons"])]
+        hit = [p for p in people if p["name"] == a["name"]
+               and any(s.get("y") == a["y"] and s.get("level") == "1군" for s in p["seasons"])]
+        if len(hit) > 1:  # 같은 해 같은 이름 → 그 해 그 구단 기록으로 가리기
+            hit = [p for p in hit if any(s.get("y") == a["y"] and s.get("team") == a["team"] and s.get("level") == "1군"
+                                         for s in p["seasons"])]
         if len(hit) == 1:
-            by.setdefault(hit[0]["id"], []).append({"y": a["y"], "a": a["award"], "pos": a["pos"]})
+            by.setdefault(hit[0]["id"], []).append({"y": a["y"], "a": a["award"], "pos": a["pos"], "team": a["team"]})
     return by
 
 

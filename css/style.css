@@ -416,6 +416,10 @@ body.fa .bar i,body.fa .pct-bar .hi,body.fa .chip.on{background:#111;border-colo
 body.fa .feat{border-left-color:#111}
 body.fa .hn-t i{border-color:#111}
 i.tlogo{display:inline-block}
+/* 홈 상단: Qrun 글자 로고 (Q 안 야구공·렌즈 음영, 손잡이·세로획 테이핑). 정사각형 돋보기 마크는 파비콘·앱 아이콘용 */
+#brand{width:auto;height:30px;margin-right:0}
+#brand img{width:auto;height:30px}
+#title .th{margin-left:10px}
 /* 상무 복무 선수: 선수 화면은 상무 초록색. 이름 아래 '상무 복무 중'·'전역 예정' 배지와 원소속 구단 */
 .mil-badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
 .mil-badges span{font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap}
