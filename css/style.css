@@ -462,5 +462,4 @@ i.tlogo{display:inline-block}
 .fav-act{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
 .fav-act .btn-ok{flex:1;margin:0}
 .btn-reset{flex:none;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#f2f2f2;color:#888;font-size:13px;font-family:inherit}
-.btn-reset.arm{background:#fff;border-color:#c33;color:#c33}
 .btn-reset:disabled{opacity:.45}

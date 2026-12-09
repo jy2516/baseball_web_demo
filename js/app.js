@@ -152,11 +152,8 @@ function a2hsHtml(){
     <div><b>큐런을 홈 화면에 추가하기</b><span>앱처럼 아이콘을 눌러 바로 열기</span>
     ${!IS_IOS&&A2HS?`<button class="a2hs-go" onclick="a2hsGo()">홈 화면에 추가</button>`:`<small>${how}</small>`}</div></div>`;
 }
-/* [MORE-12] 관심 구단·선수 초기화: 잘못 누르는 일 막으려고 두 번 눌러야 지워짐 */
-function favReset(b){
-  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='초기화'}},3000);return}
-  fav.set({teams:[],players:[]});more('fav');
-}
+/* [MORE-12] 관심 구단·선수 초기화: 누르면 바로 둘 다 비움 */
+function favReset(){fav.set({teams:[],players:[]});more('fav')}
 /* [HOME-07] PC 안내: 마우스로 보는 넓은 화면(PC)에서만 홈 맨 위에 휴대폰으로 여는 QR. 보이는 조건은 css .pcqr, ×로 닫으면 다시 안 나옴 */
 function pcQrHtml(){
   if(IS_PHONE||isApp()||localStorage.getItem('pcqr-off'))return'';
@@ -727,7 +724,7 @@ function more(sub,arg){
       <div class="fav-tabs">${codes.map(c=>`<button class="${c===favPick?'on':''}" style="--c:${team(c).color}" onclick="favPick='${c}';more('fav')">${team(c).name}${cnt(c)?` <i>${cnt(c)}</i>`:''}</button>`).join('')}</div>
       <div class="fav-pl"><div class="plsub">투수</div><div class="chips">${ps.filter(p=>p.pos==='투수').map(chip).join('')}</div>
       <div class="plsub">야수</div><div class="chips">${ps.filter(p=>p.pos!=='투수').map(chip).join('')}</div></div>
-      <div class="fav-act"><button class="btn-reset" ${f.teams.length||f.players.length?'':'disabled'} onclick="favReset(this)">초기화</button><a class="btn-ok" href="#/home">확인</a></div>
+      <div class="fav-act"><button class="btn-reset" ${f.teams.length||f.players.length?'':'disabled'} onclick="favReset()">초기화</button><a class="btn-ok" href="#/home">확인</a></div>
       <div class="note">이 브라우저에만 저장(로그인 없음). 홈 화면 맨 위에 표시</div>`,{tab:'more',back:true});
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
