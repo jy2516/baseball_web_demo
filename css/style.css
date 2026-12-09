@@ -472,3 +472,17 @@ i.tlogo{display:inline-block}
 .fav-act .btn-ok{flex:1;margin:0}
 .btn-reset{flex:none;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#f2f2f2;color:#888;font-size:13px;font-family:inherit}
 .btn-reset:disabled{opacity:.45}
+/* [REC-16] 구단 총연봉 / 샐러리캡 */
+.t-pay{display:block;margin-top:12px;font-size:13px;color:inherit}
+.t-pay>i{font-style:normal;margin-left:4px;opacity:.8}
+.t-paybar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:6px 0 3px;overflow:hidden}
+.t-paybar i{display:block;height:100%;background:currentColor;border-radius:3px}
+.t-pay small{opacity:.7;font-size:11px}
+.pay-sum .pay-big{display:flex;justify-content:space-between;align-items:baseline}.pay-big b{font-size:22px}
+.pay-bar{height:8px;border-radius:4px;background:var(--soft);margin:8px 0 4px;overflow:hidden}.pay-bar i{display:block;height:100%;background:var(--fg);border-radius:4px}
+.pay-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.pay-row{gap:10px;justify-content:flex-start}.pay-row.me{background:var(--soft)}
+.pay-n{width:22px;color:var(--sub);font-size:13px;text-align:right}.pay-p{flex:1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pay-p small{color:var(--sub);font-size:12px;width:100%}
+.pay-v{white-space:nowrap}
+.pay-tag{font-style:normal;font-size:10px;border:1px solid var(--line);border-radius:8px;padding:0 6px;color:var(--sub)}
+.pay-more summary{padding:10px 0 2px;text-align:center;color:var(--sub);font-size:13px;cursor:pointer;list-style:none}
