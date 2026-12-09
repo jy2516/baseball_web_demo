@@ -93,7 +93,7 @@ function home(){ // [HOME-01]
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
   page('Qrun 홈',`
-    ${pcQrHtml()}
+    ${pcQrHtml()}${a2hsHtml()}
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
@@ -106,7 +106,6 @@ function home(){ // [HOME-01]
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
     <h2>야구 뉴스·커뮤니티 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2> <!-- [HOME-05] -->
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
-    ${a2hsHtml()}
   `,{tab:'home'});
 }
 
@@ -138,7 +137,7 @@ function faMarketHtml(){
   </div>`;
 }
 
-/* [APP-01] 홈 화면에 추가 안내: 폰에서만, 이미 앱으로 열었거나 닫은 적이 있으면 안 보여요.
+/* [APP-01] 홈 화면에 추가 안내: 폰에서만 홈 맨 위(PC QR 안내와 같은 자리), 이미 앱으로 열었거나 닫은 적이 있으면 안 보여요.
    안드로이드 크롬은 버튼을 누르면 바로 설치 창이 뜨고, 아이폰은 사파리에서 하는 방법을 보여줘요 */
 let A2HS=null; // 안드로이드 크롬의 설치 창 (beforeinstallprompt)
 const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);

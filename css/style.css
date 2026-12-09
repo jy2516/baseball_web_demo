@@ -388,7 +388,7 @@ body.team #topbar h1{color:inherit}
 .pb-intro{margin:4px 2px 14px;font-size:13px;color:#666;line-height:1.7}
 .pb-formula{display:block;margin:8px 0 2px;padding:6px 10px;border-radius:8px;background:#f2f1ec;font-size:13px;font-weight:600;color:#1a1a3a;line-height:1.5}
 .sub-h+.qchips .qh{margin-top:0}.sub-h.sub-gap{margin-top:30px}
-.a2hs{position:relative;display:flex;gap:14px;align-items:flex-start;margin:22px 0 8px;padding:16px 16px 16px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.a2hs{position:relative;display:flex;gap:14px;align-items:flex-start;margin:6px 0 18px;padding:16px 16px 16px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
 .a2hs img{flex:none;border-radius:12px}
 .a2hs div{display:flex;flex-direction:column;gap:4px;padding-right:18px}
 .a2hs b{font-size:15px}.a2hs span{font-size:13px;color:#555}
