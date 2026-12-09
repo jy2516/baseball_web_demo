@@ -937,6 +937,106 @@ def collect_top(k, leaders):
     return top
 
 
+# ---------- 구장별 기록 ----------
+# KBO 선수 '경기별기록' 페이지(Game.aspx)의 구장별·홈/방문별 표 (정규시즌). 연도는 선택 상자를 바꿔 다시 요청해요.
+# data/parks/{선수 id}.json 한 파일에 연도별로 모아요. 선수 화면 '구장별 기록' 탭을 열 때만 읽어요.
+# - 지난 시즌: 한 번 받으면 끝난 기록이라 다시 받지 않아요 (처음엔 KBO 서버 부담을 나누려고 한 번에 budget 요청까지만)
+# - 올해: 시즌 중엔 1군 엔트리 선수는 매번, 2군 선수는 월요일에만. 시즌이 끝나면 마지막으로 한 번 더 받고 고정
+PARKS_DIR = "parks"
+PARK_FIRST_YEAR = 2001  # KBO 선수 페이지 연도 선택 상자의 첫해
+PARK_KEYS = {"h": ("G", "PA", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "CS", "BB", "HBP", "SO", "GDP"),
+             "p": ("G", "W", "L", "SV", "HLD", "TBF", "H", "HR", "BB", "HBP", "SO", "R", "ER", "AVG")}  # AVG = 피안타율 (공식 값, 그 해만)
+
+
+def ip_outs(v):
+    """'18 1/3' → 55 (아웃 수). 더하기 쉽게 이닝을 아웃 수로 저장해요."""
+    m = re.match(r"\s*(\d+)?\s*(?:(\d)/3)?\s*$", str(v or ""))
+    if not m or (m.group(1) is None and m.group(2) is None):
+        return 0
+    return int(m.group(1) or 0) * 3 + int(m.group(2) or 0)
+
+
+def parse_parks(html, kind):
+    """경기별기록 페이지 → {"park": {구장: 기록}, "ha": {"홈"|"방문": 기록}}. 기록이 없는 해는 None."""
+    doc = soup(html)
+    out = {}
+    for t in doc.find_all("table"):
+        if not t.find("thead"):
+            continue
+        rs = table_rows(t)
+        # 투수 페이지는 홈/방문 표의 설명(summary)이 '요일별'로 잘못 적혀 있어서, 홈/방문은 줄 이름으로 찾아요
+        if (t.get("summary") or "").startswith("구장별"):
+            key = "park"
+        elif rs and {r.get("구분") for r in rs} <= {"홈", "방문"}:
+            key = "ha"
+        else:
+            continue
+        rows = {}
+        for r in rs:
+            rec = {h: num(r.get(h)) for h in PARK_KEYS[kind] if h in r}
+            if kind == "p":
+                rec["OUT"] = ip_outs(r.get("IP"))
+            if any(isinstance(v, (int, float)) and v for v in rec.values()):
+                rows[r["구분"]] = rec
+        out[key] = rows
+    return out if out.get("park") else None
+
+
+def collect_parks(k, out, this_year, season_over, now, budget=1500):
+    """구단·상무·FA 선수 파일에 있는 1군 기록 선수마다 구장별 기록을 모아요. 바뀐 파일 수를 돌려줘요."""
+    players = {}
+    for d in sorted((out / "teams").glob("*/players.json")):
+        for p in load(d).get("players", []):
+            years = sorted({s["y"] for s in p.get("seasons") or []
+                            if s.get("level") == "1군" and isinstance(s.get("y"), int) and s["y"] >= PARK_FIRST_YEAR})
+            if years:
+                players.setdefault(p["id"], (p, years))
+    used, changed, waiting = 0, 0, 0
+    # 올해 갱신이 필요한 선수 먼저, 그다음 지난 시즌을 아직 못 받은 선수
+    todo = []
+    for pid, (p, years) in players.items():
+        path = out / PARKS_DIR / f"{pid}.json"
+        old = load(path)
+        have = old.get("years", {}) if old.get("kind") == ("p" if p.get("pos") == "투수" else "h") else {}
+        past = [y for y in years if y != this_year and str(y) not in have]
+        cur = this_year in years and (
+            str(this_year) not in have
+            or (not season_over and (p.get("squad") == "1군" or now.weekday() == 0))
+            or (season_over and old.get("final") != this_year))
+        if cur or past:
+            todo.append((0 if cur else 1, pid, p, years, have, past, cur, old))
+    todo.sort(key=lambda x: x[0])
+    for _, pid, p, years, have, past, cur, old in todo:
+        cost = 1 + len(past)
+        if used + cost > budget:
+            waiting += 1
+            continue
+        kind = "p" if p.get("pos") == "투수" else "h"
+        page = f"/Record/Player/{'PitcherDetail' if kind == 'p' else 'HitterDetail'}/Game.aspx?playerId={pid}"
+        got = dict(have)
+        try:
+            html = k.get(page)  # 처음 열면 올해 기록
+            used += 1
+            if cur:
+                got[str(this_year)] = parse_parks(html, kind)
+            sel = next((s["name"] for s in soup(html).select("form select") if s.get("name", "").endswith("ddlYear")), None)
+            for y in past:
+                if not sel:
+                    break
+                used += 1
+                got[str(y)] = parse_parks(k.postback(page, html, {sel: str(y), "__EVENTTARGET": sel}), kind)
+        except Exception as e:  # 한 선수가 실패해도 계속. 받은 해까지만 저장해요
+            print(f"  ! {p.get('name')}({pid}) 구장별 기록 실패: {e}")
+        got = {y: v for y, v in sorted(got.items()) if v is not None or y != str(this_year)}
+        data = {"id": pid, "kind": kind, "years": got,
+                "final": this_year if season_over and str(this_year) in got else old.get("final"),
+                "source": BASE + page}
+        if save(out / PARKS_DIR / f"{pid}.json", data):
+            changed += 1
+    print(f"  구장별 기록 요청 {used}번, 바뀐 선수 {changed}명" + (f", 다음 실행으로 미룬 선수 {waiting}명" if waiting else ""))
+    return changed
+
+
 # ---------- 저장 ----------
 
 def save(path, data):
@@ -1141,6 +1241,8 @@ def main():
     ap.add_argument("--team", action="append", default=[], help="구단 코드 (여러 번 가능). 예: --team lg")
     ap.add_argument("--out", default="data")
     ap.add_argument("--max-new", type=int, default=2, help="한 번에 처음 받을 구단 수")
+    ap.add_argument("--park-budget", type=int, default=1500, help="구장별 기록: 한 번 실행에 보낼 최대 요청 수")
+    ap.add_argument("--parks-only", action="store_true", help="구장별 기록만 모아요 (저장해 둔 선수·일정 파일 기준)")
     args = ap.parse_args()
     teams = args.team or ["lg"]
     for t in teams:
@@ -1150,6 +1252,15 @@ def main():
     now = datetime.now(KST)
     k = Kbo()
     changed = []
+    if args.parks_only:
+        this_year = load(out / "league.json").get("season") or now.year
+        today = now.date().isoformat()
+        games = load(out / "schedule.json").get("games", {})
+        season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
+                              for d, day in games.items() if d.startswith(str(this_year)))
+        print("구장별 기록 수집", "(비시즌)" if season_over else "(시즌 중)")
+        collect_parks(k, out, this_year, season_over, now, args.park_budget)
+        return
 
     print("순위 수집")
     old_league = load(out / "league.json")
@@ -1287,6 +1398,13 @@ def main():
     if save(out / "teams" / FA_CODE / "team.json", {"team": FA_CODE, "season": None, "monthly": [], "tenYears": [],
                                                    "upcoming": calc.upcoming(fa_players)}):
         changed.append(f"teams/{FA_CODE}/team.json")
+
+    print("구장별 기록 수집")
+    try:
+        if collect_parks(k, out, this_year, season_over, now, args.park_budget):
+            changed.append(f"{PARKS_DIR}/")
+    except Exception as e:  # 구장별 기록이 실패해도 나머지 저장은 계속
+        print(f"  ! 구장별 기록 수집 실패: {e}")
 
     changed += build_ranks(out, leaders, this_year)
     if save(out / "top.json", top_with_ranks(out, this_year, leaders)):

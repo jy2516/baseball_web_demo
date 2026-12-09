@@ -7,6 +7,11 @@ on:
     - cron: "0 19 * * *"       # 매일 한국 새벽 4시 (UTC 19시)
     - cron: "30 14 * 3-10 *"   # 시즌 중(3~10월) 한국 밤 11시 30분, 경기 끝난 뒤
   workflow_dispatch:            # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
+    inputs:
+      parks_only:
+        description: "구장별 기록만 모으기 (지난 시즌까지 처음 한꺼번에 받을 때)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,7 +31,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
-      - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2
+      - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 3000' || '' }}
       - name: 바뀐 데이터가 있으면 커밋
         run: |
           git config user.name "github-actions[bot]"
