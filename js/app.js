@@ -218,16 +218,37 @@ function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;re
 function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
 
 /* ---------- 플레이북 ---------- */
+/* [PB-05] 플레이북 맨 위 야구장 그림: 마운드 → 구종 분석, 홈플레이트 → 작전 분석 (두 항목은 아래 목록에서 뺌) */
+const PB_FIELD={pitch:{x:160,y:186,lx:160,ly:156},tactic:{x:160,y:240,lx:160,ly:270}};
+function pbField(){
+  const spot=(k,inner)=>{const f=PB_FIELD[k];return `<a class="pbf-spot" href="#/playbook/${k}" aria-label="${PLAYBOOK[k].title}">
+    <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/>${inner}
+    <circle cx="${f.x}" cy="${f.y}" r="30" fill="transparent"/>
+    <g class="pbf-tag"><rect x="${f.lx-40}" y="${f.ly-12}" width="80" height="24" rx="12"/><text x="${f.lx}" y="${f.ly+4.5}">${PLAYBOOK[k].title} ›</text></g></a>`};
+  return `<div class="pbf"><svg viewBox="0 32 320 254" role="img" aria-label="야구장 그림">
+    <path class="pbf-grass" d="M160 240 L19 99 A200 200 0 0 1 301 99 Z"/>
+    <path class="pbf-warn" d="M19 99 A200 200 0 0 1 301 99" fill="none"/>
+    <path class="pbf-dirt" d="M160 240 L71.6 151.6 A125 125 0 0 1 248.4 151.6 Z"/>
+    <rect class="pbf-grass" x="131" y="156" width="58" height="58" transform="rotate(45 160 185)"/>
+    <path class="pbf-line" d="M160 240 L19 99 M160 240 L301 99"/>
+    <path class="pbf-base" d="M160 240 L215 185 L160 130 L105 185 Z" fill="none"/>
+    <rect class="pbf-bag" x="209" y="179" width="10" height="10" transform="rotate(45 214 184)"/>
+    <rect class="pbf-bag" x="155" y="125" width="10" height="10" transform="rotate(45 160 130)"/>
+    <rect class="pbf-bag" x="101" y="179" width="10" height="10" transform="rotate(45 106 184)"/>
+    ${spot('pitch',`<circle class="pbf-dirt" cx="160" cy="186" r="11"/><rect class="pbf-bag" x="155" y="184" width="10" height="3"/>`)}
+    ${spot('tactic',`<circle class="pbf-dirt" cx="160" cy="240" r="13"/><path class="pbf-bag" d="M155 236 h10 v4 l-5 5 l-5 -5 z"/>`)}
+  </svg></div>`;
+}
 function playbook(sec,item){
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title})));
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
-    page('플레이북',`<h2 style="margin-top:4px">볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">(추가 업로드 예정)</span></h2>
+    page('플레이북',pbField()+`<h2>볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">(추가 업로드 예정)</span></h2>
       ${feed.length?art(feed[0],true)+`<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'<p class="muted">곧 채울 예정</p>'}
       <h2>용어·개념 정리</h2>
-      <div class="list card">${Object.entries(PLAYBOOK).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+      <div class="list card">${Object.entries(PLAYBOOK).filter(([k])=>!PB_FIELD[k]).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
