@@ -410,7 +410,7 @@ function teamDetail(code){
           <div style="flex:1"><div class="big" style="font-size:20px">${t.full}</div><div style="opacity:.85">${s.year} 정규시즌</div></div>
           <button class="chip" onclick="fav.toggle('teams','${code}');route()">${favOn?'★ 관심':'☆ 관심'}</button>
         </div>
-        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div>${d.manager?`<div class="t-mgr">감독 <b>${esc(d.manager)}</b></div>`:''}</div>
+        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div>${d.manager?`<div class="t-mgr">감독 <b>${esc(d.manager)}</b></div>`:''}${teamPayLine(code)}</div>
       <div class="chips" style="margin-bottom:8px"> <!-- 그래프 전환. 처음엔 시즌 중이면 올해, 비시즌이면 최근 10년 -->
         <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">최근 10년</button>
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">${s.year} 시즌</button></div>
@@ -511,6 +511,39 @@ function payLine(p){
   const [txt,href]=c?[`${c.type} ${c.term}`,c.source]:[p.salary&&payMoney(p.salary)?'연봉 '+payMoney(p.salary):'',p.source];
   if(!txt)return'';
   return href?`<a class="p-pay" href="${esc(href)}" target="_blank" rel="noopener">${esc(txt)} <i aria-hidden="true">›</i></a>`:`<div class="p-pay">${esc(txt)}</div>`;
+}
+/* [REC-16] 구단 총연봉 / 샐러리캡. 총연봉은 KBO가 해마다 12월에 발표하는 구단별 상위 40명 보수 합계(외국인·신인 제외, 계약금 연평균·옵션 포함)를
+   data/salary_cap.json에 적어 둔 값. 누르면 그 구단 선수 연봉 순위(KBO 등록 연봉)와 10개 구단 총연봉 순위 */
+let SAL_CAP=null;
+const eok=n=>`${+(n/10000).toFixed(1)}억`;
+function capYear(){const ys=Object.keys(SAL_CAP?.total||{}).sort();return ys[ys.length-1]}
+function teamPayLine(code){
+  const y=capYear(),tot=y&&SAL_CAP.total[y][code],cap=y&&SAL_CAP.cap[y];
+  if(!tot||!cap)return'';
+  return `<a class="t-pay" href="#/records/team/${code}/pay"><span>총연봉 <b>${eok(tot)}</b> / 샐러리캡 ${eok(cap)}</span><i aria-hidden="true">›</i>
+    <span class="t-paybar"><i style="width:${Math.min(100,tot/cap*100).toFixed(1)}%"></i></span><small>${y} KBO 발표 · 상위 40명</small></a>`;
+}
+const payWon=raw=>{const n=+String(raw||'').replace(/[^\d]/g,'');return /달러|\$|USD/i.test(raw||'')?null:n||null}; // 원화 연봉(만원), 달러는 따로
+function teamPay(code){
+  const t=team(code),d=TEAM_DATA[code];
+  if(!d){page(t.full,'<p class="muted">준비 중인 구단</p>',{tab:'records',back:true});return}
+  const y=capYear(),tot=y&&SAL_CAP.total[y][code],cap=y&&SAL_CAP.cap[y],fl=SAL_CAP?.floor?.[+y+2]||Object.values(SAL_CAP?.floor||{})[0];
+  const ps=d.players.filter(p=>p.salary),won=ps.filter(p=>payWon(p.salary)).sort((a,b)=>payWon(b.salary)-payWon(a.salary)),usd=ps.filter(p=>!payWon(p.salary));
+  const tag=p=>{const c=CONTRACTS.filter(c=>c.id===String(p.id)&&c.to>=(REAL?.league?.season||0)).sort((a,b)=>b.from-a.from)[0];return c?`<em class="pay-tag">${esc(c.type)}</em>`:''};
+  const row=(p,i)=>`<a class="row pay-row" href="#/records/player/${esc(p.id)}"><span class="pay-n">${i+1}</span><span class="pay-p"><b>${esc(p.name)}</b>${tag(p)}<small>${esc(p.pos)} · ${esc(p.squad)}</small></span><b class="pay-v">${esc(payMoney(p.salary))}</b></a>`;
+  const teams=y?Object.entries(SAL_CAP.total[y]).sort((a,b)=>b[1]-a[1]):[];
+  page(`${t.full} 연봉`,`
+    ${tot?`<div class="card pay-sum"><div class="pay-big"><span>${y} 총연봉</span><b>${eok(tot)}</b></div>
+      <div class="pay-bar"><i style="width:${Math.min(100,tot/cap*100).toFixed(1)}%"></i></div>
+      <div class="pay-cap"><span>샐러리캡 ${eok(cap)}</span><span>${tot<=cap?`여유 ${eok(cap-tot)}`:`초과 ${eok(tot-cap)}`}</span></div>
+      ${fl&&tot<fl?`<p class="muted" style="margin:6px 0 0">2027년부터 하한 ${eok(fl)}. 지금 기준 ${eok(fl-tot)} 미달</p>`:''}
+      <p class="muted" style="margin:8px 0 0">KBO 발표 · 외국인·신인 제외 상위 40명 · 계약금 연평균·옵션 포함</p></div>`:''}
+    <h2>선수 연봉 순위</h2>
+    <p class="muted" style="margin:-4px 0 8px">KBO 등록 연봉 · 계약금·옵션 제외</p>
+    <div class="card list">${won.slice(0,20).map(row).join('')||'<p class="muted">연봉 정보 없음</p>'}${won.length>20?`<details class="pay-more"><summary>${won.length-20}명 더 보기</summary>${won.slice(20).map((p,i)=>row(p,i+20)).join('')}</details>`:''}</div>
+    ${usd.length?`<h2>외국인 선수</h2><p class="muted" style="margin:-4px 0 8px">샐러리캡 계산에서 제외</p><div class="card list">${usd.map(row).join('')}</div>`:''}
+    ${teams.length?`<h2>10개 구단 총연봉</h2><div class="card list">${teams.map(([c,v],i)=>`<a class="row pay-row${c===code?' me':''}" href="#/records/team/${c}/pay"><span class="pay-n">${i+1}</span><span class="pay-p"><b>${esc(team(c).name)}</b></span><b class="pay-v">${eok(v)}</b></a>`).join('')}</div>`:''}
+  `,{tab:'records',back:true});
 }
 let HONOR_FOCUS=null;
 function honorFocus(key,href){HONOR_FOCUS=key;if(location.href.endsWith(href.slice(href.indexOf('#'))))route();else location.replace(href)}
@@ -776,7 +809,7 @@ function route(){
   else if(a==='playbook') playbook(b,c);
   else if(a==='records'){
     if(!b) recordsHome();
-    else if(b==='team') teamDetail(c);
+    else if(b==='team') d==='pay'?teamPay(c):teamDetail(c);
     else if(b==='player') playerDetail(c,d);
     else if(b==='upcoming') upcomingAll();
     else if(b==='sangmu') sangmuAll();
