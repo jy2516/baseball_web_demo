@@ -656,12 +656,28 @@ function mdPage(title,file,unit,empty,chart){
     box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
 }
+// [MORE-13] 공지사항: NOTICES.md의 "## 날짜 · 제목"마다 한 개. 번호는 파일에 적힌 순서(1부터)라 새 공지를 아래에 붙여도 주소가 안 바뀌어요
+function noticePage(n){
+  page('공지사항','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
+  fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
+    const list=t.replace(/<!--[\s\S]*?-->/g,'').split(/^## /m).slice(1).map((x,i)=>{
+      const k=x.indexOf('\n'),h=(k<0?x:x.slice(0,k)).trim(),m=h.match(/^(\d{4})-(\d\d)-(\d\d)\s*·?\s*(.*)$/);
+      return {no:i+1,day:m?`${m[1]}.${m[2]}.${m[3]}`:'',title:m?m[4]:h,body:k<0?'':x.slice(k+1)};
+    });
+    if(!list.length){box.innerHTML='<p class="muted">아직 올라온 공지가 없어요.</p>';return}
+    if(n){const it=list.find(x=>x.no===+n);
+      box.innerHTML=it?`<div class="nt-head"><b>${esc(it.title)}</b><span>${it.day}</span></div>${mdHtml(it.body)}`:'<p class="muted">없는 공지예요.</p>';return}
+    list.sort((a,b)=>b.day.localeCompare(a.day)||b.no-a.no);
+    box.innerHTML=`<div class="nt-list">${list.map(x=>`<a class="nt-row" href="#/more/notice/${x.no}"><b>${esc(x.title)}</b><span>${x.day}</span></a>`).join('')}</div>`;
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
+}
 /* [GAME-01] 경기 탭: 아직 구상 중이라 '업데이트 예정'만 보여줘요 */
 function games(){
   page('경기',`<div class="soon"><b>업데이트 예정</b></div>`,{tab:'games'});
 }
 let favPick=null;
-function more(sub){
+function more(sub,arg){
   if(!sub){ // [MORE-01] 하위메뉴를 펼쳐서 보여줌. 하위메뉴가 있는 상위메뉴는 굵은 구분선(클릭 안 됨)
     page('더보기',`<div class="card list">
       <a class="row" href="#/more/avatar"><span>아바타 설정</span></a>
@@ -695,8 +711,8 @@ function more(sub){
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열려요.</div>`,{tab:'more',back:true});
-  }else if(sub==='notice'){ // [MORE-11] NOTICES.md(공지사항)를 불러와 보여줘요. 저장소에서 파일을 고치면 바로 반영돼요
-    mdPage('공지사항','NOTICES.md','','아직 올라온 공지가 없어요.');
+  }else if(sub==='notice'){ // [MORE-11] NOTICES.md(공지사항): 목록엔 날짜·제목만, 누르면 본문 화면. 저장소에서 파일을 고치면 바로 반영돼요
+    noticePage(arg);
   }else if(sub==='log'){ // [MORE-07] CHANGELOG.md(개발 기록). PR이 머지될 때마다 자동으로 한 줄씩 늘어나요. 날짜를 누르면 펼쳐져요 [MORE-10]
     mdPage('개발 기록','CHANGELOG.md','개','아직 기록이 없어요.',true);
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
@@ -730,7 +746,7 @@ function route(){
     else if(b==='rank') rankPage(c,d&&d!=='-'?d:null,e);
     else if(b==='qual'&&window.qualPage) qualPage(c,d||null);
   }
-  else if(a==='more') more(b);
+  else if(a==='more') more(b,c);
   if(y!=null) window.scrollTo(0,y==='tab'?(subTopY()??0):y);
 }
 // 선수 화면 탭을 바꿀 때는 맨 위로 올라가지 않고 탭 줄 위치를 그대로 둬요.
