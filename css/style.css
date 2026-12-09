@@ -496,3 +496,13 @@ i.tlogo{display:inline-block}
 .pbf-spot{cursor:pointer;-webkit-tap-highlight-color:transparent}.pbf-spot:active .pbf-tag rect{fill:#2E4A8C}
 @keyframes pbfping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pbf-ring{animation:none;opacity:.5}}
+
+/* [GAME-02] 2026 구단별 레전드 경기 */
+.lg-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.lg-row:last-child{border-bottom:0}
+.lg-row img{width:34px;height:34px;object-fit:contain;flex:none}
+.lg-tx{flex:1;min-width:0;word-break:keep-all}
+.lg-tx b{display:block;font-size:14.5px;line-height:1.35}
+.lg-tx small{color:var(--sub);font-size:12.5px}
+.lg-play{flex:none;width:32px;height:32px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
+.lg-play svg{width:11px;height:11px;margin-left:2px}

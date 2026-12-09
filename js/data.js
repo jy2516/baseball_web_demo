@@ -175,3 +175,17 @@ const HOME_LINKS = [
 const LINKS = [
   {name:'KBO 공식 홈페이지', url:'https://www.koreabaseball.com/'},
 ];
+
+/* [GAME-02] 2026 구단별 레전드 경기: 기사로 날짜·점수 확인, 영상은 TVING 공식 유튜브 하이라이트 (yt = 영상 id) */
+const LEGEND_GAMES = [
+  {team:'samsung', date:'11/8 KS 5차전', score:'KT 1 : 12 삼성',   title:'12년 만의 우승 확정, 5회 8득점 빅이닝',        yt:'H8ydwy0nGOI'},
+  {team:'kt',      date:'6/20 수원',     score:'KIA 9 : 10 KT',    title:'9회말 5점 차 뒤집기, 힐리어드 끝내기',          yt:'__NH6DQasHw'},
+  {team:'lg',      date:'5/27 사직',     score:'LG 8 : 6 롯데',    title:'1:6 열세에서 대타 문정빈 역전 3루타',           yt:'XMaXYf7-0Yc'},
+  {team:'kia',     date:'8/25 광주',     score:'롯데 5 : 8 KIA',   title:'9회말 2사 만루, 대타 이호연 끝내기 만루포',     yt:'SIZbcmiOQUs'},
+  {team:'doosan',  date:'5/16 잠실',     score:'롯데 9 : 10 두산', title:'9회 동점포 맞고도 연장 11회 강승호 끝내기',    yt:'FaJDs51xcTU'},
+  {team:'nc',      date:'9/2 창원',      score:'KIA 2 : 3 NC',     title:'9회말 2사 만루, 김형준 끝내기 밀어내기 볼넷',   yt:'G9D2f8QL8gw'},
+  {team:'hanwha',  date:'8/21 대전',     score:'LG 11 : 15 한화',  title:'0:9에서 20안타로 뒤집은 대역전',               yt:'giJXwEx1Qxo'},
+  {team:'ssg',     date:'5/16 인천',     score:'LG 3 : 4 SSG',     title:'9회말 최정 동점, 채현우 데뷔 첫 끝내기',        yt:'7B9W_qzaB9M'},
+  {team:'lotte',   date:'8/18 사직',     score:'키움 10 : 15 롯데', title:'0:8로 지던 7회에만 13득점',                   yt:'DmiJoYqiAY8'},
+  {team:'kiwoom',  date:'8/23 고척',     score:'KIA 7 : 8 키움',   title:'9회말 6득점, 김재현 끝내기 만루포',             yt:'qYjBShMMsJ4'},
+];
