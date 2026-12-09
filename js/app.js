@@ -19,8 +19,8 @@ const milOf=code=>(TEAM_DATA.sangmu?.players||[]).filter(p=>(!code||p.club===cod
   .sort((a,b)=>(a.military?.until||a.until||'9').localeCompare(b.military?.until||b.until||'9')||a.name.localeCompare(b.name,'ko'));
 const milCell=p=>`<a class="pl" href="#/records/player/${p.id}"><div class="face">${faceHtml(p)}</div>${esc(p.name)}<small>${untilOf(p)?untilOf(p)+' 전역':'상무'}</small></a>`;
 let rosterTab={code:null,tab:'1군'}; // 구단 화면 선수 탭
-// 연도별 기록 줄 이름 옆 꼬리표: 다른 구단 1군이면 그 구단, 퓨처스면 '퓨처스' (상무에서 뛴 퓨처스는 '상무')
-const seasonTag=(s,t)=>s.level==='퓨처스'?` <small class="muted">${s.team==='상무'?'상무 퓨처스':'퓨처스'}</small>`:s.team&&s.team!==t.name?' <small class="muted">'+s.team+'</small>':'';
+// 연도별 기록 줄 이름 옆 꼬리표: 다른 구단 1군이면 그 구단, 퓨처스면 '퓨처스' (상무도 퓨처스리그 팀이라 똑같이 '퓨처스')
+const seasonTag=(s,t)=>s.level==='퓨처스'?' <small class="muted">퓨처스</small>':s.team&&s.team!==t.name?' <small class="muted">'+s.team+'</small>':'';
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
 const clubOf=p=>p&&(p.club||p.team);
 const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
