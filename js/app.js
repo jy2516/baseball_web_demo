@@ -93,6 +93,7 @@ function home(){ // [HOME-01]
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
   page('Qrun 홈',`
+    ${pcQrHtml()}
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2>KBO 순위</h2>
@@ -151,6 +152,19 @@ function a2hsHtml(){
     <div><b>큐런을 홈 화면에 추가하기</b><span>앱처럼 아이콘을 눌러 바로 열기</span>
     ${!IS_IOS&&A2HS?`<button class="a2hs-go" onclick="a2hsGo()">홈 화면에 추가</button>`:`<small>${how}</small>`}</div></div>`;
 }
+/* [MORE-12] 관심 구단·선수 초기화: 잘못 누르는 일 막으려고 두 번 눌러야 지워짐 */
+function favReset(b){
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='초기화'}},3000);return}
+  fav.set({teams:[],players:[]});more('fav');
+}
+/* [HOME-07] PC 안내: 마우스로 보는 넓은 화면(PC)에서만 홈 맨 위에 휴대폰으로 여는 QR. 보이는 조건은 css .pcqr, ×로 닫으면 다시 안 나옴 */
+function pcQrHtml(){
+  if(IS_PHONE||isApp()||localStorage.getItem('pcqr-off'))return'';
+  return `<div class="pcqr" id="pcqr"><button class="a2hs-x" aria-label="닫기" onclick="pcQrOff()">×</button>
+    <img src="assets/qr-qrun.png" alt="큐런 주소 QR 코드" width="112" height="112">
+    <div><b>큐런은 모바일 기준으로 만든 사이트</b><span>휴대폰 카메라로 QR 찍고 바로 열기</span><small>qrunkbo.com</small></div></div>`;
+}
+function pcQrOff(){localStorage.setItem('pcqr-off','1');document.getElementById('pcqr')?.remove()}
 function a2hsOff(){localStorage.setItem('a2hs-off','1');document.getElementById('a2hs')?.remove()}
 async function a2hsGo(){if(!A2HS)return;A2HS.prompt();const r=await A2HS.userChoice;A2HS=null;if(r.outcome==='accepted')a2hsOff();else route()}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HS=e;if(document.getElementById('a2hs'))route()});
@@ -713,7 +727,7 @@ function more(sub,arg){
       <div class="fav-tabs">${codes.map(c=>`<button class="${c===favPick?'on':''}" style="--c:${team(c).color}" onclick="favPick='${c}';more('fav')">${team(c).name}${cnt(c)?` <i>${cnt(c)}</i>`:''}</button>`).join('')}</div>
       <div class="fav-pl"><div class="plsub">투수</div><div class="chips">${ps.filter(p=>p.pos==='투수').map(chip).join('')}</div>
       <div class="plsub">야수</div><div class="chips">${ps.filter(p=>p.pos!=='투수').map(chip).join('')}</div></div>
-      <a class="btn-ok" href="#/home">확인</a>
+      <div class="fav-act"><button class="btn-reset" ${f.teams.length||f.players.length?'':'disabled'} onclick="favReset(this)">초기화</button><a class="btn-ok" href="#/home">확인</a></div>
       <div class="note">이 브라우저에만 저장(로그인 없음). 홈 화면 맨 위에 표시</div>`,{tab:'more',back:true});
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
