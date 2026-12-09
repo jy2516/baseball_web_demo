@@ -667,13 +667,13 @@ function noticePage(n){
   fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     const list=t.replace(/<!--[\s\S]*?-->/g,'').split(/^## /m).slice(1).map((x,i)=>{
-      const k=x.indexOf('\n'),h=(k<0?x:x.slice(0,k)).trim(),m=h.match(/^(\d{4})-(\d\d)-(\d\d)\s*·?\s*(.*)$/);
-      return {no:i+1,day:m?`${m[1]}.${m[2]}.${m[3]}`:'',title:m?m[4]:h,body:k<0?'':x.slice(k+1)};
+      const k=x.indexOf('\n'),h=(k<0?x:x.slice(0,k)).trim(),m=h.match(/^(\d{4})-(\d\d)-(\d\d)(?:\s+(\d{1,2}):(\d\d))?\s*·?\s*(.*)$/); // "## 2026-12-09 09:22 · 제목" (시각은 처음 올린 때, 한국 시간. 없어도 돼요)
+      return {no:i+1,day:m?`${m[1]}.${m[2]}.${m[3]}`:'',time:m&&m[4]?`${m[4].padStart(2,'0')}:${m[5]}`:'',title:m?m[6]:h,body:k<0?'':x.slice(k+1)};
     });
     if(!list.length){box.innerHTML='<p class="muted">아직 올라온 공지 없음</p>';return}
     if(n){const it=list.find(x=>x.no===+n);
-      box.innerHTML=it?`<div class="nt-head"><b>${esc(it.title)}</b><span>${it.day}</span></div>${mdHtml(it.body)}`:'<p class="muted">없는 공지</p>';return}
-    list.sort((a,b)=>b.day.localeCompare(a.day)||b.no-a.no);
+      box.innerHTML=it?`<div class="nt-head"><b>${esc(it.title)}</b><span>${it.day}${it.time?' '+it.time:''}</span></div>${mdHtml(it.body)}`:'<p class="muted">없는 공지</p>';return}
+    list.sort((a,b)=>b.day.localeCompare(a.day)||b.time.localeCompare(a.time)||b.no-a.no);
     box.innerHTML=`<div class="nt-list">${list.map(x=>`<a class="nt-row" href="#/more/notice/${x.no}"><b>${esc(x.title)}</b><span>${x.day}</span></a>`).join('')}</div>`;
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
