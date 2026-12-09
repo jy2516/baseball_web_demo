@@ -322,14 +322,14 @@ def collect_first_squad(k, kbo_code, game_days=()):
     return as_of, ids
 
 
-PROFILE = {}  # 선수 id → KBO 선수 프로필의 입단년도·지명순위 (예: {"입단년도": "16LG", "지명순위": "16 LG 2차 1라운드 3순위"})
+PROFILE = {}  # 선수 id → KBO 선수 프로필의 입단년도·지명순위·연봉 (예: {"입단년도": "16LG", "지명순위": "16 LG 2차 1라운드 3순위", "연봉": "50000만원"})
 
 
 def profile_of(doc, pid=None):
-    """선수 페이지 프로필 상자에서 입단년도·지명순위를 읽어요."""
+    """선수 페이지 프로필 상자에서 입단년도·지명순위·연봉 등을 읽어요."""
     info = {}
     for li in doc.find_all("li"):
-        m = re.match(r"\s*(입단년도|지명순위|포지션|생년월일|신장/체중|경력|등번호)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
+        m = re.match(r"\s*(입단년도|지명순위|포지션|생년월일|신장/체중|경력|등번호|연봉)\s*[:：]\s*(.+)", li.get_text(" ", strip=True))
         if m:
             info[m.group(1)] = m.group(2).strip()
     if pid:
@@ -456,9 +456,13 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                                         for s in c.get("seasons") or []))  # 투수 추가 항목(QS 등)이 없으면 한 번 새로
                  or (not season_over and (pid in first or now.weekday() == 0)))
         if not fresh:
-            if "joined" not in c:  # 입단년도를 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만)
+            # 입단년도·연봉을 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만).
+            # 새 연봉은 2~3월에 등록되니, 그때만 구단마다 주 1회(새벽 수집) 연봉을 다시 확인해요. 나머지 때는 매달 전체 새로고침에 맡겨요
+            salary_week = now.month in (2, 3) and now.weekday() == refresh_day % 7 and now.hour < 12
+            if "joined" not in c or "salary" not in c or salary_week:
                 try:
-                    c["joined"] = profile_of(soup(k.get(p["link"]))).get("입단년도")
+                    info = profile_of(soup(k.get(p["link"])))
+                    c["joined"], c["salary"] = info.get("입단년도"), info.get("연봉")
                 except Exception as e:
                     print(f"  ! {p['name']}({pid}) 프로필 실패: {e}")
             out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
@@ -501,6 +505,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                     "pos": p["pos"], "no": p["no"], "name": p["name"], "birthday": p["birthday"],
                     "body": p["body"], "school": p["school"], "photo": photo,
                     "seasons": seasons, "career": career, "joined": PROFILE.get(pid, {}).get("입단년도"),
+                    "salary": PROFILE.get(pid, {}).get("연봉"),  # KBO 등록 연봉 (예: "50000만원"). 새 연봉이 나오기 전엔 지난해 값
                     "recent10": calc.recent10(recent[-10:], is_pitcher, recent_level) if recent else None,
                     "source": BASE + p["link"]})
         if fetched % 20 == 0:
