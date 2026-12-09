@@ -1,0 +1,65 @@
+{
+ "id": "56469",
+ "kind": "p",
+ "years": {
+  "2026": {
+   "park": {
+    "잠실": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 2,
+     "HR": 1,
+     "BB": 0,
+     "HBP": 1,
+     "SO": 1,
+     "R": 3,
+     "ER": 3,
+     "AVG": 0.667,
+     "OUT": 1
+    },
+    "창원": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 3,
+     "H": 1,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 0,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.333,
+     "OUT": 3
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 2,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 7,
+     "H": 3,
+     "HR": 1,
+     "BB": 0,
+     "HBP": 1,
+     "SO": 1,
+     "R": 3,
+     "ER": 3,
+     "AVG": 0.5,
+     "OUT": 4
+    }
+   }
+  }
+ },
+ "final": 2026,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=56469"
+}
