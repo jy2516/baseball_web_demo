@@ -96,12 +96,12 @@ function home(){ // [HOME-01]
     ${pcQrHtml()}${a2hsHtml()}
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
-    <h2>KBO 순위</h2>
+    <h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>
     ${faMarketHtml()}
-    ${TOP?`<h2>선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
+    ${TOP?`<h2 id="sec-top">선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
     <h2>야구 뉴스·커뮤니티 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2> <!-- [HOME-05] -->
@@ -126,7 +126,7 @@ function faMarketHtml(){
   const row=(p,i)=>{const s=p.signed,mv=s.to!==p.from;
     return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
       <small>${lg(s.to)}${mv?nm(p.from)+' → '+nm(s.to):nm(s.to)} · ${esc(s.term)}</small></span><span class="dt">${md(s.date)}</span></a>`};
-  return`<h2 class="fa-h">FA 시장 <span class="muted">${m.season} FA 승인 ${m.players.length}명 · 계약 ${done.length}명</span></h2>
+  return`<h2 class="fa-h" id="sec-fa">FA 시장 <span class="muted">${m.season} FA 승인 ${m.players.length}명 · 계약 ${done.length}명</span></h2>
   <div class="card fa-card" id="fa-card">
     ${un.length?`<div class="fa-sec"><b>미계약 ${un.length}명</b><span>원소속 · 포지션</span></div>
     <div class="fa-grid">${un.map(p=>`<a class="fa-r" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><small>${lg(p.from)}${nm(p.from)} · ${esc(p.pos)}</small></span></a>`).join('')}</div>`:''}
@@ -267,7 +267,7 @@ const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
-  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록 이름이나 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록, 연봉, 용어, 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
@@ -293,17 +293,72 @@ function searchAll(){
     return;
   }
   const jamo=/^[ㄱ-ㅎ]+$/.test(q), has=t=>jamo?initials(t).includes(q):t.toLowerCase().replace(/\s+/g,'').includes(q);
-  const teams=teamOrder().filter(t=>has(t.name)||has(t.full));
-  const players=searchList().filter(p=>has(p.name))
+  // [SEARCH-08] '두산 연봉', '양의지 기록'처럼 이름 뒤에 붙은 말은 떼고 이름으로도 찾음
+  const rest=n=>{n=nrm(n);return n&&q.startsWith(n)&&q.length>n.length?q.slice(n.length):null};
+  const teamNames=t=>[t.name,t.full,...(TEAM_ALIAS[t.code]||'').split(' ')];
+  const teams=teamOrder().filter(t=>has(t.name)||has(t.full)||(!jamo&&teamNames(t).some(n=>nrm(n).length>=2&&(nrm(n).includes(q)||rest(n)!=null))));
+  const qs=q.replace(/(순위|랭킹|1위|top\d*|리더|왕|킹)$/,'')||q; // '홈런 순위', '다승왕' → 홈런, 다승
+  const screens=jamo?[]:[...teams.flatMap(t=>teamNames(t).some(n=>{const r=rest(n);return r&&kwHit(r,PAY_KW)})&&capYear()&&SAL_CAP.total[capYear()][t.code]
+      ?[{t:`${t.name} 연봉`,s:'선수 연봉 순위 · 총연봉 / 샐러리캡',h:`#/records/team/${t.code}/pay`}]:[]),
+    ...screenList().filter(x=>kwHit(q,x.k)||kwHit(qs,x.k))];
+  const pbItems=jamo?[]:Object.entries(PLAYBOOK).flatMap(([k,v])=>v.items.filter(i=>has(i.name)).map(i=>({...i,sec:k,secT:v.title}))).slice(0,8);
+  const awards=jamo?[]:awardHits(q);
+  const players=searchList().filter(p=>has(p.name)||(!jamo&&p.name.length>=2&&rest(p.name)!=null&&kwHit(rest(p.name),PAY_KW+' 기록 성적 수상 프로필 정보 연봉')))
     .sort((a,b)=>(a.name.startsWith(raw)?0:1)-(b.name.startsWith(raw)?0:1)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko'));
-  const stats=RANK_META.filter(m=>has(m[1])||m[3].split(' ').some(w=>has(w)));
+  const stats=RANK_META.filter(m=>[m[1],...m[3].split(' ')].some(w=>jamo?has(w):nrm(w).includes(qs)));
   const grp=(h,n,body)=>`<div class="grp"><div class="grp-h">${h} <span>${n}</span></div>${body}</div>`;
-  box.innerHTML=(teams.length?grp('팀',teams.length,teams.map(t=>`<a class="rrow" href="#/records/team/${t.code}"><img class="fav-logo" src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span class="nm"><b>${t.full}</b><i>›</i></span></a>`).join('')):'')
+  const srow=x=>`<a class="rrow" href="${esc(x.h)}"${x.ext?' target="_blank" rel="noopener"':x.j?` onclick="JUMP='${x.j}'"`:''}><span><span class="nm"><b>${esc(x.t)}</b><i>›</i></span><small>${esc(x.s)}</small></span></a>`;
+  box.innerHTML=(screens.length?grp('화면',screens.length,screens.map(srow).join('')):'')
+    +(teams.length?grp('팀',teams.length,teams.map(t=>`<a class="rrow" href="#/records/team/${t.code}"><img class="fav-logo" src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span class="nm"><b>${t.full}</b><i>›</i></span></a>`).join('')):'')
     +(stats.length?grp('기록','누르면 순위',stats.map(m=>`<a class="rrow" href="#/records/rank/${m[0]}">${recIc(m)}<span><span class="nm"><b>${m[1]}</b><i>›</i></span><small>${m[2]==='h'?'타자':'투수'} · ${m[6]?'현역 통산':TOP?.season||''} 순위 보기</small></span></a>`).join('')):'')
     +(players.length?grp('선수',players.length,players.slice(0,10).map(p=>{const l=p.last||{};
       return `<a class="rrow" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(clubOf(p))?.name||'')} · ${esc(p.pos)} · ${esc(p.squad)}</small></span><span class="rv">${p.pos==='투수'?(l.ERA!=null?'평균자책점 '+fx(l.ERA,2):''):(l.AVG!=null?'타율 '+fx(l.AVG,3):'')}</span></a>`}).join('')
       +(players.length>10?`<div class="ps-more">${players.length-10}명 더 · 더 입력해서 좁히기</div>`:'')):'')
-    ||'<p class="muted" style="text-align:center;margin-top:24px">찾는 팀·선수·기록 없음</p>';
+    +awards.map(a=>grp(`${a.name} 수상`,`현역 ${a.list.length}명`,a.list.slice(0,8).map(({p,ys})=>`<a class="rrow" href="#/records/player/${esc(p.id)}/honors"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(clubOf(p))?.name||'')} · ${esc(p.pos)}</small></span><span class="rv">${ys.length}회 · ${ys.slice(-3).join(', ')}</span></a>`).join('')
+      +(a.list.length>8?`<div class="ps-more">${a.list.length-8}명 더</div>`:''))).join('')
+    +(pbItems.length?grp('플레이북','용어 설명',pbItems.map(i=>srow({t:i.name,s:i.secT,h:`#/playbook/${i.sec}/${i.id}`})).join('')):'')
+    ||'<p class="muted" style="text-align:center;margin-top:24px">찾는 결과 없음</p>';
+}
+/* [SEARCH-08] 화면 검색: 사이트에 있는 화면·데이터를 '연봉', '샐러리캡', 'FA', '일정', '골든글러브', '상무' 같은 말로 찾기.
+   k = 찾는 말(띄어쓰기로 나눔). 찾는 말이 검색어를 품거나(샐러리캡 ⊃ 샐러), 검색어가 두 글자 이상 한글 낱말을 품으면(연봉순위 ⊃ 연봉) 걸림.
+   j = 그 화면에서 바로 내려갈 자리(id) */
+const nrm=s=>String(s??'').toLowerCase().replace(/\s+/g,'');
+const KW_LOOSE=new Set(['순위','선수','기록','설정','구단','공식','사이트','모아보기','복무','시장','관련']); // 검색어 안에 들어 있다고 걸리게 하기엔 너무 흔한 말
+const kwHit=(q,k)=>!!q&&k.split(' ').some(w=>{w=nrm(w);return w&&(w.includes(q)||(w.length>=2&&/[가-힣]/.test(w)&&!KW_LOOSE.has(w)&&q.includes(w)))});
+const TEAM_ALIAS={lg:'엘지 트윈스',doosan:'베어스',kia:'기아 타이거즈 해태',samsung:'라이온즈',lotte:'자이언츠',hanwha:'이글스',ssg:'에스에스지 랜더스',nc:'엔씨 다이노스',kt:'케이티 위즈',kiwoom:'히어로즈 넥센'};
+const PAY_KW='연봉 총연봉 연봉순위 샐러리캡 샐캡 페이롤 몸값 보수 연봉총액 경쟁균형세 사치세 연봉킹';
+let JUMP=null;
+function payTeam(){ // 10개 구단 총연봉 표가 있는 화면: 관심 구단, 없으면 총연봉 1위 구단
+  const y=capYear(),f=fav.get().teams.find(c=>y&&SAL_CAP.total[y][c]);
+  return f||(y?Object.entries(SAL_CAP.total[y]).sort((a,b)=>b[1]-a[1])[0][0]:null);
+}
+function screenList(){
+  const L=[],add=(t,s,h,k,j)=>L.push({t,s,h,k:nrm(t)+' '+t+' '+k,j});
+  add('KBO 순위','홈 · 팀 승·패·승률·게임차','#/home','팀순위 구단순위 승률 승패 게임차 등수 정규시즌 리그','sec-standings');
+  if(TOP) add('선수 순위',`홈 · ${TOP.season} 타자·투수 TOP`,'#/home','개인순위 리더 타이틀','sec-top');
+  if(faMarketHtml()) add('FA 시장',`홈 · ${FA_MKT.season} FA 승인·계약 현황`,'#/home','fa 에프에이 자유계약 이적 잔류 계약 스토브리그 미계약','sec-fa');
+  if(payTeam()) add('10개 구단 총연봉 순위',`${capYear()} KBO 발표 · 샐러리캡 · 선수 연봉 순위`,`#/records/team/${payTeam()}/pay`,PAY_KW,'pay-teams');
+  add('경기 일정','경기 탭 · 날짜별 경기·결과','#/games','일정 경기일정 스케줄 오늘경기 내일경기 경기결과 결과 스코어 시합 개막 경기');
+  add('다가오는 기록 모아보기',`달성이 코앞인 통산 기록 ${UPCOMING.length}개`,'#/records/upcoming','다가오는기록 대기록 달성 임박 마일스톤 기록달성');
+  if(milOf().length) add('상무 복무 선수','원소속 구단별 · 전역 빠른 순','#/records/sangmu','상무 군대 군복무 전역 입대 국군체육부대 군인');
+  add('플레이북','볼만한 자료 · 용어·개념 정리','#/playbook','용어 야구용어 사전 규칙 자료 영상 공부');
+  for(const [k,v] of Object.entries(PLAYBOOK)) add(v.title,'플레이북','#/playbook/'+k,'');
+  add('관심 구단·선수 설정','더보기','#/more/fav','관심 즐겨찾기 응원팀 내팀 관심구단 관심선수');
+  add('아바타 설정','더보기','#/more/avatar','아바타 캐릭터');
+  add('구단별 공식 홈페이지','더보기 · 관련 사이트','#/more/homepages','홈페이지 공식 사이트 링크 예매 티켓');
+  for(const l of LINKS) L.push({t:l.name,s:'관련 사이트 · 새 창',h:l.url,k:nrm(l.name),ext:true});
+  add('공지사항','더보기','#/more/notice','공지 알림 소식');
+  add('개발 기록','더보기','#/more/log','업데이트 변경 패치');
+  return L;
+}
+// 수상: KBO 수상 현황(awards.json)에서 지금 등록된 선수만, 많이 받은 순
+const AWARD_KW={'MVP':'mvp 엠브이피 최우수선수 정규시즌mvp','골든글러브':'골든글러브 골글','신인상':'신인상 신인왕','KBO 수비상':'수비상 kbo수비상'};
+function awardHits(q){
+  const names=Object.keys(AWARD_KW).filter(a=>kwHit(q,AWARD_KW[a]+' 수상 시상'));
+  if(!names.length)return[];
+  if(!AWARDS){loadAwards();return[]}
+  return names.map(name=>({name,list:Object.entries(AWARDS).map(([id,l])=>({p:findPlayer(id),ys:l.filter(x=>x.a===name).map(x=>x.y).sort((a,b)=>a-b)}))
+    .filter(x=>x.p&&x.ys.length).sort((a,b)=>b.ys.length-a.ys.length||b.ys.at(-1)-a.ys.at(-1))})).filter(a=>a.list.length);
 }
 
 /* [SEARCH-02] 기록별 순위: 수집 때 미리 계산한 data/ranks/<기록>.json. 선수 페이지에서 오면 그 선수 줄을 강조 */
@@ -467,7 +522,7 @@ function achieved(p){ // [{y, title}] 시즌별로 누적해서 처음 넘은 �
 let AWARDS=null; // data/awards.json 의 byPlayer (수집이 KBO 수상 현황에서 만들어요)
 const AWARD_ORDER=['MVP','신인상','골든글러브','KBO 수비상'];
 const awardsOf=id=>(AWARDS?.[id]||[]).slice().sort((a,b)=>a.y-b.y);
-function loadAwards(){if(AWARDS||loadAwards.p||typeof getJSON==='undefined')return;loadAwards.p=getJSON('awards.json').then(d=>{AWARDS=d.byPlayer||{};if(location.hash.includes('/records/player/')){const y=scrollY;route();scrollTo(0,y)}}).catch(()=>{AWARDS={}})}
+function loadAwards(){if(AWARDS||loadAwards.p||typeof getJSON==='undefined')return;loadAwards.p=getJSON('awards.json').then(d=>{AWARDS=d.byPlayer||{};if(location.hash.includes('/records/player/')){const y=scrollY;route();scrollTo(0,y)}else if(document.getElementById('sresults'))searchAll()}).catch(()=>{AWARDS={}})}
 function honorBadges(p){
   const aw=awardsOf(p.id), ac=achieved(p), cnt={};
   aw.forEach(a=>cnt[a.a]=(cnt[a.a]||0)+1);
@@ -542,7 +597,7 @@ function teamPay(code){
     <p class="muted" style="margin:-4px 0 8px">KBO 등록 연봉 · 계약금·옵션 제외<br>선수별 계약금 분할액·옵션 지급액은 비공개라, 연봉을 더해도 위 총연봉(KBO 발표)과 다름</p>
     <div class="card list">${won.slice(0,20).map(row).join('')||'<p class="muted">연봉 정보 없음</p>'}${won.length>20?`<details class="pay-more"><summary>${won.length-20}명 더 보기</summary>${won.slice(20).map((p,i)=>row(p,i+20)).join('')}</details>`:''}</div>
     ${usd.length?`<h2>외국인 선수</h2><p class="muted" style="margin:-4px 0 8px">샐러리캡 계산에서 제외</p><div class="card list">${usd.map(row).join('')}</div>`:''}
-    ${teams.length?`<h2>10개 구단 총연봉</h2><div class="card list">${teams.map(([c,v],i)=>`<a class="row pay-row${c===code?' me':''}" href="#/records/team/${c}/pay"><span class="pay-n">${i+1}</span><span class="pay-p"><b>${esc(team(c).name)}</b></span><b class="pay-v">${eok(v)}</b></a>`).join('')}</div>`:''}
+    ${teams.length?`<h2 id="pay-teams">10개 구단 총연봉</h2><div class="card list">${teams.map(([c,v],i)=>`<a class="row pay-row${c===code?' me':''}" href="#/records/team/${c}/pay"><span class="pay-n">${i+1}</span><span class="pay-p"><b>${esc(team(c).name)}</b></span><b class="pay-v">${eok(v)}</b></a>`).join('')}</div>`:''}
   `,{tab:'records',back:true});
 }
 let HONOR_FOCUS=null;
@@ -818,6 +873,7 @@ function route(){
   }
   else if(a==='more') more(b,c);
   if(y!=null) window.scrollTo(0,y==='tab'?(subTopY()??0):y);
+  if(JUMP){const el=document.getElementById(JUMP);JUMP=null;if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-60)} // [SEARCH-08] 검색 결과에서 고른 자리로
 }
 // 선수 화면 탭을 바꿀 때는 맨 위로 올라가지 않고 탭 줄 위치를 그대로 둬요.
 // 탭 줄 아래까지 내려와 있었으면 탭 줄이 화면 위에 붙은 자리에서 새 탭 내용이 시작돼요.
