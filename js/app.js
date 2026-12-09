@@ -636,11 +636,11 @@ function playerDetail(id,sub='basic'){
   }
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
-      <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
+      <div class="p-side"><div class="face" style="border-color:#fff">${faceHtml(p)}</div> <!-- 사진 88px, 관심 버튼은 사진 아래 (오른쪽 글자 칸을 넓게) -->
+      <button class="chip" style="white-space:nowrap" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button></div>
       <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:''}${inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
         return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${payLine(p)}${honorBadges(p)}</div>
-      <button class="chip" style="white-space:nowrap;flex:none" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
     <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
