@@ -630,7 +630,7 @@ function countView(){
   }).catch(()=>{});
 }
 const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSfYm_xrNigNep0qAMrRDUETcgGU7ZVrwpG3kn6EMAa0UFPtIw/viewform?usp=header';
-// 간단한 마크다운 → HTML (제목 ##·###, 목록 -, 들여쓴 목록, **굵게**, `코드`, [링크](주소))
+// 간단한 마크다운 → HTML (제목 ##·###, 목록 -, 들여쓴 목록, **굵게**, `코드`, [링크](주소), 한 줄 그림 ![설명](assets/…))
 function mdHtml(t){
   const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>')
     .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
@@ -639,6 +639,8 @@ function mdHtml(t){
     const m=line.match(/^(\s*)- (.*)$/);
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
+    const img=line.trim().match(/^!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)$/); // [MORE-14] 그림 한 줄: ![설명](assets/…) 
+    if(img){out+=`<img class="md-img" src="${esc(img[2])}" alt="${esc(img[1])}" loading="lazy">`;continue}
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
