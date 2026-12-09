@@ -982,8 +982,10 @@ def parse_parks(html, kind):
     return out if out.get("park") else None
 
 
-def collect_parks(k, out, this_year, season_over, now, budget=1500):
-    """구단·상무·FA 선수 파일에 있는 1군 기록 선수마다 구장별 기록을 모아요. 바뀐 파일 수를 돌려줘요."""
+def collect_parks(k, out, this_year, season_over, now, budget=1500, minutes=25):
+    """구단·상무·FA 선수 파일에 있는 1군 기록 선수마다 구장별 기록을 모아요. 바뀐 파일 수를 돌려줘요.
+    요청 수(budget)와 시간(minutes) 중 먼저 닿는 쪽에서 멈춰요. 남은 선수는 다음 실행 때 (Actions 시간 제한에 걸려 저장을 못 하는 일이 없게)"""
+    deadline = time.monotonic() + minutes * 60
     players = {}
     for d in sorted((out / "teams").glob("*/players.json")):
         for p in load(d).get("players", []):
@@ -1008,7 +1010,7 @@ def collect_parks(k, out, this_year, season_over, now, budget=1500):
     todo.sort(key=lambda x: x[0])
     for _, pid, p, years, have, past, cur, old in todo:
         cost = 1 + len(past)
-        if used + cost > budget:
+        if used + cost > budget or time.monotonic() > deadline:
             waiting += 1
             continue
         kind = "p" if p.get("pos") == "투수" else "h"
@@ -1242,6 +1244,7 @@ def main():
     ap.add_argument("--out", default="data")
     ap.add_argument("--max-new", type=int, default=2, help="한 번에 처음 받을 구단 수")
     ap.add_argument("--park-budget", type=int, default=1500, help="구장별 기록: 한 번 실행에 보낼 최대 요청 수")
+    ap.add_argument("--park-minutes", type=int, default=25, help="구장별 기록: 한 번 실행에 쓸 최대 시간(분)")
     ap.add_argument("--parks-only", action="store_true", help="구장별 기록만 모아요 (저장해 둔 선수·일정 파일 기준)")
     args = ap.parse_args()
     teams = args.team or ["lg"]
@@ -1259,7 +1262,7 @@ def main():
         season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
                               for d, day in games.items() if d.startswith(str(this_year)))
         print("구장별 기록 수집", "(비시즌)" if season_over else "(시즌 중)")
-        collect_parks(k, out, this_year, season_over, now, args.park_budget)
+        collect_parks(k, out, this_year, season_over, now, args.park_budget, args.park_minutes)
         return
 
     print("순위 수집")
@@ -1401,7 +1404,7 @@ def main():
 
     print("구장별 기록 수집")
     try:
-        if collect_parks(k, out, this_year, season_over, now, args.park_budget):
+        if collect_parks(k, out, this_year, season_over, now, args.park_budget, args.park_minutes):
             changed.append(f"{PARKS_DIR}/")
     except Exception as e:  # 구장별 기록이 실패해도 나머지 저장은 계속
         print(f"  ! 구장별 기록 수집 실패: {e}")
