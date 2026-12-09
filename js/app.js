@@ -827,7 +827,7 @@ function games(){
 function legendHtml(){
   const rank=c=>{const i=STANDINGS.findIndex(x=>x.code===c);return i<0?99:i};
   const rows=[...LEGEND_GAMES].sort((a,b)=>rank(a.team)-rank(b.team)).map(g=>
-    `<a class="lg-row" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener"><img src="assets/logos/${g.team}.png" alt=""><span class="lg-tx"><b>${esc(g.title)}</b><small>${team(g.team).name} · ${g.date} · ${g.score}</small></span><span class="lg-play" aria-label="하이라이트 보기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span></a>`).join('');
+    `<a class="lg-row" href="https://www.youtube.com/watch?v=${g.yt}" target="_blank" rel="noopener"><img src="${EMBLEM[g.team]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${g.team}.png'"><span class="lg-tx"><b>${esc(g.title)}</b><small>${team(g.team).name} · ${g.date} · ${g.score}</small></span><span class="lg-play" aria-label="하이라이트 보기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span></a>`).join('');
   return `<h2>2026 구단별 레전드 경기</h2><div class="card">${rows}</div><div class="note">영상: TVING 공식 유튜브 · 정규시즌 순위 순</div>`;
 }
 let favPick=null;
