@@ -539,7 +539,7 @@ function teamPay(code){
       ${fl&&tot<fl?`<p class="muted" style="margin:6px 0 0">2027년부터 하한 ${eok(fl)}. 지금 기준 ${eok(fl-tot)} 미달</p>`:''}
       <p class="muted" style="margin:8px 0 0">KBO 발표 · 외국인·신인 제외 상위 40명 · 계약금 연평균·옵션 포함</p></div>`:''}
     <h2>선수 연봉 순위</h2>
-    <p class="muted" style="margin:-4px 0 8px">KBO 등록 연봉 · 계약금·옵션 제외</p>
+    <p class="muted" style="margin:-4px 0 8px">KBO 등록 연봉 · 계약금·옵션 제외<br>선수별 계약금 분할액·옵션 지급액은 비공개라, 연봉을 더해도 위 총연봉(KBO 발표)과 다름</p>
     <div class="card list">${won.slice(0,20).map(row).join('')||'<p class="muted">연봉 정보 없음</p>'}${won.length>20?`<details class="pay-more"><summary>${won.length-20}명 더 보기</summary>${won.slice(20).map((p,i)=>row(p,i+20)).join('')}</details>`:''}</div>
     ${usd.length?`<h2>외국인 선수</h2><p class="muted" style="margin:-4px 0 8px">샐러리캡 계산에서 제외</p><div class="card list">${usd.map(row).join('')}</div>`:''}
     ${teams.length?`<h2>10개 구단 총연봉</h2><div class="card list">${teams.map(([c,v],i)=>`<a class="row pay-row${c===code?' me':''}" href="#/records/team/${c}/pay"><span class="pay-n">${i+1}</span><span class="pay-p"><b>${esc(team(c).name)}</b></span><b class="pay-v">${eok(v)}</b></a>`).join('')}</div>`:''}
