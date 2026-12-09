@@ -100,8 +100,6 @@ function home(){ // [HOME-01]
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>
     ${faMarketHtml()}
-    <h2>경기 일정</h2> <!-- [HOME-03] -->
-    <div class="card" id="sched">${scheduleHtml()}</div>
     ${TOP?`<h2>선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
@@ -176,7 +174,7 @@ function rankHtml(kind){
     <div class="rk-note muted">${RK_NOTE[k]?RK_NOTE[k]+' 기준 · ':''}KBO 공식 기록${k==='K9'?'으로 계산':''}</div>`;
 }
 
-/* [HOME-03] 경기 일정: ‹ 날짜 › + 달력, 항상 5행 */
+/* [HOME-03] 경기 일정 (경기 탭): ‹ 날짜 › + 달력. 줄 수는 그날 경기 수만큼 */
 let schedDate=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /* 경기가 있는 날 찾기: dir=1 다음, -1 이전. from 당일 포함 여부는 incl. 1년 안에 없으면 null */
@@ -185,21 +183,28 @@ function findGameDay(from,dir,incl){
   for(let i=0;i<400;i++,d.setDate(d.getDate()+dir)) if(gamesOn(ymd(d)).length) return ymd(d);
   return null;
 }
-/* 홈 접속 시: 오늘부터 경기가 있는 첫날. 남은 경기가 없으면(비시즌) 마지막 경기일 */
+/* 처음 열 때: 오늘부터 경기가 있는 첫날. 비시즌에 다음 해 일정이 발표돼 있으면 그게 곧 개막일이에요.
+   (수집기가 11~3월에 다음 해 일정을 schedule.json에 넣어요. FA 카드가 개막일을 찾는 방법과 같아요)
+   남은 경기가 없으면(다음 시즌 일정 발표 전) 마지막 경기일 */
 function defaultSchedDate(){const t=ymd(new Date());return findGameDay(t,1,true)||findGameDay(t,-1,true)||t}
+const nextSeason=()=>(REAL?.schedule?.season||new Date().getFullYear())+1;
 function scheduleHtml(){
   if(!schedDate) schedDate=defaultSchedDate();
-  const d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
-  const games=gamesOn(schedDate), rows=[];
-  for(let i=0;i<5;i++){const g=games[i];
-    rows.push(g?`<div class="game"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`
-               :`<div class="game empty"><span class="muted">${i===0?'경기가 없는 날이에요':'-'}</span></div>`)}
-  return `<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일">‹</button>
+  const today=ymd(new Date()), d=new Date(schedDate+'T00:00:00'), wd='일월화수목금토'[d.getDay()];
+  const games=gamesOn(schedDate);
+  const prev=findGameDay(schedDate,-1,false), next=findGameDay(schedDate,1,false);
+  // 안내: 앞으로 남은 경기가 없으면 다음 시즌 일정 발표 전. 발표됐고 아직 개막 전이면 개막일 표시
+  const ns=String(nextSeason()), opening=findGameDay(ns+'-01-01',1,true);
+  const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 경기 일정 발표 전</p>`
+    :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일</p>`:'';
+  const rows=games.length?games.map(g=>`<div class="game"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`)
+    :[`<div class="game empty"><span class="muted">경기 없는 날</span></div>`];
+  return `${notice}<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일"${prev?'':' disabled'}>‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
-      <button onclick="moveDate(1)" aria-label="다음 경기일">›</button></div>
+      <button onclick="moveDate(1)" aria-label="다음 경기일"${next?'':' disabled'}>›</button></div>
     <div class="gamehead"><span>원정</span><span>구장</span><span>홈</span></div>${rows.join('')}`;
 }
-function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}} // 경기 없는 날은 건너뜀
+function moveDate(n){const g=findGameDay(schedDate,n,false);if(g){schedDate=g;refreshSched()}} // 경기 없는 날은 건너뛰고 가장 가까운 경기일로
 function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml()}
 
 /* ---------- 플레이북 ---------- */
@@ -672,9 +677,11 @@ function noticePage(n){
     box.innerHTML=`<div class="nt-list">${list.map(x=>`<a class="nt-row" href="#/more/notice/${x.no}"><b>${esc(x.title)}</b><span>${x.day}</span></a>`).join('')}</div>`;
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'});
 }
-/* [GAME-01] 경기 탭: 아직 구상 중이라 '업데이트 예정'만 보여줘요 */
+/* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 나머지는 아직 구상 중이라 '업데이트 예정' */
 function games(){
-  page('경기',`<div class="soon"><b>업데이트 예정</b></div>`,{tab:'games'});
+  page('경기',`<h2>경기 일정</h2> <!-- [HOME-03] -->
+    <div class="card" id="sched">${scheduleHtml()}</div>
+    <div class="soon"><b>업데이트 예정</b></div>`,{tab:'games'});
 }
 let favPick=null;
 function more(sub,arg){
