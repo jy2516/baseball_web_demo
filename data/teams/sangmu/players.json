@@ -4033,11 +4033,11 @@
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": "41",
+   "no": null,
    "name": "김대호",
    "birthday": "2001-10-15",
-   "body": "185cm, 100kg",
-   "school": "제주신광초-이평중-군산상고-고려대-삼성-상무",
+   "body": null,
+   "school": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54401.jpg",
    "seasons": [
     {
@@ -4743,11 +4743,11 @@
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": "39",
+   "no": null,
    "name": "박명근",
    "birthday": "2004-03-27",
-   "body": "174cm, 75kg",
-   "school": "수택초(구리리틀)-구리인창중-라온고-LG-상무",
+   "body": null,
+   "school": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53139.jpg",
    "seasons": [
     {
@@ -6267,11 +6267,11 @@
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": "38",
+   "no": null,
    "name": "이호민",
    "birthday": "2006-08-26",
-   "body": "182cm, 85kg",
-   "school": "해남북일초(해남군리틀)-이평중BC-전주고-KIA-상무",
+   "body": null,
+   "school": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55663.jpg",
    "seasons": [
     {
@@ -6391,11 +6391,11 @@
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": "66",
+   "no": null,
    "name": "전미르",
    "birthday": "2005-08-15",
-   "body": "187cm, 100kg",
-   "school": "본리초-협성경복중-경북고-롯데-상무",
+   "body": null,
+   "school": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54561.jpg",
    "seasons": [
     {
@@ -7394,11 +7394,11 @@
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": "21",
+   "no": null,
    "name": "최현석",
    "birthday": "2003-10-16",
-   "body": "185cm, 90kg",
-   "school": "서흥초-동산중-동산고-부산과학기술대-SSG-상무",
+   "body": null,
+   "school": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54803.jpg",
    "seasons": [
     {

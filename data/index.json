@@ -600,7 +600,7 @@
    "name": "김유성",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "55",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53262.jpg",
    "last": {
     "y": 2025,
@@ -782,7 +782,7 @@
    "name": "양재훈",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "30",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55215.jpg",
    "last": {
     "y": 2026,
@@ -4232,7 +4232,7 @@
    "name": "심휘윤",
    "pos": "외야수",
    "squad": "2군",
-   "no": null,
+   "no": "111",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54306.jpg",
    "last": {
     "y": 2026,
@@ -4336,7 +4336,7 @@
    "name": "김동규",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "99",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53164.jpg",
    "last": {
     "y": 2026,
@@ -4427,7 +4427,7 @@
    "name": "김연주",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "68",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54368.jpg",
    "last": {
     "y": 2026,
@@ -4722,7 +4722,7 @@
    "name": "오혜성",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "106",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55383.jpg",
    "last": {
     "y": 2026,
@@ -4826,7 +4826,7 @@
    "name": "이승재",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "118",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56308.jpg",
    "last": {
     "y": 2026,
@@ -4852,7 +4852,7 @@
    "name": "이준우",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "42",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55301.jpg",
    "last": {
     "y": 2026,
@@ -4930,7 +4930,7 @@
    "name": "정동준",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "107",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55385.jpg",
    "last": {
     "y": 2026,
@@ -5069,7 +5069,7 @@
    "name": "김리안",
    "pos": "포수",
    "squad": "2군",
-   "no": null,
+   "no": "103",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52398.jpg",
    "last": {
     "y": 2026,
@@ -5303,7 +5303,7 @@
    "name": "이용현",
    "pos": "내야수",
    "squad": "2군",
-   "no": null,
+   "no": "106",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55006.jpg",
    "last": {
     "y": 2026,
@@ -5348,19 +5348,6 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.33
-   }
-  },
-  "76313": {
-   "team": "kt",
-   "name": "황재균",
-   "pos": "내야수",
-   "squad": "2군",
-   "no": null,
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76313.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": null,
-    "AVG": 0.0
    }
   },
   "56009": {
@@ -5550,7 +5537,7 @@
    "name": "최성민",
    "pos": "외야수",
    "squad": "2군",
-   "no": null,
+   "no": "31",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51007.jpg",
    "last": {
     "y": 2025,
@@ -5963,7 +5950,7 @@
    "name": "이민준",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "112",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56012.jpg",
    "last": null
   },
@@ -6128,7 +6115,7 @@
    "name": "정현우",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "111",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56091.jpg",
    "last": null
   },
@@ -7874,7 +7861,7 @@
    "name": "김한홀",
    "pos": "외야수",
    "squad": "2군",
-   "no": null,
+   "no": "95",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56595.jpg",
    "last": {
     "y": 2026,
@@ -8234,7 +8221,7 @@
    "name": "김화중",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "137",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56537.jpg",
    "last": {
     "y": 2026,
@@ -9619,7 +9606,7 @@
    "name": "손주환",
    "pos": "투수",
    "squad": "1군",
-   "no": null,
+   "no": "46",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54904.jpg",
    "last": {
     "y": 2026,
@@ -9827,7 +9814,7 @@
    "name": "정구범",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "8",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50995.jpg",
    "last": {
     "y": 2023,
@@ -9931,7 +9918,7 @@
    "name": "클레빈저",
    "pos": "투수",
    "squad": "1군",
-   "no": null,
+   "no": "39",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56939.jpg",
    "last": {
     "y": 2026,
@@ -9983,7 +9970,7 @@
    "name": "홍재문",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "38",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55996.jpg",
    "last": {
     "y": 2026,
@@ -10100,7 +10087,7 @@
    "name": "강민성",
    "pos": "내야수",
    "squad": "2군",
-   "no": null,
+   "no": "127",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55427.jpg",
    "last": {
     "y": 2026,
@@ -10499,7 +10486,7 @@
    "name": "권현우",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "111",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55441.jpg",
    "last": null
   },
@@ -11697,7 +11684,7 @@
    "name": "김대호",
    "pos": "투수",
    "squad": "상무",
-   "no": "41",
+   "no": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54401.jpg",
    "last": {
     "y": 2025,
@@ -11772,7 +11759,7 @@
    "name": "박명근",
    "pos": "투수",
    "squad": "상무",
-   "no": "39",
+   "no": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53139.jpg",
    "last": {
     "y": 2025,
@@ -11892,7 +11879,7 @@
    "name": "이호민",
    "pos": "투수",
    "squad": "상무",
-   "no": "38",
+   "no": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55663.jpg",
    "last": {
     "y": 2025,
@@ -11908,7 +11895,7 @@
    "name": "전미르",
    "pos": "투수",
    "squad": "상무",
-   "no": "66",
+   "no": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54561.jpg",
    "last": {
     "y": 2024,
@@ -11983,7 +11970,7 @@
    "name": "최현석",
    "pos": "투수",
    "squad": "상무",
-   "no": "21",
+   "no": null,
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54803.jpg",
    "last": {
     "y": 2025,
@@ -12450,7 +12437,7 @@
    "name": "박정빈",
    "pos": "외야수",
    "squad": "2군",
-   "no": null,
+   "no": "58",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51860.jpg",
    "last": {
     "y": 2026,
@@ -12502,7 +12489,7 @@
    "name": "이승민",
    "pos": "외야수",
    "squad": "2군",
-   "no": null,
+   "no": "9",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54806.jpg",
    "last": {
     "y": 2025,
@@ -12741,7 +12728,7 @@
    "name": "김준영",
    "pos": "투수",
    "squad": "2군",
-   "no": null,
+   "no": "03",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53805.jpg",
    "last": {
     "y": 2026,
