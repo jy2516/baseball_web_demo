@@ -159,7 +159,7 @@ function pcQrHtml(){
   if(IS_PHONE||isApp()||localStorage.getItem('pcqr-off'))return'';
   return `<div class="pcqr" id="pcqr"><button class="a2hs-x" aria-label="닫기" onclick="pcQrOff()">×</button>
     <img src="assets/qr-qrun.png" alt="큐런 주소 QR 코드" width="112" height="112">
-    <div><b>큐런은 모바일 기준으로 만든 사이트</b><span>휴대폰 카메라로 QR 찍고 바로 열기</span><small>qrunkbo.com</small></div></div>`;
+    <div><b>큐런을 모바일로 편하게 보기</b><span>휴대폰 카메라로 QR 찍고 바로 열기</span><small>qrunkbo.com</small></div></div>`;
 }
 function pcQrOff(){localStorage.setItem('pcqr-off','1');document.getElementById('pcqr')?.remove()}
 function a2hsOff(){localStorage.setItem('a2hs-off','1');document.getElementById('a2hs')?.remove()}
