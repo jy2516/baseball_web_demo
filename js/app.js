@@ -195,10 +195,10 @@ function scheduleHtml(){
   const prev=findGameDay(schedDate,-1,false), next=findGameDay(schedDate,1,false);
   // 안내: 앞으로 남은 경기가 없으면 다음 시즌 일정 발표 전. 발표됐고 아직 개막 전이면 개막일 표시
   const ns=String(nextSeason()), opening=findGameDay(ns+'-01-01',1,true);
-  const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 일정 발표 전이에요. 발표되면 개막일 경기부터 보여드려요.</p>`
-    :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일이에요.</p>`:'';
+  const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 경기 일정 발표 전</p>`
+    :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일</p>`:'';
   const rows=games.length?games.map(g=>`<div class="game"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`)
-    :[`<div class="game empty"><span class="muted">경기가 없는 날이에요</span></div>`];
+    :[`<div class="game empty"><span class="muted">경기 없는 날</span></div>`];
   return `${notice}<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일"${prev?'':' disabled'}>‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
       <button onclick="moveDate(1)" aria-label="다음 경기일"${next?'':' disabled'}>›</button></div>
