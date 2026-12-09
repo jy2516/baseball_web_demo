@@ -144,7 +144,7 @@ const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function a2hsHtml(){
   if(!IS_PHONE||isApp()||localStorage.getItem('a2hs-off'))return'';
-  const how=IS_IOS?'Safari 아래쪽 <b>공유 버튼</b>(□↑, 안 보이면 ⋯ 안에 있음)을 누르고 <b>홈 화면에 추가</b> 선택'
+  const how=IS_IOS?'Safari 아래쪽 <b>공유 버튼</b>(<svg class="ios-share" viewBox="0 0 20 24" aria-hidden="true"><path d="M7 8H4.5A1.5 1.5 0 0 0 3 9.5v11A1.5 1.5 0 0 0 4.5 22h11a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 15.5 8H13M10 15V2M6 5.5 10 1.5l4 4"/></svg>, 안 보이면 ⋯ 안에 있음)을 누르고 <b>홈 화면에 추가</b> 선택'
     :'브라우저 메뉴(⋮ 또는 ≡)에서 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b> 선택';
   return `<div class="a2hs" id="a2hs"><button class="a2hs-x" aria-label="닫기" onclick="a2hsOff()">×</button>
     <img src="assets/app/icon-192.png" alt="" width="52" height="52">

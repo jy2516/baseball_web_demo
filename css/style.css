@@ -393,6 +393,7 @@ body.team #topbar h1{color:inherit}
 .a2hs div{display:flex;flex-direction:column;gap:4px;padding-right:18px}
 .a2hs b{font-size:15px}.a2hs span{font-size:13px;color:#555}
 .a2hs small{margin-top:6px;font-size:12px;color:#777;line-height:1.6}.a2hs small b{font-size:12px;color:#333}
+.ios-share{display:inline-block;width:13px;height:15px;margin:0 1px;vertical-align:-2px;fill:none;stroke:#333;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .a2hs-go{align-self:flex-start;margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:13px}
 .a2hs-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:none;font-size:20px;color:#999}
 /* [APP-02] 아이폰 홈바(화면 아래 가로 막대) 영역만큼 탭바를 올려요. 홈바가 없는 폰·PC는 0이라 그대로예요 */
