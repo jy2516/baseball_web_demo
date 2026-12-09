@@ -16,10 +16,10 @@ function lineChart(points,{invert=false,min,max,fmt=v=>v,bar=false,compact=false
   const showV=i=>!compact||i===best;
   let s=`<svg class="chart${compact?' compact':''}" viewBox="0 0 ${W} ${H}">`;
   [lo,(lo+hi)/2,hi].forEach(v=>{const y=ys(v);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="#eee"/>`});
-  if(bar){const bw=Math.min(26,(W-P.l-P.r)/n*.6);points.forEach((p,i)=>{const y=ys(p.v),y0=ys(lo);s+=`<rect x="${xs(i)-bw/2}" y="${Math.min(y,y0)}" width="${bw}" height="${Math.abs(y0-y)}" fill="var(--team)" rx="${compact?1.5:3}"/>`})}
-  else s+=`<polyline fill="none" stroke="var(--team)" stroke-width="${compact?2:2.5}" points="${points.map((p,i)=>xs(i)+','+ys(p.v)).join(' ')}"/>`;
+  if(bar){const bw=Math.min(26,(W-P.l-P.r)/n*.6);points.forEach((p,i)=>{const y=ys(p.v),y0=ys(lo);s+=`<rect x="${xs(i)-bw/2}" y="${Math.min(y,y0)}" width="${bw}" height="${Math.abs(y0-y)}" fill="var(--chart,var(--team))" rx="${compact?1.5:3}"/>`})}
+  else s+=`<polyline fill="none" stroke="var(--chart,var(--team))" stroke-width="${compact?2:2.5}" points="${points.map((p,i)=>xs(i)+','+ys(p.v)).join(' ')}"/>`;
   points.forEach((p,i)=>{const x=xs(i),y=ys(p.v),key=compact&&i===best;
-    if(!bar) s+=`<circle cx="${x}" cy="${y}" r="${compact?(key?3.5:2.2):3.5}" fill="${key?'var(--team)':'#fff'}" stroke="var(--team)" stroke-width="${compact?1.5:2}"/>`;
+    if(!bar) s+=`<circle cx="${x}" cy="${y}" r="${compact?(key?3.5:2.2):3.5}" fill="${key?'var(--chart,var(--team))':'#fff'}" stroke="var(--chart,var(--team))" stroke-width="${compact?1.5:2}"/>`;
     // 이웃 점보다 아래에 있으면 숫자를 점 아래에 (선과 겹치지 않게)
     const below=compact&&!bar&&[points[i-1],points[i+1]].some(q=>q&&ys(q.v)<y-2)&&y<H-P.b-16;
     if(showV(i)) s+=`<text class="val" x="${Math.min(W-6,Math.max(6,x))}" y="${below?y+15:y-7}" font-size="10" font-weight="${key?700:400}" text-anchor="${compact&&i===n-1?'end':compact&&i===0?'start':'middle'}" fill="#111">${fmt(p.v)}</text>`;

@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Qrun</title>
+<title>큐런 Qrun · KBO 야구 기록 검색</title>
+<!-- [SEO-01] 검색 결과에 보이는 제목·설명, 네이버 서치어드바이저 소유확인 -->
+<meta name="description" content="야구 기록은 큐런(Qrun)에서. KBO 선수·팀 기록, 이름·초성·등번호 검색, 리그 순위, 경기 일정, 야구 용어 플레이북까지 한눈에.">
+<meta name="naver-site-verification" content="2e5dc3d2eebb7822617d5c55e257b9539c0dba8d" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="큐런 Qrun">
+<meta property="og:title" content="큐런 Qrun · KBO 야구 기록 검색">
+<meta property="og:description" content="야구 기록은 큐런(Qrun)에서. KBO 선수·팀 기록, 이름·초성·등번호 검색, 리그 순위, 경기 일정, 야구 용어 플레이북까지 한눈에.">
+<meta property="og:url" content="https://qrunkbo.com/">
 <meta name="application-name" content="Qrun">
 <meta name="apple-mobile-web-app-title" content="Qrun">
 <!-- [APP-01] 홈 화면에 추가: 아이콘·앱 설정 (아이폰 사파리, 안드로이드 크롬) -->
@@ -26,8 +34,9 @@
   <aside id="drawer" aria-hidden="true"></aside>
   <nav id="tabbar">
     <a href="#/home" data-tab="home"><span class="ic">⌂</span>홈</a>
+    <a href="#/games" data-tab="games"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>경기</a>
+    <a href="#/records" data-tab="records" class="tab-fab"><span class="ic fab"><svg viewBox="41 31 138 138" aria-hidden="true"><defs><radialGradient id="fab-sh" cx="40%" cy="38%" r="62%"><stop offset=".75" stop-color="#12224A" stop-opacity="0"/><stop offset="1" stop-color="#12224A" stop-opacity=".3"/></radialGradient></defs><circle cx="110" cy="100" r="62" fill="#fff" stroke="#12224A" stroke-width="14"/><path d="M75.68,59.44 Q103.76,100 75.68,140.56" fill="none" stroke="#D7263D" stroke-width="2.4"/><path d="M75.68,59.44 Q103.76,100 75.68,140.56" fill="none" stroke="#D7263D" stroke-width="8.16" stroke-dasharray="2.16 6"/><path d="M144.32,59.44 Q116.24,100 144.32,140.56" fill="none" stroke="#D7263D" stroke-width="2.4"/><path d="M144.32,59.44 Q116.24,100 144.32,140.56" fill="none" stroke="#D7263D" stroke-width="8.16" stroke-dasharray="2.16 6"/><circle cx="110" cy="100" r="56" fill="url(#fab-sh)"/><path d="M 64.12 91.32 A 47.12 47.12 0 0 1 101.32 54.12" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span>검색</a>
     <a href="#/playbook" data-tab="playbook"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg></span>플레이북</a>
-    <a href="#/records" data-tab="records"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></span>기록검색</a>
     <a href="#/more" data-tab="more"><span class="ic">⋯</span>더보기</a>
   </nav>
 </div>

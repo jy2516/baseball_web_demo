@@ -34,14 +34,14 @@
       const shown=kind==='pitcher'?(s.IP||'0'):have;
       return head+`<div class="pct-prog"><div class="pct-prog-t">규정${kind==='pitcher'?'이닝':'타석'} <b>${shown}</b> / ${need}${kind==='pitcher'?'이닝':'타석'}</div>
         <div class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></div>
-        <div class="note" style="margin-top:6px">규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대를 보여주지 않아요.</div></div>`;
+        <div class="note" style="margin-top:6px">규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음</div></div>`;
     }
     const rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
       return `<div class="pct-row"><span class="pct-l">${lab}</span>
         <span class="pct-bar"><i class="${pc==null?'':tone(pc)}" style="width:${pc??0}%"></i><b class="${pc==null?'':tone(pc)}" style="left:${pc??0}%">${pc??'-'}</b></span>
         <span class="pct-v">${fmt(v,d,me)}</span></div>`}).join('');
-    return head+`<div class="pct-rows">${rows}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋아요. 점선은 리그 중간(50)이에요. KBO 공식 기록으로 계산했어요.</div>`;
+    return head+`<div class="pct-rows">${rows}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
   }
   /* [REC-13] 규정 충족 선수 명단: 백분위 비교 대상이 누구인지 보여줘요. 머리글을 누르면 그 기록 순으로 정렬 */
   const QCOLS={
@@ -53,10 +53,10 @@
   window.qualPage=function(kind,hl){
     if(!QCOLS[kind]){location.hash='#/records';return}
     const name=kind==='pitcher'?'규정이닝 투수':'규정타석 타자';
-    page(name,'<p class="muted">명단을 불러오는 중이에요…</p>',{tab:'records',back:true});
+    page(name,'<p class="muted">명단 불러오는 중…</p>',{tab:'records',back:true});
     loadLeaders().then(()=>{
       if(!location.hash.startsWith('#/records/qual/'+kind))return;
-      if(!LEADERS){$view.innerHTML='<p class="muted">명단을 불러오지 못했어요.</p>';return}
+      if(!LEADERS){$view.innerHTML='<p class="muted">명단을 불러오지 못함</p>';return}
       const cols=QCOLS[kind], sk=cols.find(c=>c[0]===qSort[kind])||cols[0], pool=LEADERS[kind]||{};
       const rows=Object.entries(pool).map(([id,r])=>({id,...r})).sort((a,b)=>{const x=sk[2](a),y=sk[2](b);return x==null?1:y==null?-1:(y-x)*sk[3]});
       const me=hl&&pool[hl], pl=hl&&(findPlayer(hl)||INDEX?.players?.[hl]);
@@ -64,9 +64,9 @@
       const tr=rows.map((r,i)=>`<tr class="${r.id===hl?'me':''}"><td class="n">${i+1}</td><td class="qn"><a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a><small>${esc(r.team||'')}</small></td>${cols.map(c=>`<td class="${c[0]===sk[0]?'on':''}">${fmt(c[2](r),c[4],r)}</td>`).join('')}</tr>`).join('');
       page(name,`
         ${pl?`<a class="from" href="#/records/player/${esc(hl)}">‹ ${esc(pl.name)} 선수 기록으로</a>`:''}
-        <p class="rk-desc">${LEADERS.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명이에요. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값이에요.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없어요.`:''}</p>
+        <p class="rk-desc">${LEADERS.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없음`:''}</p>
         <div class="card scroll qual"><table><tr><th>#</th><th>선수</th>${th}</tr>${tr}</table></div>
-        <div class="note">머리글을 누르면 그 기록 순으로 정렬돼요. KBO 공식 기록실 규정 충족 목록 · 매일 새벽 갱신.</div>`,{tab:'records',back:true});
+        <div class="note">머리글을 누르면 그 기록 순으로 정렬. KBO 공식 기록실 규정 충족 목록 · 매일 새벽 갱신.</div>`,{tab:'records',back:true});
       document.querySelector('.qual tr.me')?.scrollIntoView({block:'center'});
     });
   };

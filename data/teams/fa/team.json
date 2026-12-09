@@ -5,6 +5,30 @@
  "tenYears": [],
  "upcoming": [
   {
+   "player": "67266",
+   "title": "통산 500경기 등판",
+   "key": "G",
+   "now": 493,
+   "target": 500,
+   "left": "7경기"
+  },
+  {
+   "player": "64166",
+   "title": "통산 100도루",
+   "key": "SB",
+   "now": 96,
+   "target": 100,
+   "left": "4개"
+  },
+  {
+   "player": "79365",
+   "title": "통산 200홈런",
+   "key": "HR",
+   "now": 190,
+   "target": 200,
+   "left": "10개"
+  },
+  {
    "player": "53375",
    "title": "통산 50승",
    "key": "W",
