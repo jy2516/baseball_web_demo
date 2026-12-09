@@ -406,7 +406,7 @@ body.team #topbar h1{color:inherit}
 .qual tr.me td{background:#fff6d6}
 .qual td{white-space:nowrap}
 /* FA 미계약 선수: 상징색은 하얀색. 위 막대·이름 칸은 흰 바탕에 검은 글씨, 강조(탭·막대)는 검정으로 */
-body.team.fa{--team-fg:#111}
+body.team.fa{--team-fg:#111;--chart:#b0b0b0} /* FA: 위쪽은 연한 회색, 그래프 선은 흰 바탕에서 보이게 한 단계 진한 회색 */
 body.team.fa #topbar{border-bottom:1px solid var(--line)}
 body.fa .hero{border-bottom:1px solid var(--line)}
 body.fa .hero .face{border-color:var(--line)!important}
