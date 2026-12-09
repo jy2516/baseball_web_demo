@@ -492,9 +492,25 @@ function careerPath(p){
     if(!last){steps.push({y:s.y,t:s.t,k:'1군 데뷔'});continue}
     if(s.t!==last.t&&s.y>=last.y) steps.push({y:s.y,t:s.t,k:'이적'})}
   const tt=team(clubOf(p)), now=tt&&!tt.fa?tt.name:null, last=steps[steps.length-1]; // FA 미계약이면 '이적'으로 잇지 않아요
-  if(now&&last&&club(now)!==last.t) steps.push({y:null,t:now,k:'이적'});
+  if(now&&last&&club(now)!==last.t) steps.push({y:p.fa&&FA_MKT?.season||null,t:now,k:'이적'}); // FA 이적은 새 팀에서 뛰는 시즌(예: 2027 SSG 이적)
   if(!steps.length) return '';
   return `<div class="p-path">${steps.map(x=>`${x.y?x.y+' ':''}${esc(x.t)} ${x.k}`).join(' → ')}</div>`;
+}
+/* [REC-15] 연봉 한 줄 (입단·이적 아래). FA·다년계약은 data/contracts.json(직접 적는 파일, 기사 기준) → 'FA 4년 최대 50억', '다년계약 5년 107억'.
+   그 밖의 선수는 KBO 선수 프로필의 등록 연봉 → '연봉 2.5억', '연봉 4천'. 새 연봉이 나오기 전엔 지난해 값 그대로. 누르면 출처(기사·KBO 선수 페이지)로 */
+let CONTRACTS=[];
+function payMoney(raw){ // '50000만원' → '5억', '22500만원' → '2.25억', '4000만원' → '4천', '100000달러' → '10만 달러'
+  const n=+String(raw||'').replace(/[^\d]/g,''); if(!n)return'';
+  if(/달러|\$|USD/i.test(raw)) return n>=10000?`${+(n/10000).toFixed(2)}만 달러`:`${n.toLocaleString()} 달러`;
+  if(n>=10000) return `${+(n/10000).toFixed(4)}억`;
+  return n%1000===0?`${n/1000}천`:`${n}만`;
+}
+function payLine(p){
+  const y=REAL?.league?.season||new Date().getFullYear();
+  const c=CONTRACTS.filter(c=>c.id===String(p.id)&&c.to>=y).sort((a,b)=>b.from-a.from)[0];
+  const [txt,href]=c?[`${c.type} ${c.term}`,c.source]:[p.salary&&payMoney(p.salary)?'연봉 '+payMoney(p.salary):'',p.source];
+  if(!txt)return'';
+  return href?`<a class="p-pay" href="${esc(href)}" target="_blank" rel="noopener">${esc(txt)} <i aria-hidden="true">›</i></a>`:`<div class="p-pay">${esc(txt)}</div>`;
 }
 let HONOR_FOCUS=null;
 function honorFocus(key,href){HONOR_FOCUS=key;if(location.href.endsWith(href.slice(href.indexOf('#'))))route();else location.replace(href)}
@@ -588,9 +604,9 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
       <div class="face" style="width:64px;border-color:#fff">${faceHtml(p)}</div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${p.fa&&team(p.fa.from)?`<div class="mil-badges"><span class="mil-until">FA 이적 · ${esc(team(p.fa.from).name)} → ${esc(t.name)}${p.fa.term?' · '+esc(p.fa.term):''}</span></div>`:''}${milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:''}${inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
+      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}</div>${milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:''}${inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
         const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
-        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${honorBadges(p)}</div>
+        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${payLine(p)}${honorBadges(p)}</div>
       <button class="chip" style="white-space:nowrap;flex:none" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button>
     </div>
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->

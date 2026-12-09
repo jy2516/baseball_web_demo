@@ -23,7 +23,7 @@
   {"id": "69446", "name": "원태인", "from": "samsung", "pos": "투수", "signed": {"to": "samsung", "term": "4년 최대 195억", "date": "2026-12-06"}},
   {"id": "62404", "name": "구자욱", "from": "samsung", "pos": "외야수", "signed": {"to": "ssg", "term": "8년 최대 308억", "date": "2026-12-03"}},
   {"id": "62869", "name": "문승원", "from": "ssg", "pos": "투수", "signed": {"to": "ssg", "term": "2+1년 최대 15억", "date": "2026-11-22"}},
-  {"id": "50854", "name": "최지훈", "from": "ssg", "pos": "외야수", "signed": {"to": "ssg", "term": "4년 총액 67억", "date": "2026-11-18"}},
+  {"id": "50854", "name": "최지훈", "from": "ssg", "pos": "외야수", "signed": {"to": "ssg", "term": "4년 최대 67억", "date": "2026-11-18"}},
   {"id": "76232", "name": "양의지", "from": "doosan", "pos": "포수", "signed": {"to": "doosan", "term": "2년 최대 55억", "date": "2026-11-17"}},
   {"id": "60558", "name": "오태곤", "from": "ssg", "pos": "외야수", "signed": {"to": "ssg", "term": "3년 총액 11억", "date": "2026-11-17"}}
  ]
