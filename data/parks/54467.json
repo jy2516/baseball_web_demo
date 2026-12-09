@@ -1,0 +1,48 @@
+{
+ "id": "54467",
+ "kind": "p",
+ "years": {
+  "2025": {
+   "park": {
+    "대구": {
+     "G": 1,
+     "W": 0,
+     "L": 1,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 7,
+     "H": 3,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 2,
+     "SO": 0,
+     "R": 4,
+     "ER": 4,
+     "AVG": 0.6,
+     "OUT": 3
+    }
+   },
+   "ha": {
+    "홈": {
+     "G": 1,
+     "W": 0,
+     "L": 1,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 7,
+     "H": 3,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 2,
+     "SO": 0,
+     "R": 4,
+     "ER": 4,
+     "AVG": 0.6,
+     "OUT": 3
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=54467"
+}

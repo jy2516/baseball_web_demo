@@ -1,0 +1,48 @@
+{
+ "id": "52295",
+ "kind": "p",
+ "years": {
+  "2023": {
+   "park": {
+    "고척": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 9,
+     "H": 3,
+     "HR": 0,
+     "BB": 3,
+     "HBP": 0,
+     "SO": 0,
+     "R": 3,
+     "ER": 3,
+     "AVG": 0.5,
+     "OUT": 3
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 9,
+     "H": 3,
+     "HR": 0,
+     "BB": 3,
+     "HBP": 0,
+     "SO": 0,
+     "R": 3,
+     "ER": 3,
+     "AVG": 0.5,
+     "OUT": 3
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=52295"
+}

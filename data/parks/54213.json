@@ -1,0 +1,48 @@
+{
+ "id": "54213",
+ "kind": "p",
+ "years": {
+  "2024": {
+   "park": {
+    "창원": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 1,
+     "TBF": 3,
+     "H": 0,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 2,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 2
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 1,
+     "TBF": 3,
+     "H": 0,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 2,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 2
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=54213"
+}
