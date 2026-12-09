@@ -7,6 +7,6 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   if(e.request.mode!=='navigate')return; // 페이지 이동만 다루고, 데이터·이미지는 브라우저가 평소대로 받아요
   e.respondWith(fetch(e.request).catch(()=>new Response(
-    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qrun</title><body style="font-family:sans-serif;background:#F7F5EF;color:#12224A;text-align:center;padding:30vh 24px 0"><b>인터넷에 연결되어 있지 않아요</b><p style="color:#666">연결되면 다시 열어 주세요.</p>',
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qrun</title><body style="font-family:sans-serif;background:#F7F5EF;color:#12224A;text-align:center;padding:30vh 24px 0"><b>인터넷 연결 없음</b><p style="color:#666">연결되면 다시 열기</p>',
     {headers:{'Content-Type':'text/html; charset=utf-8'}})));
 });

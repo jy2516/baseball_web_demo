@@ -75,7 +75,7 @@ const baseRoute=route;
 route=function(){
   const need=neededTeams().filter(c=>TEAM_DATA[c]?.stub);
   if(!need.length) return baseRoute();
-  page('불러오는 중','<p class="muted">기록을 불러오는 중이에요…</p>',{tab:'records',back:true});
+  page('불러오는 중','<p class="muted">기록 불러오는 중…</p>',{tab:'records',back:true});
   Promise.all(need.map(loadTeam)).then(()=>baseRoute());
 };
 
