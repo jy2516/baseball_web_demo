@@ -1,0 +1,65 @@
+{
+ "id": "54806",
+ "kind": "h",
+ "years": {
+  "2025": {
+   "park": {
+    "광주": {
+     "G": 1,
+     "PA": 2,
+     "AB": 2,
+     "R": 0,
+     "H": 1,
+     "2B": 0,
+     "3B": 0,
+     "HR": 0,
+     "RBI": 0,
+     "SB": 0,
+     "CS": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 0,
+     "GDP": 0
+    },
+    "창원": {
+     "G": 1,
+     "PA": 3,
+     "AB": 3,
+     "R": 0,
+     "H": 0,
+     "2B": 0,
+     "3B": 0,
+     "HR": 0,
+     "RBI": 0,
+     "SB": 0,
+     "CS": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 2,
+     "GDP": 0
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 2,
+     "PA": 5,
+     "AB": 5,
+     "R": 0,
+     "H": 1,
+     "2B": 0,
+     "3B": 0,
+     "HR": 0,
+     "RBI": 0,
+     "SB": 0,
+     "CS": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 2,
+     "GDP": 0
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Game.aspx?playerId=54806"
+}

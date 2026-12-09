@@ -1,0 +1,48 @@
+{
+ "id": "50710",
+ "kind": "p",
+ "years": {
+  "2026": {
+   "park": {
+    "잠실": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 2,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 0,
+     "R": 1,
+     "ER": 1,
+     "AVG": 0.667,
+     "OUT": 2
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 2,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 0,
+     "SO": 0,
+     "R": 1,
+     "ER": 1,
+     "AVG": 0.667,
+     "OUT": 2
+    }
+   }
+  }
+ },
+ "final": 2026,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=50710"
+}

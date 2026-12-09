@@ -1,0 +1,48 @@
+{
+ "id": "56567",
+ "kind": "p",
+ "years": {
+  "2026": {
+   "park": {
+    "사직": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 8,
+     "H": 1,
+     "HR": 0,
+     "BB": 4,
+     "HBP": 0,
+     "SO": 1,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.333,
+     "OUT": 3
+    }
+   },
+   "ha": {
+    "홈": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 8,
+     "H": 1,
+     "HR": 0,
+     "BB": 4,
+     "HBP": 0,
+     "SO": 1,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.333,
+     "OUT": 3
+    }
+   }
+  }
+ },
+ "final": 2026,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=56567"
+}

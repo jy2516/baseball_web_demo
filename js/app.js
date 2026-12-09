@@ -494,7 +494,7 @@ function teamDetail(code){
     </section>
     ${(()=>{const ups=upSorted().filter(u=>findPlayer(u.player)?.team===code).slice(0,3); // [REC-11] 팀별 다가오는 기록 3개
       return ups.length?`<h2>다가오는 기록</h2><div class="card list">${ups.map(u=>{const p=findPlayer(u.player);
-        return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+        return `<a class="row" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();honorFocus('up',this.href)"><span><b>${u.title}</b><br><span class="muted">${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
         <a class="more-link" href="#/records/upcoming">전체 구단 다가오는 기록 보기 ›</a>`:''})()}
     ${(()=>{ // [REC-03·04] 선수 명단: 1군 · 2군 · 군 복무(상무) 탭. 처음엔 1군, 구단을 바꾸면 다시 1군
       const mil=milOf(code), n={'1군':d.players.filter(p=>p.squad==='1군').length,'2군':d.players.filter(p=>p.squad==='2군').length+(TEAM_DATA.sangmu?.players||[]).filter(p=>p.club===code&&milDone(p)).length,mil:mil.length};
@@ -628,10 +628,15 @@ function showHonorFocus(){ // 수상·달성 탭이 그려진 뒤 그 항목으�
   const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});
   el.classList.add('hn-flash');setTimeout(()=>el.classList.remove('hn-flash'),1600)}
 function honorsHtml(p){
-  const aw=awardsOf(p.id), ac=achieved(p), by={};
+  const aw=awardsOf(p.id), ac=achieved(p), by={}, isP=p.pos==='투수';
+  // [REC-08] 다가오는 기록: 수상 아래, 달성 기록 위 (예전 '다가오는 기록' 탭을 합침)
+  const u=UPCOMING.filter(x=>x.player===p.id), goals=UP_GOALS[isP?'p':'h'], n=v=>v.toLocaleString('ko-KR');
+  const rule=`<p class="up-rule">통산 기록이 다음 목표에 가까워지면 여기에 표시<br>${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 표시</p>`;
   AWARD_ORDER.forEach(k=>aw.some(a=>a.a===k)&&(by[k]=[]));aw.forEach(a=>(by[a.a]=by[a.a]||[]).push(a));
   return `<h3 class="hn-h">수상 <span class="muted">MVP · 신인상 · 골든글러브 · KBO 수비상</span></h3>
     ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row" id="hn-aw-${AWARD_ORDER.indexOf(a)}"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.team?' '+esc(x.team):'')+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록 없음</p>'}
+    <h3 class="hn-h" id="hn-up">다가오는 기록 <span class="muted">1군 통산 · 다음 목표까지</span></h3>
+    ${u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:rule}
     <h3 class="hn-h" id="hn-mile">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록 없음</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)</div>`;
@@ -658,6 +663,68 @@ async function offRosterPlayer(id){
     <div class="note">KBO 공식 기록 · 구단과 계약해 명단에 다시 오르면 다음 수집 때 전체 기록이 채워짐</div>`,{tab:'records',back:true});
 }
 
+/* [REC-17] 구장별 기록: data/parks/{선수 id}.json. KBO 선수 '경기별기록' 페이지의 구장별·홈/방문 표(정규시즌)를 연도별로 모은 것.
+   탭을 열 때만 불러와요. 가장 최근 시즌 / 통산(모은 시즌 합계) 두 가지로 봐요 */
+const PARKS={}; let parkAll=false;
+const PARK_NAME={잠실:'잠실',문학:'인천 SSG랜더스필드',고척:'고척스카이돔',수원:'수원 KT위즈파크',대구:'대구 라이온즈파크',시민:'대구 시민야구장',포항:'포항',
+  광주:'광주 챔피언스필드',무등:'광주 무등',군산:'군산 월명',사직:'부산 사직',울산:'울산 문수',창원:'창원 NC파크',마산:'마산',대전:'대전 한화생명볼파크',
+  한밭:'대전 한밭',청주:'청주',목동:'목동',숭의:'인천 숭의',도원:'인천 도원'};
+const PARK_HOME={lg:['잠실'],doosan:['잠실'],ssg:['문학'],kiwoom:['고척','목동'],kt:['수원'],samsung:['대구','시민','포항'],kia:['광주','무등','군산'],
+  lotte:['사직','울산'],nc:['창원','마산'],hanwha:['대전','한밭','청주']};
+function loadParks(id){
+  if(id in PARKS)return;
+  if(typeof getJSON==='undefined'){PARKS[id]=false;return}
+  PARKS[id]=null;
+  getJSON(`parks/${id}.json`).then(d=>{PARKS[id]=d}).catch(()=>{PARKS[id]=false})
+    .finally(()=>{if(location.hash.startsWith(`#/records/player/${id}/parks`)){const y=scrollY;route();scrollTo(0,y)}});
+}
+function parksHtml(p,isP){
+  const d=PARKS[p.id];
+  if(d==null) return '<p class="muted">구장별 기록 불러오는 중…</p>';
+  const ys=d?Object.keys(d.years||{}).filter(y=>d.years[y]?.park).sort():[];
+  if(!ys.length) return '<p class="muted">구장별 기록 없음 · 1군 기록이 있는 선수만 표시</p>';
+  const last=ys[ys.length-1], all=parkAll&&ys.length>1;
+  const sum=(into,b)=>{for(const k in b) if(typeof b[k]==='number') into[k]=(into[k]||0)+b[k]; return into};
+  const park={},ha={};
+  for(const y of all?ys:[last]){const v=d.years[y];
+    for(const [n,r] of Object.entries(v.park||{})) park[n]=sum(park[n]||{},r);
+    for(const [n,r] of Object.entries(v.ha||{})) ha[n]=sum(ha[n]||{},r)}
+  // 통산은 피안타율(AVG)을 더할 수 없어서 다시 계산해요 (희생타를 뺄 수 없어 근사값)
+  const f3=v=>typeof v==='number'&&isFinite(v)?v.toFixed(3).replace(/^0/,''):'-';
+  const ipTxt=o=>`${Math.floor(o/3)}${['','⅓','⅔'][o%3]}`;
+  const avg=r=>r.AB?r.H/r.AB:null, slg=r=>r.AB?(r.H+(r['2B']||0)+2*(r['3B']||0)+3*(r.HR||0))/r.AB:null;
+  const era=r=>r.OUT?r.ER*27/r.OUT:null, hr9=r=>r.OUT?r.HR*27/r.OUT:null;
+  const oavg=r=>!all&&typeof r.AVG==='number'?r.AVG:(r.TBF-r.BB-r.HBP>0?r.H/(r.TBF-r.BB-r.HBP):null);
+  const tot=Object.values(park).reduce((a,r)=>sum(a,r),{});
+  // 홈 구장: 그 시즌(통산이면 고른 시즌들) 1군 소속팀의 홈. 예: 삼성에서 뛴 해는 대구가 홈
+  const picked=new Set((all?ys:[last]).map(Number)), codeOf=n=>TEAMS.find(t=>t.name===(SAME_CLUB[n]||n))?.code;
+  const clubs=new Set((p.seasons||[]).filter(s=>s.level==='1군'&&picked.has(s.y)).map(s=>codeOf(s.team)).filter(Boolean));
+  if(!clubs.size&&clubOf(p)) clubs.add(clubOf(p));
+  const home=[...clubs].flatMap(c=>PARK_HOME[c]||[]), rows=Object.entries(park).sort((a,b)=>isP?b[1].OUT-a[1].OUT:b[1].PA-a[1].PA);
+  const enough=r=>isP?r.OUT>=30:r.PA>=30; // 타자 30타석, 투수 10이닝 미만은 흐리게
+  const val=isP?era:avg, ref=val(tot), fmt=v=>isP?fx(v,2):f3(v);
+  const sc=isP?Math.max(6,ref*2):Math.max(.5,...rows.map(([,r])=>avg(r)||0));
+  const ok=rows.filter(([,r])=>enough(r));
+  const pick=isP?ok.filter(([,r])=>hr9(r)!=null).sort((a,b)=>hr9(a[1])-hr9(b[1]))[0]:ok.sort((a,b)=>avg(b[1])-avg(a[1]))[0];
+  const box=(t,r)=>`<div class="pe"><small>${t}</small><b>${r?fmt(val(r)):'-'}</b><i>${r?`${r.G}경기 ${isP?ipTxt(r.OUT)+'이닝':r.PA+'타석'}`:''}</i></div>`;
+  const seg=ys.length>1?`<div class="seg2 trend-seg"><a class="${all?'':'on'}" href="javascript:void 0" onclick="parkAll=false;const y=window.scrollY;route();window.scrollTo(0,y)">${last}</a><a class="${all?'on':''}" href="javascript:void 0" onclick="parkAll=true;const y=window.scrollY;route();window.scrollTo(0,y)">통산 ${ys.length}시즌</a></div>`:'';
+  const rowHtml=([n,r])=>{const v=val(r);return `<div class="row st-row${enough(r)?'':' dim'}">
+    <span class="st-n"><b>${esc(PARK_NAME[n]||n)}</b>${home.includes(n)?'<em class="st-home">홈</em>':''}
+      <small>${r.G}경기 · ${isP?`${ipTxt(r.OUT)}이닝 · 피안타율 ${f3(oavg(r))} · 피홈런 ${r.HR}`:`${r.PA}타석 · 홈런 ${r.HR} · 장타율 ${f3(slg(r))}`}</small>
+      <span class="st-bar"><i class="${v!=null&&(isP?v<=ref:v>=ref)?'up':'dn'}" style="width:${v!=null?Math.min(100,v/sc*100).toFixed(1):0}%"></i>${ref!=null?`<u style="left:${Math.min(100,ref/sc*100).toFixed(1)}%"></u>`:''}</span></span>
+    <b class="st-v">${fmt(v)}</b></div>`};
+  const notes=[`KBO 공식 경기별 기록(구장별·정규시즌)${all?` · ${ys[0]}~${last} 중 1군 기록이 있는 시즌 합계`:''}`,isP?'10이닝 미만은 흐리게':'30타석 미만은 흐리게',
+    isP?(all?'통산 피안타율은 희생타를 뺄 수 없어 근사값':''):'장타율은 공식 기록으로 계산 · 출루율은 구장별 희생플라이 기록이 없어서 뺌',
+    park['잠실']&&home.includes('잠실')?'잠실은 두산·LG가 함께 써서 원정 경기도 섞임':''].filter(Boolean);
+  return `${seg}
+    <div class="card p-extra">${box('홈 경기',ha['홈'])}${box('원정 경기',ha['방문'])}
+      <div class="pe"><small>${isP?'피홈런 적은 구장':'가장 강한 구장'}</small><b>${pick?(isP?esc(pick[0]):fmt(val(pick[1]))):'-'}</b><i>${pick?(isP?`9이닝당 ${hr9(pick[1]).toFixed(2)}개`:esc(PARK_NAME[pick[0]]||pick[0])):(isP?'10이닝 이상 던진 구장 없음':'30타석 이상 들어선 구장 없음')}</i></div></div>
+    <h2>구장별 ${isP?'평균자책점':'타율'} <small class="muted" style="font-weight:400;font-size:.6em">세로선 = ${all?'통산':last} ${fmt(ref)}${isP?' · 짧을수록 좋음':''}</small></h2>
+    <div class="card list">${rows.map(rowHtml).join('')}</div>
+    <div class="note">${notes.join(' · ')}</div>
+    ${d.source?`<a class="more-link" href="${esc(d.source)}" target="_blank" rel="noopener">KBO 공식 홈페이지에서 보기 ›</a>`:''}`;
+}
+
 function playerDetail(id,sub='basic'){
   loadAwards();
   const p=findPlayer(id);
@@ -665,7 +732,8 @@ function playerDetail(id,sub='basic'){
     if(typeof INDEX!=='undefined'&&INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
     page('선수','<p class="muted">선수 정보 불러오는 중…</p>',{tab:'records',back:true});return}
   const t=team(clubOf(p))||team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
-  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['upcoming','다가오는 기록']];
+  if(sub==='upcoming'){HONOR_FOCUS='up';location.replace(`#/records/player/${id}/honors`);return} // 예전 '다가오는 기록' 탭 주소는 수상·달성 탭의 그 칸으로
+  const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['parks','구장별 기록']];
   let body='';
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
@@ -704,11 +772,9 @@ function playerDetail(id,sub='basic'){
       (isP?'<div class="note">평균자책점은 낮을수록 좋아서, 위로 갈수록 좋게 보이도록 뒤집어 그림</div>':'');
   }else if(sub==='honors'){ // [REC-12]
     body=honorsHtml(p);
-  }else{ // [REC-08]
-    const u=UPCOMING.filter(x=>x.player===id);
-    const goals=UP_GOALS[isP?'p':'h'], n=v=>v.toLocaleString('ko-KR');
-    const rule=`<p class="up-rule">통산 기록이 다음 목표에 가까워지면 여기에 표시<br>${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 표시</p>`;
-    body=u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:rule;
+  }else{ // [REC-17]
+    loadParks(id);
+    body=parksHtml(p,isP);
   }
   page(p.name,`
     <div class="hero" style="display:flex;gap:14px;align-items:center">
@@ -738,7 +804,7 @@ const upSorted=()=>[...UPCOMING].sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.l
 function upcomingAll(){ // [REC-09] 남은 수가 적은 순 (같으면 목표 대비 남은 비율이 작은 순: index.json 순서)
   const list=upSorted();
   page('다가오는 기록',`<div class="card list">${list.map(u=>{const p=findPlayer(u.player);if(!p)return'';
-    return `<a class="row" href="#/records/player/${p.id}/upcoming"><span><b>${u.title}</b><br><span class="muted">${team(clubOf(p)).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
+    return `<a class="row" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();honorFocus('up',this.href)"><span><b>${u.title}</b><br><span class="muted">${team(clubOf(p)).name} · ${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
     <div class="note">남은 수가 적은 순. 남은 수가 같으면 목표에 더 가까운(남은 비율이 작은) 기록 먼저</div>`,{tab:'records',back:true});
 }
 

@@ -1,0 +1,82 @@
+{
+ "id": "50262",
+ "kind": "p",
+ "years": {
+  "2020": {
+   "park": {
+    "대구": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 7,
+     "H": 1,
+     "HR": 0,
+     "BB": 4,
+     "HBP": 0,
+     "SO": 0,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.5,
+     "OUT": 2
+    },
+    "잠실": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 3,
+     "H": 1,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 0,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.5,
+     "OUT": 2
+    },
+    "창원": {
+     "G": 2,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 9,
+     "H": 1,
+     "HR": 0,
+     "BB": 2,
+     "HBP": 0,
+     "SO": 2,
+     "R": 1,
+     "ER": 1,
+     "AVG": 0.143,
+     "OUT": 6
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 4,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 19,
+     "H": 3,
+     "HR": 0,
+     "BB": 7,
+     "HBP": 0,
+     "SO": 2,
+     "R": 3,
+     "ER": 3,
+     "AVG": 0.273,
+     "OUT": 10
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=50262"
+}

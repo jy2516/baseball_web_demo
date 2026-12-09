@@ -1,0 +1,82 @@
+{
+ "id": "55046",
+ "kind": "p",
+ "years": {
+  "2025": {
+   "park": {
+    "문학": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 0,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 0,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 3
+    },
+    "수원": {
+     "G": 5,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 24,
+     "H": 4,
+     "HR": 1,
+     "BB": 3,
+     "HBP": 0,
+     "SO": 9,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.19,
+     "OUT": 17
+    }
+   },
+   "ha": {
+    "홈": {
+     "G": 5,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 24,
+     "H": 4,
+     "HR": 1,
+     "BB": 3,
+     "HBP": 0,
+     "SO": 9,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.19,
+     "OUT": 17
+    },
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 0,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 0,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 3
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=55046"
+}

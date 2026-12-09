@@ -1,0 +1,82 @@
+{
+ "id": "55632",
+ "kind": "p",
+ "years": {
+  "2025": {
+   "park": {
+    "광주": {
+     "G": 3,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 15,
+     "H": 2,
+     "HR": 0,
+     "BB": 2,
+     "HBP": 2,
+     "SO": 3,
+     "R": 3,
+     "ER": 1,
+     "AVG": 0.182,
+     "OUT": 8
+    },
+    "대전": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 1,
+     "HR": 0,
+     "BB": 2,
+     "HBP": 1,
+     "SO": 0,
+     "R": 4,
+     "ER": 4,
+     "AVG": 1.0,
+     "OUT": 0
+    }
+   },
+   "ha": {
+    "홈": {
+     "G": 3,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 15,
+     "H": 2,
+     "HR": 0,
+     "BB": 2,
+     "HBP": 2,
+     "SO": 3,
+     "R": 3,
+     "ER": 1,
+     "AVG": 0.182,
+     "OUT": 8
+    },
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 1,
+     "HR": 0,
+     "BB": 2,
+     "HBP": 1,
+     "SO": 0,
+     "R": 4,
+     "ER": 4,
+     "AVG": 1.0,
+     "OUT": 0
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=55632"
+}

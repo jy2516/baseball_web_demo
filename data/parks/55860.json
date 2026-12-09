@@ -1,0 +1,48 @@
+{
+ "id": "55860",
+ "kind": "p",
+ "years": {
+  "2025": {
+   "park": {
+    "창원": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 0,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 1,
+     "SO": 1,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 3
+    }
+   },
+   "ha": {
+    "방문": {
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "TBF": 4,
+     "H": 0,
+     "HR": 0,
+     "BB": 0,
+     "HBP": 1,
+     "SO": 1,
+     "R": 0,
+     "ER": 0,
+     "AVG": 0.0,
+     "OUT": 3
+    }
+   }
+  }
+ },
+ "final": null,
+ "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Game.aspx?playerId=55860"
+}
