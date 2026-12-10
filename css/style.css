@@ -484,11 +484,11 @@ i.tlogo{display:inline-block}
 .hh-legend{display:flex;gap:12px;justify-content:flex-end;font-size:11px;color:var(--sub);margin:2px 0 6px;padding-right:4px}
 .hh-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .hh-legend i.up{background:rgba(220,38,38,.6)}.hh-legend i.eq{background:#f1f1f1}.hh-legend i.dn{background:rgba(37,99,235,.6)}
-/* [NAV-01] 가운데 검색 버튼: 큐런 로고의 돋보기 렌즈(야구공)를 크게, 탭바 위로 살짝 띄워요. 아래 '검색' 글자는 다른 탭과 같은 줄 */
+/* [NAV-01] 가운데 검색 버튼: 큐런 로고의 돋보기 렌즈(야구공). 40px로 줄이고 탭바 위로 8px만 걸치게(PC에서 덜 튀게). 아래 '검색' 글자는 다른 탭과 같은 줄 */
 #tabbar a.tab-fab{position:relative}
 #tabbar a.tab-fab:before{content:'';height:22px}
-#tabbar a.tab-fab .fab{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);width:50px;height:50px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
-#tabbar a.tab-fab .fab svg{width:50px;height:50px;display:block}
+#tabbar a.tab-fab .fab{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:40px;height:40px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+#tabbar a.tab-fab .fab svg{width:40px;height:40px;display:block}
 .datebar button:disabled{opacity:.3;cursor:default}
 .sched-note{margin:-2px 0 10px;padding:8px 10px;border-radius:8px;background:#f2f1ec;font-size:13px;color:#555}
 
