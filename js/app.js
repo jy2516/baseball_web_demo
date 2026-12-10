@@ -716,12 +716,13 @@ function honorsHtml(p){
   const aw=awardsOf(p.id), ac=achieved(p), by={}, isP=p.pos==='투수';
   // [REC-08] 다가오는 기록: 수상 아래, 달성 기록 위 (예전 '다가오는 기록' 탭을 합침)
   const u=UPCOMING.filter(x=>x.player===p.id), goals=UP_GOALS[isP?'p':'h'], n=v=>v.toLocaleString('ko-KR');
-  const rule=`<p class="up-rule">통산 기록이 다음 목표에 가까워지면 여기에 표시<br>${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 표시</p>`;
+  // 안내는 달성 기록 안내와 같은 회색 상자(.note)로, 기록이 있든 없든 항상 아래에
+  const rule=`<div class="note">다음 목표까지 ${goals.map(([nm,un,,near])=>nm===un?`${n(near)}${un}`:`${nm.replace('경기 ','')} ${n(near)}${un}`).join(' · ')} 남았을 때부터 표시</div>`;
   AWARD_ORDER.forEach(k=>aw.some(a=>a.a===k)&&(by[k]=[]));aw.forEach(a=>(by[a.a]=by[a.a]||[]).push(a));
   return `<h3 class="hn-h">수상 <span class="muted">MVP · 신인상 · 골든글러브 · KBO 수비상</span></h3>
     ${aw.length?`<div class="card">${Object.entries(by).map(([a,l])=>`<div class="hn-row" id="hn-aw-${AWARD_ORDER.indexOf(a)}"><span class="hn-ic">${HONOR_IC}</span><span><b>${a}</b> <span class="muted">${l.length}회</span><small>${l.slice().reverse().map(x=>x.y+(x.team?' '+esc(x.team):'')+(x.pos?' '+x.pos:'')).join(' · ')}</small></span></div>`).join('')}</div>`:'<p class="muted">KBO 공식 수상 기록 없음</p>'}
     <h3 class="hn-h" id="hn-up">다가오는 기록 <span class="muted">1군 통산 · 다음 목표까지</span></h3>
-    ${u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:rule}
+    ${u.length?`<div class="card">${u.map(x=>`<div class="row"><span>${x.title}</span><b>${x.left} 남음</b></div>`).join('')}</div>`:'<p class="muted">가까운 다음 목표 없음</p>'}${rule}
     <h3 class="hn-h" id="hn-mile">달성 기록 <span class="muted">1군 통산 · 달성한 해</span></h3>
     ${ac.length?`<div class="card hn-tl">${ac.map(x=>`<div class="hn-t"><span class="hn-y">${x.y}</span><i></i><b>${x.title}</b></div>`).join('')}</div>`:'<p class="muted">아직 달성한 통산 기록 없음</p>'}
     <div class="note">달성 기록은 다가오는 기록과 같은 기준(안타 500개 단위, 홈런 50개 단위 등)</div>`;
