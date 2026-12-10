@@ -337,6 +337,12 @@ def profile_of(doc, pid=None):
     return info
 
 
+def hand_of(info):
+    """프로필 '포지션: 외야수(우투좌타)'의 괄호 안 투타. 없으면 None."""
+    m = re.search(r"\(([좌우양]투[좌우양]타)\)", info.get("포지션", ""))
+    return m.group(1) if m else None
+
+
 def photo_of(doc):
     img = doc.select_one("[id$=playerProfile_imgProgile]") or doc.select_one(".photo img")
     if not img or not img.get("src"):
@@ -459,10 +465,10 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
             # 입단년도·연봉을 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만).
             # 새 연봉은 2~3월에 등록되니, 그때만 구단마다 주 1회(새벽 수집) 연봉을 다시 확인해요. 나머지 때는 매달 전체 새로고침에 맡겨요
             salary_week = now.month in (2, 3) and now.weekday() == refresh_day % 7 and now.hour < 12
-            if "joined" not in c or "salary" not in c or salary_week:
+            if "joined" not in c or "salary" not in c or "hand" not in c or salary_week:  # hand(투타)는 처음 한 번 채워요
                 try:
                     info = profile_of(soup(k.get(p["link"])))
-                    c["joined"], c["salary"] = info.get("입단년도"), info.get("연봉")
+                    c["joined"], c["salary"], c["hand"] = info.get("입단년도"), info.get("연봉"), hand_of(info)
                 except Exception as e:
                     print(f"  ! {p['name']}({pid}) 프로필 실패: {e}")
             out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
@@ -505,7 +511,8 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                     "pos": p["pos"], "no": p["no"], "name": p["name"], "birthday": p["birthday"],
                     "body": p["body"], "school": p["school"], "photo": photo,
                     "seasons": seasons, "career": career, "joined": PROFILE.get(pid, {}).get("입단년도"),
-                    "salary": PROFILE.get(pid, {}).get("연봉"),  # KBO 등록 연봉 (예: "50000만원"). 새 연봉이 나오기 전엔 지난해 값
+                    "salary": PROFILE.get(pid, {}).get("연봉"),
+                    "hand": hand_of(PROFILE.get(pid, {})),  # 투타 (예: "우투좌타", KBO 선수 프로필)  # KBO 등록 연봉 (예: "50000만원"). 새 연봉이 나오기 전엔 지난해 값
                     "recent10": calc.recent10(recent[-10:], is_pitcher, recent_level) if recent else None,
                     "source": BASE + p["link"]})
         if fetched % 20 == 0:

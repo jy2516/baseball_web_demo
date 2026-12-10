@@ -293,6 +293,7 @@ body.fa .pk-bar i.up,body.fa .pk-home{background:#111}
 .hero .stats{margin-top:14px}
 .t-mgr{margin-top:10px;font-size:13px;opacity:.85}.t-mgr b{font-size:14px;opacity:1;margin-left:4px}
 .p-body{font-size:12px;opacity:.7;margin-top:10px}
+.hand-chip{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;font-size:12px;font-weight:700;opacity:.9} /* 선수 이름 옆 투타 (예: 우투좌타) */
 .p-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}.p-side .face{width:88px;margin-bottom:0} /* 선수 화면 사진 + 관심 버튼 */
 /* 큐런 마크: 모든 화면 맨 위 왼쪽 (뒤로가기가 있으면 그 오른쪽). 누르면 홈. 구단 색 상단바에서도 보이게 크림색 원 안에 */
 #brand{flex:none;width:32px;height:32px;border-radius:50%;background:#FBF6EA;display:flex;align-items:center;justify-content:center}
