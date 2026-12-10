@@ -481,9 +481,9 @@ i.tlogo{display:inline-block}
 .hh tr.me td:last-child{border-right:2px solid #111}
 .hh tr.me th.hh-row{background:#111;color:#fff;border-left:2px solid #111}
 .hh th.hh-col.me{color:#000;font-weight:800}
-.hh-legend{display:flex;gap:12px;justify-content:flex-end;font-size:11px;color:var(--sub);margin-top:8px;padding-right:4px}
+.hh-legend{display:flex;gap:12px;justify-content:flex-end;font-size:11px;color:var(--sub);margin:2px 0 6px;padding-right:4px}
 .hh-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.hh-legend i.up{background:rgba(37,99,235,.6)}.hh-legend i.eq{background:#f1f1f1}.hh-legend i.dn{background:rgba(220,38,38,.6)}
+.hh-legend i.up{background:rgba(220,38,38,.6)}.hh-legend i.eq{background:#f1f1f1}.hh-legend i.dn{background:rgba(37,99,235,.6)}
 /* [NAV-01] 가운데 검색 버튼: 큐런 로고의 돋보기 렌즈(야구공)를 크게, 탭바 위로 살짝 띄워요. 아래 '검색' 글자는 다른 탭과 같은 줄 */
 #tabbar a.tab-fab{position:relative}
 #tabbar a.tab-fab:before{content:'';height:22px}
