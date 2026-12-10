@@ -20,9 +20,9 @@ async function loadBase(){
   CONTRACTS=contracts?.contracts||[]; // 선수 화면 연봉 줄의 FA·다년계약 (직접 적는 파일)
   SAL_CAP=cap; // 구단 화면 총연봉 / 샐러리캡 (KBO 발표 값, 직접 적는 파일)
 
-  // 홈 순위: 숫자(승·패·승률·게임차)는 KBO 공식 그대로, 순서는 승률 높은 순(같으면 게임차 적은 순)으로 다시 세워요.
-  // 2026-12 KBO 연도별 순위 페이지가 1·2위 줄을 바꿔 내보내(삼성 0.589가 1위, KT 0.647이 2위) 그대로 쓰면 순위가 틀려요.
-  const st=(league.standings[String(league.season)]||[]).slice().sort((a,b)=>(b.pct-a.pct)||((a.gb??0)-(b.gb??0)));
+  // 홈 순위: KBO 공식 순위 그대로 (순서·게임차 모두 공식). 시즌이 끝나면 KBO 최종 순위는 포스트시즌 결과를 반영해요
+  // (한국시리즈 우승팀이 1위, 준우승팀이 2위…). 그래서 승률·게임차와 순서가 어긋나 보여도 다시 정렬하지 않아요.
+  const st=league.standings[String(league.season)]||[];
   STANDINGS.splice(0,STANDINGS.length,...st.map(s=>({code:s.team,g:s.g,w:s.w,d:s.d,l:s.l,pct:s.pct,gb:s.gb})));
 
   // 경기 일정: 공식 일정·결과·구장 (하루 최대 5경기)
