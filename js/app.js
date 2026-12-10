@@ -968,12 +968,29 @@ function noticePage(n){
     box.innerHTML=`<div class="nt-list">${list.map(x=>`<a class="nt-row" href="#/more/notice/${x.no}"><b>${esc(x.title)}</b><span>${x.day}</span></a>`).join('')}</div>`;
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
-/* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 나머지는 아직 구상 중이라 '업데이트 예정' */
+/* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
 function games(){
   page('경기',`<h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
-    <div class="soon"><b>업데이트 예정</b></div>
+    ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
+}
+/* [GAME-03] 상대전적: KBO 공식 팀간 승패표(정규시즌)를 10×10 히트맵으로. 가로줄 구단 기준 승-패, 공식 순위 순.
+   우세는 파랑, 열세는 빨강, 승률이 5할에서 멀수록 진하게. 관심 구단 줄은 테두리로 강조 (줄을 옮기면 대각선 빈칸이 깨져서 순서는 그대로) */
+let H2H=null; // real.js가 league.json의 h2h를 넣어요. 없으면 칸을 숨겨요
+function h2hColor(w,l){const n=w+l;if(!n)return'';const p=w/n,a=(.10+.55*Math.min(1,Math.abs(p-.5)/.35)).toFixed(2);
+  return p>.5?`rgba(37,99,235,${a})`:p<.5?`rgba(220,38,38,${a})`:'#f1f1f1'}
+function h2hHtml(){
+  if(!H2H?.order?.length) return '';
+  const o=H2H.order, me=new Set(fav.get().teams||[]);
+  const head=`<tr><th class="hh-c"></th>${o.map(c=>`<th class="hh-col${me.has(c)?' me':''}">${tlogo(c)}<span>${team(c).name}</span></th>`).join('')}</tr>`;
+  const body=o.map(a=>`<tr class="${me.has(a)?'me':''}"><th class="hh-row">${tlogo(a)}<span>${team(a).name}</span></th>${o.map(b=>{
+    const v=H2H.vs[a]?.[b]; if(a===b||!v) return '<td class="hh-x"></td>';
+    const [w,l,d]=v;
+    return `<td style="background:${h2hColor(w,l)}" title="${team(a).name} 상대 ${team(b).name} ${w}승 ${l}패${d?` ${d}무`:''}"><b>${w}-${l}</b>${d?`<small>${d}무</small>`:''}</td>`}).join('')}</tr>`).join('');
+  return `<h2>상대전적</h2><div class="card hh-card"><table class="hh">${head}${body}</table>
+    <div class="hh-legend"><span><i class="up"></i>우세</span><span><i class="eq"></i>동률</span><span><i class="dn"></i>열세</span></div></div>
+    <div class="note">${H2H.season} 정규시즌 · 가로줄 구단 기준 승-패 · 순위 순 · KBO 공식 팀간 승패표</div>`;
 }
 /* [GAME-02] 2026 구단별 레전드 경기: 정규시즌 순위 순, 누르면 TVING 하이라이트(유튜브) 새 탭 */
 function legendHtml(){
