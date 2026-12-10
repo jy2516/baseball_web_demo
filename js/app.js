@@ -239,6 +239,84 @@ function pbField(){
     ${spot('tactic',`<circle class="pbf-dirt" cx="160" cy="240" r="13"/><path class="pbf-bag" d="M155 236 h10 v4 l-5 5 l-5 -5 z"/>`)}
   </svg></div>`;
 }
+/* [PB-06] 구종 분석: 구종마다 궤적 애니메이션 (오른손 투수 기준, 회색 점선 = 직구)
+   왼쪽 = 포수 시점(옆 움직임), 오른쪽 = 옆에서 본 모습(위아래 움직임), 아래 = 실밥 있는 공의 회전 방향. 움직임 줄이기 설정이면 멈춘 그림 */
+// c: 포수 시점 곡선(릴리스 64,22 → 홈플레이트), t: 날아가는 시간(초, 느린 공일수록 길게)
+// d: 공 앞면(포수 쪽)이 도는 방향 = 공이 휘는 방향 [가로, 세로(아래 +)], g: 총알처럼 도는 정도(자이로), r: 화면에 보이는 회전 속도
+const PITCH_MOVE={
+  fastball:{c:[68,42,74,64,80,86],t:.7, d:[-.35,-1],g:.1,r:1,  spin:'역회전 · 덜 떨어져 떠오르는 느낌'},
+  twoseam: {c:[72,48,79,84,67,106],t:.76,d:[-.9,-.45],g:.15,r:.95,spin:'비스듬한 역회전 · 팔 쪽으로 휘며 가라앉음'},
+  cutter:  {c:[68,46,77,80,93,98],t:.74,d:[.6,-.45],g:.5,r:.9,spin:'살짝 기운 회전 · 끝에서 짧게 꺾임'},
+  slider:  {c:[66,50,81,92,104,117],t:.84,d:[.75,.3],g:.8,r:.9,spin:'총알처럼 도는 회전(자이로) · 옆으로 휘며 떨어짐'},
+  sweeper: {c:[64,50,86,90,123,104],t:.9, d:[1,.05],g:.2,r:.9,spin:'옆회전 · 옆으로 크게 쓸고 감'},
+  curve:   {c:[60,-4,84,56,90,132],t:1.12,d:[.3,1],g:.15,r:1,spin:'앞으로 구르는 회전(탑스핀) · 위에서 크게 떨어짐'},
+  changeup:{c:[70,52,78,90,69,121],t:.95,d:[-.8,-.4],g:.2,r:.55,spin:'느린 역회전 · 직구처럼 오다 가라앉음'},
+  fork:    {c:[69,26,79,36,80,133],t:.86,d:[0,-1],g:.3,r:.12,spin:'회전 거의 없음 · 앞에서 뚝 떨어짐'}};
+const PA_HOLD=1.4, PA_N=60;
+function paPt(c,u){const v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;return [a*64+b*c[0]+d*c[2]+e*c[4],a*22+b*c[1]+d*c[3]+e*c[5]]}
+const paSide=(u,y)=>[16+u*128,y]; // 옆 그림: 왼쪽 마운드 → 오른쪽 홈플레이트, 높이는 포수 시점과 같은 값
+// 실밥: 테니스공 곡선(구면 위 8자), 회전축 둘레로 돌려 앞면만 그림
+const PA_SEAM=Array.from({length:96},(_,i)=>{const t=i/96*2*Math.PI,a=.7,b=.3;return [a*Math.cos(t)+b*Math.cos(3*t),a*Math.sin(t)-b*Math.sin(3*t),2*Math.sqrt(a*b)*Math.sin(2*t)]});
+function paSeam(m,ang,R,side){
+  const d=Math.hypot(...m.d)||1, w=[-m.d[1]/d*(1-m.g),m.d[0]/d*(1-m.g),m.g], n=Math.hypot(...w)||1, k=w.map(x=>x/n);
+  const C=Math.cos(ang),S=Math.sin(ang);
+  const rot=p0=>{const p=[p0[0]*.8-p0[2]*.6,p0[1],p0[0]*.6+p0[2]*.8]; // 보기 좋게 살짝 비튼 기본 자세
+    const kp=k[0]*p[0]+k[1]*p[1]+k[2]*p[2],x=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];
+    const q=p.map((v,i)=>v*C+x[i]*S+k[i]*kp*(1-C));
+    return side?[q[2],q[1],q[0]]:q}; // 옆 그림: 1루 쪽에서 본 모습 (포수 쪽 = 오른쪽)
+  let path='',on=false;
+  PA_SEAM.concat([PA_SEAM[0]]).forEach(p=>{const [x,y,z]=rot(p);if(z>0){path+=(on?'L':'M')+(x*R).toFixed(2)+' '+(y*R).toFixed(2);on=true}else on=false});
+  return path;
+}
+const paBall=r=>`<g class="pa-b"><circle class="pa-ball" r="${r}"/><path class="pa-seam"/><path class="pa-stitch"/></g>`;
+function pitchAnim(id,name){
+  const m=PITCH_MOVE[id]; if(!m) return '';
+  const nm=(name||id).split(' (')[0], F=Array.from({length:PA_N+1},(_,i)=>paPt(PITCH_MOVE.fastball.c,i/PA_N));
+  const line=pts=>'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+  const ghost=g=>id!=='fastball'?`<path class="pa-ghost" d="${line(g)}"/>`:'';
+  return `<figure class="pb-anim" data-pitch="${id}">
+    <svg class="pa-v" viewBox="0 0 160 150" role="img" aria-label="${nm} 포수 시점 궤적">
+      <text class="pa-h" x="6" y="12">포수 시점</text>
+      <path class="pa-plate" d="M62 141 h36 v4 l-18 5 l-18 -5 z"/>
+      <rect class="pa-zone" x="58" y="78" width="44" height="54" rx="2"/><path class="pa-grid" d="M72.7 78 v54 M87.3 78 v54 M58 96 h44 M58 114 h44"/>
+      <circle class="pa-rel" cx="64" cy="22" r="3"/>${ghost(F)}<path class="pa-trail"/>${paBall(3)}
+      <text class="pa-side" x="6" y="146">3루 쪽</text><text class="pa-side" x="154" y="146" text-anchor="end">1루 쪽</text>
+    </svg>
+    <svg class="pa-s" viewBox="0 0 160 150" role="img" aria-label="${nm} 옆에서 본 궤적">
+      <text class="pa-h" x="6" y="12">옆에서 본 모습</text>
+      <path class="pa-ground" d="M0 141 H160"/><path class="pa-mound" d="M0 141 Q14 133 30 141 Z"/>
+      <rect class="pa-zone" x="141" y="78" width="9" height="54" rx="1.5"/><path class="pa-plate" d="M138 141 h15 v3 h-15 z"/>
+      <circle class="pa-rel" cx="16" cy="22" r="3"/>${ghost(F.map((p,i)=>paSide(i/PA_N,p[1])))}<path class="pa-trail"/>${paBall(4.6)}
+      <text class="pa-side" x="6" y="132">투수</text><text class="pa-side" x="154" y="72" text-anchor="end">타자 앞</text>
+    </svg>
+    <figcaption><svg class="pa-spin" viewBox="-12 -12 24 24" aria-hidden="true">${paBall(10.5)}</svg><span>${m.spin}</span></figcaption>
+  </figure>`;
+}
+// 화면에 보이는 그림만 움직임. 다른 화면으로 가면 저절로 멈춤
+let paRaf=0;
+function pitchAnimStart(){
+  const figs=[...document.querySelectorAll('.pb-anim')]; if(!figs.length) return;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches, seen=new Set();
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target))):null;
+  const st=figs.map(f=>{io?io.observe(f):seen.add(f);const m=PITCH_MOVE[f.dataset.pitch],P=Array.from({length:PA_N+1},(_,i)=>paPt(m.c,i/PA_N));
+    return {f,m,P,S:P.map((p,i)=>paSide(i/PA_N,p[1])),v:f.querySelector('.pa-v'),s:f.querySelector('.pa-s'),b:f.querySelector('.pa-spin')}});
+  const ball=(svg,x,y,R,ang,m,side)=>{const g=svg.querySelector('.pa-b'),d=paSeam(m,ang,R*.98,side);
+    g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);g.querySelector('.pa-ball').setAttribute('r',R.toFixed(2));
+    g.querySelector('.pa-seam').setAttribute('d',d);const s=g.querySelector('.pa-stitch');s.setAttribute('d',d);s.style.strokeWidth=(R*.32).toFixed(2)};
+  const draw=(o,time)=>{const {m,P,S}=o,T=m.t+PA_HOLD,ph=still?T-.5:time%T,u=Math.min(ph/m.t,1),i=Math.round(u*PA_N),ang=(still?.6:time*m.r*2*Math.PI*1.1);
+    const tr=pts=>'M'+pts.slice(0,i+1).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+    const pv=paPt(m.c,u),op=ph>T-.25?Math.max(0,(T-ph)/.25):1;
+    o.v.querySelector('.pa-trail').setAttribute('d',tr(P));o.s.querySelector('.pa-trail').setAttribute('d',tr(S));
+    o.v.querySelector('.pa-b').style.opacity=o.s.querySelector('.pa-b').style.opacity=op;
+    ball(o.v,pv[0],pv[1],3+6*u,ang,m,false);ball(o.s,...paSide(u,pv[1]),4.6,ang,m,true);ball(o.b,0,0,10.5,ang,m,false)};
+  cancelAnimationFrame(paRaf);
+  const t0=performance.now();
+  st.forEach(o=>draw(o,0));
+  if(still) return;
+  const tick=now=>{if(!document.body.contains(st[0].f)){io&&io.disconnect();return}
+    st.forEach(o=>{if(seen.has(o.f)) draw(o,(now-t0)/1000)});paRaf=requestAnimationFrame(tick)};
+  paRaf=requestAnimationFrame(tick);
+}
 function playbook(sec,item){
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title})));
@@ -252,8 +330,9 @@ function playbook(sec,item){
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}<p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
     `<div class="note">기록 화면에서 ⓘ 용어 설명의 '플레이북에서 자세히 ›'를 누르면 이 화면의 해당 설명으로 이동</div>`,{tab:'playbook',back:true});
+  if(sec==='pitch') pitchAnimStart();
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
 }
 
