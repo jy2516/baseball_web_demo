@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-10T11:54:16+09:00",
- "updated_at": "2026-12-10T11:54:16+09:00",
+ "checked_at": "2026-12-10T17:00:06+09:00",
+ "updated_at": "2026-12-10T17:00:06+09:00",
  "changed": [
   "teams/doosan/players.json",
   "teams/kia/players.json",
@@ -11,16 +11,6 @@
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
-  "teams/kiwoom/players.json",
-  "teams/fa/players.json",
-  "ranks/AVG.json",
-  "ranks/OBP.json",
-  "ranks/OPS.json",
-  "ranks/H.json",
-  "ranks/RBI.json",
-  "ranks/SB.json",
-  "ranks/C_HR.json",
-  "ranks/C_SB.json",
-  "index.json"
+  "teams/kiwoom/players.json"
  ]
 }
