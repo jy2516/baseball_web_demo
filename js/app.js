@@ -373,7 +373,7 @@ const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
-  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록, 연봉, 용어, 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록, 용어, 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
