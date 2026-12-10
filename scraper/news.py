@@ -52,8 +52,7 @@ MLB_MARK = ['MLB', '메이저리그', '빅리그', '빅리거', '코리안리거
 # KBO 구단 이름에도 있는 말은 메이저리그 표시에서 뺄 때 씀 (롯데 자이언츠, KIA 타이거즈와 헷갈리지 않게)
 KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG', 'NC', 'KT', '키움']
 # 메이저리그 기사 중 남길 주요 소식
-MLB_MAJOR = ['부상', '이적', '복귀', '트레이드', '계약', 'FA', '방출', '수술', '재활', '부상자 명단', 'IL', '콜업', '강등',
-             '포스팅', '진출', '영입', '결별', '은퇴', '논텐더', '지명할당', 'DFA']
+MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적 (정연, 2026-12-11)
 # 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
 MLB_GAME = ['홈런', '안타', '무안타', '멀티히트', '타점', '득점', '도루', '볼넷', '삼진', '등판', '선발 출전', '선발출전',
             '호투', '무실점', '세이브', '연속 경기', '경기 연속', '끝내기', '타율', '복귀전', '시즌 첫']
@@ -142,6 +141,9 @@ BIG_NEWS = ['FA', '계약', '영입', '이적', '트레이드', '방출', '은�
 FIRST = ['단독', '공식발표', '오피셜', '[공식]']
 
 
+MLB_PENALTY = 4  # KBO 뉴스가 먼저: 메이저리그 기사는 점수를 깎아서 KBO 기사가 모자랄 때만 들어옴
+
+
 def score(title, press, hours):
     s = 3 if press in MAJOR_PRESS else 0
     s += 2 if has(title, BIG_NEWS) else 0
@@ -218,8 +220,9 @@ def main():
             why.setdefault(r, []).append(item['title'] + ('  <' + (urlparse(item['link']).hostname or '') + '>' if r == '제휴 언론사 아님' else ''))
             continue
         press = press_of(item['url'])
+        mlb = bool(it.get('_mlb')) or is_mlb(item['title'], players)
         cand.append({'title': item['title'], 'press': press, 'url': item['url'], 'time': when.isoformat(timespec='minutes'),
-                     '_score': score(item['title'], press, (now - when).total_seconds() / 3600)})
+                     '_score': score(item['title'], press, (now - when).total_seconds() / 3600) - (MLB_PENALTY if mlb else 0)})
 
     # 점수 높은 순으로 고르고, 비슷한 기사는 점수 높은 하나만 (홈에도 이 순서대로 보여 줌)
     cand.sort(key=lambda x: (x['_score'], x['time']), reverse=True)
@@ -232,7 +235,7 @@ def main():
         if len(out) >= KEEP:
             break
     if a.verbose:
-        print('-- 점수 (주요 언론사 +3, 중요한 소식 +2, 단독·공식발표 +1, 1시간 지날 때마다 -0.1)')
+        print('-- 점수 (주요 언론사 +3, 중요한 소식 +2, 단독·공식발표 +1, 1시간 지날 때마다 -0.1, 메이저리그 -4)')
     for o in out:
         if a.verbose:
             print(f"    {o['_score']:.1f} {o['press']} | {o['title']}")
