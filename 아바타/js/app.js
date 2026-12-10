@@ -11,6 +11,25 @@ CATEGORIES.forEach((c) => {
   selection[c.id] = c.items[0].id;
 });
 
+// 고른 파츠를 이 브라우저에 저장해 두고 다음에 열면 그대로 보여 줌.
+// 홈 '이번주 미니게임'은 여기서 저장한 작은 그림(qrun-avatar-png)으로 타자를 그려요.
+const SAVE_KEY = "qrun-avatar";
+const PNG_KEY = "qrun-avatar-png";
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+  CATEGORIES.forEach((c) => {
+    if (c.items.some((i) => i.id === saved[c.id])) selection[c.id] = saved[c.id];
+  });
+} catch (e) {}
+function saveAvatar() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(selection));
+    const small = document.createElement("canvas"); // 1칸 = 1px 투명 그림
+    drawAvatar(small, selection, 1);
+    localStorage.setItem(PNG_KEY, small.toDataURL("image/png"));
+  } catch (e) {} // 저장이 막힌 브라우저(사생활 보호 모드 등)는 그냥 넘어감
+}
+
 let currentTab = CATEGORIES[0].id;
 
 const avatarCanvas = document.getElementById("avatar-canvas");
@@ -21,6 +40,7 @@ const summaryEl = document.getElementById("summary");
 // 큰 미리보기 다시 그리기
 function renderPreview() {
   drawAvatar(avatarCanvas, selection, PREVIEW_SCALE);
+  if (renderPreview.ready) saveAvatar(); // 처음 열 때는 저장하지 않고, 사용자가 고른 뒤부터 저장
 
   // 아래에 "둥근형 · 점눈 · ..." 처럼 고른 것 표시
   summaryEl.textContent = CATEGORIES
@@ -119,3 +139,4 @@ onImageLoaded = function () {
 renderTabs();
 renderOptions();
 renderPreview();
+renderPreview.ready = true;
