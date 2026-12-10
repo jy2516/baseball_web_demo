@@ -556,7 +556,7 @@ i.tlogo{display:inline-block}
 .lg-tx small{color:var(--sub);font-size:12.5px}
 .lg-play{flex:none;width:32px;height:32px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
 .lg-play svg{width:11px;height:11px;margin-left:2px}
-/* [HOME-07] 이번주 미니게임 (js/minigame.js) */
+/* [PB-05] 이번주 미니게임 (js/minigame.js, 플레이북 첫 화면) */
 .mg{padding:0;overflow:hidden}
 .mg-cv{display:block;width:100%;height:170px;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .mg-stage{position:relative}
@@ -564,3 +564,12 @@ i.tlogo{display:inline-block}
 .mg-go[hidden]{display:none}
 .mg-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:13px}
 .mg-av{font-weight:700;font-size:13px}
+/* [HOME-08] 주요 뉴스 자리 (네이버 검색 API 연결 전): 안내 한 줄 + 기사 줄 모양 3개 */
+.news-ph{padding:14px 14px 4px}
+.news-ph-msg{display:flex;flex-direction:column;gap:3px;padding-bottom:10px;border-bottom:1px solid var(--line);word-break:keep-all}
+.news-ph-msg b{font-size:14.5px}
+.news-ph-msg span{font-size:12.5px;color:var(--sub)}
+.news-ph-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.news-ph-row:last-child{border-bottom:0}
+.news-ph-row i{display:block;height:11px;border-radius:6px;background:#eef0f3}
+.news-ph-row i+i{width:38%;height:9px;margin-top:8px}

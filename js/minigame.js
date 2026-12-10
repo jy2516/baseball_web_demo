@@ -1,5 +1,5 @@
-/* [HOME-07] 이번주 미니게임: 타이밍 타격 — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
- * 홈 'KBO 순위' 바로 위에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
+/* [PB-05] 이번주 미니게임: 타이밍 타격 — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
+ * 플레이북 첫 화면, 터치 야구장 그림 바로 아래('볼만한 자료' 위)에 카드 한 장. (예전에는 홈에 있었어요) 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
  * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 구종 7개(커브 104 ~ 직구 최대 160km/h)를 섞어 던짐. 안타를 칠수록 직구가 많아지고 빨라짐.
@@ -7,7 +7,7 @@
  *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
  * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
 (function(){
-  if(typeof home!=='function')return;
+  if(typeof playbook!=='function')return;
   const TEAMS10=['lg','doosan','kia','lotte','samsung','ssg','nc','kt','kiwoom','hanwha'];
   const DIST=18.44, W_MIN=0.7, W_MAX=1.6; // 투수판~홈 거리(m), 와인드업 시간(초)
   const kst=()=>new Date(Date.now()+9*36e5);
@@ -17,15 +17,15 @@
   const setBest=n=>{try{localStorage.setItem(bestKey(),n)}catch(e){}};
   function avatarSrc(){
     try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
-    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 홈을 열 때마다 10개 구단 중 하나
+    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 플레이북을 열 때마다 10개 구단 중 하나
     return{src:'assets/minigame/batter-'+t+'.png',mine:false};
   }
 
-  const orig=home;
-  home=function(){orig.apply(this,arguments);try{mount()}catch(e){console.warn('minigame',e)}};
+  const orig=playbook;
+  playbook=function(sec){orig.apply(this,arguments);if(!sec)try{mount()}catch(e){console.warn('minigame',e)}}; // 첫 화면(구장 그림 있는 곳)에서만
 
   function mount(){
-    const at=[...document.querySelectorAll('#view h2')].find(h=>h.textContent.trim().startsWith('KBO 순위'));
+    const at=[...document.querySelectorAll('#view h2')].find(h=>h.textContent.trim().startsWith('볼만한 자료'));
     if(!at||document.getElementById('mg'))return;
     const av=avatarSrc();
     at.insertAdjacentHTML('beforebegin',`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
@@ -148,5 +148,5 @@
     draw(performance.now());
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.mode==='idle'||S.mode==='over')draw(performance.now())});
   }
-  if(document.getElementById('view')&&(location.hash||'#/home').startsWith('#/home'))try{mount()}catch(e){}
+  if(document.getElementById('view')&&/^#\/playbook\/?$/.test(location.hash))try{mount()}catch(e){}
 })();
