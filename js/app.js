@@ -99,9 +99,9 @@ function home(){ // [HOME-01]
     ${pcQrHtml()}${a2hsHtml()}
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
-    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스 연결 전 자리 -->
-    <div class="card news-ph"><div class="news-ph-msg"><b>네이버 연결 예정</b><span>주요 뉴스 제목·언론사·시간·원문 링크를 모아 보여 줄 자리</span></div>
-      <div class="news-ph-rows" aria-hidden="true">${'<div class="news-ph-row"><i></i><i></i></div>'.repeat(3)}</div></div>
+    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스 연결 전 자리: 한 장씩 옆으로 넘기는 카드 -->
+    <div class="news-sl"><div class="news-track" aria-label="주요 뉴스">${Array.from({length:5},(_,i)=>`<div class="news-card ph"><span class="news-tag">네이버 연결 예정</span><i></i><i></i><i></i><small>${i+1} / 5</small></div>`).join('')}</div>
+      <div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(5)}</div></div>
     <h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
@@ -113,6 +113,17 @@ function home(){ // [HOME-01]
     <h2>야구 뉴스·커뮤니티 <span class="muted" style="font-size:12px;font-weight:400">외부 사이트 · 새 창</span></h2> <!-- [HOME-05] -->
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
+  newsSlider();
+}
+/* [HOME-08] 뉴스 카드 넘기기: 손으로 밀어 넘기고, 가만히 두면 4초마다 다음 장. 손대면 자동 넘김 멈춤 */
+function newsSlider(){
+  const tr=document.querySelector('.news-track');if(!tr)return;
+  const dots=[...document.querySelectorAll('.news-dots b')],cards=[...tr.children];let cur=0,stop=false;
+  const mark=()=>{const w=cards[0].offsetWidth+10;cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
+  tr.addEventListener('scroll',mark,{passive:true});['pointerdown','touchstart','wheel'].forEach(e=>tr.addEventListener(e,()=>stop=true,{passive:true}));
+  mark();
+  const t=setInterval(()=>{if(!tr.isConnected)return clearInterval(t);if(stop||document.hidden)return;
+    const n=(cur+1)%cards.length;tr.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})},4000);
 }
 
 /* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 KBO 일정에서 자동). data/fa_market.json은 직접 적는 파일이에요.
