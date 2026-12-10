@@ -523,11 +523,9 @@ i.tlogo{display:inline-block}
 .pbf{margin:4px 0 8px}.pbf svg{display:block;width:100%;height:auto}
 .pbf-grass{fill:#cfe2c0}.pbf-warn{stroke:#e2cfa9;stroke-width:6}.pbf-dirt{fill:#e7d3ae}
 .pbf-line,.pbf-base{stroke:#fff;stroke-width:2}.pbf-bag{fill:#fff;stroke:#12224A;stroke-width:1}
-.pbf-ring{fill:none;stroke:#12224A;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pbfping 1.8s ease-out infinite}
+.pbf-ring{fill:none;stroke:#12224A;stroke-width:2} /* 깜빡이는 효과는 뺌, 동그라미만 그대로 */
 .pbf-tag rect{fill:#12224A}.pbf-tag text{fill:#fff;font-size:12.5px;font-weight:700;text-anchor:middle}
 .pbf-spot{cursor:pointer;-webkit-tap-highlight-color:transparent}.pbf-spot:active .pbf-tag rect{fill:#2E4A8C}
-@keyframes pbfping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.pbf-ring{animation:none;opacity:.5}}
 /* [PB-06] 구종 궤적 애니메이션 */
 .pb-anim{margin:10px 0 4px;padding:6px;border-radius:12px;background:#f2f1ec;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s}
 .pb-anim:active{box-shadow:inset 0 0 0 2px #12224A}.pb-anim:focus-visible{outline:2px solid #12224A;outline-offset:2px}
