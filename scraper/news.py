@@ -43,7 +43,7 @@ QUERIES = [  # (검색어, 받을 개수, 메이저리그용인지). 한 번 실
     ('코리안 메이저리거', 30, True),  # 메이저리그용 검색 결과는 전부 메이저리그 기사 규칙으로 봄
     ('메이저리그 한국인', 30, True),
 ]
-KEEP = 10      # 파일에 남길 개수 (홈은 앞의 5개를 보여 줌)
+KEEP = 5       # 파일에 남길 개수 = 홈에 보여 주는 개수. 실행할 때마다 파일을 통째로 새로 써서 지난 뉴스는 남지 않음
 MAX_AGE_H = 72  # 이보다 오래된 기사는 뺌
 
 # 메이저리그 기사인지 알아보는 말
@@ -72,6 +72,7 @@ PRESS = {
     'yonhapnewstv.co.kr': '연합뉴스TV', 'ytn.co.kr': 'YTN', 'kbs.co.kr': 'KBS', 'imbc.com': 'MBC', 'sbs.co.kr': 'SBS',
     'jtbc.co.kr': 'JTBC', 'mbn.co.kr': 'MBN', 'tvchosun.com': 'TV조선', 'ichannela.com': '채널A', 'nocutnews.co.kr': '노컷뉴스',
     'ohmynews.com': '오마이뉴스', 'pressian.com': '프레시안', 'dailian.co.kr': '데일리안', 'inews24.com': '아이뉴스24',
+    'mediatoday.co.kr': '미디어오늘', 'newspim.com': '뉴스핌', 'kwangju.co.kr': '광주일보', 'kookbang.dema.mil.kr': '국방일보',
     'busan.com': '부산일보', 'kookje.co.kr': '국제신문', 'imaeil.com': '매일신문', 'kwnews.co.kr': '강원일보', 'kado.net': '강원도민일보',
 }
 NAVER_HOSTS = ('n.news.naver.com', 'news.naver.com', 'm.sports.naver.com', 'sports.naver.com', 'sports.news.naver.com')
