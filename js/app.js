@@ -708,11 +708,11 @@ function parksHtml(p,isP){
   const pick=isP?ok.filter(([,r])=>hr9(r)!=null).sort((a,b)=>hr9(a[1])-hr9(b[1]))[0]:ok.sort((a,b)=>avg(b[1])-avg(a[1]))[0];
   const box=(t,r)=>`<div class="pe"><small>${t}</small><b>${r?fmt(val(r)):'-'}</b><i>${r?`${r.G}경기 ${isP?ipTxt(r.OUT)+'이닝':r.PA+'타석'}`:''}</i></div>`;
   const seg=ys.length>1?`<div class="seg2 trend-seg"><a class="${all?'':'on'}" href="javascript:void 0" onclick="parkAll=false;const y=window.scrollY;route();window.scrollTo(0,y)">${last}</a><a class="${all?'on':''}" href="javascript:void 0" onclick="parkAll=true;const y=window.scrollY;route();window.scrollTo(0,y)">통산 ${ys.length}시즌</a></div>`:'';
-  const rowHtml=([n,r])=>{const v=val(r);return `<div class="row st-row${enough(r)?'':' dim'}">
-    <span class="st-n"><b>${esc(PARK_NAME[n]||n)}</b>${home.includes(n)?'<em class="st-home">홈</em>':''}
+  const rowHtml=([n,r])=>{const v=val(r);return `<div class="row pk-row${enough(r)?'':' dim'}">
+    <span class="pk-n"><b>${esc(PARK_NAME[n]||n)}</b>${home.includes(n)?'<em class="pk-home">홈</em>':''}
       <small>${r.G}경기 · ${isP?`${ipTxt(r.OUT)}이닝 · 피안타율 ${f3(oavg(r))} · 피홈런 ${r.HR}`:`${r.PA}타석 · 홈런 ${r.HR} · 장타율 ${f3(slg(r))}`}</small>
-      <span class="st-bar"><i class="${v!=null&&(isP?v<=ref:v>=ref)?'up':'dn'}" style="width:${v!=null?Math.min(100,v/sc*100).toFixed(1):0}%"></i>${ref!=null?`<u style="left:${Math.min(100,ref/sc*100).toFixed(1)}%"></u>`:''}</span></span>
-    <b class="st-v">${fmt(v)}</b></div>`};
+      <span class="pk-bar"><i class="${v!=null&&(isP?v<=ref:v>=ref)?'up':'dn'}" style="width:${v!=null?Math.min(100,v/sc*100).toFixed(1):0}%"></i>${ref!=null?`<u style="left:${Math.min(100,ref/sc*100).toFixed(1)}%"></u>`:''}</span></span>
+    <b class="pk-v">${fmt(v)}</b></div>`};
   const notes=[`KBO 공식 경기별 기록(구장별·정규시즌)${all?` · ${ys[0]}~${last} 중 1군 기록이 있는 시즌 합계`:''}`,isP?'10이닝 미만은 흐리게':'30타석 미만은 흐리게',
     isP?(all?'통산 피안타율은 희생타를 뺄 수 없어 근사값':''):'장타율은 공식 기록으로 계산 · 출루율은 구장별 희생플라이 기록이 없어서 뺌',
     park['잠실']&&home.includes('잠실')?'잠실은 두산·LG가 함께 써서 원정 경기도 섞임':''].filter(Boolean);
