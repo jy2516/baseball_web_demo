@@ -1,0 +1,56 @@
+# [HOME-08] 홈 '주요 뉴스'를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 저장(커밋)해요.
+# 한국 시간 8시~23시, 한 시간마다. 한 번에 4번 호출 → 하루 64번 (네이버 한도: 하루 300, 한 달 5,000으로 설정해 둠)
+# 키: 저장소 Settings › Secrets and variables › Actions 의 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
+name: 주요 뉴스 수집
+
+on:
+  schedule:
+    - cron: "0 23 * * *"     # 한국 8시 (UTC 23시)
+    - cron: "0 0-14 * * *"   # 한국 9시~23시 (UTC 0~14시)
+  workflow_dispatch:          # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
+  pull_request:               # 뉴스 수집 코드를 고친 PR에서는 커밋 없이 결과만 확인
+    paths: ["scraper/news*", ".github/workflows/news.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - run: python scraper/news.py --verbose --dump /tmp/news_raw.json
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: PR에서는 결과를 로그에 보여 주기
+        if: github.event_name == 'pull_request'
+        run: cat data/news.json || true
+      - name: PR에서는 결과 파일만 올려 두기
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: news
+          path: |
+            data/news.json
+            /tmp/news_raw.json
+      - name: 바뀐 뉴스가 있으면 커밋
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git diff --cached --quiet && { echo "바뀐 뉴스 없음"; exit 0; }
+          git commit -m "뉴스 갱신: $(TZ=Asia/Seoul date '+%F %H:%M')"
+          # 데이터 수집·개발 기록 자동 추가가 동시에 main에 올릴 수 있어서, 최신 main을 받아 여러 번 다시 시도해요
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*5)); done
+          exit 1

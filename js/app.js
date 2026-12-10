@@ -99,9 +99,8 @@ function home(){ // [HOME-01]
     ${pcQrHtml()}${a2hsHtml()}
     ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
-    <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스 연결 전 자리: 한 장씩 옆으로 넘기는 카드 -->
-    <div class="news-sl"><div class="news-track" aria-label="주요 뉴스">${Array.from({length:5},(_,i)=>`<div class="news-card ph"><span class="news-tag">네이버 연결 예정</span><i></i><i></i><i></i><small>${i+1} / 5</small></div>`).join('')}</div>
-      <div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(5)}</div></div>
+    <h2 id="sec-news">주요 뉴스 <span class="muted" style="font-size:12px;font-weight:400">네이버 뉴스 · 새 창</span></h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
+    <div class="news-sl">${newsCards()}</div>
     <h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
@@ -115,13 +114,26 @@ function home(){ // [HOME-01]
   `,{tab:'home'});
   newsSlider();
 }
-/* [HOME-08] 뉴스 카드 넘기기: 손으로 밀어 넘기고, 가만히 두면 4초마다 다음 장. 손대면 자동 넘김 멈춤 */
+/* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 둔 data/news.json.
+   제목·언론사·시간·원문 링크만 보여 줌. 받기 전·실패하면 회색 자리만 */
+let NEWS_LIVE=null;
+const newsAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
+function newsCards(){
+  const list=(NEWS_LIVE||[]).slice(0,5),n=list.length||5;
+  const cards=list.length?list.map((x,i)=>`<a class="news-card" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="news-tag">${esc(x.press)}</span><b>${esc(x.title)}</b><span class="news-time">${newsAgo(x.time)}</span><small>${i+1} / ${n}</small></a>`)
+    :Array.from({length:5},()=>`<div class="news-card ph"><span class="news-tag">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</span><i></i><i></i><i></i></div>`);
+  return `<div class="news-track" aria-label="주요 뉴스">${cards.join('')}</div><div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(n)}</div>`;
+}
+/* 카드 넘기기: 손으로 밀어 넘기고, 가만히 두면 4초마다 다음 장. 손대면 자동 넘김 멈춤 */
 function newsSlider(){
-  const tr=document.querySelector('.news-track');if(!tr)return;
-  const dots=[...document.querySelectorAll('.news-dots b')],cards=[...tr.children];let cur=0,stop=false;
+  const box=document.querySelector('.news-sl');if(!box)return;
+  if(!NEWS_LIVE) fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))
+    .then(d=>{NEWS_LIVE=d.items||[];if(box.isConnected){box.innerHTML=newsCards();newsSlider()}});
+  const tr=box.querySelector('.news-track');
+  const dots=[...box.querySelectorAll('.news-dots b')],cards=[...tr.children];let cur=0,stop=false;
   const mark=()=>{const w=cards[0].offsetWidth+10;cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
   tr.addEventListener('scroll',mark,{passive:true});['pointerdown','touchstart','wheel'].forEach(e=>tr.addEventListener(e,()=>stop=true,{passive:true}));
-  mark();
+  mark();if(!NEWS_LIVE||!NEWS_LIVE.length)return;
   const t=setInterval(()=>{if(!tr.isConnected)return clearInterval(t);if(stop||document.hidden)return;
     const n=(cur+1)%cards.length;tr.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})},4000);
 }
