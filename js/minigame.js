@@ -2,7 +2,7 @@
  * 홈 'KBO 순위' 바로 위에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
  * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
- * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 안타를 칠수록 구속이 빨라짐(125 → 최대 160km/h).
+ * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 구종 7개(커브 104 ~ 직구 최대 160km/h)를 섞어 던짐. 안타를 칠수록 직구가 많아지고 빨라짐.
  * - 타자 그림: 아바타 설정에서 고른 그림(localStorage 'qrun-avatar-png', 아바타/js/app.js가 저장).
  *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
  * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
@@ -44,8 +44,18 @@
     // 화면 배치: 타자(왼쪽), 스트라이크 존(타자 오른쪽), 마운드(오른쪽 위)
     const L=()=>{const bx=Math.round(Wd*0.16),by=H-146;return{bx,by,hx:bx+81,hy:by+94,zx:bx+104,zy:by+70,zs:44,mx:Math.round(Wd*0.78),my:40}};
 
+    // 구종별 구속(km/h): KBO 평균을 참고한 범위. w = 처음 나올 비중. 안타를 칠수록 직구 비중과 직구 구속이 올라감.
+    const PITCHES=[
+      {n:'직구',lo:138,hi:152,w:40},{n:'투심',lo:136,hi:148,w:10},{n:'커터',lo:132,hi:144,w:8},
+      {n:'슬라이더',lo:126,hi:140,w:16},{n:'포크',lo:124,hi:137,w:9},{n:'체인지업',lo:120,hi:134,w:9},{n:'커브',lo:104,hi:124,w:8}];
+    function pickPitch(){
+      const up=Math.min(S.hits,10),ws=PITCHES.map((p,i)=>i===0?p.w+up*3:p.w);
+      let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;while((r-=ws[i])>0)i++;
+      const p=PITCHES[i],add=i===0?Math.min(8,S.hits):0; // 직구는 안타 1개마다 +1km/h (최대 160)
+      return{n:p.n,kmh:Math.min(160,Math.round(p.lo+add+Math.random()*(p.hi-p.lo)))};
+    }
     function newPitch(now){
-      S.kmh=Math.min(160,125+S.hits*2)+Math.round(Math.random()*8-4);
+      const pc=pickPitch();S.kind=pc.n;S.kmh=pc.kmh;
       S.flight=DIST/(S.kmh/3.6);
       S.release=now+(W_MIN+Math.random()*(W_MAX-W_MIN))*1000;
       S.swingAt=-1;S.judged=false;S.fly=0;S.mode='pitch';
@@ -84,14 +94,34 @@
       draw(now);if(S.mode!=='idle'&&S.mode!=='over'||now-S.msgAt<600)S.raf=requestAnimationFrame(f)};S.raf=requestAnimationFrame(f)}
 
     function txt(t,x,y,{size=12,w=600,c='#fff',al='left',sh=true}={}){ctx.font=`${w} ${size}px "Pretendard Variable",Pretendard,sans-serif`;ctx.textAlign=al;ctx.textBaseline='alphabetic';if(sh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(t,x,y+1)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
+    // 야구공: 흰 공 + 양쪽 빨간 실밥 곡선(회전 없음). 작을 때는 실밥만 간단히
+    function ball(x,y,r){
+      ctx.fillStyle='#fbfaf5';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+      if(r>=2.5){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.strokeStyle='#d6312b';
+        for(const d of[-1,1]){const cx=x+d*r*1.5,rr=r*1.08,a0=d<0?0:Math.PI;
+          ctx.lineWidth=Math.max(.7,r*.08);ctx.beginPath();ctx.arc(cx,y,rr,a0-0.75,a0+0.75);ctx.stroke();
+          if(r>=4){ctx.lineWidth=Math.max(.6,r*.06);for(const k of[-1.5,-.5,.5,1.5]){const t=a0+k*0.3,ux=Math.cos(t),uy=Math.sin(t),L=r*.13;
+            ctx.beginPath();ctx.moveTo(cx+ux*(rr-L),y+uy*(rr-L));ctx.lineTo(cx+ux*(rr+L),y+uy*(rr+L));ctx.stroke()}}}
+        ctx.restore()}
+      ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
+    }
+    // 픽셀로 대충 그린 졸라맨 투수(7×9칸, 1칸=2px). 0 = 서 있기, 1 = 와인드업(팔 위로), 2 = 던진 직후(팔 앞으로)
+    const STICK=[
+      ['..###..','..###..','...#...','.#####.','#..#..#','...#...','..#.#..','.#...#.','#.....#'],
+      ['#.###..','#.###..','.#.#...','..####.','...#..#','...#...','..#.#..','.#...#.','#.....#'],
+      ['..###..','..###..','...#...','####...','...##..','...#.#.','..#.#..','.#...#.','#.....#']];
+    function pitcher(x,y,c,pose){
+      ctx.fillStyle=c;const ox=Math.round(x-7),oy=Math.round(y-10);
+      STICK[pose].forEach((row,j)=>{for(let i=0;i<7;i++)if(row[i]==='#')ctx.fillRect(ox+i*2,oy+j*2,2,2)});
+    }
     function draw(now){
       const l=L();ctx.clearRect(0,0,Wd,H);
       ctx.fillStyle='#4a8a59';ctx.fillRect(0,0,Wd,H*0.55);ctx.fillStyle='#c49766';ctx.fillRect(0,H*0.55,Wd,H*0.45);
       ctx.fillStyle='rgba(255,255,255,.06)';for(let x=0;x<Wd;x+=36)ctx.fillRect(x,0,18,H*0.55); // 잔디 줄무늬
       ctx.fillStyle='#c49766';ctx.beginPath();ctx.ellipse(l.mx,l.my+8,22,6,0,0,7);ctx.fill();
-      // 투수(점 하나): 와인드업 중에는 깜빡임
+      // 투수(졸라맨): 와인드업 중에는 팔을 들고 깜빡임, 던진 직후에는 팔을 앞으로
       const winding=S.mode==='pitch'&&now<S.release;
-      ctx.fillStyle=winding&&Math.floor(now/120)%2?'#ffd54a':'#f4f4f4';ctx.fillRect(l.mx-3,l.my-6,6,12);
+      pitcher(l.mx,l.my,winding?(Math.floor(now/120)%2?'#ffd54a':'#f4f4f4'):'#f4f4f4',winding?1:(S.mode==='pitch'&&now-S.release<350?2:0));
       // 스트라이크 존
       ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.strokeRect(l.zx,l.zy,l.zs,l.zs);
       // 타자
@@ -104,12 +134,12 @@
       if(S.mode==='pitch'&&now>=S.release){
         const t=(now-S.release)/(S.flight*1000);
         if(t<=1.25){const e=t*t*0.35+t*0.65,cx=l.zx+l.zs/2,cy=l.zy+l.zs/2,x=l.mx+(cx-l.mx)*e,y=l.my+(cy-l.my)*e,r=2+5*Math.min(t,1.2);
-          ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle='#d33';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}
+          ball(x,y,r)}
       }
       if(S.fly&&S.mode==='wait'){const t=(now-S.fly)/700;if(t<1){const x=l.zx+l.zs/2+(Wd-l.zx)*t,y=l.zy+l.zs/2-(l.zy+30)*Math.sin(t*1.6),r=Math.max(1.5,6-4*t);
-        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}}
+        ball(x,y,r)}}
       // 위 글자: 구속·시간 / 안타·스트라이크
-      if(S.mode!=='idle'){txt(`${S.kmh}km/h · 홈까지 ${S.flight.toFixed(2)}초`,10,20);txt(`${S.hits}안타  `+'●'.repeat(Math.min(S.strikes,3))+'○'.repeat(Math.max(0,3-S.strikes)),Wd-10,20,{al:'right'})}
+      if(S.mode!=='idle'){txt(`${S.kind} ${S.kmh}km/h · 홈까지 ${S.flight.toFixed(2)}초`,10,20);txt(`${S.hits}안타  `+'●'.repeat(Math.min(S.strikes,3))+'○'.repeat(Math.max(0,3-S.strikes)),Wd-10,20,{al:'right'})}
       if(S.msg&&S.mode==='wait'){txt(S.msg.text,Wd-12,H*0.47,{size:20,w:800,c:S.msg.good?'#ffe082':'#fff',al:'right'});txt(S.msg.sub,Wd-12,H*0.47+18,{size:11.5,al:'right'})}
       if(S.mode==='idle'||S.mode==='over'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
         if(S.mode==='idle'){txt('공이 네모 칸에 들어올 때 화면 누르기',Wd/2,H/2-30,{size:14,w:700,al:'center'});txt('스트라이크 3개면 끝',Wd/2,H/2-11,{size:12,al:'center'})}
