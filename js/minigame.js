@@ -4,7 +4,7 @@
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 안타를 칠수록 구속이 빨라짐(125 → 최대 160km/h).
  * - 타자 그림: 아바타 설정에서 고른 그림(localStorage 'qrun-avatar-png', 아바타/js/app.js가 저장).
- *   없으면 관심 구단(없으면 주마다 돌아가며) 유니폼의 기본 타자(assets/minigame/batter-구단.png).
+ *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
  * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
 (function(){
   if(typeof home!=='function')return;
@@ -17,8 +17,7 @@
   const setBest=n=>{try{localStorage.setItem(bestKey(),n)}catch(e){}};
   function avatarSrc(){
     try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
-    const f=typeof fav!=='undefined'?fav.get():{teams:[]};
-    const t=(f.teams||[]).find(c=>TEAMS10.includes(c))||TEAMS10[Math.floor(Date.parse(weekKey())/6048e5)%10];
+    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 홈을 열 때마다 10개 구단 중 하나
     return{src:'assets/minigame/batter-'+t+'.png',mine:false};
   }
 
