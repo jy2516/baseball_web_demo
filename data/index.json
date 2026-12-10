@@ -1320,20 +1320,6 @@
     "AVG": 0.253
    }
   },
-  "66108": {
-   "team": "fa",
-   "club": null,
-   "name": "홍창기",
-   "pos": "외야수",
-   "squad": "FA",
-   "no": null,
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66108.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": null,
-    "AVG": 0.239
-   }
-  },
   "50500": {
    "team": "fa",
    "club": "lotte",
@@ -3139,6 +3125,20 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.241
+   }
+  },
+  "66108": {
+   "team": "kia",
+   "club": null,
+   "name": "홍창기",
+   "pos": "외야수",
+   "squad": "FA",
+   "no": null,
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66108.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.239
    }
   },
   "67604": {
