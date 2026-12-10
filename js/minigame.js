@@ -1,0 +1,121 @@
+/* [HOME-07] 이번주 미니게임: 타이밍 타격 — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
+ * 홈 'KBO 순위' 바로 위에 카드 한 장. 공이 홈까지 오는 순간에 화면을 누르면 스윙.
+ * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
+ * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
+ * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 안타를 칠수록 구속이 빨라짐(125 → 최대 160km/h).
+ * - 타자 그림: 아바타 설정에서 고른 그림(localStorage 'qrun-avatar-png', 아바타/js/app.js가 저장).
+ *   없으면 10개 구단 유니폼 중 하나를 무작위로 고른 기본 타자(assets/minigame/batter-구단.png).
+ * - 이번주 최고 기록은 이 브라우저에만 저장('mg-best-월요일날짜'). 서버 없음. */
+(function(){
+  if(typeof home!=='function')return;
+  const TEAMS10=['lg','doosan','kia','lotte','samsung','ssg','nc','kt','kiwoom','hanwha'];
+  const DIST=18.44, W_MIN=0.7, W_MAX=1.6; // 투수판~홈 거리(m), 와인드업 시간(초)
+  const kst=()=>new Date(Date.now()+9*36e5);
+  function weekKey(){const d=kst();d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)} // 이번주 월요일(한국 날짜)
+  const bestKey=()=>'mg-best-'+weekKey();
+  const getBest=()=>{try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}};
+  const setBest=n=>{try{localStorage.setItem(bestKey(),n)}catch(e){}};
+  function avatarSrc(){
+    try{const s=localStorage.getItem('qrun-avatar-png');if(s&&s.startsWith('data:image/png'))return{src:s,mine:true}}catch(e){}
+    const t=TEAMS10[Math.floor(Math.random()*TEAMS10.length)]; // 홈을 열 때마다 10개 구단 중 하나
+    return{src:'assets/minigame/batter-'+t+'.png',mine:false};
+  }
+
+  const orig=home;
+  home=function(){orig.apply(this,arguments);try{mount()}catch(e){console.warn('minigame',e)}};
+
+  function mount(){
+    const at=[...document.querySelectorAll('#view h2')].find(h=>h.textContent.trim().startsWith('KBO 순위'));
+    if(!at||document.getElementById('mg'))return;
+    const av=avatarSrc();
+    at.insertAdjacentHTML('beforebegin',`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
+      <div class="card mg" id="mg"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas>
+      <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${getBest()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`);
+    start(document.querySelector('#mg canvas'),av.src);
+  }
+
+  function start(cv,src){
+    const ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,3);
+    const H=170;let Wd=0;
+    const img=new Image();img.onload=()=>draw(performance.now());img.src=src;
+    const S={mode:'idle',hits:0,hr:0,strikes:0,kmh:125,flight:0,release:0,swingAt:-1,msg:null,msgAt:0,raf:0};
+    function size(){Wd=cv.clientWidth||330;cv.width=Wd*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false}
+    size();
+    // 화면 배치: 타자(왼쪽), 스트라이크 존(타자 오른쪽), 마운드(오른쪽 위)
+    const L=()=>{const bx=Math.round(Wd*0.16),by=H-146;return{bx,by,hx:bx+81,hy:by+94,zx:bx+104,zy:by+70,zs:44,mx:Math.round(Wd*0.78),my:40}};
+
+    function newPitch(now){
+      S.kmh=Math.min(160,125+S.hits*2)+Math.round(Math.random()*8-4);
+      S.flight=DIST/(S.kmh/3.6);
+      S.release=now+(W_MIN+Math.random()*(W_MAX-W_MIN))*1000;
+      S.swingAt=-1;S.judged=false;S.fly=0;S.mode='pitch';
+    }
+    function say(text,sub,good,now){S.msg={text,sub,good};S.msgAt=now}
+    function strike(now,text,sub){
+      S.strikes++;
+      if(S.strikes>=3){S.mode='over';if(S.hits>getBest())setBest(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${getBest()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
+      else{say(text,sub,false,now);S.mode='wait';S.next=now+900}
+    }
+    function judge(now){
+      if(S.judged)return;S.judged=true;
+      const arrive=S.release+S.flight*1000;
+      if(S.swingAt<0){strike(now,'스트라이크','루킹');return}
+      const dt=(S.swingAt-arrive)/1000,a=Math.abs(dt),sub=`${a.toFixed(3)}초 ${dt<0?'빠름':'늦음'}`;
+      if(S.swingAt<S.release){strike(now,'헛스윙','공 던지기 전 스윙');return}
+      if(a<=0.06)S.fly=now; // 맞은 공은 오른쪽 위로 날아감
+      if(a<=0.025){S.hits++;S.hr++;say('PERFECT 홈런',sub,true,now);S.mode='wait';S.next=now+1100}
+      else if(a<=0.06){S.hits++;say('안타',sub,true,now);S.mode='wait';S.next=now+900}
+      else if(a<=0.14){if(S.strikes<2)S.strikes++;say('파울',sub,false,now);S.mode='wait';S.next=now+900}
+      else strike(now,'헛스윙',sub);
+    }
+    function tap(e){
+      const now=e&&e.timeStamp>1e3&&Math.abs(e.timeStamp-performance.now())<1e3?e.timeStamp:performance.now();
+      if(S.mode==='idle'||S.mode==='over'){S.hits=0;S.hr=0;S.strikes=0;S.msg=null;newPitch(now);loop();return}
+      if(S.mode==='pitch'&&S.swingAt<0){S.swingAt=now;if(now<S.release)judge(now)}
+    }
+    cv.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
+
+    function loop(){cancelAnimationFrame(S.raf);const f=now=>{if(!cv.isConnected)return;
+      if(cv.clientWidth&&cv.clientWidth!==Wd)size();
+      const arrive=S.release+S.flight*1000;
+      if(S.mode==='pitch'){if(S.swingAt>=0&&now>=Math.max(S.swingAt,S.release)+40)judge(now);else if(now>arrive+150)judge(now)}
+      if(S.mode==='wait'&&now>=S.next)newPitch(now);
+      draw(now);if(S.mode!=='idle'&&S.mode!=='over'||now-S.msgAt<600)S.raf=requestAnimationFrame(f)};S.raf=requestAnimationFrame(f)}
+
+    function txt(t,x,y,{size=12,w=600,c='#fff',al='left',sh=true}={}){ctx.font=`${w} ${size}px "Pretendard Variable",Pretendard,sans-serif`;ctx.textAlign=al;ctx.textBaseline='alphabetic';if(sh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(t,x,y+1)}ctx.fillStyle=c;ctx.fillText(t,x,y)}
+    function draw(now){
+      const l=L();ctx.clearRect(0,0,Wd,H);
+      ctx.fillStyle='#4a8a59';ctx.fillRect(0,0,Wd,H*0.55);ctx.fillStyle='#c49766';ctx.fillRect(0,H*0.55,Wd,H*0.45);
+      ctx.fillStyle='rgba(255,255,255,.06)';for(let x=0;x<Wd;x+=36)ctx.fillRect(x,0,18,H*0.55); // 잔디 줄무늬
+      ctx.fillStyle='#c49766';ctx.beginPath();ctx.ellipse(l.mx,l.my+8,22,6,0,0,7);ctx.fill();
+      // 투수(점 하나): 와인드업 중에는 깜빡임
+      const winding=S.mode==='pitch'&&now<S.release;
+      ctx.fillStyle=winding&&Math.floor(now/120)%2?'#ffd54a':'#f4f4f4';ctx.fillRect(l.mx-3,l.my-6,6,12);
+      // 스트라이크 존
+      ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.strokeRect(l.zx,l.zy,l.zs,l.zs);
+      // 타자
+      if(img.complete&&img.naturalWidth)ctx.drawImage(img,l.bx,l.by,96,144);
+      // 배트: 오른손에서. 스윙하면 160ms 동안 돌아감
+      let ang=-1.0;const sw=S.swingAt>=0?now-S.swingAt:-1;
+      if(sw>=0&&sw<160)ang=-1.0+(sw/160)*2.2;else if(sw>=160&&sw<420)ang=1.2-((sw-160)/260)*2.2;
+      ctx.save();ctx.translate(l.hx,l.hy);ctx.rotate(ang);ctx.fillStyle='#6b3d12';ctx.fillRect(-2,-5,60,10);ctx.fillStyle='#c7843f';ctx.fillRect(0,-3,56,6);ctx.fillRect(40,-4,16,8);ctx.restore();
+      // 공
+      if(S.mode==='pitch'&&now>=S.release){
+        const t=(now-S.release)/(S.flight*1000);
+        if(t<=1.25){const e=t*t*0.35+t*0.65,cx=l.zx+l.zs/2,cy=l.zy+l.zs/2,x=l.mx+(cx-l.mx)*e,y=l.my+(cy-l.my)*e,r=2+5*Math.min(t,1.2);
+          ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle='#d33';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}
+      }
+      if(S.fly&&S.mode==='wait'){const t=(now-S.fly)/700;if(t<1){const x=l.zx+l.zs/2+(Wd-l.zx)*t,y=l.zy+l.zs/2-(l.zy+30)*Math.sin(t*1.6),r=Math.max(1.5,6-4*t);
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}}
+      // 위 글자: 구속·시간 / 안타·스트라이크
+      if(S.mode!=='idle'){txt(`${S.kmh}km/h · 홈까지 ${S.flight.toFixed(2)}초`,10,20);txt(`${S.hits}안타  `+'●'.repeat(Math.min(S.strikes,3))+'○'.repeat(Math.max(0,3-S.strikes)),Wd-10,20,{al:'right'})}
+      if(S.msg&&S.mode==='wait'){txt(S.msg.text,Wd-12,H*0.47,{size:20,w:800,c:S.msg.good?'#ffe082':'#fff',al:'right'});txt(S.msg.sub,Wd-12,H*0.47+18,{size:11.5,al:'right'})}
+      if(S.mode==='idle'||S.mode==='over'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
+        if(S.mode==='idle'){txt('공이 네모 칸에 들어올 때 누르기',Wd/2,H/2-6,{size:14,w:700,al:'center'});txt('누르면 시작 · 스트라이크 3개면 끝',Wd/2,H/2+14,{size:12,al:'center'})}
+        else{txt(S.msg.text,Wd/2,H/2-8,{size:20,w:800,al:'center'});txt(S.msg.sub,Wd/2,H/2+12,{size:12,al:'center'});txt('누르면 다시 하기',Wd/2,H/2+32,{size:12,w:700,c:'#ffe082',al:'center'})}}
+    }
+    draw(performance.now());
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.mode==='idle'||S.mode==='over')draw(performance.now())});
+  }
+  if(document.getElementById('view')&&(location.hash||'#/home').startsWith('#/home'))try{mount()}catch(e){}
+})();
