@@ -241,7 +241,8 @@ function pbField(){
 }
 /* [PB-06] 구종 분석: 구종마다 궤적 애니메이션 (오른손 투수 기준, 회색 점선 = 직구)
    왼쪽 = 포수 시점(옆 움직임), 오른쪽 = 옆에서 본 모습(위아래 움직임), 아래 = 실밥 있는 공의 회전 방향.
-   처음엔 던지기 전 모습, 누르면 한 번 던짐. 움직임 줄이기 설정이면 누를 때 도착한 모습만 보여 줌 */
+   처음엔 던지기 전 모습, 누르면 한 번 던짐.
+   아이폰 '동작 줄이기'를 켜도 누를 때는 움직임 (직접 누른 동작이라서. 켜 두면 도착 모습으로 바로 넘어가 버려 애니메이션이 안 보였음) */
 // c: 포수 시점 곡선(릴리스 64,22 → 홈플레이트), t: 날아가는 시간(초, 느린 공일수록 길게)
 // d: 공 앞면(포수 쪽)이 도는 방향 = 공이 휘는 방향 [가로, 세로(아래 +)], g: 총알처럼 도는 정도(자이로), r: 화면에 보이는 회전 속도
 const PITCH_MOVE={
@@ -298,7 +299,7 @@ function pitchAnim(id,name){
 let paRaf=0;
 function pitchAnimStart(){
   const figs=[...document.querySelectorAll('.pb-anim')]; if(!figs.length) return;
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches, SPIN_END=PA_HOLD; // 도착 뒤 SPIN_END초 더 돌다 멈춤
+  const SPIN_END=PA_HOLD; // 도착 뒤 SPIN_END초 더 돌다 멈춤
   const st=figs.map(f=>{const m=PITCH_MOVE[f.dataset.pitch],P=Array.from({length:PA_N+1},(_,i)=>paPt(m.c,i/PA_N));
     return {f,m,P,S:P.map((p,i)=>paSide(i/PA_N,p[1])),v:f.querySelector('.pa-v'),s:f.querySelector('.pa-s'),b:f.querySelector('.pa-spin'),t0:null}});
   const ball=(svg,x,y,R,ang,m,side)=>{const g=svg.querySelector('.pa-b'),d=paSeam(m,ang,R*.98,side);
@@ -309,13 +310,12 @@ function pitchAnimStart(){
     const pv=paPt(m.c,u);
     o.v.querySelector('.pa-trail').setAttribute('d',tr(P));o.s.querySelector('.pa-trail').setAttribute('d',tr(S));
     ball(o.v,pv[0],pv[1],3+6*u,ang,m,false);ball(o.s,...paSide(u,pv[1]),4.6,ang,m,true);ball(o.b,0,0,10.5,ang,m,false)};
-  const tick=now=>{paRaf=0;if(!document.body.contains(st[0].f)) return;
+  const tick=()=>{const now=performance.now();paRaf=0;if(!document.body.contains(st[0].f)) return;
     let more=false;
     st.forEach(o=>{if(o.t0==null) return;const ph=(now-o.t0)/1000;draw(o,ph);
       if(ph>=o.m.t+SPIN_END){o.t0=null;o.f.classList.remove('on');o.f.classList.add('done')}else more=true});
     if(more) paRaf=requestAnimationFrame(tick)};
   const play=o=>{o.f.classList.add('on');
-    if(still){draw(o,o.m.t);o.f.classList.remove('on');o.f.classList.add('done');return}
     o.t0=performance.now();if(!paRaf) paRaf=requestAnimationFrame(tick)};
   cancelAnimationFrame(paRaf);paRaf=0;
   st.forEach(o=>{draw(o,0);
