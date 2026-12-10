@@ -1,5 +1,5 @@
 /* [HOME-07] 이번주 미니게임: 타이밍 타격 — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
- * 홈 'KBO 순위' 바로 위에 카드 한 장. 공이 홈까지 오는 순간에 화면을 누르면 스윙.
+ * 홈 'KBO 순위' 바로 위에 카드 한 장. 가운데 '게임 시작' 버튼으로 시작하고, 공이 홈까지 오는 순간에 화면을 누르면 스윙.
  * - 공이 홈까지 걸리는 시간 = 18.44m ÷ 구속(km/h → m/s). 148km/h면 약 0.45초.
  * - 판정(누른 때 − 공 도착): ±0.025초 홈런, ±0.06초 안타, ±0.14초 파울, 그 밖은 헛스윙. 안 치면 루킹 스트라이크.
  * - 스트라이크 3개면 끝. 파울은 2스트라이크까지만 스트라이크로 셈. 안타를 칠수록 구속이 빨라짐(125 → 최대 160km/h).
@@ -29,12 +29,12 @@
     if(!at||document.getElementById('mg'))return;
     const av=avatarSrc();
     at.insertAdjacentHTML('beforebegin',`<h2>이번주 미니게임 <span class="muted">타이밍 타격</span></h2>
-      <div class="card mg" id="mg"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas>
+      <div class="card mg" id="mg"><div class="mg-stage"><canvas class="mg-cv" aria-label="타이밍 타격 게임. 공이 네모 칸에 들어올 때 누르기"></canvas><button type="button" class="mg-go">게임 시작</button></div>
       <div class="mg-bar"><span class="muted" id="mg-best">이번주 최고 ${getBest()}안타</span><a class="mg-av" href="#/more/avatar">${av.mine?'아바타 바꾸기':'내 아바타로 치기'} ›</a></div></div>`);
-    start(document.querySelector('#mg canvas'),av.src);
+    start(document.querySelector('#mg canvas'),document.querySelector('#mg .mg-go'),av.src);
   }
 
-  function start(cv,src){
+  function start(cv,btn,src){
     const ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,3);
     const H=170;let Wd=0;
     const img=new Image();img.onload=()=>draw(performance.now());img.src=src;
@@ -53,7 +53,7 @@
     function say(text,sub,good,now){S.msg={text,sub,good};S.msgAt=now}
     function strike(now,text,sub){
       S.strikes++;
-      if(S.strikes>=3){S.mode='over';if(S.hits>getBest())setBest(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${getBest()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
+      if(S.strikes>=3){S.mode='over';btn.textContent='다시 하기';btn.hidden=false;if(S.hits>getBest())setBest(S.hits);const b=document.getElementById('mg-best');if(b)b.textContent=`이번주 최고 ${getBest()}안타`;say('삼진 아웃',`${S.hits}안타${S.hr?` (홈런 ${S.hr})`:''} · ${sub}`,false,now)}
       else{say(text,sub,false,now);S.mode='wait';S.next=now+900}
     }
     function judge(now){
@@ -70,10 +70,11 @@
     }
     function tap(e){
       const now=e&&e.timeStamp>1e3&&Math.abs(e.timeStamp-performance.now())<1e3?e.timeStamp:performance.now();
-      if(S.mode==='idle'||S.mode==='over'){S.hits=0;S.hr=0;S.strikes=0;S.msg=null;newPitch(now);loop();return}
+      if(S.mode==='idle'||S.mode==='over')return; // 시작·다시 하기는 가운데 버튼으로만 (스크롤하다 눌러도 시작 안 되게)
       if(S.mode==='pitch'&&S.swingAt<0){S.swingAt=now;if(now<S.release)judge(now)}
     }
-    cv.addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
+    cv.addEventListener('pointerdown',e=>{if(S.mode==='idle'||S.mode==='over')return;e.preventDefault();tap(e)});
+    btn.addEventListener('click',()=>{S.hits=0;S.hr=0;S.strikes=0;S.msg=null;btn.hidden=true;newPitch(performance.now());loop()});
 
     function loop(){cancelAnimationFrame(S.raf);const f=now=>{if(!cv.isConnected)return;
       if(cv.clientWidth&&cv.clientWidth!==Wd)size();
@@ -111,8 +112,8 @@
       if(S.mode!=='idle'){txt(`${S.kmh}km/h · 홈까지 ${S.flight.toFixed(2)}초`,10,20);txt(`${S.hits}안타  `+'●'.repeat(Math.min(S.strikes,3))+'○'.repeat(Math.max(0,3-S.strikes)),Wd-10,20,{al:'right'})}
       if(S.msg&&S.mode==='wait'){txt(S.msg.text,Wd-12,H*0.47,{size:20,w:800,c:S.msg.good?'#ffe082':'#fff',al:'right'});txt(S.msg.sub,Wd-12,H*0.47+18,{size:11.5,al:'right'})}
       if(S.mode==='idle'||S.mode==='over'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
-        if(S.mode==='idle'){txt('공이 네모 칸에 들어올 때 누르기',Wd/2,H/2-6,{size:14,w:700,al:'center'});txt('누르면 시작 · 스트라이크 3개면 끝',Wd/2,H/2+14,{size:12,al:'center'})}
-        else{txt(S.msg.text,Wd/2,H/2-8,{size:20,w:800,al:'center'});txt(S.msg.sub,Wd/2,H/2+12,{size:12,al:'center'});txt('누르면 다시 하기',Wd/2,H/2+32,{size:12,w:700,c:'#ffe082',al:'center'})}}
+        if(S.mode==='idle'){txt('공이 네모 칸에 들어올 때 화면 누르기',Wd/2,H/2-30,{size:14,w:700,al:'center'});txt('스트라이크 3개면 끝',Wd/2,H/2-11,{size:12,al:'center'})}
+        else{txt(S.msg.text,Wd/2,H/2-28,{size:20,w:800,al:'center'});txt(S.msg.sub,Wd/2,H/2-9,{size:12,al:'center'})}}
     }
     draw(performance.now());
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.mode==='idle'||S.mode==='over')draw(performance.now())});
