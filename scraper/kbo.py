@@ -5,6 +5,7 @@
 
 모으는 것
   data/league.json          10개 구단 연도별 최종 순위(최근 10년)  ← 팀 순위(연도별)
+                            + 올해 팀간 승패표(h2h)                ← 경기 탭 상대전적
   data/schedule.json        올해 경기 일정·결과·구장              ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
@@ -151,8 +152,36 @@ def collect_league_pitching(k):
     return {h: (num(v) if h != "IP" else v) for h, v in zip(head[2:], row[1:])}
 
 
+def parse_h2h(html, year):
+    """순위 페이지 두 번째 표 '팀간 승패표' (정규시즌, KBO 공식 값 그대로).
+    order: 표에 나온 구단 순서(공식 순위 순), vs[가로줄 구단][상대] = [승, 패, 무]"""
+    tables = soup(html).find_all("table")
+    if len(tables) < 2:
+        return None
+    rows = [cells(tr) for tr in tables[1].find_all("tr")]
+    head, body = rows[0], [r for r in rows[1:] if r]
+    names = [re.sub(r"\(.*", "", h).strip() for h in head[1:]]
+    order, vs = [], {}
+    for r in body:
+        a = NAME_TO_CODE.get(r[0])
+        if not a:
+            print(f"  ! 팀간 승패표에 모르는 팀 이름: {r[0]!r}")
+            return None
+        order.append(a)
+        vs[a] = {}
+        for name, c in zip(names, r[1:]):
+            b = NAME_TO_CODE.get(name)
+            m = re.fullmatch(r"(\d+)-(\d+)-(\d+)", c)
+            if b and b != a and m:
+                vs[a][b] = [int(x) for x in m.groups()]
+    if len(order) != 10:
+        return None
+    return {"season": year, "order": order, "vs": vs}
+
+
 def collect_standings(k, old):
-    """연도별 최종 순위. 끝난 시즌은 한 번 받으면 다시 받지 않아요."""
+    """연도별 최종 순위. 끝난 시즌은 한 번 받으면 다시 받지 않아요.
+    올해 팀간 승패표도 같은 페이지에 있어서 요청을 늘리지 않고 함께 읽어요."""
     first = k.get(RANK_PAGE)
     doc = soup(first)
     year_box = doc.select_one("select[name$=ddlYear]")
@@ -166,7 +195,10 @@ def collect_standings(k, old):
         standings[str(y)] = parse_rank_table(html)
         print(f"  {y} 순위 완료")
     keep = {str(y) for y in range(this_year - YEARS_OF_RANK + 1, this_year + 1)}
-    return this_year, {y: v for y, v in sorted(standings.items()) if y in keep}
+    h2h = parse_h2h(first, this_year)
+    if not h2h and (old.get("h2h") or {}).get("season") == this_year:
+        h2h = old["h2h"]  # 못 읽으면 전에 저장한 올해 값을 그대로 둬요
+    return this_year, {y: v for y, v in sorted(standings.items()) if y in keep}, h2h
 
 
 def collect_monthly(k, year, today, old):
@@ -1276,10 +1308,12 @@ def main():
 
     print("순위 수집")
     old_league = load(out / "league.json")
-    this_year, standings = collect_standings(k, old_league)
+    this_year, standings, h2h = collect_standings(k, old_league)
     monthly = collect_monthly(k, this_year, now.date(),
                              old_league.get("monthly", {}) if old_league.get("season") == this_year else {})
     league = {"season": this_year, "standings": standings, "monthly": monthly, "source": BASE + RANK_PAGE}
+    if h2h:
+        league["h2h"] = h2h
     # FIP 상수: 올해 리그 합계로 계산해요. 못 받으면 전에 저장한 값을 그대로 둬요
     try:
         fip = calc.fip_constant(collect_league_pitching(k), this_year)
