@@ -803,7 +803,7 @@ function parksHtml(p,isP){
   return `${seg}
     <div class="card p-extra">${box('홈 경기',ha['홈'])}${box('원정 경기',ha['방문'])}
       <div class="pe"><small>${isP?'피홈런 적은 구장':'가장 강한 구장'}</small><b>${pick?(isP?esc(pick[0]):fmt(val(pick[1]))):'-'}</b><i>${pick?(isP?`9이닝당 ${hr9(pick[1]).toFixed(2)}개`:esc(PARK_NAME[pick[0]]||pick[0])):(isP?'10이닝 이상 던진 구장 없음':'30타석 이상 들어선 구장 없음')}</i></div></div>
-    <h2>구장별 ${isP?'평균자책점':'타율'} <small class="muted" style="font-weight:400;font-size:.6em">세로선 = ${all?'통산':last} ${fmt(ref)}${isP?' · 짧을수록 좋음':''}</small></h2>
+    <h2>구장별 ${isP?'평균자책점':'타율'} <small class="muted" style="font-weight:400;font-size:.6em">세로선 = 전체 구장 평균${isP?' · 짧을수록 좋음':''}</small></h2>
     <div class="card list">${rows.map(rowHtml).join('')}</div>
     <div class="note">${notes.join(' · ')}</div>
     ${d.source?`<a class="more-link" href="${esc(d.source)}" target="_blank" rel="noopener">KBO 공식 홈페이지에서 보기 ›</a>`:''}`;
