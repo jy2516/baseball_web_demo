@@ -6,6 +6,8 @@ const $view=document.getElementById('view'), $title=document.getElementById('tit
 const FA_TEAM={code:'fa',name:'FA',full:'FA 미계약',color:'#ececec',fa:true}; // 연한 회색 (흰 배경과 구분)
 // 상무(국군체육부대) 복무 선수는 데이터에서 'sangmu'로 따로 모아요. 선수 화면만 상무 초록색, 소속(club)은 원소속 구단
 const SANGMU_TEAM={code:'sangmu',name:'상무',full:'상무(국군체육부대)',color:'#0b5a36',sangmu:true};
+// 실제 데이터(real.js가 채움). app.js가 첫 화면을 그릴 때는 real.js가 아직 안 읽혀서, 여기서 먼저 선언해 둬요
+let REAL=null, INDEX=null;
 const team=c=>TEAMS.find(t=>t.code===c)||(c==='fa'?FA_TEAM:c==='sangmu'?SANGMU_TEAM:undefined);
 // 상무 전역 예정 달 '2028-06' → '2028.6' (KBO 군보류 공시 달 + 복무 18개월)
 const untilOf=p=>{const u=p&&(p.military?.until||p.until);return u?`${+u.slice(0,4)}.${+u.slice(5,7)}`:''};
@@ -518,8 +520,8 @@ const initials=t=>[...t].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<1
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function searchList(){
   const list=[]; const seen=new Set();
-  if(typeof INDEX!=='undefined'&&INDEX) for(const [id,x] of Object.entries(INDEX.players)){list.push({id,...x});seen.add(id)}
-  for(const code in TEAM_DATA) for(const p of TEAM_DATA[code].players||[]) if(!seen.has(p.id)&&!(typeof INDEX!=='undefined'&&INDEX&&INDEX.teams.includes(code))) list.push(p);
+  if(INDEX) for(const [id,x] of Object.entries(INDEX.players)){list.push({id,...x});seen.add(id)}
+  for(const code in TEAM_DATA) for(const p of TEAM_DATA[code].players||[]) if(!seen.has(p.id)&&!(INDEX&&INDEX.teams.includes(code))) list.push(p);
   return list;
 }
 function searchPlayers(q,boxId='presults'){
@@ -815,7 +817,7 @@ function playerDetail(id,sub='basic'){
   loadAwards();
   const p=findPlayer(id);
   if(!p){
-    if(typeof INDEX!=='undefined'&&INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
+    if(INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
     page('선수','<p class="muted">선수 정보 불러오는 중…</p>',{tab:'records',back:true});return}
   const t=team(clubOf(p))||team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   if(sub==='upcoming'){HONOR_FOCUS='up';location.replace(`#/records/player/${id}/honors`);return} // 예전 '다가오는 기록' 탭 주소는 수상·달성 탭의 그 칸으로
@@ -834,11 +836,11 @@ function playerDetail(id,sub='basic'){
       <div class="note">KBO 공식 기록으로 계산한 값.${isP?' K%·BB%는 상대한 타자 중 삼진·볼넷 비율(%). 퓨처스는 상대 타자 수 공식 기록이 없어서 비어 있음':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 표시'}</div>`;
     // [REC-11] 투수 올해 추가 기록: KBO 기본기록 페이지의 공식 값 (피안타율·QS·블론세이브·투구수). 올해 것만 공식 페이지에 있어서
     // 이번 시즌 1군 기록이 있는 투수만 보여줘요 (지난해 기록만 있으면 칸이 전부 '-'라 숨김)
-    const nowY=typeof REAL!=='undefined'&&REAL?.league?.season;
+    const nowY=REAL?.league?.season;
     const cur=isP&&nowY&&p.seasons.filter(s=>s.level==='1군'&&s.y===nowY).at(-1);
     if(cur){const has='QS' in cur, pip=cur.NP!=null&&cur.ip?cur.NP/cur.ip:null;
       // FIP: 올해만. 상수는 KBO 팀 투수 기록 합계(리그 전체)로 구한 값(league.json의 fip)
-      const F=typeof REAL!=='undefined'&&REAL?.league?.fip, fipOk=F&&F.season===cur.y&&cur.ip>0&&[cur.HR,cur.BB,cur.HBP,cur.SO].every(v=>typeof v==='number');
+      const F=REAL?.league?.fip, fipOk=F&&F.season===cur.y&&cur.ip>0&&[cur.HR,cur.BB,cur.HBP,cur.SO].every(v=>typeof v==='number');
       const fip=fipOk?(13*cur.HR+3*(cur.BB+cur.HBP)-2*cur.SO)/cur.ip+F.const:null;
       const items=[[sterm('fip','FIP'),fip!=null?fip.toFixed(2):'-',fip!=null?`평균자책점 ${fx(cur.ERA,2)} · 리그 평균 ${F.lgERA.toFixed(2)}`:'올해 기록이 있을 때만 계산'],[term('oavg','피안타율'),fx(cur.AVG,3)],[term('qs','퀄리티스타트'),cur.QS??'-'],[term('save','블론세이브'),cur.BSV??'-'],['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-'],['이닝당 투구수',pip!=null?pip.toFixed(1):'-']];
       body+=`<h2>${cur.y} 추가 기록 <small class="muted" style="font-weight:400;font-size:.6em">1군 기록</small></h2><div class="card p-extra">${items.map(([n,v,d])=>`<div class="pe"><small>${n}</small><b>${v}</b>${d?`<i>${d}</i>`:''}</div>`).join('')}</div>
