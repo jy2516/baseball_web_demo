@@ -85,7 +85,8 @@ function home(){ // [HOME-01]
   const ps=f.players.map(findPlayer).filter(Boolean);
   const groups=[...new Set([...f.teams,...ps.map(clubOf)])].filter(c=>team(c)).sort((a,b)=>(a==='fa')-(b==='fa')); // FA 선수는 맨 아래 한 줄
   const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>clubOf(p)===c);
-    return `<div class="fb-row">
+    // 테두리·왼쪽 칸은 구단 상징색 (관심 선수만 골라도 그 선수 소속 구단색). FA 줄은 검정 그대로
+    return `<div class="fb-row${team(c).fa?'':' tc'}"${team(c).fa?'':` style="--tc:${team(c).color}"`}>
       ${team(c).fa?`<div class="fb-team"><b>${team(c).full}</b><span>구단 명단에 없는 선수</span></div>`:`<a class="fb-team" href="#/records/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b>${i>=0?`<span>${i+1}위 · ${st.w}승 ${st.l}패</span>`:''}${f.teams.includes(c)?'':'<em>관심 선수 소속</em>'}</a>`}
       <div class="fb-pl">${mine.map(p=>{const l=p.seasons.at(-1)||{};
         return `<a class="fb-p" href="#/records/player/${p.id}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b><small>${p.pos==='투수'?'평균자책점 '+fx(l.era,2):'타율 '+fx(l.avg,3)}</small></span></a>`}).join('')
