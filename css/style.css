@@ -211,6 +211,10 @@ a.tn{color:inherit}
 .fb-p:after{content:"›";margin-left:auto;color:#bbb;font-size:18px}
 .fb-add{display:block;margin:auto;padding:8px 12px;border:1.5px dashed #bbb;border-radius:10px;font-size:13px;color:var(--sub)}
 .fb-team:active,.fb-p:active{background:#ebebeb}
+/* 관심 카드: 테두리는 구단 상징색, 왼쪽 구단 칸은 아주 연한 구단색 (두산·롯데·KT처럼 어두운 색도 구분되게) */
+.fb-row.tc{border-color:var(--tc)}
+.fb-row.tc .fb-team{background:color-mix(in srgb,var(--tc) 9%,#fff)}
+.fb-row.tc .fb-team:active{background:color-mix(in srgb,var(--tc) 16%,#fff)}
 /* 클릭 표시: 밑줄 대신 행 전체 탭 + 오른쪽 › + 눌렀을 때 회색 */
 .to-p{display:inline-flex;align-items:center;gap:3px;padding:4px 6px;margin:-4px -6px;border-radius:6px}
 .to-p i{font-style:normal;color:#aaa;font-size:16px;line-height:1}
