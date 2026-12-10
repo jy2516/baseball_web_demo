@@ -100,6 +100,7 @@
    },
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -334,6 +335,7 @@
    },
    "joined": "20키움",
    "salary": "3400만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -692,6 +694,7 @@
    },
    "joined": "16넥센",
    "salary": "4200만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -817,6 +820,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1204,6 +1208,7 @@
    },
    "joined": "14NC",
    "salary": "10500만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1359,6 +1364,7 @@
    },
    "joined": "24NC",
    "salary": "975000달러",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1484,6 +1490,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 6,
     "level": "퓨처스",
@@ -2040,6 +2047,7 @@
    },
    "joined": "08LG",
    "salary": "12000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -2112,6 +2120,7 @@
    "career": null,
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2291,6 +2300,7 @@
    },
    "joined": "24키움",
    "salary": "3600만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2852,6 +2862,7 @@
    },
    "joined": "09KIA",
    "salary": "20000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3006,6 +3017,7 @@
    },
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -3132,6 +3144,7 @@
    },
    "joined": "25키움",
    "salary": "5000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3258,6 +3271,7 @@
    },
    "joined": "25키움",
    "salary": "3200만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3384,6 +3398,7 @@
    },
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3969,6 +3984,7 @@
    },
    "joined": "08한화",
    "salary": "8000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4037,6 +4053,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4105,6 +4122,7 @@
    "career": null,
    "joined": "24키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4313,6 +4331,7 @@
    },
    "joined": "21키움",
    "salary": "3800만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4463,6 +4482,7 @@
    },
    "joined": "25키움",
    "salary": "3500만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4560,6 +4580,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -5203,6 +5224,7 @@
    },
    "joined": "06두산",
    "salary": "30000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5411,6 +5433,7 @@
    },
    "joined": "23키움",
    "salary": "4000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5682,6 +5705,7 @@
    },
    "joined": "20키움",
    "salary": "5500만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -5841,6 +5865,7 @@
    },
    "joined": "22키움",
    "salary": "4000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -5966,6 +5991,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -6063,6 +6089,7 @@
    },
    "joined": "26키움",
    "salary": "700000달러",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -6131,6 +6158,7 @@
    "career": null,
    "joined": "24키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -6805,6 +6833,7 @@
    },
    "joined": "04LG",
    "salary": null,
+   "hand": "좌투좌타",
    "recent10": null,
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=74163",
    "features": {
@@ -7022,6 +7051,7 @@
    },
    "joined": "20LG",
    "salary": "13500만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -7413,6 +7443,7 @@
    },
    "joined": "08LG",
    "salary": "60000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -7775,6 +7806,7 @@
    },
    "joined": "14넥센",
    "salary": "5800만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -8103,6 +8135,7 @@
    },
    "joined": "14넥센",
    "salary": "11000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8311,6 +8344,7 @@
    },
    "joined": "19키움",
    "salary": "5000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8582,6 +8616,7 @@
    },
    "joined": "18넥센",
    "salary": "6000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -8808,6 +8843,7 @@
    },
    "joined": "23LG",
    "salary": "3500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8957,6 +8993,7 @@
    },
    "joined": "21키움",
    "salary": "5000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 5,
     "level": "퓨처스",
@@ -9027,6 +9064,7 @@
    "career": null,
    "joined": "20키움",
    "salary": "4800만원",
+   "hand": null,
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -9187,6 +9225,7 @@
    },
    "joined": "25키움",
    "salary": "3000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -9529,6 +9568,7 @@
    },
    "joined": "09시애틀",
    "salary": "8400만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -9869,6 +9909,7 @@
    },
    "joined": "17SK",
    "salary": "9000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -10061,6 +10102,7 @@
    },
    "joined": "21키움",
    "salary": "6000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -10255,6 +10297,7 @@
    },
    "joined": "24키움",
    "salary": "4500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -10325,6 +10368,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 8,
     "level": "퓨처스",
@@ -10487,6 +10531,7 @@
    },
    "joined": "24키움",
    "salary": "4200만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -10557,6 +10602,7 @@
    "career": null,
    "joined": "21키움",
    "salary": "4000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -10837,6 +10883,7 @@
    },
    "joined": "19키움",
    "salary": "19000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 9,
     "level": "퓨처스",
@@ -10882,6 +10929,7 @@
    "career": null,
    "joined": "21키움",
    "salary": "3300만원",
+   "hand": "우투우타",
    "recent10": null,
    "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=51393",
    "features": {
@@ -10934,6 +10982,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -11066,6 +11115,7 @@
    },
    "joined": "25키움",
    "salary": "50000달러",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 7,
     "level": "1군",
@@ -11256,6 +11306,7 @@
    },
    "joined": "24키움",
    "salary": "6000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 6,
     "level": "1군",
@@ -11388,6 +11439,7 @@
    },
    "joined": "25키움",
    "salary": "3300만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -11603,6 +11655,7 @@
    },
    "joined": "19키움",
    "salary": "4700만원",
+   "hand": "우투우타",
    "recent10": null,
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69328",
    "features": {
@@ -11655,6 +11708,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -11757,6 +11811,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -11863,6 +11918,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -12235,6 +12291,7 @@
    },
    "joined": "15롯데",
    "salary": "5600만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -12399,6 +12456,7 @@
    },
    "joined": "21한화",
    "salary": "3400만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 3,
     "level": "퓨처스",
@@ -12473,6 +12531,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -12543,6 +12602,7 @@
    "career": null,
    "joined": "24키움",
    "salary": "3100만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 8,
     "level": "퓨처스",
@@ -12613,6 +12673,7 @@
    "career": null,
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -12895,6 +12956,7 @@
    },
    "joined": "18넥센",
    "salary": "48000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -13151,6 +13213,7 @@
    },
    "joined": "19KT",
    "salary": "700000달러",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -13225,6 +13288,7 @@
    "career": null,
    "joined": "19키움",
    "salary": "3300만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 1,
     "level": "퓨처스",
@@ -13535,6 +13599,7 @@
    },
    "joined": "19LG",
    "salary": "7800만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -13605,6 +13670,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 8,
     "level": "퓨처스",
@@ -13735,6 +13801,7 @@
    },
    "joined": "26키움",
    "salary": "910000달러",
+   "hand": "우투우타",
    "recent10": {
     "games": 5,
     "level": "1군",
@@ -14195,6 +14262,7 @@
    },
    "joined": "06LG",
    "salary": "50000만원",
+   "hand": null,
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -14301,6 +14369,7 @@
    },
    "joined": "26키움",
    "salary": "100000달러",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -14497,6 +14566,7 @@
    },
    "joined": "23키움",
    "salary": "6500만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -14567,6 +14637,7 @@
    "career": null,
    "joined": "25키움",
    "salary": "3200만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -14817,6 +14888,7 @@
    },
    "joined": "20KT",
    "salary": "4000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -14887,6 +14959,7 @@
    "career": null,
    "joined": "22키움",
    "salary": "4500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -14957,6 +15030,7 @@
    "career": null,
    "joined": null,
    "salary": "1500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -15027,6 +15101,7 @@
    "career": null,
    "joined": "18넥센",
    "salary": "10000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -15187,6 +15262,7 @@
    },
    "joined": "25키움",
    "salary": "3300만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -15317,6 +15393,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -15387,6 +15464,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -15519,6 +15597,7 @@
    },
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 7,
     "level": "1군",
@@ -15709,6 +15788,7 @@
    },
    "joined": "24키움",
    "salary": "3500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -15811,6 +15891,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -15881,6 +15962,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -16041,6 +16123,7 @@
    },
    "joined": "25키움",
    "salary": "3100만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -16201,6 +16284,7 @@
    },
    "joined": "25키움",
    "salary": "4000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 6,
     "level": "퓨처스",
@@ -16483,6 +16567,7 @@
    },
    "joined": "19키움",
    "salary": "6700만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -16528,6 +16613,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "좌투좌타",
    "recent10": null,
    "source": "https://www.koreabaseball.com/Futures/Player/PitcherDetail.aspx?playerId=52396",
    "features": {
@@ -16580,6 +16666,7 @@
    "career": null,
    "joined": "22LG",
    "salary": null,
+   "hand": null,
    "recent10": {
     "games": 1,
     "level": "퓨처스",
@@ -16682,6 +16769,7 @@
    },
    "joined": "26키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 7,
     "level": "1군",
@@ -17054,6 +17142,7 @@
    },
    "joined": "14넥센",
    "salary": "21000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -17128,6 +17217,7 @@
    "career": null,
    "joined": null,
    "salary": "1500만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -17310,6 +17400,7 @@
    },
    "joined": "23키움",
    "salary": "6200만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -17498,6 +17589,7 @@
    },
    "joined": "23키움",
    "salary": "4300만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -17566,6 +17658,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 7,
     "level": "퓨처스",
@@ -17750,6 +17843,7 @@
    },
    "joined": "22키움",
    "salary": "3500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 3,
     "level": "1군",
@@ -18137,6 +18231,7 @@
    },
    "joined": "12넥센",
    "salary": "10000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -18205,6 +18300,7 @@
    "career": null,
    "joined": null,
    "salary": "3000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -18273,6 +18369,7 @@
    "career": null,
    "joined": "24키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -18399,6 +18496,7 @@
    },
    "joined": "24키움",
    "salary": "3100만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -18467,6 +18565,7 @@
    "career": null,
    "joined": "24키움",
    "salary": "3000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
