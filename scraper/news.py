@@ -200,7 +200,7 @@ def main():
         if not r and any(similar(item['title'], o['title']) for o in out):
             r = '비슷한 기사 있음'
         if r:
-            why.setdefault(r, []).append(item['title'])
+            why.setdefault(r, []).append(item['title'] + ('  <' + (urlparse(item['link']).hostname or '') + '>' if r == '제휴 언론사 아님' else ''))
             continue
         out.append({'title': item['title'], 'press': press_of(item['url']), 'url': item['url'], 'time': when.isoformat(timespec='minutes')})
 
@@ -209,7 +209,7 @@ def main():
     if a.verbose:
         for r, ts in why.items():
             print(f'-- 뺌({r}) {len(ts)}개')
-            for t in ts[:15]:
+            for t in ts[:40]:
                 print('   ', t)
         print('-- 남김')
         for o in out:

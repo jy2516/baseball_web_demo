@@ -32,6 +32,9 @@ jobs:
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: PR에서는 결과를 로그에 보여 주기
+        if: github.event_name == 'pull_request'
+        run: cat data/news.json || true
       - name: PR에서는 결과 파일만 올려 두기
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
