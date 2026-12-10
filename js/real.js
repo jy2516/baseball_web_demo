@@ -5,7 +5,6 @@
  * 불러오기에 실패하면 샘플 그대로 보여줘요.
  */
 const DATA_URL='data/';
-let REAL=null, INDEX=null;
 const SAMPLE={}, LOADING={};
 const getJSON=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
 

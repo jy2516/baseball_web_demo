@@ -71,7 +71,7 @@
     });
   };
   window.pctMount=function(p){
-    const box=document.getElementById('pctbox'); if(!box||typeof REAL==='undefined'||!REAL) return;
+    const box=document.getElementById('pctbox'); if(!box||!REAL) return;
     loadLeaders().then(()=>{const b=document.getElementById('pctbox');if(!LEADERS||!b)return;b.innerHTML=html(p);b.hidden=false});
   };
 })();
