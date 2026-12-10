@@ -817,6 +817,8 @@ def collect_sangmu(k, out, this_year, season_over, now):
             if mv["name"] == r["name"] and mv["pos"] == r["pos"] and src and src == club and (not since or mv["date"] >= since):
                 print(f"  {r['name']}({pid}) {mv['date']} {mv['kind']}: {club} → {mv['team']}")
                 club = mv["team"]
+        if not (until or old_m.get("until")):  # 육성선수로 입대하면 '군보류'가 아니라 '자유계약선수'로 공시돼 못 찾을 수 있어요
+            print(f"  ! {r['name']}({pid}) 전역 달 못 찾음: 군보류 공시에 없어요. sangmu_list.txt에 '{pid} 구단코드 YYYY-MM'으로 적기")
         info[pid] = {"since": since, "until": until or old_m.get("until"), "club": club, "done": pid in done}
     roster = {pid: r for pid, r in roster.items() if pid in info}
     if not roster:
