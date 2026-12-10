@@ -133,6 +133,22 @@ def keep(item, exclude, players, mlb=False):
     return None
 
 
+# 우선순위: 어차피 5개만 보여 주니까, 주요 언론사의 중요한 소식이 먼저 (정연과 정한 것, 2026-12-11)
+MAJOR_PRESS = {'연합뉴스', '뉴시스', '뉴스1', 'OSEN', '스포츠조선', '일간스포츠', '스포츠서울', '스포츠경향', '스포츠동아', '스포츠월드',
+               '엑스포츠뉴스', '마이데일리', '스포티비뉴스', '스타뉴스', 'MK스포츠', 'KBS', 'MBC', 'SBS', 'YTN', 'JTBC', '연합뉴스TV',
+               '조선일보', '중앙일보', '동아일보', '한겨레', '경향신문', '한국일보'}
+BIG_NEWS = ['FA', '계약', '영입', '이적', '트레이드', '방출', '은퇴', '부상', '수술', '선임', '감독', '사령탑', '징계', '음주', '폭행',
+            '사망', '별세', '구속', '체포', 'MVP', '골든글러브', '신인왕', '시상', '연봉', '포스팅', '외국인', '개막', '우승']
+FIRST = ['단독', '공식발표', '오피셜', '[공식]']
+
+
+def score(title, press, hours):
+    s = 3 if press in MAJOR_PRESS else 0
+    s += 2 if has(title, BIG_NEWS) else 0
+    s += 1 if has(title, FIRST) else 0
+    return s - hours * 0.1
+
+
 def norm(t):
     t = re.sub(r'\[[^\]]*\]|\([^)]*\)|<[^>]*>', ' ', t)
     return re.sub(r'[^0-9A-Za-z가-힣]', '', t)
@@ -187,7 +203,7 @@ def main():
             return 1
 
     now = datetime.now(KST)
-    seen, out, why = set(), [], {}
+    seen, cand, why = set(), [], {}
     for it in raw:
         item = {'title': clean(it.get('title')), 'link': it.get('link', ''), 'url': it.get('originallink') or it.get('link', '')}
         try:
@@ -198,15 +214,29 @@ def main():
             continue
         seen.add(item['url'])
         r = keep(item, exclude, players, it.get('_mlb'))
-        if not r and any(similar(item['title'], o['title']) for o in out):
-            r = '비슷한 기사 있음'
         if r:
             why.setdefault(r, []).append(item['title'] + ('  <' + (urlparse(item['link']).hostname or '') + '>' if r == '제휴 언론사 아님' else ''))
             continue
-        out.append({'title': item['title'], 'press': press_of(item['url']), 'url': item['url'], 'time': when.isoformat(timespec='minutes')})
+        press = press_of(item['url'])
+        cand.append({'title': item['title'], 'press': press, 'url': item['url'], 'time': when.isoformat(timespec='minutes'),
+                     '_score': score(item['title'], press, (now - when).total_seconds() / 3600)})
 
-    out.sort(key=lambda x: x['time'], reverse=True)
-    out = out[:KEEP]
+    # 점수 높은 순으로 고르고, 비슷한 기사는 점수 높은 하나만 (홈에도 이 순서대로 보여 줌)
+    cand.sort(key=lambda x: (x['_score'], x['time']), reverse=True)
+    out = []
+    for c in cand:
+        if any(similar(c['title'], o['title']) for o in out):
+            why.setdefault('비슷한 기사 있음', []).append(c['title'])
+            continue
+        out.append(c)
+        if len(out) >= KEEP:
+            break
+    if a.verbose:
+        print('-- 점수 (주요 언론사 +3, 중요한 소식 +2, 단독·공식발표 +1, 1시간 지날 때마다 -0.1)')
+    for o in out:
+        if a.verbose:
+            print(f"    {o['_score']:.1f} {o['press']} | {o['title']}")
+        o.pop('_score')
     if a.verbose:
         for r, ts in why.items():
             print(f'-- 뺌({r}) {len(ts)}개')
