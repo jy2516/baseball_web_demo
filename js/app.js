@@ -291,7 +291,7 @@ function pitchAnim(id,name){
       <circle class="pa-rel" cx="16" cy="${22+PA_SIDE_DROP}" r="3"/>${ghost(F.map((p,i)=>paSide(i/PA_N,p[1])))}<path class="pa-trail"/>${paBall(4.6)}
       <text class="pa-side" x="6" y="132">투수</text><text class="pa-side" x="154" y="72" text-anchor="end">타자 앞</text>
     </svg>
-    <figcaption><svg class="pa-spin" viewBox="-12 -12 24 24" aria-hidden="true">${paBall(10.5)}</svg><span>${m.spin}</span><span class="pa-hint" aria-hidden="true">▶ 던지기</span></figcaption>
+    <figcaption><svg class="pa-spin" viewBox="-12 -12 24 24" aria-hidden="true">${paBall(10.5)}</svg><span>${m.spin}</span><span class="pa-hint" aria-hidden="true"><svg class="pa-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pa-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3.5v5.5h-5.5z"/></svg></span></figcaption>
   </figure>`;
 }
 // 처음엔 던지기 전 모습으로 멈춰 있고, 크림색 상자를 누르면 한 번 던짐 (다시 누르면 처음부터). 다른 화면으로 가면 저절로 멈춤
@@ -300,7 +300,7 @@ function pitchAnimStart(){
   const figs=[...document.querySelectorAll('.pb-anim')]; if(!figs.length) return;
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches, SPIN_END=PA_HOLD; // 도착 뒤 SPIN_END초 더 돌다 멈춤
   const st=figs.map(f=>{const m=PITCH_MOVE[f.dataset.pitch],P=Array.from({length:PA_N+1},(_,i)=>paPt(m.c,i/PA_N));
-    return {f,m,P,S:P.map((p,i)=>paSide(i/PA_N,p[1])),v:f.querySelector('.pa-v'),s:f.querySelector('.pa-s'),b:f.querySelector('.pa-spin'),hint:f.querySelector('.pa-hint'),t0:null,done:false}});
+    return {f,m,P,S:P.map((p,i)=>paSide(i/PA_N,p[1])),v:f.querySelector('.pa-v'),s:f.querySelector('.pa-s'),b:f.querySelector('.pa-spin'),t0:null}});
   const ball=(svg,x,y,R,ang,m,side)=>{const g=svg.querySelector('.pa-b'),d=paSeam(m,ang,R*.98,side);
     g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);g.querySelector('.pa-ball').setAttribute('r',R.toFixed(2));
     g.querySelector('.pa-seam').setAttribute('d',d);const s=g.querySelector('.pa-stitch');s.setAttribute('d',d);s.style.strokeWidth=(R*.32).toFixed(2)};
@@ -312,10 +312,10 @@ function pitchAnimStart(){
   const tick=now=>{paRaf=0;if(!document.body.contains(st[0].f)) return;
     let more=false;
     st.forEach(o=>{if(o.t0==null) return;const ph=(now-o.t0)/1000;draw(o,ph);
-      if(ph>=o.m.t+SPIN_END){o.t0=null;o.f.classList.remove('on');o.hint.textContent='↻ 다시'}else more=true});
+      if(ph>=o.m.t+SPIN_END){o.t0=null;o.f.classList.remove('on');o.f.classList.add('done')}else more=true});
     if(more) paRaf=requestAnimationFrame(tick)};
-  const play=o=>{o.f.classList.add('on');o.hint.textContent='';
-    if(still){draw(o,o.m.t);o.f.classList.remove('on');o.hint.textContent='↻ 다시';return}
+  const play=o=>{o.f.classList.add('on');
+    if(still){draw(o,o.m.t);o.f.classList.remove('on');o.f.classList.add('done');return}
     o.t0=performance.now();if(!paRaf) paRaf=requestAnimationFrame(tick)};
   cancelAnimationFrame(paRaf);paRaf=0;
   st.forEach(o=>{draw(o,0);
