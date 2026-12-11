@@ -236,8 +236,11 @@ function scheduleHtml(){
   const ns=String(nextSeason()), opening=findGameDay(ns+'-01-01',1,true);
   const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 경기 일정 발표 전</p>`
     :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일</p>`:'';
-  const rows=games.length?games.map(g=>`<div class="game"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small></span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`)
+  let wxAny=false;
+  const rows=games.length?games.map(g=>{const w=gameWx(g,schedDate);if(w)wxAny=true;
+    return `<div class="game${w?' has-wx':''}"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small>${w}</span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`})
     :[`<div class="game empty"><span class="muted">경기 없는 날</span></div>`];
+  if(wxAny) rows.push(`<p class="gwx-note">경기 시작 시각 날씨 · 기상청 단기예보</p>`);
   return `${notice}<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일"${prev?'':' disabled'}>‹</button>
       <label class="date"><span>${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</span><input type="date" value="${schedDate}" onchange="schedDate=findGameDay(this.value,1,true)||findGameDay(this.value,-1,true)||this.value;refreshSched()"></label>
       <button onclick="moveDate(1)" aria-label="다음 경기일"${next?'':' disabled'}>›</button></div>
@@ -1021,10 +1024,60 @@ function noticePage(n){
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
 function games(){
+  loadWx();
   page('경기',`<h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
+    ${wxCardHtml()}
     ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
+}
+/* [GAME-04] 구장 날씨: GitHub Actions(scraper/weather.py)가 기상청 단기예보 조회서비스로 받아 둔 data/weather.json.
+   시즌 중 낮에는 매시간, 그 밖에는 3시간마다 갱신. 경기 탭을 열 때만 불러와요.
+   - 구장 날씨 카드: 홈 구장 9곳의 지금 날씨 (기온·바람은 초단기실황, 하늘·강수확률은 이번 시간 예보)
+   - 경기 줄: 아직 안 끝난 경기의 시작 시각 예보 (3일 뒤까지). 고척은 돔이라 '돔 구장' */
+let WX=null; // null: 아직 안 불러옴, false: 못 불러옴
+function loadWx(){
+  if(WX!==null||loadWx.p)return;
+  loadWx.p=fetch('data/weather.json',{cache:'no-cache'}).then(r=>r.ok?r.json():false).catch(()=>false)
+    .then(d=>{WX=d&&d.parks?d:false;if(location.hash.startsWith('#/games')){const y=scrollY;route();scrollTo(0,y)}});
+}
+const WX_PARKS=[['잠실',['lg','doosan']],['문학',['ssg']],['고척',['kiwoom']],['수원',['kt']],['대전',['hanwha']],['대구',['samsung']],['광주',['kia']],['창원',['nc']],['사직',['lotte']]];
+const kstNow=()=>new Date(Date.now()+9*3600e3); // 보는 사람이 해외에 있어도 한국 시간 기준
+const wxKey=d=>d.toISOString().slice(0,13).replace(/[-T]/g,''); // 'YYYYMMDDHH' (kstNow 값 기준)
+function wxIcon(sky,pty,hour){
+  if(pty==1||pty==5)return'🌧️'; if(pty==2||pty==6)return'🌨️'; if(pty==3||pty==7)return'❄️'; if(pty==4)return'🌦️';
+  const night=hour<6||hour>=19;
+  return sky==1?(night?'🌙':'☀️'):sky==3?(night?'☁️':'🌥️'):'☁️';
+}
+const WX_SKY={1:'맑음',3:'구름 많음',4:'흐림'},WX_PTY={1:'비',2:'비 또는 눈',3:'눈',4:'소나기',5:'빗방울',6:'빗방울 눈날림',7:'눈날림'};
+const wxDir=v=>v==null?'':['북','북동','동','남동','남','남서','서','북서'][Math.round(v/45)%8];
+function gameWx(g,date){
+  if(!WX||g.score||g.note||!g.time)return'';
+  const p=WX.parks[g.stadium];if(!p)return'';
+  if(p.dome)return'<span class="gwx dome">돔 구장</span>';
+  const h=p.h?.[date.replace(/-/g,'')+g.time.slice(0,2)];if(!h)return'';
+  const [tmp,sky,pty,pop]=h;
+  return `<span class="gwx${pop>=60?' hi':''}" title="${WX_PTY[pty]||WX_SKY[sky]||''}">${wxIcon(sky,pty,+g.time.slice(0,2))} ${Math.round(tmp)}° · 강수 ${pop??'-'}%</span>`;
+}
+function wxCardHtml(){
+  if(WX===false)return'';
+  const head=`<h2>구장 날씨</h2>`;
+  if(!WX)return`${head}<div class="card"><p class="muted" style="margin:4px 0">날씨 불러오는 중…</p></div>`;
+  const t=kstNow(),key=wxKey(t),hour=t.getUTCHours();
+  let any=false;
+  const rows=WX_PARKS.map(([name,clubs])=>{
+    const p=WX.parks[name]||{},logo=clubs.map(tlogo).join('');
+    if(p.dome)return`<div class="wx-row"><span class="pk">${logo}${name}</span><span class="wx-dome">돔 구장 · 날씨 영향 없음</span></div>`;
+    const h=p.h?.[key];if(!h)return'';
+    any=true;
+    const n=p.now&&p.now.tmp!=null&&key-p.now.at<=2?p.now:null; // 실황은 2시간 안의 것만
+    const [ht,sky,hp,pop,hw,hv]=h, tmp=n?n.tmp:ht, pty=n&&n.pty!=null?n.pty:hp, wsd=n&&n.wsd!=null?n.wsd:hw, vec=n&&n.vec!=null?n.vec:hv;
+    return`<div class="wx-row"><span class="pk">${logo}${name}</span><span class="ic" title="${WX_PTY[pty]||WX_SKY[sky]||''}">${wxIcon(sky,pty,hour)}</span><span class="t">${Math.round(tmp)}°</span><span class="r${pop>=60?' hi':''}">${pop??'-'}%</span><span class="w">${wxDir(vec)} ${wsd!=null?Math.round(wsd):'-'}</span></div>`;
+  }).join('');
+  if(!any)return''; // 받아 둔 예보가 너무 오래됐으면 숨김
+  const u=WX.updated?.match(/\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)/);
+  return`${head}<div class="card wx-card"><div class="wx-head"><span>구장</span><span></span><span>기온</span><span>강수확률</span><span>바람(m/s)</span></div>${rows}</div>
+    <div class="note">기상청 단기예보${u?` · ${+u[1]}월 ${+u[2]}일 ${u[3]} 갱신`:''}</div>`;
 }
 /* [GAME-03] 상대전적: KBO 공식 팀간 승패표(정규시즌)를 10×10 히트맵으로. 가로줄 구단 기준 승-패, 공식 순위 순.
    우세는 빨강, 열세는 파랑(타석 핫·콜드 존처럼), 승률이 5할에서 멀수록 진하게. 관심 구단 줄은 테두리로 강조 (줄을 옮기면 대각선 빈칸이 깨져서 순서는 그대로) */

@@ -1,0 +1,55 @@
+# [GAME-04] 경기 탭 '구장 날씨'를 기상청 단기예보 조회서비스(공공데이터포털)로 받아 data/weather.json에 저장(커밋)해요.
+# 매시 50분에 실행해요. 기상청 초단기실황은 40분쯤, 초단기예보는 45분쯤 공개돼서 그 뒤에 받아요.
+#   - 시즌 중(3~10월) 한국 시간 10시~23시: 매시간
+#   - 그 밖의 시간과 비시즌: 3시간마다 (단기예보가 새로 나오는 02·05·08·11·14·17·20·23시)
+# GitHub 예약 실행은 10~20분 늦을 수 있지만, 다음 발표 전이라 괜찮아요.
+# 한 번에 33번 호출 → 하루 많아야 600번 정도 (기상청 한도: 하루 10,000번)
+# 키: 저장소 Settings › Secrets and variables › Actions 의 KMA_API_KEY (공공데이터포털 '일반 인증키(Decoding)')
+name: 구장 날씨 수집
+
+on:
+  schedule:
+    - cron: "50 1-14 * 3-10 *"                    # 시즌 중 한국 10:50~23:50 매시간 (UTC 1~14시)
+    - cron: "50 17,20,23 * 3-10 *"                # 시즌 중 밤·새벽 3시간마다 (한국 02·05·08시)
+    - cron: "50 2,5,8,11,14,17,20,23 * 1,2,11,12 *" # 비시즌 3시간마다
+  workflow_dispatch:          # Actions 탭의 'Run workflow' 버튼
+  pull_request:               # 날씨 수집 코드를 고친 PR에서는 커밋 없이 결과만 확인
+    paths: ["scraper/weather.py", ".github/workflows/weather.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - run: python scraper/weather.py
+        env:
+          KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
+      - name: PR에서는 결과 파일만 올려 두기
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: weather
+          path: data/weather.json
+      - name: 커밋
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add data/weather.json
+          git diff --cached --quiet && { echo "바뀐 날씨 없음"; exit 0; }
+          git commit -m "날씨 갱신: $(TZ=Asia/Seoul date '+%F %H:%M')"
+          # 다른 수집·개발 기록 자동 추가가 동시에 main에 올릴 수 있어서, 최신 main을 받아 여러 번 다시 시도해요
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*5)); done
+          exit 1
