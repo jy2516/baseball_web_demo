@@ -1,13 +1,18 @@
 # KBO 공식 사이트에서 데이터를 모아 data/ 폴더에 저장(커밋)해요.
 # 서버나 내 컴퓨터 없이 GitHub가 정해진 시간에 알아서 실행해요.
+# KBO 홈페이지 이용약관(2026-10-14~)이 자동화 수단의 대량 반복 수집을 금지해서, 하루 1번만 모아요.
+# (손으로 다시 실행해도 그날 이미 모았으면 건너뛰어요. 꼭 다시 모아야 하면 force를 켜고 실행)
 name: KBO 데이터 수집
 
 on:
   schedule:
-    - cron: "0 19 * * *"       # 매일 한국 새벽 4시 (UTC 19시)
-    - cron: "30 14 * 3-10 *"   # 시즌 중(3~10월) 한국 밤 11시 30분, 경기 끝난 뒤
+    - cron: "0 19 * * *"       # 매일 한국 새벽 4시 (UTC 19시). 전날 밤 경기까지 끝난 뒤라 하루 1번으로 충분해요
   workflow_dispatch:            # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
     inputs:
+      force:
+        description: "오늘 이미 모았어도 다시 모으기 (꼭 필요할 때만)"
+        type: boolean
+        default: false
       parks_only:
         description: "구장별 기록만 모으기 (지난 시즌까지 처음 한꺼번에 받을 때)"
         type: boolean
@@ -23,20 +28,35 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120          # 요청 간격을 2초로 늘려서 시즌 중엔 오래 걸릴 수 있어요
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # 하루 1번: 오늘(한국 날짜) 이미 모았으면 아래 단계를 모두 건너뛰어요
+      - name: 오늘 이미 모았는지 확인
+        id: once
+        run: |
+          last=$(python3 -c "import json;print((json.load(open('data/meta.json')).get('checked_at') or '')[:10])")
+          today=$(TZ=Asia/Seoul date +%F)
+          if [ "$last" = "$today" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "오늘($today) 이미 모아서 건너뜀 (다시 모으려면 force를 켜고 실행)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.once.outputs.skip != 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r scraper/requirements.txt
+      - if: steps.once.outputs.skip != 'true'
+        run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
-      - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 5000 --park-minutes 70' || '' }}
+      - if: steps.once.outputs.skip != 'true'
+        run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 5000 --park-minutes 70' || '' }}
       # 수집한 데이터가 이상하면(구단이 빠짐, 순위표가 빔, 선수·경기 수 급감 등) 여기서 실패로 끝내요.
       # 그러면 아래 커밋을 하지 않아서 사이트에는 지난번 데이터가 그대로 남아요. 이유는 실행 기록 요약(Summary)에 나와요.
       - name: 데이터 검사
+        if: steps.once.outputs.skip != 'true'
         run: python scripts/check_data.py
       - name: 바뀐 데이터가 있으면 커밋
+        if: steps.once.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
