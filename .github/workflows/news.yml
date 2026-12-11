@@ -1,13 +1,12 @@
 # [HOME-08] 홈 '주요 뉴스'를 네이버 검색 API(NAVER API HUB)로 받아 data/news.json에 저장(커밋)해요.
-# 한국 시간 8시~23시, 한 시간마다. 한 번에 4번 호출 → 하루 64번 (네이버 한도: 하루 300, 한 달 5,000으로 설정해 둠)
+# 한국 시간 8시~23시, 한 시간마다. 예약은 Cloudflare(cloudflare/news-cron)가 아래 실행 버튼(workflow_dispatch)을 눌러서 해요.
+#   GitHub 자체 예약(schedule)은 늦거나 건너뛰고, 같이 두면 한 시간에 두 번 돌 수 있어서 뺐어요.
+# 한 번에 4번 호출 → 하루 64번 (네이버 한도: 하루 300, 한 달 5,000으로 설정해 둠)
 # 키: 저장소 Settings › Secrets and variables › Actions 의 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
 name: 주요 뉴스 수집
 
 on:
-  schedule:
-    - cron: "0 23 * * *"     # 한국 8시 (UTC 23시)
-    - cron: "0 0-14 * * *"   # 한국 9시~23시 (UTC 0~14시)
-  workflow_dispatch:          # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
+  workflow_dispatch:          # Cloudflare 예약 실행기 + Actions 탭의 'Run workflow' 버튼
   pull_request:               # 뉴스 수집 코드를 고친 PR에서는 커밋 없이 결과만 확인
     paths: ["scraper/news*", ".github/workflows/news.yml"]
 
