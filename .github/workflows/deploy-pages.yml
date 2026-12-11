@@ -24,9 +24,11 @@ jobs:
   deploy:
     # 뉴스·날씨 수집 코드를 고친 PR에서 결과만 확인하는 실행은 커밋이 없어서 배포하지 않아요.
     # (개발 기록 자동 추가는 원래 PR 머지(pull_request) 때 도는 거라 배포해야 해요)
+    # 수집이 실패한 실행도 커밋이 없어서 배포하지 않아요 (데이터 검사에서 막힌 경우 등).
     if: >-
       github.event_name != 'workflow_run' ||
-      !((github.event.workflow_run.name == '주요 뉴스 수집' || github.event.workflow_run.name == '구장 날씨 수집') && github.event.workflow_run.event == 'pull_request')
+      (github.event.workflow_run.conclusion == 'success' &&
+      !((github.event.workflow_run.name == '주요 뉴스 수집' || github.event.workflow_run.name == '구장 날씨 수집') && github.event.workflow_run.event == 'pull_request'))
     # 동시 실행 묶음은 작업(job)에 걸어요. 워크플로 전체에 걸면 건너뛴 실행도 앞 배포를 취소해 버려요.
     concurrency:
       group: pages

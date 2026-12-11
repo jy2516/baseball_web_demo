@@ -32,6 +32,10 @@ jobs:
       - run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
       - run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 5000 --park-minutes 70' || '' }}
+      # 수집한 데이터가 이상하면(구단이 빠짐, 순위표가 빔, 선수·경기 수 급감 등) 여기서 실패로 끝내요.
+      # 그러면 아래 커밋을 하지 않아서 사이트에는 지난번 데이터가 그대로 남아요. 이유는 실행 기록 요약(Summary)에 나와요.
+      - name: 데이터 검사
+        run: python scripts/check_data.py
       - name: 바뀐 데이터가 있으면 커밋
         run: |
           git config user.name "github-actions[bot]"
