@@ -45,8 +45,12 @@ jobs:
       - name: 사이트에 필요한 파일만 모으기
         run: |
           mkdir _site
-          # 화면·데이터
-          cp -r index.html css js data assets favicon.ico manifest.webmanifest sw.js _site/
+          # 화면
+          cp -r index.html css js assets favicon.ico manifest.webmanifest sw.js _site/
+          # 데이터: 원본 그대로 올리지 않고 화면에 쓰는 값만, 줄여서 (scripts/slim_data.py)
+          python3 scripts/slim_data.py data _site/data
+          # 검색엔진이 데이터 파일(data/)을 모으지 않게
+          cp robots.txt _site/
           # 사이트 안에서 읽는 문서: 공지사항, 개발 기록(그래프·목록·데이터 수집 안내)
           cp NOTICES.md CHANGELOG.md UPDATE.md README.md _site/
           # 아바타 설정 화면(iframe). 설명용 README·docs는 빼요

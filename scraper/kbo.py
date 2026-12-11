@@ -32,7 +32,12 @@ import calc
 BASE = "https://www.koreabaseball.com"
 HEADERS = {"User-Agent": "Mozilla/5.0 (baseball_web_demo data collector)"}
 KST = timezone(timedelta(hours=9))
-WAIT = 1.0  # 요청 사이 쉬는 시간(초). 서버에 부담을 주지 않으려고요.
+WAIT = 2.0  # 요청 사이 쉬는 시간(초). 서버에 부담을 주지 않으려고요 (KBO 홈페이지 이용약관: 대량 반복 수집 금지).
+
+
+def weekly_day(pid):
+    """선수마다 정해진 요일(0=월 … 6=일). 주 1번 다시 받는 기록을 한 요일에 몰지 않고 7일에 고르게 나눠요."""
+    return sum(map(ord, str(pid))) % 7
 P = "ctl00$ctl00$ctl00$cphContents$cphContents$cphContents$"
 
 # 데모의 구단 코드 ↔ KBO 사이트 코드·이름
@@ -467,10 +472,11 @@ def futures_season(k, pid, is_pitcher):
 
 
 def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, refresh_day=1, game_days=(), roster=None,
-                    first_ids=None, drop=(), extra=None):
+                    first_ids=None, drop=(), extra=None, played=True):
     """선수 기록은 바뀔 수 있는 선수만 다시 받아요.
     - 처음 보는 선수: 받음
-    - 시즌 중: 1군 엔트리 선수는 매번, 2군 선수는 월요일에만
+    - 시즌 중: 1군 엔트리 선수는 구단이 지난 수집 뒤에 경기를 했을 때만(played),
+      그 밖의 선수는 주 1번(선수마다 요일을 나눠서, weekly_day)
     - 비시즌(남은 경기 없음): 끝난 기록이라 다시 받지 않음
     - 매달 1일: 사진·프로필이 바뀌었을 수 있어 전체를 한 번 새로"""
     if roster is None:
@@ -492,7 +498,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                  or "recent10" not in c  # 저장 형식이 바뀐 뒤 처음 한 번은 새로 받아요
                  or (is_pitcher and any(s.get("y") == this_year and s.get("level") == "1군" and "QS" not in s
                                         for s in c.get("seasons") or []))  # 투수 추가 항목(QS 등)이 없으면 한 번 새로
-                 or (not season_over and (pid in first or now.weekday() == 0)))
+                 or (not season_over and ((pid in first and played) or weekly_day(pid) == now.weekday())))
         if not fresh:
             # 입단년도·연봉을 아직 못 받은 선수는 프로필 쪽 한 장만 받아요 (한 번만).
             # 새 연봉은 2~3월에 등록되니, 그때만 구단마다 주 1회(새벽 수집) 연봉을 다시 확인해요. 나머지 때는 매달 전체 새로고침에 맡겨요
@@ -986,7 +992,7 @@ def collect_top(k, leaders):
 # KBO 선수 '경기별기록' 페이지(Game.aspx)의 구장별·홈/방문별 표 (정규시즌). 연도는 선택 상자를 바꿔 다시 요청해요.
 # data/parks/{선수 id}.json 한 파일에 연도별로 모아요. 선수 화면 '구장별 기록' 탭을 열 때만 읽어요.
 # - 지난 시즌: 한 번 받으면 끝난 기록이라 다시 받지 않아요 (처음엔 KBO 서버 부담을 나누려고 한 번에 budget 요청까지만)
-# - 올해: 시즌 중엔 1군 엔트리 선수는 매번, 2군 선수는 월요일에만. 시즌이 끝나면 마지막으로 한 번 더 받고 고정
+# - 올해: 시즌 중엔 선수마다 주 1번 (요일을 나눠서, weekly_day). 시즌이 끝나면 마지막으로 한 번 더 받고 고정
 PARKS_DIR = "parks"
 PARK_FIRST_YEAR = 2001  # KBO 선수 페이지 연도 선택 상자의 첫해
 PARK_KEYS = {"h": ("G", "PA", "AB", "R", "H", "2B", "3B", "HR", "RBI", "SB", "CS", "BB", "HBP", "SO", "GDP"),
@@ -1048,7 +1054,7 @@ def collect_parks(k, out, this_year, season_over, now, budget=1500, minutes=25):
         past = [y for y in years if y != this_year and str(y) not in have]
         cur = this_year in years and (
             str(this_year) not in have
-            or (not season_over and (p.get("squad") == "1군" or now.weekday() == 0))
+            or (not season_over and weekly_day(pid) == now.weekday())  # 시즌 중 올해 기록은 주 1번 (선수마다 요일을 나눠서)
             or (season_over and old.get("final") != this_year))
         if cur or past:
             todo.append((0 if cur else 1, pid, p, years, have, past, cur, old))
@@ -1298,6 +1304,7 @@ def main():
             sys.exit(f"모르는 구단 코드예요: {t} (가능: {', '.join(TEAMS)})")
     out = Path(args.out)
     now = datetime.now(KST)
+    last_check = (load(out / "meta.json").get("checked_at") or "")[:10].replace("-", "")  # 지난 수집 날짜 (YYYYMMDD)
     k = Kbo()
     changed = []
     if args.parks_only:
@@ -1384,10 +1391,11 @@ def main():
         # 그 구단이 경기를 치른 날(취소 제외), 최근 순. 1군 명단이 비어 나올 때 이 날짜로 다시 찾아요
         game_days = [d.replace("-", "") for d, day in sorted(games.items(), reverse=True)
                      if d <= today and any(t in (g["away"], g["home"]) and g["score"] for g in day)]
+        played = not last_check or any(d >= last_check for d in game_days)  # 지난 수집 뒤에 경기를 했는지 (그날 경기 포함)
         have = {p["id"] for p in old_players}  # 예전 팀에서 받아 둔 기록을 그대로 써서 다시 받지 않아요
         old_players = old_players + [{**prev[pid], "team": t} for pid in extra if pid not in have]
         as_of, players = collect_players(k, t, kbo_code, this_year, old_players, season_over, now, refresh_day, game_days,
-                                         drop=drop, extra=extra)
+                                         drop=drop, extra=extra, played=played)
         for p in players:  # FA로 이 팀에 온 선수: 계약 내용을 붙이고, KBO 명단에 오르기 전엔 예전 1군/2군 구분을 그대로
             s = fa_moved.get(p["id"])
             if s and s["to"] == t:
