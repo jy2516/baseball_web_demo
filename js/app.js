@@ -1062,8 +1062,7 @@ function more(sub,arg){
       <div class="card list"><a class="row" href="#/more/notice"><span>공지사항</span></a><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
       <footer class="site-foot"> <!-- [MORE-06] -->
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
-        <p>KBO 및 각 구단과 관련 없는 사이트입니다.</p>
-        <p>야구 좋아하는 대학생이 만들었습니다.</p>
+        <p>KBO 및 각 구단과 관련 없는 대학생의 과제물입니다. </p>
         <p>권리자의 요청이 있으면 해당 내용을 바로 삭제합니다.</p>
         <p>기록 출처: KBO 공식 홈페이지</p>
         <p>문의 <a href="mailto:qrunkbo@gmail.com">qrunkbo@gmail.com</a></p>
