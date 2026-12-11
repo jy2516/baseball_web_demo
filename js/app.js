@@ -86,10 +86,11 @@ function home(){ // [HOME-01]
   // [HOME-02] 관심 보드: 구단별 한 줄. 왼쪽 절반은 구단(로고·순위), 오른쪽 절반은 그 구단 관심 선수
   const ps=f.players.map(findPlayer).filter(Boolean);
   const groups=[...new Set([...f.teams,...ps.map(clubOf)])].filter(c=>team(c)).sort((a,b)=>(a==='fa')-(b==='fa')); // FA 선수는 맨 아래 한 줄
-  const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>clubOf(p)===c);
+  const xs=exhStandings(); // 시범경기 기간엔 시범경기 순위
+  const favHtml=groups.map(c=>{const i=STANDINGS.findIndex(x=>x.code===c),st=STANDINGS[i]||{},mine=ps.filter(p=>clubOf(p)===c),xr=xs?.rows.find(r=>r.code===c);
     // 테두리·왼쪽 칸은 구단 상징색 (관심 선수만 골라도 그 선수 소속 구단색). FA 줄은 검정 그대로
     return `<div class="fb-row${team(c).fa?'':' tc'}"${team(c).fa?'':` style="--tc:${team(c).color}"`}>
-      ${team(c).fa?`<div class="fb-team"><b>${team(c).full}</b><span>구단 명단에 없는 선수</span></div>`:`<a class="fb-team" href="#/records/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b>${i>=0?`<span>${i+1}위 · ${st.w}승 ${st.l}패</span>`:''}${f.teams.includes(c)?'':'<em>관심 선수 소속</em>'}</a>`}
+      ${team(c).fa?`<div class="fb-team"><b>${team(c).full}</b><span>구단 명단에 없는 선수</span></div>`:`<a class="fb-team" href="#/records/team/${c}"><img src="${EMBLEM[c]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${c}.png'"><b>${team(c).full}</b>${xr?`<span>${xs.season} 시범경기<br>${xr.rank}위 · ${xr.w}승 ${xr.l}패 ${xr.d}무</span>`:i>=0?`<span>${i+1}위 · ${st.w}승 ${st.l}패</span>`:''}${f.teams.includes(c)?'':'<em>관심 선수 소속</em>'}</a>`}
       <div class="fb-pl">${mine.map(p=>{const l=p.seasons.at(-1)||{};
         return `<a class="fb-p" href="#/records/player/${p.id}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b><small>${p.pos==='투수'?'평균자책점 '+fx(l.era,2):'타율 '+fx(l.avg,3)}</small></span></a>`}).join('')
         ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
@@ -102,10 +103,13 @@ function home(){ // [HOME-01]
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
     <div class="news-sl">${newsCards()}</div>
-    <h2 id="sec-standings">KBO 순위</h2>
+    ${xs?`<h2 id="sec-standings">${xs.season} 시범경기 순위</h2>
+    <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>무</th><th>승률</th></tr>
+      ${xs.rows.map(s=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${s.rank}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${s.pct.toFixed(3)}</td></tr>`).join('')}
+    </table></div>`:`<h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
-    </table></div>
+    </table></div>`}
     ${faMarketHtml()}
     ${TOP?`<h2 id="sec-top">선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
@@ -171,6 +175,29 @@ function faMarketHtml(){
    data/offseason.json은 직접 적는 파일(캠프·보상선수·트레이드·입대·전역). FA 이적·잔류는 fa_market.json에서 가져옴.
    개막일·개막전 상대·구장은 매일 받는 schedule.json(KBO 일정)에서 계산해서 새 KBO 수집이 없어요 */
 let OFFSEASON=null;
+/* [HOME-10] 시범경기 기간: 시범경기 첫날 ~ 정규시즌 개막 전날. 수집기가 1~3월에 schedule.json의 exhibition 칸에 받아 둠.
+   이 기간엔 홈 순위표·관심 구단 칸이 시범경기 순위(받아 둔 결과로 계산, 승률이 같으면 같은 순위), 관심 구단 아래 칸이 시범경기 */
+const regOpening=y=>Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(y+'-'));
+function exhPeriod(){
+  const ex=REAL?.schedule?.exhibition;if(!ex?.games)return null;
+  const days=Object.keys(ex.games).sort();if(!days.length)return null;
+  const today=kstToday(),opening=regOpening(ex.season);
+  if(today<days[0]||(opening?today>=opening:today>days.at(-1)))return null;
+  return {season:ex.season,games:ex.games,days,opening};
+}
+function exhStandings(){
+  const p=exhPeriod();if(!p)return null;
+  const t={};let played=0;
+  for(const d of p.days)for(const g of p.games[d]){const m=/^(\d+)\s*:\s*(\d+)$/.exec(g.score||'');if(!m)continue;played++;
+    const a=+m[1],h=+m[2];for(const c of[g.away,g.home])t[c]??={code:c,w:0,l:0,d:0};
+    if(a===h){t[g.away].d++;t[g.home].d++}else{t[a>h?g.away:g.home].w++;t[a>h?g.home:g.away].l++}}
+  if(!played)return null; // 첫 경기 결과가 나오기 전엔 정규시즌 순위 그대로
+  const rows=TEAMS.filter(x=>!x.fa&&EMBLEM[x.code]).map(x=>t[x.code]||{code:x.code,w:0,l:0,d:0});
+  rows.forEach(r=>r.pct=r.w+r.l?r.w/(r.w+r.l):0);
+  rows.sort((a,b)=>b.pct-a.pct||b.w-a.w);
+  rows.forEach(r=>r.rank=1+rows.filter(x=>x.pct>r.pct).length);
+  return {season:p.season,rows};
+}
 const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const mdDot=d=>d.slice(5).split('-').map(Number).join('.');
 function favSlotHtml(c){
@@ -185,10 +212,24 @@ function favSlotHtml(c){
   // 시즌 중: 정규시즌 마지막 경기 날까지, 또는 다음 시즌 개막일부터
   if((opening&&today>=opening)||(lastPrev&&today<=lastPrev)){
     const d=days.find(d=>d>=today&&mine(d));if(!d)return'';
-    const x=mine(d),op=x.home===c?x.away:x.home,wd='일월화수목금토'[new Date(d+'T00:00:00+09:00').getUTCDay()];
+    const x=mine(d),op=x.home===c?x.away:x.home,wd='일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
     return`<a class="fb-off" href="#/games"><span class="fo-lbl">${d===today?'오늘 경기':'다음 경기'}</span>
       <div class="fo-game"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
       <span class="r"><b>${x.score&&d===today?esc(x.score):esc(x.time||'')}</b><small>${d===today?'':mdDot(d)+' ('+wd+') · '}${esc(x.stadium||'')}</small></span></div></a>`;
+  }
+  const wdOf=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
+  // 시범경기 기간: 오늘(다음) 시범경기 + 정규시즌 개막 D-day 한 줄. 스토브리그 목록은 숨김
+  const xp=exhPeriod();
+  if(xp){
+    const xm=d=>(xp.games[d]||[]).find(x=>x.home===c||x.away===c),d=xp.days.find(d=>d>=today&&xm(d));
+    let gm='';
+    if(d){const x=xm(d),op=x.home===c?x.away:x.home;
+      gm=`<a class="fo-game" href="#/games"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
+      <span class="r"><b>${x.score&&d===today?esc(x.score):esc(x.note||x.time||'')}</b><small>${esc(x.stadium||'')} · ${d===today?'오늘':mdDot(d)+' ('+wdOf(d)+')'}</small></span></a>`;}
+    const op1=xp.opening&&mine(xp.opening),oop=op1&&(op1.home===c?op1.away:op1.home);
+    const dd=xp.opening?`<div class="fo-box fo-wide"><span><span class="k">정규시즌 개막까지</span><span class="v">D-${Math.round((new Date(xp.opening)-new Date(today))/864e5)}</span></span>
+      <span class="vs">${oop?`${lg(oop)}<b>${nm(oop)}</b>· ${esc(op1.stadium||'')} · `:''}${mdDot(xp.opening)} (${wdOf(xp.opening)})</span></div>`:'';
+    return`<div class="fb-off"><span class="fo-lbl">시범경기</span>${gm}${dd}</div>`;
   }
   // 비시즌: 개막 D-day + 스프링캠프
   let open;
@@ -287,12 +328,14 @@ function scheduleHtml(){
   const games=gamesOn(schedDate);
   const prev=findGameDay(schedDate,-1,false), next=findGameDay(schedDate,1,false);
   // 안내: 앞으로 남은 경기가 없으면 다음 시즌 일정 발표 전. 발표됐고 아직 개막 전이면 개막일 표시
-  const ns=String(nextSeason()), opening=findGameDay(ns+'-01-01',1,true);
+  // 개막일은 정규시즌 일정에서만 찾아요(시범경기 제외). 시범경기 날을 보고 있으면 '시범경기 기간' 안내
+  const ns=String(nextSeason()), opening=regOpening(ns), xs=games.some(g=>g.ex)&&REAL?.schedule?.exhibition, xo=xs&&regOpening(xs.season);
   const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 경기 일정 발표 전</p>`
+    :xs?`<p class="sched-note">시범경기 기간${xo?` · 정규시즌 개막 ${mdDot(xo)}`:''}</p>`
     :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일</p>`:'';
   let wxAny=false;
   const rows=games.length?games.map(g=>{const w=gameWx(g,schedDate);if(w)wxAny=true;
-    return `<div class="game${w?' has-wx':''}"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.stadium}</small>${w}</span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`})
+    return `<div class="game${w?' has-wx':''}"><span class="tm">${tlogo(g.away)}${team(g.away).name}</span><span class="mid"><b>${g.score||g.note||g.time}</b><small>${g.ex?'<em class="ex-tag">시범</em>':''}${g.stadium}</small>${w}</span><span class="tm">${tlogo(g.home)}${team(g.home).name}</span></div>`})
     :[`<div class="game empty"><span class="muted">경기 없는 날</span></div>`];
   if(wxAny) rows.push(`<p class="gwx-note">경기 시작 시각 날씨 · 기상청 단기예보</p>`);
   return `${notice}<div class="datebar"><button onclick="moveDate(-1)" aria-label="이전 경기일"${prev?'':' disabled'}>‹</button>

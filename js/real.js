@@ -27,7 +27,9 @@ async function loadBase(){
   STANDINGS.splice(0,STANDINGS.length,...st.map(s=>({code:s.team,g:s.g,w:s.w,d:s.d,l:s.l,pct:s.pct,gb:s.gb})));
 
   // 경기 일정: 공식 일정·결과·구장 (하루 최대 5경기)
-  gamesOn=dateStr=>(schedule.games[dateStr]||[]).slice(0,5);
+  // 시범경기(schedule.exhibition)는 정규시즌 일정과 따로 저장돼 있어요. 경기 탭에서는 정규 경기가 없는 날 시범경기를 보여 주고 ex 표시를 붙여요
+  const ex=schedule.exhibition?.games||{};
+  gamesOn=dateStr=>(schedule.games[dateStr]||(ex[dateStr]||[]).map(g=>({...g,ex:true}))).slice(0,5);
   schedDate=null; // 실제 일정 기준으로 '경기가 있는 첫날'을 다시 고르도록
 
   // 실제 데이터가 있는 구단: 우선 가벼운 목록만
