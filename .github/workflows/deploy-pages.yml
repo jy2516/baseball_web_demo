@@ -20,14 +20,17 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
-    # 수집 워크플로가 PR 확인용으로 돈 경우(pull_request)는 배포하지 않아요
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
+    # 뉴스 수집 코드를 고친 PR에서 결과만 확인하는 실행은 커밋이 없어서 배포하지 않아요.
+    # (개발 기록 자동 추가는 원래 PR 머지(pull_request) 때 도는 거라 배포해야 해요)
+    if: >-
+      github.event_name != 'workflow_run' ||
+      !(github.event.workflow_run.name == '주요 뉴스 수집' && github.event.workflow_run.event == 'pull_request')
+    # 동시 실행 묶음은 작업(job)에 걸어요. 워크플로 전체에 걸면 건너뛴 실행도 앞 배포를 취소해 버려요.
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
