@@ -1,23 +1,29 @@
 {
- "checked_at": "2026-12-10T21:22:23+09:00",
- "updated_at": "2026-12-10T21:22:23+09:00",
+ "checked_at": "2026-12-11T17:18:21+09:00",
+ "updated_at": "2026-12-11T17:18:21+09:00",
  "changed": [
-  "teams/lg/players.json",
+  "league.json",
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
   "teams/hanwha/players.json",
-  "teams/ssg/players.json",
-  "teams/nc/players.json",
-  "teams/kt/players.json",
   "teams/kiwoom/players.json",
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
   "teams/kiwoom/players.json",
-  "teams/sangmu/players.json",
-  "teams/fa/players.json"
+  "teams/fa/players.json",
+  "ranks/ERA.json",
+  "ranks/WHIP.json",
+  "ranks/W.json",
+  "ranks/SO.json",
+  "ranks/SV.json",
+  "ranks/HLD.json",
+  "ranks/C_W.json",
+  "ranks/C_HLD.json",
+  "ranks/C_SV.json",
+  "index.json"
  ]
 }

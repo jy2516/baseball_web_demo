@@ -562,6 +562,9 @@
     "OBP": 0.346,
     "E": 212
    },
+   "joined": "09삼성",
+   "salary": "40000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -574,6 +577,7 @@
     "avg": 0.296
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79402",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -588,11 +592,7 @@
      "avg": 0.296
     },
     "note": null
-   },
-   "joined": "09삼성",
-   "club": null,
-   "salary": "40000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "64504",
@@ -922,6 +922,9 @@
     "OBP": 0.336,
     "E": 36
    },
+   "joined": "15롯데",
+   "salary": "13500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -934,6 +937,7 @@
     "avg": 0.25
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64504",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -948,11 +952,7 @@
      "avg": 0.25
     },
     "note": null
-   },
-   "joined": "15롯데",
-   "club": null,
-   "salary": "13500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "68525",
@@ -1225,6 +1225,8 @@
     "E": 91
    },
    "joined": "18롯데",
+   "salary": "16200만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1256,9 +1258,7 @@
      "avg": 0.324
     },
     "note": "2026 홈런 커리어 하이 (25개)"
-   },
-   "salary": "16200만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "56034",
@@ -1328,6 +1328,8 @@
     "E": 6
    },
    "joined": "26KT",
+   "salary": "700000달러",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1359,9 +1361,7 @@
      "avg": 0.31
     },
     "note": "2026 1군 첫 시즌"
-   },
-   "salary": "700000달러",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "63963",
@@ -1779,6 +1779,8 @@
     "E": 23
    },
    "joined": "13NC",
+   "salary": "25000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1791,6 +1793,7 @@
     "avg": 0.1
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=63963",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -1805,10 +1808,7 @@
      "avg": 0.1
     },
     "note": null
-   },
-   "club": null,
-   "salary": "25000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "64004",
@@ -2138,6 +2138,9 @@
     "OBP": 0.352,
     "E": 22
    },
+   "joined": "14KT",
+   "salary": "29000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -2150,6 +2153,7 @@
     "avg": 0.1
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64004",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -2164,11 +2168,7 @@
      "avg": 0.1
     },
     "note": null
-   },
-   "joined": "14KT",
-   "club": null,
-   "salary": "29000만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "65653",
@@ -2498,6 +2498,9 @@
     "OBP": 0.318,
     "E": 23
    },
+   "joined": "15KIA",
+   "salary": "25000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -2510,6 +2513,7 @@
     "avg": 0.219
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=65653",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -2524,11 +2528,7 @@
      "avg": 0.219
     },
     "note": "2026 홈런 커리어 하이 (13개)"
-   },
-   "joined": "15KIA",
-   "club": null,
-   "salary": "25000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "64166",
@@ -2887,6 +2887,9 @@
     "OBP": 0.338,
     "E": 23
    },
+   "joined": "14LG",
+   "salary": "26000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -2899,6 +2902,7 @@
     "avg": 0.25
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64166",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -2913,11 +2917,7 @@
      "avg": 0.25
     },
     "note": "통산 100도루까지 4개"
-   },
-   "joined": "14LG",
-   "club": null,
-   "salary": "26000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "79231",
@@ -3450,6 +3450,9 @@
     "OBP": 0.352,
     "E": 29
    },
+   "joined": "09두산",
+   "salary": "60000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3462,6 +3465,7 @@
     "avg": 0.265
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79231",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -3476,11 +3480,7 @@
      "avg": 0.265
     },
     "note": "2026 홈런 커리어 하이 (7개)"
-   },
-   "joined": "09두산",
-   "club": null,
-   "salary": "60000만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "50500",
@@ -3666,6 +3666,8 @@
     "E": 19
    },
    "joined": "22롯데",
+   "salary": "11000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -3693,9 +3695,7 @@
      "avg": 0.256
     },
     "note": "2026 안타 커리어 하이 (133개)"
-   },
-   "salary": "11000만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "65048",
@@ -4072,6 +4072,8 @@
     "ER": 286
    },
    "joined": "15KT",
+   "salary": "20000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -4083,6 +4085,7 @@
     "era": 8.49
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65048",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -4096,382 +4099,7 @@
      "era": 8.49
     },
     "note": null
-   },
-   "club": null,
-   "salary": "20000만원",
-   "hand": "우투우타"
-  },
-  {
-   "id": "67703",
-   "team": "fa",
-   "squad": "FA",
-   "pos": "투수",
-   "no": null,
-   "name": "박상원",
-   "birthday": "1994-09-09",
-   "body": "187cm, 98kg",
-   "school": "백운초-서울이수중-휘문고-연세대",
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67703.jpg",
-   "seasons": [
-    {
-     "y": 2017,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 4.15,
-     "G": 18,
-     "CG": 0,
-     "SHO": 0,
-     "W": 0,
-     "L": 0,
-     "SV": 0,
-     "HLD": 1,
-     "WPCT": null,
-     "TBF": 87,
-     "IP": "21 2/3",
-     "H": 19,
-     "HR": 3,
-     "BB": 7,
-     "HBP": 0,
-     "SO": 13,
-     "R": 10,
-     "ER": 10,
-     "ip": 21.667,
-     "k9": 5.4,
-     "bb9": 2.91,
-     "h9": 7.89,
-     "hr9": 1.25,
-     "whip": 1.2,
-     "kbb": 1.86
-    },
-    {
-     "y": 2018,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 2.1,
-     "G": 69,
-     "CG": 0,
-     "SHO": 0,
-     "W": 4,
-     "L": 2,
-     "SV": 0,
-     "HLD": 9,
-     "WPCT": 0.667,
-     "TBF": 256,
-     "IP": "60",
-     "H": 59,
-     "HR": 3,
-     "BB": 21,
-     "HBP": 4,
-     "SO": 62,
-     "R": 17,
-     "ER": 14,
-     "ip": 60.0,
-     "k9": 9.3,
-     "bb9": 3.15,
-     "h9": 8.85,
-     "hr9": 0.45,
-     "whip": 1.33,
-     "kbb": 2.95
-    },
-    {
-     "y": 2019,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 3.97,
-     "G": 61,
-     "CG": 0,
-     "SHO": 0,
-     "W": 1,
-     "L": 4,
-     "SV": 0,
-     "HLD": 12,
-     "WPCT": 0.2,
-     "TBF": 256,
-     "IP": "59",
-     "H": 52,
-     "HR": 5,
-     "BB": 28,
-     "HBP": 5,
-     "SO": 39,
-     "R": 29,
-     "ER": 26,
-     "ip": 59.0,
-     "k9": 5.95,
-     "bb9": 4.27,
-     "h9": 7.93,
-     "hr9": 0.76,
-     "whip": 1.36,
-     "kbb": 1.39
-    },
-    {
-     "y": 2020,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 4.66,
-     "G": 62,
-     "CG": 0,
-     "SHO": 0,
-     "W": 1,
-     "L": 0,
-     "SV": 1,
-     "HLD": 10,
-     "WPCT": 1.0,
-     "TBF": 256,
-     "IP": "58",
-     "H": 62,
-     "HR": 8,
-     "BB": 20,
-     "HBP": 4,
-     "SO": 52,
-     "R": 35,
-     "ER": 30,
-     "ip": 58.0,
-     "k9": 8.07,
-     "bb9": 3.1,
-     "h9": 9.62,
-     "hr9": 1.24,
-     "whip": 1.41,
-     "kbb": 2.6
-    },
-    {
-     "y": 2022,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 2.25,
-     "G": 14,
-     "CG": 0,
-     "SHO": 0,
-     "W": 0,
-     "L": 0,
-     "SV": 0,
-     "HLD": 4,
-     "WPCT": null,
-     "TBF": 53,
-     "IP": "12",
-     "H": 11,
-     "HR": 0,
-     "BB": 6,
-     "HBP": 0,
-     "SO": 16,
-     "R": 4,
-     "ER": 3,
-     "ip": 12.0,
-     "k9": 12.0,
-     "bb9": 4.5,
-     "h9": 8.25,
-     "hr9": 0.0,
-     "whip": 1.42,
-     "kbb": 2.67
-    },
-    {
-     "y": 2023,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 3.65,
-     "G": 55,
-     "CG": 0,
-     "SHO": 0,
-     "W": 5,
-     "L": 3,
-     "SV": 16,
-     "HLD": 0,
-     "WPCT": 0.625,
-     "TBF": 277,
-     "IP": "61 2/3",
-     "H": 63,
-     "HR": 2,
-     "BB": 29,
-     "HBP": 3,
-     "SO": 57,
-     "R": 35,
-     "ER": 25,
-     "ip": 61.667,
-     "k9": 8.32,
-     "bb9": 4.23,
-     "h9": 9.19,
-     "hr9": 0.29,
-     "whip": 1.49,
-     "kbb": 1.97
-    },
-    {
-     "y": 2024,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 4.59,
-     "G": 65,
-     "CG": 0,
-     "SHO": 0,
-     "W": 3,
-     "L": 3,
-     "SV": 2,
-     "HLD": 16,
-     "WPCT": 0.5,
-     "TBF": 278,
-     "IP": "66 2/3",
-     "H": 57,
-     "HR": 2,
-     "BB": 22,
-     "HBP": 7,
-     "SO": 65,
-     "R": 38,
-     "ER": 34,
-     "ip": 66.667,
-     "k9": 8.77,
-     "bb9": 2.97,
-     "h9": 7.69,
-     "hr9": 0.27,
-     "whip": 1.18,
-     "kbb": 2.95
-    },
-    {
-     "y": 2025,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 4.19,
-     "G": 74,
-     "CG": 0,
-     "SHO": 0,
-     "W": 4,
-     "L": 3,
-     "SV": 0,
-     "HLD": 16,
-     "WPCT": 0.571,
-     "TBF": 294,
-     "IP": "66 2/3",
-     "H": 67,
-     "HR": 4,
-     "BB": 21,
-     "HBP": 8,
-     "SO": 52,
-     "R": 35,
-     "ER": 31,
-     "ip": 66.667,
-     "k9": 7.02,
-     "bb9": 2.83,
-     "h9": 9.04,
-     "hr9": 0.54,
-     "whip": 1.32,
-     "kbb": 2.48
-    },
-    {
-     "y": 2026,
-     "team": "한화",
-     "level": "1군",
-     "ERA": 4.8,
-     "G": 56,
-     "CG": 0,
-     "SHO": 0,
-     "W": 3,
-     "L": 4,
-     "SV": 2,
-     "HLD": 11,
-     "WPCT": 0.429,
-     "TBF": 225,
-     "IP": "50 2/3",
-     "H": 53,
-     "HR": 4,
-     "BB": 18,
-     "HBP": 3,
-     "SO": 52,
-     "R": 30,
-     "ER": 27,
-     "NP": 849,
-     "AVG": 0.268,
-     "QS": 0,
-     "BSV": 3,
-     "IBB": 1,
-     "WP": 2,
-     "BK": 0,
-     "SAC": 3,
-     "SF": 3,
-     "2B": 11,
-     "3B": 1,
-     "ip": 50.667,
-     "k9": 9.24,
-     "bb9": 3.2,
-     "h9": 9.41,
-     "hr9": 0.71,
-     "whip": 1.4,
-     "kbb": 2.89
-    },
-    {
-     "team": "한화",
-     "level": "퓨처스",
-     "ERA": 0.0,
-     "G": 5,
-     "W": 0,
-     "L": 0,
-     "SV": 3,
-     "HLD": 1,
-     "WPCT": null,
-     "IP": "6 2/3",
-     "H": 3,
-     "HR": 0,
-     "BB": 0,
-     "HBP": 1,
-     "SO": 6,
-     "R": 0,
-     "ER": 0,
-     "AVG": 0.136,
-     "y": 2026,
-     "ip": 6.667,
-     "k9": 8.1,
-     "bb9": 0.0,
-     "h9": 4.05,
-     "hr9": 0.0,
-     "whip": 0.45,
-     "kbb": null
-    }
-   ],
-   "career": {
-    "ERA": 3.94,
-    "G": 474,
-    "CG": 0,
-    "SHO": 0,
-    "W": 21,
-    "L": 19,
-    "SV": 21,
-    "HLD": 79,
-    "WPCT": 0.525,
-    "TBF": 1982,
-    "IP": "456 1/3",
-    "H": 443,
-    "HR": 31,
-    "BB": 172,
-    "HBP": 34,
-    "SO": 408,
-    "R": 233,
-    "ER": 200
-   },
-   "joined": "17한화",
-   "recent10": {
-    "games": 10,
-    "level": "1군",
-    "from": "08.15",
-    "to": "09.08",
-    "ip": 9.333,
-    "er": 1,
-    "so": 9,
-    "era": 0.96
-   },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67703",
-   "features": {
-    "top": null,
-    "recent": {
-     "games": 10,
-     "level": "1군",
-     "from": "08.15",
-     "to": "09.08",
-     "ip": 9.333,
-     "er": 1,
-     "so": 9,
-     "era": 0.96
-    },
-    "note": null
-   },
-   "club": null,
-   "salary": "26300만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "67266",
@@ -4818,6 +4446,8 @@
     "ER": 227
    },
    "joined": "17두산",
+   "salary": "18700만원",
+   "hand": null,
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -4829,6 +4459,7 @@
     "era": 7.2
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=67266",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -4842,10 +4473,7 @@
      "era": 7.2
     },
     "note": "통산 500경기 등판까지 7경기"
-   },
-   "club": null,
-   "salary": "18700만원",
-   "hand": null
+   }
   },
   {
    "id": "61666",
@@ -5259,34 +4887,6 @@
      "hr9": 1.11,
      "whip": 1.89,
      "kbb": 1.68
-    },
-    {
-     "team": "KT",
-     "level": "퓨처스",
-     "ERA": 20.25,
-     "G": 2,
-     "W": 0,
-     "L": 0,
-     "SV": 0,
-     "HLD": 0,
-     "WPCT": null,
-     "IP": "1 1/3",
-     "H": 4,
-     "HR": 0,
-     "BB": 1,
-     "HBP": 0,
-     "SO": 1,
-     "R": 3,
-     "ER": 3,
-     "AVG": 0.5,
-     "y": 2026,
-     "ip": 1.333,
-     "k9": 6.75,
-     "bb9": 6.75,
-     "h9": 27.0,
-     "hr9": 0.0,
-     "whip": 3.75,
-     "kbb": 1.0
     }
    ],
    "career": {
@@ -5310,6 +4910,8 @@
     "ER": 368
    },
    "joined": "11KIA",
+   "salary": "30000만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -5321,6 +4923,7 @@
     "era": 9.9
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=61666",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -5334,10 +4937,7 @@
      "era": 9.9
     },
     "note": "2026년 한화 → KT 이적"
-   },
-   "club": null,
-   "salary": "30000만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "53375",
@@ -5504,6 +5104,8 @@
     "ER": 241
    },
    "joined": "23키움",
+   "salary": "1300000달러",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -5533,9 +5135,7 @@
      "era": 4.5
     },
     "note": "통산 50승까지 5승"
-   },
-   "salary": "1300000달러",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "79365",
@@ -6010,6 +5610,9 @@
     "OBP": 0.334,
     "E": 80
    },
+   "joined": "09히어로즈",
+   "salary": "50000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -6022,6 +5625,7 @@
     "avg": 0.231
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79365",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -6036,11 +5640,7 @@
      "avg": 0.231
     },
     "note": "통산 200홈런까지 10개"
-   },
-   "joined": "09히어로즈",
-   "club": null,
-   "salary": "50000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "78288",
@@ -6544,6 +6144,9 @@
     "OBP": 0.364,
     "E": 48
    },
+   "joined": "08두산",
+   "salary": "40000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -6556,6 +6159,7 @@
     "avg": 0.143
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78288",
+   "club": null,
    "features": {
     "top": null,
     "recent": {
@@ -6570,11 +6174,7 @@
      "avg": 0.143
     },
     "note": null
-   },
-   "joined": "08두산",
-   "club": null,
-   "salary": "40000만원",
-   "hand": "우투우타"
+   }
   }
  ]
 }

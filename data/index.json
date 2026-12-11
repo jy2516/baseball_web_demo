@@ -1348,20 +1348,6 @@
     "AVG": 0.288
    }
   },
-  "67703": {
-   "team": "fa",
-   "club": null,
-   "name": "박상원",
-   "pos": "투수",
-   "squad": "FA",
-   "no": null,
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67703.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": 4.8,
-    "AVG": 0.268
-   }
-  },
   "67266": {
    "team": "fa",
    "club": null,
@@ -2111,6 +2097,19 @@
     "y": 2026,
     "ERA": 6.03,
     "AVG": 0.283
+   }
+  },
+  "67703": {
+   "team": "hanwha",
+   "name": "박상원",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "58",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67703.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 4.8,
+    "AVG": 0.268
    }
   },
   "53706": {
