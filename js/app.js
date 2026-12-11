@@ -93,6 +93,7 @@ function home(){ // [HOME-01]
       <div class="fb-pl">${mine.map(p=>{const l=p.seasons.at(-1)||{};
         return `<a class="fb-p" href="#/records/player/${p.id}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><b>${p.name}</b><small>${p.pos==='투수'?'평균자책점 '+fx(l.era,2):'타율 '+fx(l.avg,3)}</small></span></a>`}).join('')
         ||`<a class="fb-add" href="#/more/fav">+ 관심 선수 고르기</a>`}</div>
+      ${team(c).fa?'':favSlotHtml(c)}
     </div>`}).join('');
   const empty=!(f.teams.length||f.players.length);
   page('Qrun 홈',`
@@ -163,6 +164,59 @@ function faMarketHtml(){
     ${done.map(row).join('')}
     ${done.length>3?`<button class="fa-more" onclick="this.closest('.fa-card').classList.toggle('open')"><span class="o">계약 ${done.length-3}명 더 보기 ⌄</span><span class="c">접기 ⌃</span></button>`:''}`:''}
     <div class="note" style="margin-bottom:0">FA 승인 명단은 KBO 공시(${md(m.announced)}) 기준 · 계약 내용은 구단 공식 발표 기준</div>
+  </div>`;
+}
+
+/* [HOME-09] 관심 구단 카드 아래 칸: 비시즌엔 개막 D-day·스프링캠프·스토브리그, 개막일부터는 오늘(다음) 경기.
+   data/offseason.json은 직접 적는 파일(캠프·보상선수·트레이드·입대·전역). FA 이적·잔류는 fa_market.json에서 가져옴.
+   개막일·개막전 상대·구장은 매일 받는 schedule.json(KBO 일정)에서 계산해서 새 KBO 수집이 없어요 */
+let OFFSEASON=null;
+const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const mdDot=d=>d.slice(5).split('-').map(Number).join('.');
+function favSlotHtml(c){
+  const g=REAL?.schedule?.games;if(!g)return'';
+  const today=kstToday(),days=Object.keys(g).sort(),O=OFFSEASON;
+  const season=O?.season||(REAL.schedule.season||new Date().getFullYear())+1;
+  const mine=d=>(g[d]||[]).find(x=>x.home===c||x.away===c);
+  const opening=days.find(d=>d.startsWith(season+'-'));
+  const lastPrev=days.filter(d=>d.startsWith((season-1)+'-')).pop();
+  const lg=x=>`<img src="${EMBLEM[x]}" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/logos/${x}.png'">`;
+  const nm=x=>team(x)?.name||x;
+  // 시즌 중: 정규시즌 마지막 경기 날까지, 또는 다음 시즌 개막일부터
+  if((opening&&today>=opening)||(lastPrev&&today<=lastPrev)){
+    const d=days.find(d=>d>=today&&mine(d));if(!d)return'';
+    const x=mine(d),op=x.home===c?x.away:x.home,wd='일월화수목금토'[new Date(d+'T00:00:00+09:00').getUTCDay()];
+    return`<a class="fb-off" href="#/games"><span class="fo-lbl">${d===today?'오늘 경기':'다음 경기'}</span>
+      <div class="fo-game"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
+      <span class="r"><b>${x.score&&d===today?esc(x.score):esc(x.time||'')}</b><small>${d===today?'':mdDot(d)+' ('+wd+') · '}${esc(x.stadium||'')}</small></span></div></a>`;
+  }
+  // 비시즌: 개막 D-day + 스프링캠프
+  let open;
+  if(opening){const x=mine(opening)||mine(days.find(d=>d.startsWith(season+'-')&&mine(d))),op=x&&(x.home===c?x.away:x.home);
+    const n=Math.round((new Date(opening)-new Date(today))/864e5);
+    open=`<div class="fo-box"><span class="k">${season} 개막까지</span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</div>`;
+  }else open=`<div class="fo-box"><span class="k">${season} 개막</span><span class="v sm">일정 발표 전</span><small>KBO 발표 후 D-day 표시</small></div>`;
+  const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,''); // 1차·2차 둘 다면 나라 이름은 빼고 도시만 (칸이 좁아서)
+  const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+' → '+esc(place(cp.second)):esc(cp.first)}</span>
+    <small>${cp.depart?(today>=cp.depart&&(!cp.return||today<=cp.return)?'캠프 진행 중':mdDot(cp.depart)+' 출국')+(cp.return?' · '+mdDot(cp.return)+' 귀국':''):esc(cp.note||'')}</small>`:`<span class="v sm">발표 전</span>`}</div>`;
+  // 스토브리그: 이 구단에 들어온 사람 / 나간 사람 / 남은 사람 (최근 순)
+  const rows=[];const M=FA_MKT&&FA_MKT.season===season?FA_MKT.players:[];
+  for(const p of M){const s=p.signed;
+    if(!s){if(p.from===c)rows.push({p,t:'st',tag:'미계약',sub:`FA 미계약 · ${esc(p.pos||'')}`,d:''});continue}
+    if(s.to===c&&p.from===c)rows.push({p,t:'st',tag:'잔류',sub:`FA ${esc(s.term)}`,d:s.date});
+    else if(s.to===c)rows.push({p,t:'in',tag:'영입',sub:`${nm(p.from)}에서 · FA ${esc(s.term)}`,d:s.date});
+    else if(p.from===c)rows.push({p,t:'out',tag:'이적',sub:`→ ${nm(s.to)} · FA ${esc(s.term)}`,d:s.date});}
+  const short={'보상선수':'보상','트레이드':'트레이드','외국인':'외국인'};
+  for(const m of O?.moves||[]){const det=m.detail?' · '+esc(m.detail):'';
+    if(m.to===c)rows.push({p:m,t:'in',tag:short[m.kind]||m.kind,sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+det,d:m.date});
+    else if(m.from===c)rows.push({p:m,t:'out',tag:short[m.kind]||m.kind,sub:(m.to?`→ ${nm(m.to)}`:esc(m.kind))+det,d:m.date});}
+  const ord={in:0,out:1,st:2};rows.sort((a,b)=>ord[a.t]-ord[b.t]||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류·미계약, 같은 칸은 최근 순
+  const cnt=t=>rows.filter(r=>r.t===t).length;
+  const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
+  return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
+    ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(O?.updated||today)} 기준</span></div>
+    <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i></div>
+    ${rows.map(r=>`<a class="fo-r" href="#/records/player/${r.p.id}"><span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.name)}</b><small>${r.sub}</small></span></a>`).join('')}`:''}
   </div>`;
 }
 
