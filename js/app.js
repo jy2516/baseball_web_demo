@@ -1019,7 +1019,9 @@ function mdHtml(t){
 // [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
 function mdFold(t,unit){
   const parts=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').split(/^## /m), intro=parts.shift().trim();
-  const secs=parts.map(x=>{const i=x.indexOf('\n');return {h:(i<0?x:x.slice(0,i)).trim(),body:i<0?'':x.slice(i+1)}});
+  const secs=[],seen={}; // 같은 제목(날짜) 칸이 두 번 나오면 하나로 합침
+  for(const x of parts){const i=x.indexOf('\n'),h=(i<0?x:x.slice(0,i)).trim(),body=i<0?'':x.slice(i+1);
+    if(seen[h])seen[h].body=seen[h].body.trimEnd()+'\n'+body;else secs.push(seen[h]={h,body})}
   const day=h=>(h.match(/^\d{4}-\d\d-\d\d/)||[''])[0];
   secs.sort((a,b)=>day(b.h).localeCompare(day(a.h)));
   const cnt=b=>(b.match(/^- /gm)||[]).length;
