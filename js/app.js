@@ -247,10 +247,11 @@ function favSlotHtml(c){
     if(s.to===c&&p.from===c)rows.push({p,t:'st',tag:'잔류',sub:`FA ${esc(s.term)}`,d:s.date});
     else if(s.to===c)rows.push({p,t:'in',tag:'영입',sub:`${nm(p.from)}에서 · FA ${esc(s.term)}`,d:s.date});
     else if(p.from===c)rows.push({p,t:'out',tag:'이적',sub:`→ ${nm(s.to)} · FA ${esc(s.term)}`,d:s.date});}
-  const short={'보상선수':'보상','트레이드':'트레이드','외국인':'외국인'};
-  for(const m of O?.moves||[]){const det=m.detail?' · '+esc(m.detail):'';
-    if(m.to===c)rows.push({p:m,t:'in',tag:short[m.kind]||m.kind,sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+det,d:m.date});
-    else if(m.from===c)rows.push({p:m,t:'out',tag:short[m.kind]||m.kind,sub:(m.to?`→ ${nm(m.to)}`:esc(m.kind))+det,d:m.date});}
+  // 구단 사이를 옮긴 이동(보상선수·트레이드 등)은 FA처럼 들어오면 '영입', 나가면 '이적'. 어떤 이동인지는 설명 줄에 (입대·전역·방출은 그대로)
+  const own=['입대','전역','방출'];
+  for(const m of O?.moves||[]){const det=' · '+esc(m.detail||m.kind);
+    if(m.to===c)rows.push({p:m,t:'in',tag:own.includes(m.kind)?m.kind:'영입',sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+(m.from?det:''),d:m.date});
+    else if(m.from===c)rows.push({p:m,t:'out',tag:own.includes(m.kind)?m.kind:'이적',sub:(m.to?`→ ${nm(m.to)}`:esc(m.kind))+(m.to?det:''),d:m.date});}
   const ord={in:0,out:1,st:2};rows.sort((a,b)=>ord[a.t]-ord[b.t]||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류·미계약, 같은 칸은 최근 순
   const cnt=t=>rows.filter(r=>r.t===t).length;
   const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
