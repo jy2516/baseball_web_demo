@@ -58,7 +58,7 @@
 - **계산 기록**: 공식 기록으로 식이 정해진 값(WHIP, K%, FIP 등)만 계산 (`scraper/calc.py`). 표기는 KBO 공식 표기를 따름.
 - **주요 뉴스**: 네이버 뉴스 검색 API로 한국 시간 8시~23시 매시간 수집 (`scraper/news.py`). 제목·언론사·시간·원문 링크만 저장.
 - **구장 날씨**: 기상청 단기예보 조회서비스(단기예보·초단기예보·초단기실황)로 매시 50분 수집 (`scraper/weather.py`). 시즌 중(3~10월) 10시~23시는 매시간, 그 밖엔 3시간마다. 3일 뒤까지 저장.
-- **직접 적는 파일**: FA 명단·계약(`data/fa_market.json`, `data/contracts.json`), 샐러리캡(`data/salary_cap.json`)은 공시·기사 기준으로 직접 관리.
+- **직접 적는 파일**: FA 명단·계약(`data/fa_market.json`, `data/contracts.json`), 샐러리캡(`data/salary_cap.json`), 스프링캠프·보상선수 등 비시즌 이동(`data/offseason.json`)은 공시·기사 기준으로 직접 관리.
 
 ## 연결된 서비스
 

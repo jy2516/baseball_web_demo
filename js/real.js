@@ -13,11 +13,12 @@ const stubPlayer=(id,x)=>({id,team:x.team,club:x.club,until:x.until,done:x.done,
   seasons:x.last?[{y:x.last.y,era:x.last.ERA,avg:x.last.AVG}]:[]});
 
 async function loadBase(){
-  const [index,league,schedule,meta,top,fa,contracts,cap]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({})),getJSON('top.json').catch(()=>null),getJSON('fa_market.json').catch(()=>null),getJSON('contracts.json').catch(()=>null),getJSON('salary_cap.json').catch(()=>null)]);
+  const [index,league,schedule,meta,top,fa,contracts,cap,off]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({})),getJSON('top.json').catch(()=>null),getJSON('fa_market.json').catch(()=>null),getJSON('contracts.json').catch(()=>null),getJSON('salary_cap.json').catch(()=>null),getJSON('offseason.json').catch(()=>null)]);
   INDEX=index; REAL={league,schedule,meta}; TOP=top; // 홈 선수 순위 (없으면 숨김)
   H2H=league.h2h||null; // 경기 탭 상대전적 (KBO 공식 팀간 승패표)
   FA_MKT=fa; // 홈 FA 시장 카드 (없으면 숨김)
   CONTRACTS=contracts?.contracts||[]; // 선수 화면 연봉 줄의 FA·다년계약 (직접 적는 파일)
+  OFFSEASON=off; // 홈 관심 구단 카드 비시즌 칸: 스프링캠프·보상선수 등 (직접 적는 파일)
   SAL_CAP=cap; // 구단 화면 총연봉 / 샐러리캡 (KBO 발표 값, 직접 적는 파일)
 
   // 홈 순위: KBO 공식 순위 그대로 (순서·게임차 모두 공식). 시즌이 끝나면 KBO 최종 순위는 포스트시즌 결과를 반영해요
