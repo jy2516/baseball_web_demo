@@ -941,7 +941,13 @@ function mdHtml(t){
   const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>')
     .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   let out='',lv=0;const close=n=>{while(lv>n){out+='</ul>';lv--}};
+  let tb=null;const endTb=()=>{if(tb){out+=`<div class="card scroll md-tb"><table>${tb.join('')}</table></div>`;tb=null}};
   for(const line of t.split('\n')){
+    if(/^\|.*\|\s*$/.test(line)){ // 표: | 칸 | 칸 | (둘째 줄 |---| 는 구분선)
+      const c=line.trim().slice(1,-1).split('|').map(x=>x.trim());
+      if(c.every(x=>/^:?-+:?$/.test(x)))continue;
+      const tag=tb?'td':'th';(tb=tb||[]).push(`<tr>${c.map(x=>`<${tag}>${inl(x)}</${tag}>`).join('')}</tr>`);continue}
+    endTb();
     const m=line.match(/^(\s*)- (.*)$/);
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
@@ -951,7 +957,7 @@ function mdHtml(t){
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
   }
-  close(0);return out;
+  close(0);endTb();return out;
 }
 // [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
 function mdFold(t,unit){
@@ -960,7 +966,7 @@ function mdFold(t,unit){
   const day=h=>(h.match(/^\d{4}-\d\d-\d\d/)||[''])[0];
   secs.sort((a,b)=>day(b.h).localeCompare(day(a.h)));
   const cnt=b=>(b.match(/^- /gm)||[]).length;
-  return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
+  return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${typeof unit==='function'?(unit(x.h)?`<span>${unit(x.h)}</span>`:''):unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
 }
 // [MORE-12] 개발 기록 맨 위: 날짜별 업데이트(PR) 수 막대그래프 (최근 14일, 왼쪽이 오래된 날)
 function prChart(t){
@@ -978,6 +984,23 @@ function mdPage(title,file,unit,empty,chart){
   fetch(file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
+}
+// [MORE-07] 개발 기록 화면: 맨 위 그래프는 CHANGELOG.md(PR마다 자동으로 붙는 줄)로 날짜별 업데이트 수를 세고,
+// 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요. 날짜 옆 숫자는 그날 업데이트 수
+// 개발 기록 맨 아래: README.md의 '데이터 수집'·'연결된 서비스' 두 묶음을 그대로 (README를 고치면 여기도 같이 바뀜)
+function readmeInfo(t){
+  return ['데이터 수집','연결된 서비스'].map(h=>{const m=t.match(new RegExp('^## '+h+'\\s*\\n([\\s\\S]*?)(?=^#{1,2} |$(?![\\s\\S]))','m'));
+    return m?`<h2 class="log-info">${h}</h2>${mdHtml(m[1].trim())}`:''}).join('');
+}
+function logPage(){
+  page('개발 기록','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
+  const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+  Promise.all([get('CHANGELOG.md'),get('UPDATE.md'),get('README.md').catch(()=>'')]).then(([log,up,rd])=>{
+    const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
+    const n={};let cur=null;
+    for(const l of log.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){cur=m[1];n[cur]=0}else if(cur&&/^- \*\*PR /.test(l))n[cur]++}
+    box.innerHTML=prChart(log)+(/^## /m.test(up)?mdFold(up,h=>n[h.slice(0,10)]?`업데이트 ${n[h.slice(0,10)]}회`:''):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 // [MORE-13] 공지사항: NOTICES.md의 "## 날짜 · 제목"마다 한 개. 번호는 파일에 적힌 순서(1부터)라 새 공지를 아래에 붙여도 주소가 안 바뀌어요
@@ -1064,8 +1087,8 @@ function more(sub,arg){
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열림</div>`,{tab:'more',back:true});
   }else if(sub==='notice'){ // [MORE-11] NOTICES.md(공지사항): 목록엔 날짜·제목만, 누르면 본문 화면. 저장소에서 파일을 고치면 바로 반영돼요
     noticePage(arg);
-  }else if(sub==='log'){ // [MORE-07] CHANGELOG.md(개발 기록). PR이 머지될 때마다 자동으로 한 줄씩 늘어나요. 날짜를 누르면 펼쳐져요 [MORE-10]
-    mdPage('개발 기록','CHANGELOG.md','개','아직 기록 없음',true);
+  }else if(sub==='log'){ // [MORE-07] 개발 기록: 그래프는 CHANGELOG.md(PR마다 자동), 목록은 UPDATE.md(주요 업데이트, 직접 적음), 맨 아래는 README의 데이터 수집·연결된 서비스 [MORE-10]
+    logPage();
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
     page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
   }
