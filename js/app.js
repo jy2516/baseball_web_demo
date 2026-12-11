@@ -175,7 +175,7 @@ function faMarketHtml(){
    data/offseason.json은 직접 적는 파일(캠프·보상선수·트레이드·입대·전역). FA 이적·잔류는 fa_market.json에서 가져옴.
    개막일·개막전 상대·구장은 매일 받는 schedule.json(KBO 일정)에서 계산해서 새 KBO 수집이 없어요 */
 let OFFSEASON=null;
-/* [HOME-10] 시범경기 기간: 시범경기 첫날 ~ 정규시즌 개막 전날. 수집기가 1~3월에 schedule.json의 exhibition 칸에 받아 둠.
+/* [HOME-10] 시범경기 기간: 시범경기 첫날 ~ 정규시즌 개막 전날. 수집기가 3월에만 schedule.json의 exhibition 칸에 받아 둠.
    이 기간엔 홈 순위표·관심 구단 칸이 시범경기 순위(받아 둔 결과로 계산, 승률이 같으면 같은 순위), 관심 구단 아래 칸이 시범경기 */
 const regOpening=y=>Object.keys(REAL?.schedule?.games||{}).sort().find(d=>d.startsWith(y+'-'));
 function exhPeriod(){
