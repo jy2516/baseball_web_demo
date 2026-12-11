@@ -241,6 +241,9 @@ a.tn{color:inherit}
 .fo-t.in{background:var(--tc,#111);color:#fff}.fo-t.out{border:1px solid #111;color:#111}.fo-t.st{border:1px solid var(--line);color:var(--sub)}
 .fo-game{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .fo-game .t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}.fo-game img{width:26px;height:26px;object-fit:contain}
+.fo-game+.fo-box{margin-top:8px}
+.ex-tag{font-style:normal;font-size:10px;font-weight:700;border:1px solid #c9a227;color:#8a6d00;border-radius:5px;padding:0 4px;margin-right:3px} /* 경기 탭 시범경기 표시 */
+.fo-wide{display:flex;align-items:center;justify-content:space-between;gap:8px}.fo-wide .vs{font-size:13px;margin:0}
 .fo-game .r{text-align:right}.fo-game .r b{font-size:13px}.fo-game small{display:block;font-size:11px;color:var(--sub)}
 /* 클릭 표시: 밑줄 대신 행 전체 탭 + 오른쪽 › + 눌렀을 때 회색 */
 .to-p{display:inline-flex;align-items:center;gap:3px;padding:4px 6px;margin:-4px -6px;border-radius:6px}

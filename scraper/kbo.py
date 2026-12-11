@@ -6,7 +6,7 @@
 모으는 것
   data/league.json          10개 구단 연도별 최종 순위(최근 10년)  ← 팀 순위(연도별)
                             + 올해 팀간 승패표(h2h)                ← 경기 탭 상대전적
-  data/schedule.json        올해 경기 일정·결과·구장              ← 경기 일정
+  data/schedule.json        올해 경기 일정·결과·구장 (+ 3월 시범경기) ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
   data/teams/sangmu/players.json 상무 복무 선수 (원소속 구단·전역 예정 달)
@@ -285,6 +285,15 @@ def collect_schedule(k, year, today, old):
         if month_end < today - timedelta(days=1) and done and res.get("rows") is not None:
             final.add(key)
     return dict(sorted(games.items())), sorted(final)
+
+
+def collect_exhibition(k, year):
+    """시범경기 일정·결과 (3월 한 달, 요청 1번). 정규시즌 일정과 섞이지 않게 따로 저장해요."""
+    res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": "1", "seasonId": str(year),
+                             "gameMonth": "03", "teamId": ""})
+    if res.get("rows") is None:
+        return None
+    return dict(sorted(parse_schedule(year, res.get("rows", [])).items()))
 
 
 # ---------- 선수 ----------
@@ -1346,8 +1355,21 @@ def main():
         next_games, _ = collect_schedule(k, this_year + 1, now.date(), {})
         games.update(next_games)
         games = dict(sorted(games.items()))
-    if save(out / "schedule.json", {"season": this_year, "games": games, "final_months": final,
-                                    "source": BASE + "/Schedule/Schedule.aspx"}):
+    # 시범경기: 3월에만 그해 시범경기를 받아요(하루 1번 수집에 요청 1번 더). 홈 순위·관심 구단 카드·경기 탭에서
+    # 시범경기 첫날부터 정규시즌 개막 전날까지만 써서 그 전에 받아 둘 필요가 없어요. 4월부터는 받아 둔 값을 그대로 둬요
+    exhibition = old_sched.get("exhibition")
+    if now.month == 3:
+        try:
+            ex_games = collect_exhibition(k, now.year)
+            if ex_games is not None and (ex_games or (exhibition or {}).get("season") != now.year):
+                exhibition = {"season": now.year, "games": ex_games}
+        except Exception as e:
+            print(f"  ! 시범경기 일정 실패: {e}")
+    sched = {"season": this_year, "games": games, "final_months": final,
+             "source": BASE + "/Schedule/Schedule.aspx"}
+    if exhibition:
+        sched["exhibition"] = exhibition
+    if save(out / "schedule.json", sched):
         changed.append("schedule.json")
     today = now.date().isoformat()
     season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
