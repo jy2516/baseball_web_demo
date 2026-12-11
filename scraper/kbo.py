@@ -6,7 +6,7 @@
 모으는 것
   data/league.json          10개 구단 연도별 최종 순위(최근 10년)  ← 팀 순위(연도별)
                             + 올해 팀간 승패표(h2h)                ← 경기 탭 상대전적
-  data/schedule.json        올해 경기 일정·결과·구장 (+ 1~3월 시범경기) ← 경기 일정
+  data/schedule.json        올해 경기 일정·결과·구장 (+ 3월 시범경기) ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
   data/teams/sangmu/players.json 상무 복무 선수 (원소속 구단·전역 예정 달)
@@ -1355,10 +1355,10 @@ def main():
         next_games, _ = collect_schedule(k, this_year + 1, now.date(), {})
         games.update(next_games)
         games = dict(sorted(games.items()))
-    # 시범경기: 1~3월에만 그해 3월 시범경기를 받아요(하루 1번 수집에 요청 1번 더). 홈 순위·관심 구단 카드·경기 탭에서
-    # 시범경기 첫날부터 정규시즌 개막 전날까지 써요. 4월부터는 받지 않고 받아 둔 값을 그대로 둬요
+    # 시범경기: 3월에만 그해 시범경기를 받아요(하루 1번 수집에 요청 1번 더). 홈 순위·관심 구단 카드·경기 탭에서
+    # 시범경기 첫날부터 정규시즌 개막 전날까지만 써서 그 전에 받아 둘 필요가 없어요. 4월부터는 받아 둔 값을 그대로 둬요
     exhibition = old_sched.get("exhibition")
-    if 1 <= now.month <= 3:
+    if now.month == 3:
         try:
             ex_games = collect_exhibition(k, now.year)
             if ex_games is not None and (ex_games or (exhibition or {}).get("season") != now.year):
