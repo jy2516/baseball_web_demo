@@ -2,8 +2,8 @@
 // app.js : 화면 동작 (탭, 옵션 버튼, 랜덤, 저장)
 // =========================================================
 
-const PREVIEW_SCALE = 6; // 미리보기 확대 배율 (1칸 = 6px)
-const THUMB_SCALE = 2;   // 옵션 버튼 속 작은 그림 배율
+const PREVIEW_SCALE = 12; // 미리보기 확대 배율 (1칸 = 12px)
+const THUMB_SCALE = 4;   // 옵션 버튼 속 작은 그림 배율
 
 // 지금 고른 파츠들 (처음엔 각 카테고리의 첫 번째)
 const selection = {};
@@ -13,7 +13,8 @@ CATEGORIES.forEach((c) => {
 // 아직 고른 적이 없으면 유니폼(과 같은 구단 모자)은 10개 구단 중 무작위로 시작
 {
   const u = CATEGORIES.find((c) => c.id === "uniform");
-  const pick = u.items[Math.floor(Math.random() * u.items.length)].id;
+  const teamUniforms = u.items.filter((i) => i.id.startsWith("uniform-")); // 정장 같은 다른 의상은 빼고
+  const pick = teamUniforms[Math.floor(Math.random() * teamUniforms.length)].id;
   selection.uniform = pick;
   const cap = "cap-" + pick.replace("uniform-", "");
   if (CATEGORIES.find((c) => c.id === "hair").items.some((i) => i.id === cap)) selection.hair = cap;

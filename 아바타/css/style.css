@@ -120,7 +120,7 @@ button:active {
   .layout { gap: 14px; padding: 12px 10px 32px; }
 
   /* 캐릭터를 조금 작게 해서 아래 옵션이 바로 보이게 */
-  #avatar-canvas { width: 168px; height: 252px; }
+  #avatar-canvas { width: 182px; height: 252px; }
   .stage { padding: 6px; box-shadow: 4px 4px 0 #000; }
 
   /* 탭 4개를 한 줄에 */
@@ -131,6 +131,6 @@ button:active {
   /* 옵션을 한 줄에 3개씩 */
   .options-panel { padding: 10px; box-shadow: 4px 4px 0 #000; }
   .options { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .option canvas { width: 64px; height: 96px; }
+  .option canvas { width: 72px; height: 100px; }
   .option { font-size: 11px; }
 }
