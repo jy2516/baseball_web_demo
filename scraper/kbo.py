@@ -536,6 +536,10 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
                 career = None
         except Exception as e:  # 한 선수 페이지가 이상해도 전체는 계속
             print(f"  ! {p['name']}({pid}) 기록 실패: {e}")
+            if c:  # 받아 둔 기록이 있으면 빈 기록으로 덮어쓰지 않고 그대로 둬요 (다음 수집 때 다시 받아요)
+                out.append({**c, "squad": "1군" if pid in first else "2군", "no": p["no"], "name": p["name"],
+                            "body": p["body"], "school": p["school"], "source": BASE + p["link"]})
+                continue
             photo, seasons, career, recent, recent_level = None, [], None, [], None
         for s in seasons:
             calc.add_season_values(s, is_pitcher)
