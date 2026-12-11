@@ -579,3 +579,19 @@ i.tlogo{display:inline-block}
 /* 개발 기록 맨 아래 README 표 (데이터 수집·연결된 서비스) */
 .md-tb td,.md-tb th{text-align:left}
 .md-tb td:first-child{white-space:nowrap;font-weight:600}
+/* [GAME-04] 구장 날씨 카드 · 경기 줄 날씨 */
+.wx-head,.wx-row{display:grid;grid-template-columns:1fr 30px 44px 58px 58px;align-items:center}
+.wx-head{font-size:11px;color:var(--sub);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.wx-head span{text-align:right}.wx-head span:first-child{text-align:left}
+.wx-row{height:44px;border-bottom:1px solid var(--line);font-size:14px}
+.wx-row:last-child{border-bottom:0}
+.wx-row .pk{display:flex;align-items:center;gap:5px;font-weight:700}
+.wx-row .ic{font-size:19px;text-align:center}
+.wx-row .t{font-weight:700;text-align:right}
+.wx-row .r,.wx-row .w{text-align:right;color:#444;font-size:13px}
+.wx-row .r.hi,.gwx.hi{color:#2563eb;font-weight:700}
+.wx-dome{grid-column:2/6;text-align:right;color:var(--sub);font-size:13px}
+.game.has-wx{height:66px}
+.gwx{display:block;font-size:11px;color:#555;margin-top:1px;white-space:nowrap}
+.gwx.dome{color:var(--sub)}
+.gwx-note{margin:8px 0 0;font-size:12px;color:var(--sub)}
