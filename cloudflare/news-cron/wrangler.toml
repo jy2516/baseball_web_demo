@@ -1,0 +1,9 @@
+# [HOME-08] 주요 뉴스 예약 실행기 설정 (Cloudflare 대시보드에 붙여 넣어 쓸 때는 이 파일 없이도 돼요)
+name = "qrun-news-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false   # 공개 주소 끄기
+
+[triggers]
+# UTC 기준. 한국 8시(UTC 23시) + 한국 9시~23시(UTC 0~14시), 매시 정각
+crons = ["0 23 * * *", "0 0-14 * * *"]
