@@ -125,11 +125,13 @@
       // 스트라이크 존
       ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.strokeRect(l.zx,l.zy,l.zs,l.zs);
       // 타자
-      if(img.complete&&img.naturalWidth)ctx.drawImage(img,l.bx,l.by,96,144);
+      // 아바타 그림: 26x36칸(24x34 + 둘레 여백)을 4배로. 예전에 저장된 48x72 그림이면 2배로
+      const old=img.naturalHeight===72,hand=old?{x:l.hx,y:l.hy}:{x:l.bx+86,y:l.by+112};
+      if(img.complete&&img.naturalWidth){if(old)ctx.drawImage(img,l.bx,l.by,96,144);else ctx.drawImage(img,l.bx-4,l.by,104,144)}
       // 배트: 오른손에서. 스윙하면 160ms 동안 돌아감
       let ang=-1.0;const sw=S.swingAt>=0?now-S.swingAt:-1;
       if(sw>=0&&sw<160)ang=-1.0+(sw/160)*2.2;else if(sw>=160&&sw<420)ang=1.2-((sw-160)/260)*2.2;
-      ctx.save();ctx.translate(l.hx,l.hy);ctx.rotate(ang);ctx.fillStyle='#6b3d12';ctx.fillRect(-2,-5,60,10);ctx.fillStyle='#c7843f';ctx.fillRect(0,-3,56,6);ctx.fillRect(40,-4,16,8);ctx.restore();
+      ctx.save();ctx.translate(hand.x,hand.y);ctx.rotate(ang);ctx.fillStyle='#6b3d12';ctx.fillRect(-2,-5,60,10);ctx.fillStyle='#c7843f';ctx.fillRect(0,-3,56,6);ctx.fillRect(40,-4,16,8);ctx.restore();
       // 공
       if(S.mode==='pitch'&&now>=S.release){
         const t=(now-S.release)/(S.flight*1000);

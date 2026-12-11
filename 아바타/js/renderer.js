@@ -2,8 +2,9 @@
 // renderer.js : 파츠를 canvas에 그리는 기능
 // =========================================================
 
-const GRID_WIDTH = 48;  // 캐릭터 가로 칸 수
-const GRID_HEIGHT = 72; // 캐릭터 세로 칸 수
+const GRID_WIDTH = 24;  // 캐릭터 가로 칸 수
+const GRID_HEIGHT = 34; // 캐릭터 세로 칸 수
+const MARGIN = 1;       // 캐릭터 둘레 여백 칸 수 (그림판 가장자리에 붙지 않게)
 
 // 진짜 그림(PNG)을 한 번만 불러오도록 저장해 두는 곳
 const imageCache = {};
@@ -55,11 +56,12 @@ function drawPart(ctx, part, scale) {
 // 캐릭터 전체 그리기
 //   selection 예: { faceShape: "round", eyes: "dot", mouth: "smile", uniform: "uniform-lg", hair: "bowl" }
 function drawAvatar(canvas, selection, scale) {
-  canvas.width = GRID_WIDTH * scale;
-  canvas.height = GRID_HEIGHT * scale;
+  canvas.width = (GRID_WIDTH + MARGIN * 2) * scale;
+  canvas.height = (GRID_HEIGHT + MARGIN * 2) * scale;
   const ctx = canvas.getContext("2d");
   ctx.imageSmoothingEnabled = false; // 픽셀이 흐려지지 않게
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(MARGIN * scale, MARGIN * scale); // 여백만큼 안쪽에서 그리기
 
   LAYER_ORDER.forEach((layer) => {
     const part = FIXED_PARTS[layer] || findPart(layer, selection[layer]);
