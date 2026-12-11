@@ -200,6 +200,10 @@ def main():
         'parks': parks,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    key = now.strftime('%Y%m%d%H')
+    for name, p in parks.items():  # Actions 기록에서 값이 이상하지 않은지 바로 보이게
+        if not p.get('dome'):
+            print(f"  {name} 격자{p['grid']} 실황 {(p.get('now') or {}).get('tmp')}℃ · 이번 시간 {p['h'].get(key)} · 예보 {len(p['h'])}시간")
     print(f'구장 {ok}곳 저장' + (f', 실패 {len(fail)}곳: {", ".join(fail)}' if fail else ''))
 
 
