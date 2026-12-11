@@ -1,6 +1,6 @@
 {
  "_note": "선수 화면 연봉 줄에 쓰는 FA·다년계약 명단. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). 금액은 구단 발표·기사 기준이고 source가 그 기사. type은 'FA' 또는 '다년계약', term은 화면에 그대로 보이는 '몇년 얼마'(옵션이 있으면 '최대'). from~to는 계약 시즌. 옵션 연장(+N년)은 발표 당시 표기 그대로 두고, 연장·해지 기사가 나오면 고쳐요. 은퇴·방출된 선수는 빼요. 화면은 to가 올 시즌 이후인 계약 중 가장 최근 것을 쓰고, 없으면 KBO 등록 연봉을 보여줘요.",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "contracts": [
   {"id": "62404", "name": "구자욱", "type": "FA", "term": "8년 최대 308억", "from": 2027, "to": 2034, "source": "https://www.osen.co.kr/article/G1112918522"},
   {"id": "78122", "name": "김태군", "type": "FA", "term": "3년 25억", "from": 2027, "to": 2029, "source": "https://www.wikitree.co.kr/articles/1181149"},
@@ -9,6 +9,7 @@
   {"id": "76232", "name": "양의지", "type": "FA", "term": "2년 최대 55억", "from": 2027, "to": 2028, "source": "https://osen.co.kr/article/G1112911232"},
   {"id": "60558", "name": "오태곤", "type": "FA", "term": "3년 11억", "from": 2027, "to": 2029, "source": "https://osen.co.kr/article/G1112911424"},
   {"id": "69446", "name": "원태인", "type": "FA", "term": "4년 최대 195억", "from": 2027, "to": 2030, "source": "https://www.mt.co.kr/article/2026120615014124524"},
+  {"id": "67703", "name": "박상원", "type": "FA", "term": "2+2년 최대 27억", "from": 2027, "to": 2030, "source": "http://www.osen.co.kr/article/G1112922272", "note": "계약금 4억·연봉 13억·옵션 10억. +2년 발동 여부는 연장·해지 기사 나오면 반영"},
   {"id": "65586", "name": "전병우", "type": "FA", "term": "4년 최대 14억", "from": 2027, "to": 2030, "source": "https://www.chosun.com/sports/baseball/2026/12/09/GFTGCMJVG5SWCZDBMM4TMZBUGM/"},
   {"id": "66609", "name": "전상현", "type": "다년계약", "term": "4년 최대 56억", "from": 2027, "to": 2030, "source": "https://sports.khan.co.kr/article/202612072230006/", "note": "보장 52억+옵션 4억. 시즌 범위 기사에 없음(2027 시작으로 추정)"},
   {"id": "50854", "name": "최지훈", "type": "FA", "term": "4년 최대 67억", "from": 2027, "to": 2030, "source": "https://isplus.com/article/view/isp202611180055", "note": "옵션 9억 포함 → 최대. FA 목록(data/fa_market.json)엔 총액으로 적혀 있음"},
