@@ -6,7 +6,6 @@
  "players": [
   {"id": "64166", "name": "배정대", "from": "kt", "pos": "외야수"},
   {"id": "64004", "name": "김민혁", "from": "kt", "pos": "외야수"},
-  {"id": "67703", "name": "박상원", "from": "hanwha", "pos": "투수"},
   {"id": "79365", "name": "박동원", "from": "lg", "pos": "포수"},
   {"id": "79231", "name": "정수빈", "from": "doosan", "pos": "외야수"},
   {"id": "78288", "name": "최재훈", "from": "hanwha", "pos": "포수"},
@@ -17,6 +16,7 @@
   {"id": "64504", "name": "오윤석", "from": "kt", "pos": "내야수"},
   {"id": "79402", "name": "김상수", "from": "kt", "pos": "내야수"},
   {"id": "65653", "name": "김호령", "from": "kia", "pos": "외야수"},
+  {"id": "67703", "name": "박상원", "from": "hanwha", "pos": "투수", "signed": {"to": "hanwha", "term": "2+2년 최대 27억", "date": "2026-12-11"}},
   {"id": "66108", "name": "홍창기", "from": "lg", "pos": "외야수", "signed": {"to": "kia", "term": "4년 최대 100억", "date": "2026-12-10"}},
   {"id": "65586", "name": "전병우", "from": "samsung", "pos": "내야수", "signed": {"to": "samsung", "term": "4년 최대 14억", "date": "2026-12-08"}},
   {"id": "78122", "name": "김태군", "from": "kia", "pos": "포수", "signed": {"to": "kia", "term": "3년 총액 25억", "date": "2026-12-07"}},
