@@ -1,0 +1,60 @@
+# 사이트(qrunkbo.com) 배포. GitHub 기본 배포(브랜치에서 바로 배포) 대신 이 파일이 배포해요.
+# - 시간당 10회 소프트 한도가 이 방식엔 적용되지 않아요(GitHub Pages 문서).
+# - 연달아 올라오면 앞 배포를 취소하고 마지막 것만 배포해요.
+# - 사이트에 필요한 파일만 골라 올려요. 저장소 자체는 공개라 다른 파일도 GitHub에서는 계속 보여요.
+# 처음 한 번: Settings › Pages › Source 를 "GitHub Actions"로 바꿔야 해요.
+name: 사이트 배포
+
+on:
+  push:
+    branches: [main]
+  # 데이터 수집·뉴스 수집·개발 기록 자동 추가는 GITHUB_TOKEN으로 커밋해서,
+  # GitHub 규칙상 그 커밋으로는 push 실행이 안 생겨요. 그래서 이 셋이 끝나면 따로 배포해요.
+  workflow_run:
+    workflows: ["KBO 데이터 수집", "주요 뉴스 수집", "개발 기록 자동 추가"]
+    types: [completed]
+  workflow_dispatch:          # Actions 탭에서 'Run workflow' 버튼으로 바로 배포
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # 수집 워크플로가 PR 확인용으로 돈 경우(pull_request)는 배포하지 않아요
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main             # 수집 직후 배포할 때도 방금 올라간 최신 main으로
+      - name: 사이트에 필요한 파일만 모으기
+        run: |
+          mkdir _site
+          # 화면·데이터
+          cp -r index.html css js data assets favicon.ico manifest.webmanifest sw.js _site/
+          # 사이트 안에서 읽는 문서: 공지사항, 개발 기록(그래프·목록·데이터 수집 안내)
+          cp NOTICES.md CHANGELOG.md UPDATE.md README.md _site/
+          # 아바타 설정 화면(iframe). 설명용 README·docs는 빼요
+          cp -r 아바타 _site/ && rm -rf _site/아바타/docs _site/아바타/README.md
+          # 예전 주소(/웹페이지/)로 들어오면 맨 앞으로 넘겨주는 페이지
+          mkdir -p _site/웹페이지 && cp 웹페이지/index.html _site/웹페이지/
+          # 구글 서치 콘솔 소유 확인 파일
+          cp googlec09ca56c52619408.html _site/
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
