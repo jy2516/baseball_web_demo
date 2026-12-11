@@ -196,8 +196,8 @@ function favSlotHtml(c){
     const n=Math.round((new Date(opening)-new Date(today))/864e5);
     open=`<div class="fo-box"><span class="k">${season} 개막까지</span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</div>`;
   }else open=`<div class="fo-box"><span class="k">${season} 개막</span><span class="v sm">일정 발표 전</span><small>KBO 발표 후 D-day 표시</small></div>`;
-  const cp=O?.camps?.[c];
-  const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${esc(cp.first)}${cp.second&&cp.second!==cp.first?' → '+esc(cp.second.replace(/^일본 /,'')):''}</span>
+  const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,''); // 1차·2차 둘 다면 나라 이름은 빼고 도시만 (칸이 좁아서)
+  const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+' → '+esc(place(cp.second)):esc(cp.first)}</span>
     <small>${cp.depart?(today>=cp.depart&&(!cp.return||today<=cp.return)?'캠프 진행 중':mdDot(cp.depart)+' 출국')+(cp.return?' · '+mdDot(cp.return)+' 귀국':''):esc(cp.note||'')}</small>`:`<span class="v sm">발표 전</span>`}</div>`;
   // 스토브리그: 이 구단에 들어온 사람 / 나간 사람 / 남은 사람 (최근 순)
   const rows=[];const M=FA_MKT&&FA_MKT.season===season?FA_MKT.players:[];
