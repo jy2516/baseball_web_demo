@@ -702,7 +702,7 @@ function teamDetail(code){
         ${(()=>{const ty=(d.tenYears||[]).filter(y=>y.y<s.year), best=ty.length?Math.min(...ty.map(y=>y.rank)):null; // 한 줄 요약: 최근 10년과 비교
           const tail=best==null?'':s.rank<best?(s.rank===1?` · 최근 ${ty.length+1}년 중 첫 1위`:` · 최근 ${ty.length+1}년 중 최고 순위`):'';
           return `<div class="hx-say"><i>${s.year}</i><span>최종 순위 ${s.rank}위${tail}</span></div>`})()}
-        <div class="hx-strip c3"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.l}-${s.d}</b><small>승-패-무</small></div></div></div>
+        <div class="hx-strip c3"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.l}-${s.d}</b><small>승-패-무</small></div></div>${teamLeaders(code,d,s)}</div>
       ${teamPayLine(code)}
       <div class="chips" style="margin-bottom:8px"> <!-- 그래프 전환. 처음엔 시즌 중이면 올해, 비시즌이면 최근 10년 -->
         <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">최근 10년</button>
@@ -724,6 +724,20 @@ function teamDetail(code){
   `,{tab:'records',menu:true,teamCode:code});
 }
 
+/* [REC-20] 구단 화면 요약판 안 '팀 내 1위': 그 시즌 1군 기록으로 타율(규정타석)·홈런·탈삼진·세이브(세이브가 없으면 승) 1위 선수.
+   같은 값이 여럿이면 '공동'. 누르면 그 선수 화면 */
+function teamLeaders(code,d,s){
+  const cur=p=>(p.seasons||[]).find(x=>x.y===s.year&&x.level==='1군');
+  const H=[],P=[];(d.players||[]).forEach(p=>{const c=cur(p);if(c)(p.pos==='투수'?P:H).push([p,c])});
+  const qPA=Math.round((s.g||144)*3.1);
+  const pick=(list,key,{min=0,low=false,ok=()=>true}={})=>{const L=list.filter(([p,c])=>typeof c[key]==='number'&&c[key]>min&&ok(c));if(!L.length)return null;
+    L.sort((a,b)=>low?a[1][key]-b[1][key]:b[1][key]-a[1][key]);const v=L[0][1][key];return {p:L[0][0],v,tie:L.filter(x=>x[1][key]===v).length>1}};
+  const sv=pick(P,'SV');
+  const items=[['타율',pick(H,'AVG',{ok:c=>(c.PA||0)>=qPA}),v=>fx(v,3)],['홈런',pick(H,'HR'),v=>v],['탈삼진',pick(P,'SO'),v=>v],sv?['세이브',sv,v=>v]:['승',pick(P,'W'),v=>v]].filter(x=>x[1]);
+  if(!items.length)return'';
+  return `<div class="ldr"><div class="ldr-h"><b>팀 내 1위</b><a href="#roster" onclick="event.preventDefault();document.getElementById('roster')?.scrollIntoView({behavior:'smooth'})">선수 명단 ›</a></div>
+    <div class="ldr-g">${items.map(([l,r,f])=>`<a href="#/records/player/${r.p.id}"><i>${faceHtml(r.p)}</i><small>${l} ${r.tie?'공동 ':''}1위</small><b>${esc(r.p.name)}</b><span>${f(r.v)}</span></a>`).join('')}</div></div>`;
+}
 /* [REC-05] 선수 특징 3칸. 실제 데이터(features)가 없으면 샘플 */
 function featureHtml(p,isP){
   const f=p.features;
