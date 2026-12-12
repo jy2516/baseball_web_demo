@@ -11,7 +11,7 @@
    "name": "강성우",
    "birthday": "2005-04-12",
    "body": "182cm, 77kg",
-   "school": null,
+   "school": "대전유천초-한밭중-청주고-롯데-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54567.jpg",
    "seasons": [
     {
@@ -120,6 +120,8 @@
     "E": 0
    },
    "joined": "24롯데",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -152,9 +154,7 @@
      "avg": 0.294
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54344",
@@ -165,7 +165,7 @@
    "name": "고영우",
    "birthday": "2001-06-21",
    "body": "173cm, 80kg",
-   "school": null,
+   "school": "부산대연초(사상구리틀)-대동중-경남고-성균관대-키움-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54344.jpg",
    "seasons": [
     {
@@ -274,6 +274,8 @@
     "E": 14
    },
    "joined": "24키움",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -306,9 +308,7 @@
      "avg": 0.143
     },
     "note": null
-   },
-   "salary": "3800만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54614",
@@ -399,6 +399,8 @@
     "E": 2
    },
    "joined": "24KIA",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -431,9 +433,7 @@
      "avg": 0.182
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54905",
@@ -444,7 +444,7 @@
    "name": "김세훈",
    "birthday": "2005-04-04",
    "body": "174cm, 77kg",
-   "school": null,
+   "school": "매호초(경산시리틀)-경운중-경북고-NC-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54905.jpg",
    "seasons": [
     {
@@ -524,6 +524,8 @@
     "E": 0
    },
    "joined": "24NC",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -556,9 +558,7 @@
      "avg": 0.5
     },
     "note": null
-   },
-   "salary": "3000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54460",
@@ -678,6 +678,8 @@
     "E": 0
    },
    "joined": "24삼성",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -710,9 +712,7 @@
      "avg": 0.182
     },
     "note": null
-   },
-   "salary": "3250만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "55438",
@@ -835,6 +835,8 @@
     "E": 0
    },
    "joined": "25삼성",
+   "salary": "3500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -867,9 +869,7 @@
      "avg": 0.111
     },
     "note": null
-   },
-   "salary": "3500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54408",
@@ -880,7 +880,7 @@
    "name": "양도근",
    "birthday": "2003-02-06",
    "body": "173cm, 72kg",
-   "school": null,
+   "school": "인천동막초-상인천중-장안고-강릉영동대-삼성-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54408.jpg",
    "seasons": [
     {
@@ -989,6 +989,8 @@
     "E": 5
    },
    "joined": "24삼성",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1021,9 +1023,7 @@
      "avg": 0.167
     },
     "note": null
-   },
-   "salary": "6500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54205",
@@ -1034,7 +1034,7 @@
    "name": "여동건",
    "birthday": "2005-08-04",
    "body": "175cm, 75kg",
-   "school": null,
+   "school": "가동초-자양중-서울고-두산-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54205.jpg",
    "seasons": [
     {
@@ -1143,6 +1143,8 @@
     "E": 1
    },
    "joined": "24두산",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1175,9 +1177,7 @@
      "avg": 0.5
     },
     "note": null
-   },
-   "salary": "3300만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "52667",
@@ -1358,6 +1358,8 @@
     "E": 12
    },
    "joined": "22KIA",
+   "salary": "5500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -1390,9 +1392,7 @@
      "avg": 0.095
     },
     "note": null
-   },
-   "salary": "5500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "53302",
@@ -1403,7 +1403,7 @@
    "name": "이승원",
    "birthday": "2004-07-02",
    "body": "185cm, 75kg",
-   "school": null,
+   "school": "도봉초(노원구리틀)-상명중-덕수고-키움-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53302.jpg",
    "seasons": [
     {
@@ -1541,6 +1541,8 @@
     "E": 5
    },
    "joined": "23키움",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1573,9 +1575,7 @@
      "avg": 0.353
     },
     "note": null
-   },
-   "salary": "3300만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "55712",
@@ -1586,7 +1586,7 @@
    "name": "이승현",
    "birthday": "2002-07-23",
    "body": "172cm, 77kg",
-   "school": null,
+   "school": "부천상인초(원미구리틀)-부천중-포항제철고-성균관대-한화-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55712.jpg",
    "seasons": [
     {
@@ -1666,6 +1666,8 @@
     "E": 0
    },
    "joined": "25한화",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1698,9 +1700,7 @@
      "avg": 0.261
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "55511",
@@ -1711,7 +1711,7 @@
    "name": "이태경",
    "birthday": "2002-11-24",
    "body": "176cm, 77kg",
-   "school": null,
+   "school": "광주송정동초-무등중-광주제일고-한일장신대-롯데-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55511.jpg",
    "seasons": [
     {
@@ -1791,6 +1791,8 @@
     "E": 0
    },
    "joined": "25롯데",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -1823,9 +1825,7 @@
      "avg": 0.306
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54598",
@@ -1977,6 +1977,8 @@
     "E": 16
    },
    "joined": "24롯데",
+   "salary": "5500만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -2009,9 +2011,7 @@
      "avg": 0.333
     },
     "note": null
-   },
-   "salary": "5500만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "52002",
@@ -2022,7 +2022,7 @@
    "name": "김병준",
    "birthday": "2003-07-03",
    "body": "175cm, 80kg",
-   "school": null,
+   "school": "창촌초(안산리틀)-안산중앙중-유신고-KT-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52002.jpg",
    "seasons": [
     {
@@ -2160,6 +2160,8 @@
     "E": 0
    },
    "joined": "23KT",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2192,9 +2194,7 @@
      "avg": 0.211
     },
     "note": null
-   },
-   "salary": "3600만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "55164",
@@ -2205,7 +2205,7 @@
    "name": "박관우",
    "birthday": "2006-03-22",
    "body": "174cm, 82kg",
-   "school": null,
+   "school": "욱수초(경산시리틀)-경운중-경북고-LG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55164.jpg",
    "seasons": [
     {
@@ -2285,6 +2285,8 @@
     "E": 1
    },
    "joined": "25LG",
+   "salary": null,
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2317,9 +2319,7 @@
      "avg": 0.278
     },
     "note": null
-   },
-   "salary": "4000만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "54805",
@@ -2330,7 +2330,7 @@
    "name": "박지환",
    "birthday": "2005-07-12",
    "body": "183cm, 75kg",
-   "school": null,
+   "school": "군산남초-군산중-세광고-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54805.jpg",
    "seasons": [
     {
@@ -2439,6 +2439,8 @@
     "E": 13
    },
    "joined": "24SSG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2471,9 +2473,7 @@
      "avg": 0.25
     },
     "note": null
-   },
-   "salary": "4700만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "53992",
@@ -2484,7 +2484,7 @@
    "name": "박한결",
    "birthday": "2004-04-26",
    "body": "181cm, 90kg",
-   "school": null,
+   "school": "본리초-경복중-경북고-NC-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53992.jpg",
    "seasons": [
     {
@@ -2622,6 +2622,8 @@
     "E": 1
    },
    "joined": "23NC",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2654,9 +2656,7 @@
      "avg": 0.344
     },
     "note": null
-   },
-   "salary": "3500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54307",
@@ -2808,6 +2808,8 @@
     "E": 1
    },
    "joined": "24키움",
+   "salary": "3700만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2840,9 +2842,7 @@
      "avg": 0.316
     },
     "note": null
-   },
-   "salary": "3700만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "55710",
@@ -2853,7 +2853,7 @@
    "name": "이민재",
    "birthday": "2004-03-07",
    "body": "184cm, 80kg",
-   "school": null,
+   "school": "호동초(안산리틀)-안산중-비봉고-동원과학기술대-한화-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55710.jpg",
    "seasons": [
     {
@@ -2933,6 +2933,8 @@
     "E": 0
    },
    "joined": "25한화",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -2965,9 +2967,7 @@
      "avg": 0.0
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "52704",
@@ -3116,6 +3116,8 @@
     "E": 0
    },
    "joined": "23한화",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -3148,9 +3150,7 @@
      "avg": 0.136
     },
     "note": null
-   },
-   "salary": "3500만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "51359",
@@ -3161,7 +3161,7 @@
    "name": "장재영",
    "birthday": "2002-05-10",
    "body": "187cm, 83kg",
-   "school": null,
+   "school": "갈산초-서울신월중-덕수고-키움-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51359.jpg",
    "seasons": [
     {
@@ -3299,6 +3299,8 @@
     "E": 1
    },
    "joined": "21키움",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -3331,9 +3333,7 @@
      "avg": 0.192
     },
     "note": null
-   },
-   "salary": "4800만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54815",
@@ -3344,7 +3344,7 @@
    "name": "정현승",
    "birthday": "2001-10-24",
    "body": "180cm, 80kg",
-   "school": null,
+   "school": "현산초-부천중-덕수고-인하대-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54815.jpg",
    "seasons": [
     {
@@ -3453,6 +3453,8 @@
     "E": 0
    },
    "joined": "24SSG",
+   "salary": null,
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -3485,9 +3487,7 @@
      "avg": 0.243
     },
     "note": null
-   },
-   "salary": "3000만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "55440",
@@ -3610,6 +3610,8 @@
     "E": 0
    },
    "joined": "25삼성",
+   "salary": "3300만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -3642,9 +3644,7 @@
      "avg": 0.154
     },
     "note": null
-   },
-   "salary": "3300만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "51713",
@@ -3655,7 +3655,7 @@
    "name": "김규연",
    "birthday": "2002-08-23",
    "body": "183cm, 91kg",
-   "school": null,
+   "school": "동수원초(수원영통구리틀)-매향중-공주고-한화-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51713.jpg",
    "seasons": [
     {
@@ -3798,6 +3798,8 @@
     "ER": 60
    },
    "joined": "22한화",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 2,
     "level": "퓨처스",
@@ -3828,9 +3830,7 @@
      "era": 4.5
     },
     "note": null
-   },
-   "salary": "5300만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "51715",
@@ -3841,7 +3841,7 @@
    "name": "김기중",
    "birthday": "2002-11-16",
    "body": "186cm, 96kg",
-   "school": null,
+   "school": "의왕부곡초-매송중-유신고-한화-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51715.jpg",
    "seasons": [
     {
@@ -4044,6 +4044,8 @@
     "ER": 113
    },
    "joined": "21한화",
+   "salary": null,
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4074,20 +4076,18 @@
      "era": 4.6
     },
     "note": null
-   },
-   "salary": "6000만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "54401",
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": null,
+   "no": "41",
    "name": "김대호",
    "birthday": "2001-10-15",
-   "body": null,
-   "school": null,
+   "body": "185cm, 100kg",
+   "school": "제주신광초-이평중-군산상고-고려대-삼성-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54401.jpg",
    "seasons": [
     {
@@ -4200,6 +4200,8 @@
     "ER": 17
    },
    "joined": "24삼성",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4230,9 +4232,7 @@
      "era": 4.18
     },
     "note": null
-   },
-   "salary": "3700만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54913",
@@ -4241,9 +4241,9 @@
    "pos": "투수",
    "no": "15",
    "name": "김민규",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2001-09-07",
+   "body": "183cm, 84kg",
+   "school": "광주서석초-진흥중-광주동성고-경성대-NC-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54913.jpg",
    "seasons": [
     {
@@ -4356,6 +4356,8 @@
     "ER": 8
    },
    "joined": "24NC",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4386,9 +4388,7 @@
      "era": 0.87
     },
     "note": null
-   },
-   "salary": "3000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54608",
@@ -4397,9 +4397,9 @@
    "pos": "투수",
    "no": "30",
    "name": "김민재",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2003-07-08",
+   "body": "188cm, 85kg",
+   "school": "효제초-청량중-신일고-동원과학기술대-KIA-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54608.jpg",
    "seasons": [
     {
@@ -4512,6 +4512,8 @@
     "ER": 7
    },
    "joined": "24KIA",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4542,9 +4544,7 @@
      "era": 6.94
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "55043",
@@ -4553,9 +4553,9 @@
    "pos": "투수",
    "no": "43",
    "name": "김재원",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2006-08-21",
+   "body": "190cm, 90kg",
+   "school": "서울청구초-홍은중-장충고-KT-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55043.jpg",
    "seasons": [
     {
@@ -4638,6 +4638,8 @@
     "ER": 5
    },
    "joined": "25KT",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4668,9 +4670,7 @@
      "era": 5.84
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "55122",
@@ -4679,9 +4679,9 @@
    "pos": "투수",
    "no": "49",
    "name": "김종운",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2006-09-11",
+   "body": "186cm, 85kg",
+   "school": "국산초(거제시리틀)-동강중-창원공고-LG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55122.jpg",
    "seasons": [
     {
@@ -4764,6 +4764,8 @@
     "ER": 1
    },
    "joined": "25LG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4794,20 +4796,18 @@
      "era": 7.54
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "53139",
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": null,
+   "no": "39",
    "name": "박명근",
    "birthday": "2004-03-27",
-   "body": null,
-   "school": null,
+   "body": "174cm, 75kg",
+   "school": "수택초(구리리틀)-구리인창중-라온고-LG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53139.jpg",
    "seasons": [
     {
@@ -4950,6 +4950,8 @@
     "ER": 68
    },
    "joined": "23LG",
+   "salary": null,
+   "hand": null,
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -4980,9 +4982,7 @@
      "era": 0.0
     },
     "note": null
-   },
-   "salary": "9000만원",
-   "hand": null
+   }
   },
   {
    "id": "54807",
@@ -4993,7 +4993,7 @@
    "name": "박성빈",
    "birthday": "2003-12-29",
    "body": "187cm, 92kg",
-   "school": null,
+   "school": "서울도곡초(강남구리틀)-대치중-휘문고-사이버한국외대(얼리 D)-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54807.jpg",
    "seasons": [
     {
@@ -5076,6 +5076,8 @@
     "ER": 0
    },
    "joined": "24SSG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5106,9 +5108,7 @@
      "era": 3.29
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54213",
@@ -5119,7 +5119,7 @@
    "name": "박지호",
    "birthday": "2003-07-02",
    "body": "181cm, 99kg",
-   "school": null,
+   "school": "부성초(천안유소년리틀)-모가중-장안고-동강대-두산-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54213.jpg",
    "seasons": [
     {
@@ -5202,6 +5202,8 @@
     "ER": 0
    },
    "joined": "24두산",
+   "salary": null,
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5232,9 +5234,7 @@
      "era": 4.09
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "53898",
@@ -5245,7 +5245,7 @@
    "name": "송영진",
    "birthday": "2004-05-28",
    "body": "185cm, 90kg",
-   "school": null,
+   "school": "대전유천초-한밭중-대전고-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53898.jpg",
    "seasons": [
     {
@@ -5388,6 +5388,8 @@
     "ER": 135
    },
    "joined": "23SSG",
+   "salary": null,
+   "hand": "우투양타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5418,9 +5420,7 @@
      "era": 3.68
     },
     "note": null
-   },
-   "salary": "6000만원",
-   "hand": "우투양타"
+   }
   },
   {
    "id": "52873",
@@ -5429,9 +5429,9 @@
    "pos": "투수",
    "no": "33",
    "name": "신헌민",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2002-07-19",
+   "body": "187cm, 88kg",
+   "school": "학강초-광주동성중-광주동성고-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52873.jpg",
    "seasons": [
     {
@@ -5574,6 +5574,8 @@
     "ER": 15
    },
    "joined": "22SSG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -5604,9 +5606,7 @@
      "era": 0.0
     },
     "note": null
-   },
-   "salary": "3300만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "52530",
@@ -5831,6 +5831,8 @@
     "ER": 134
    },
    "joined": "22롯데",
+   "salary": "8000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 9,
     "level": "퓨처스",
@@ -5861,9 +5863,7 @@
      "era": 6.75
     },
     "note": null
-   },
-   "salary": "8000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "51454",
@@ -6118,6 +6118,8 @@
     "ER": 204
    },
    "joined": "21삼성",
+   "salary": "12000만원",
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -6148,9 +6150,7 @@
      "era": 4.07
     },
     "note": null
-   },
-   "salary": "12000만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "50354",
@@ -6161,7 +6161,7 @@
    "name": "이종민",
    "birthday": "2001-06-04",
    "body": "185cm, 96kg",
-   "school": null,
+   "school": "성동초-덕수중-성남고-키움-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50354.jpg",
    "seasons": [
     {
@@ -6304,6 +6304,8 @@
     "ER": 54
    },
    "joined": "20키움",
+   "salary": null,
+   "hand": "좌투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -6334,20 +6336,18 @@
      "era": 0.93
     },
     "note": null
-   },
-   "salary": "3400만원",
-   "hand": "좌투좌타"
+   }
   },
   {
    "id": "55663",
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": null,
+   "no": "38",
    "name": "이호민",
    "birthday": "2006-08-26",
-   "body": null,
-   "school": null,
+   "body": "182cm, 85kg",
+   "school": "해남북일초(해남군리틀)-이평중BC-전주고-KIA-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55663.jpg",
    "seasons": [
     {
@@ -6430,6 +6430,8 @@
     "ER": 14
    },
    "joined": "25KIA",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 7,
     "level": "퓨처스",
@@ -6460,20 +6462,18 @@
      "era": 7.84
     },
     "note": null
-   },
-   "salary": "5500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54561",
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": null,
+   "no": "66",
    "name": "전미르",
    "birthday": "2005-08-15",
-   "body": null,
-   "school": null,
+   "body": "187cm, 100kg",
+   "school": "본리초-협성경복중-경북고-롯데-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54561.jpg",
    "seasons": [
     {
@@ -6556,6 +6556,8 @@
     "ER": 22
    },
    "joined": "24롯데",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -6587,9 +6589,7 @@
      "era": 2.79
     },
     "note": null
-   },
-   "salary": "1075만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54149",
@@ -6598,9 +6598,9 @@
    "pos": "투수",
    "no": "75",
    "name": "정지헌",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2003-01-01",
+   "body": "180cm, 85kg",
+   "school": "동수원초(수원영통리틀)-매향중-유신고-고려대(얼리 드래프트)-LG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54149.jpg",
    "seasons": [
     {
@@ -6683,6 +6683,8 @@
     "ER": 16
    },
    "joined": "24LG",
+   "salary": null,
+   "hand": null,
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -6713,9 +6715,7 @@
      "era": 2.6
     },
     "note": null
-   },
-   "salary": "3500만원",
-   "hand": null
+   }
   },
   {
    "id": "50662",
@@ -7000,6 +7000,8 @@
     "ER": 141
    },
    "joined": "20KIA",
+   "salary": "30000만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -7030,9 +7032,7 @@
      "era": 6.3
     },
     "note": "통산 400경기 등판까지 14경기"
-   },
-   "salary": "30000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "52558",
@@ -7043,7 +7043,7 @@
    "name": "진승현",
    "birthday": "2003-09-05",
    "body": "184cm, 108kg",
-   "school": null,
+   "school": "본리초-협성경복중-경북고-롯데-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52558.jpg",
    "seasons": [
     {
@@ -7186,6 +7186,8 @@
     "ER": 33
    },
    "joined": "22롯데",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -7216,9 +7218,7 @@
      "era": 4.4
     },
     "note": null
-   },
-   "salary": "4000만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "52206",
@@ -7443,6 +7443,8 @@
     "ER": 72
    },
    "joined": "22두산",
+   "salary": "8700만원",
+   "hand": "우투좌타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -7473,20 +7475,18 @@
      "era": 7.71
     },
     "note": null
-   },
-   "salary": "8700만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "54803",
    "team": "sangmu",
    "squad": "상무",
    "pos": "투수",
-   "no": null,
+   "no": "21",
    "name": "최현석",
    "birthday": "2003-10-16",
-   "body": null,
-   "school": null,
+   "body": "185cm, 90kg",
+   "school": "서흥초-동산중-동산고-부산과학기술대-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54803.jpg",
    "seasons": [
     {
@@ -7599,6 +7599,8 @@
     "ER": 16
    },
    "joined": "24SSG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -7629,9 +7631,7 @@
      "era": 8.2
     },
     "note": null
-   },
-   "salary": "3000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "51994",
@@ -7856,6 +7856,8 @@
     "ER": 73
    },
    "joined": "21NC",
+   "salary": "7500만원",
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "1군",
@@ -7886,9 +7888,7 @@
      "era": 8.18
     },
     "note": null
-   },
-   "salary": "7500만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "50441",
@@ -7897,9 +7897,9 @@
    "pos": "투수",
    "no": "18",
    "name": "황동재",
-   "birthday": null,
-   "body": null,
-   "school": null,
+   "birthday": "2001-11-03",
+   "body": "191cm, 97kg",
+   "school": "율하초-경운중-경북고-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50441.jpg",
    "seasons": [
     {
@@ -8102,6 +8102,8 @@
     "ER": 120
    },
    "joined": "20삼성",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8132,9 +8134,7 @@
      "era": 1.93
     },
     "note": null
-   },
-   "salary": "5700만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "54810",
@@ -8145,7 +8145,7 @@
    "name": "김규민",
    "birthday": "2002-08-23",
    "body": "180cm, 94kg",
-   "school": null,
+   "school": "동수원초(수원영통구리틀)-매향중-공주고-여주대-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54810.jpg",
    "seasons": [
     {
@@ -8175,6 +8175,8 @@
    ],
    "career": {},
    "joined": "25SSG",
+   "salary": null,
+   "hand": "우투좌타",
    "recent10": {
     "games": 8,
     "level": "퓨처스",
@@ -8207,9 +8209,7 @@
      "avg": 0.273
     },
     "note": null
-   },
-   "salary": "3100만원",
-   "hand": "우투좌타"
+   }
   },
   {
    "id": "52105",
@@ -8220,7 +8220,7 @@
    "name": "김성우",
    "birthday": "2003-11-15",
    "body": "180cm, 85kg",
-   "school": null,
+   "school": "성동초-건대부중-배재고-LG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52105.jpg",
    "seasons": [
     {
@@ -8329,6 +8329,8 @@
     "E": 0
    },
    "joined": "24LG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8361,9 +8363,7 @@
      "avg": 0.321
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "53991",
@@ -8374,7 +8374,7 @@
    "name": "신용석",
    "birthday": "2003-10-11",
    "body": "181cm, 91kg",
-   "school": null,
+   "school": "양덕초-마산동중-마산고-NC-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53991.jpg",
    "seasons": [
     {
@@ -8454,6 +8454,8 @@
     "E": 0
    },
    "joined": "24NC",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8486,9 +8488,7 @@
      "avg": 0.25
     },
     "note": null
-   },
-   "salary": "3000만원",
-   "hand": "우투우타"
+   }
   },
   {
    "id": "55832",
@@ -8499,7 +8499,7 @@
    "name": "이율예",
    "birthday": "2006-11-21",
    "body": "183cm, 90kg",
-   "school": null,
+   "school": "중리초(함안리틀)-원동중-강릉고-SSG-상무",
    "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55832.jpg",
    "seasons": [
     {
@@ -8579,6 +8579,8 @@
     "E": 2
    },
    "joined": "25SSG",
+   "salary": null,
+   "hand": "우투우타",
    "recent10": {
     "games": 10,
     "level": "퓨처스",
@@ -8611,9 +8613,7 @@
      "avg": 0.28
     },
     "note": null
-   },
-   "salary": "3200만원",
-   "hand": "우투우타"
+   }
   }
  ]
 }

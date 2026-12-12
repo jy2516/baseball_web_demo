@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-11T18:32:44+09:00",
- "updated_at": "2026-12-11T18:32:44+09:00",
+ "checked_at": "2026-12-12T18:59:13+09:00",
+ "updated_at": "2026-12-12T18:59:13+09:00",
  "changed": [
   "teams/doosan/players.json",
   "teams/kia/players.json",
@@ -11,6 +11,8 @@
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
-  "teams/kiwoom/players.json"
+  "teams/kiwoom/players.json",
+  "teams/sangmu/players.json",
+  "index.json"
  ]
 }
