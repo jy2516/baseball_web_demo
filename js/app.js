@@ -766,7 +766,9 @@ function searchPlayers(q,boxId='presults'){
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
 $menu.onclick=shareHere;
 function shareHere(){
-  const url=location.href, title=document.title;
+  // 선수·구단은 미리보기 페이지 주소로 공유 (카톡에 이름·핵심 기록이 뜨게, scripts/share_pages.py)
+  const m=location.hash.match(/^#\/records\/(player|team)\/([\w-]+)$/);
+  const url=m?`${location.origin}/s/${m[1]==='player'?'p':'t'}/${m[2]}.html`:location.href, title=document.title;
   if(navigator.share){navigator.share({title,url}).catch(()=>{});return} // 휴대폰: 카톡·문자 등 공유 창
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>shareToast('링크 복사됨'),()=>shareToast('복사 실패 · 주소창에서 복사하기'));
 }
