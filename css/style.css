@@ -172,8 +172,8 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .rec-search{margin:4px 0 14px}
 .rec-search input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #111;border-radius:10px;outline:none}
 #presults-rec{max-height:50vh;overflow-y:auto}
-.up-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 3px 18px 0;border:2px solid #111;border-radius:14px;background:#fff;box-shadow:3px 3px 0 #111}
-.up-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.up-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 18px;border:2px solid #111;border-radius:14px;background:#fff} /* 그림자 없는 평평한 검은 선 (선수·구단 카드와 같은 두께) */
+.up-btn:active{background:#f2f0ea}
 .up-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border:2px solid #111;border-radius:50%}
 .up-btn span{flex:1;display:flex;flex-direction:column;gap:2px}
 .up-btn b{font-size:15px}
@@ -181,11 +181,11 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .up-btn em{font-style:normal;font-size:22px;line-height:1}
 
 /* 홈: 관심 구단·선수 미설정 시 크게 안내 (색 대신 굵은 테두리·그림자) */
-.onboard{display:flex;flex-direction:column;gap:6px;margin:6px 3px 22px 0;padding:20px 18px;border:2.5px solid #111;border-radius:16px;background:#fff;box-shadow:4px 4px 0 #111}
+.onboard{display:flex;flex-direction:column;gap:6px;margin:6px 0 22px;padding:20px 18px;border:2px solid #111;border-radius:14px;background:#fff}
 .onboard b{font-size:19px}
 .onboard span{font-size:14px;color:#555;line-height:1.5}
 .onboard em{font-style:normal;align-self:flex-start;margin-top:8px;padding:9px 14px;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:14px}
-.onboard:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.onboard:active{background:#f2f0ea}
 .more-link{display:block;text-align:right;font-size:13px;color:#555;margin:8px 4px 0}
 
 /* 관심 설정 확인 버튼 */
@@ -625,3 +625,64 @@ i.tlogo{display:inline-block}
 .gwx{display:block;font-size:11px;color:#555;margin-top:1px;white-space:nowrap}
 .gwx.dome{color:var(--sub)}
 .gwx-note{margin:8px 0 0;font-size:12px;color:var(--sub)}
+
+/* [REC-18] 선수·구단 화면 맨 위 '올해 요약판' (두 화면 같은 틀)
+   이름 줄 → 한 줄 요약 → 핵심 숫자 칸(리그 순위) → 아래 흰 줄에 수상·이력·신체(선수) / 연봉(구단)
+   [REC-19] 홈 '내 관심 구단·선수' 카드와 같은 말투: 흰 카드 + 구단 색 테두리, 숫자 칸만 구단 색을 연하게.
+   맨 위 줄은 어느 화면이든 크림색 + 큐런 마크 (구단 색은 카드·데이터에만) */
+body.team #topbar{background:var(--cream);color:#111;border-color:var(--line)}
+body.team #topbar h1{color:#111}
+.hero.hx{background:#fff;color:#111;margin:2px 0 0;padding:16px 14px 12px;border:2px solid var(--team);border-radius:14px}
+.hx-top{display:flex;gap:14px;align-items:center}
+.hx-ph{width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--soft);flex:none;border:2px solid var(--team);display:flex;align-items:center;justify-content:center}
+.hx-ph img{width:100%;height:100%;object-fit:cover}
+.hx-ph.lg{border-radius:0;border:0;background:none}.hx-ph.lg img{width:64px;height:56px;object-fit:contain}
+.hx-id{flex:1;min-width:0}
+.hx-nm{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.hx-sub{font-size:13.5px;color:#555;margin-top:3px}
+.hx-fav{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--team);background:#fff;color:var(--team);font-size:19px;flex:none;cursor:pointer}
+.hx-fav.on{background:var(--team);color:var(--team-fg)}
+.hx-say{margin-top:14px;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
+.hx-say[hidden]{display:none}
+.hx-say i{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--team);color:var(--team-fg)}
+.hx-strip{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--team) 9%,#fff);border-radius:12px;padding:12px 2px}
+.hx-strip.c3{grid-template-columns:repeat(3,1fr)}
+.hx-strip>*{text-align:center;border-left:1px solid color-mix(in srgb,var(--team) 22%,#fff);color:inherit;text-decoration:none;min-width:0}
+.hx-strip>:first-child{border:0}
+.hx-strip b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.hx-strip small{font-size:11.5px;color:#666}
+.hx-strip em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px;min-height:1.2em;color:var(--team)}
+.hx-cap{font-size:11px;color:#888;margin-top:6px;text-align:right}
+.hx-meta{display:flex;flex-direction:column;gap:8px;background:#fff;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:13px;color:#333;text-decoration:none}
+.hx-meta:empty{display:none}
+.hx-meta .r{display:flex;gap:8px;align-items:flex-start}
+.hx-meta .k{flex:none;color:#888;font-size:12px;min-width:30px;padding-top:3px}
+.hx-meta .v{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;line-height:1.5}
+.hx-meta .p-pay{display:inline;opacity:1;font-size:13px;margin:0}
+.hx-meta .hbs{margin:0;gap:6px}
+.hx-meta .hb{border:0;background:#f2f0ea;color:#222;padding:4px 10px;font-size:12.5px;font-weight:600}
+.hx-meta .hb b,.hx-meta .hb .hb-ic{color:var(--team)}
+.hx-meta .m{color:#888}
+.hx-bar{flex:1;height:6px;border-radius:3px;background:#eee;overflow:hidden;min-width:60px}.hx-bar i{display:block;height:100%;background:var(--team)}
+.hx-pay .go{font-style:normal;color:#999}
+body.fa .hero.hx{border-color:#bbb}body.fa .hx-say i,body.fa .hx-fav.on{background:#111;color:#fff}
+body.fa .hx-strip em,body.fa .hx-meta .hb b,body.fa .hx-meta .hb .hb-ic,body.fa .hx-fav{color:#111}
+/* [REC-19] 선수 화면 '최근 흐름' 한 장 (예전 선수 특징 3칸). 칸 대신 줄: 라벨 왼쪽, 값 오른쪽 */
+.fx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.fx-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0ede4;font-size:14px;color:inherit;text-decoration:none}
+.fx-row:last-child{border-bottom:0}
+.fx-row .l{flex:none;width:76px;color:#777;font-size:12.5px}
+.fx-row .v{flex:1;min-width:0;font-weight:700}
+.fx-row .v small{font-weight:500;color:#888;font-size:12px;margin-left:6px}
+.fx-big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.fx-tag{flex:none;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.fx-tag.up{background:var(--team);color:var(--team-fg)}.fx-tag.dn{background:#e8e8e8;color:#333}
+.fx-next{margin:0 -14px;padding:11px 14px;background:color-mix(in srgb,var(--team) 9%,#fff);border-radius:0 0 13px 13px}
+.fx-next em{font-style:normal;color:var(--team)}.fx-next>i{font-style:normal;color:#aaa}
+.fx-info{font-size:11.5px;color:#888;margin-top:6px;line-height:1.5}.fx-info summary{cursor:pointer;list-style:none}.fx-info summary::-webkit-details-marker{display:none}
+/* 구단 화면 다가오는 기록: 구단 색을 연하게 (홈 관심 구단 칸과 같은 9%) */
+.card.up-tint{background:color-mix(in srgb,var(--team) 9%,#fff);border-color:color-mix(in srgb,var(--team) 30%,#fff)}
+.card.up-tint .row{border-bottom-color:color-mix(in srgb,var(--team) 18%,#fff)}.card.up-tint .row:last-child{border-bottom:0}
+.card.up-tint .up-left{color:var(--team)}
+body.fa .fx-tag.up{background:#111;color:#fff}body.fa .fx-next em,body.fa .card.up-tint .up-left{color:#111}
+.fx-row:first-child .v small{display:block;margin:2px 0 0}
