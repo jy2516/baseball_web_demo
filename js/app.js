@@ -507,18 +507,23 @@ function pbZoneDraw(){
   const plane=(Zd,cls)=>`<path class="${cls}" d="M${pt(-hw,bot,Zd)} L${pt(hw,bot,Zd)} L${pt(hw,top,Zd)} L${pt(-hw,top,Zd)} Z"/>`;
   const edge=(X,Y)=>`M${pt(X,Y,43.18)} L${pt(X,Y,0)}`;
   const plate=`<path class="pbz-plate3" d="M${pt(-21.59,0,43.18)} L${pt(21.59,0,43.18)} L${pt(21.59,0,21.59)} L${pt(0,0,0)} L${pt(-21.59,0,21.59)} Z"/>`;
-  // 타자 픽토그램(올림픽 픽토그램처럼 간결하게): 홈플레이트 왼쪽, 플레이트를 보고 선 옆모습. 사람 비율(머리 1/8, 엉덩이 0.5)
-  const [bx,gy]=pr(-78,0,22), k=1, P=(u,v)=>`${(bx+u*h*k).toFixed(1)} ${(gy-v*h*k).toFixed(1)}`, W=w=>(w*h*k).toFixed(1);
-  const L=(w,d)=>`<path class="pbz-limb" style="stroke-width:${W(w)}" d="${d}"/>`;
-  // 타격 준비 자세(참고 그림처럼 비스듬한 앞모습): 다리를 어깨보다 넓게 벌리고 무릎을 굽힘, 손은 뒤쪽(존 쪽) 어깨 옆, 배트는 세움
-  // 타격 준비 자세 옆모습(플레이트 쪽을 봄): 엉덩이를 뒤로 빼고 상체를 앞으로 숙임, 두 무릎 모두 앞으로 굽힘,
-  // 손은 뒤쪽 어깨 위에 모으고 배트는 뒤로 살짝 눕혀 세움
+  // 타자 픽토그램: 관절을 실제 3차원 위치(cm)로 잡고 존과 같은 시점으로 투영 → 몸·팔·배트의 앞뒤가 맞음
+  // 우타자: 홈플레이트 왼쪽 타석에서 플레이트(오른쪽)를 보고 섬. 오른쪽 어깨·뒷발이 포수 쪽(보는 사람 쪽), 왼발이 투수 쪽
+  const sc=h/175, J=(x,yy,z)=>pt(-80+x*sc, yy*h, 20+z*sc);  // x: 플레이트 쪽 +, yy: 키 비율, z: 투수 쪽 +
+  const seg=(w,...q)=>`<path class="pbz-limb" style="stroke-width:${(w*sc).toFixed(1)}" d="M${q.map(v=>J(...v)).join(' L')}"/>`;
+  const hd=pr(-80+7*sc,.885*h,20-1*sc);
+  // 팔: 먼 쪽(왼)팔은 가슴 앞을 지나 팔꿈치가 플레이트 쪽으로, 가까운 쪽(오른)팔은 팔꿈치를 포수 쪽 뒤로 듦. 두 손은 오른쪽 어깨 위에서 배트를 잡음
   const man=`<g class="pbz-man">
-    ${L(.07,`M${P(-.04,.47)} L${P(-.045,.27)} L${P(-.13,.035)}`)}${L(.07,`M${P(-.005,.47)} L${P(.095,.28)} L${P(.12,.035)}`)}
-    ${L(.125,`M${P(-.025,.49)} L${P(.04,.715)}`)}
-    <path class="pbz-bat" style="stroke-width:${W(.022)}" d="M${P(-.04,.79)} L${P(-.13,1.04)}"/>
-    ${L(.04,`M${P(.02,.73)} L${P(-.11,.735)} L${P(-.04,.79)}`)}${L(.042,`M${P(.05,.715)} L${P(-.005,.655)} L${P(-.04,.79)}`)}
-    <circle cx="${(bx+.065*h*k).toFixed(1)}" cy="${(gy-.845*h*k).toFixed(1)}" r="${W(.06)}"/>
+    ${seg(14,[-2,.47,9],[10,.265,22],[2,.035,27])}
+    ${seg(8.5,[5,.735,12],[20,.645,-2],[-3,.81,-20])}
+    ${seg(26,[-4,.48,1],[4,.735,0])}
+    <circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="${(10.5*sc).toFixed(1)}"/>
+    ${(()=>{const r=10.5*sc,cx=hd[0],cy=hd[1],R=r*1.08,yb=cy-r*.25; // 타자 헬멧: 머리를 덮는 둥근 윗부분 + 투수 쪽 챙, 경계는 흰 선
+      return `<path d="M${(cx-R).toFixed(1)} ${yb.toFixed(1)} A${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${(cx+R).toFixed(1)} ${yb.toFixed(1)} L${(cx+R+r*.75).toFixed(1)} ${(yb+r*.05).toFixed(1)} Q${(cx+R+r*.85).toFixed(1)} ${(yb+r*.32).toFixed(1)} ${(cx+R).toFixed(1)} ${(yb+r*.3).toFixed(1)} L${(cx-R).toFixed(1)} ${(yb+r*.3).toFixed(1)} Z"/>
+      <path class="pbz-helm-line" d="M${(cx-R).toFixed(1)} ${(yb+r*.32).toFixed(1)} L${(cx+R+r*.6).toFixed(1)} ${(yb+r*.32).toFixed(1)}"/>`})()}
+    ${seg(14,[-4,.47,-6],[8,.265,-20],[-2,.035,-26])}
+    ${seg(8.5,[2,.735,-12],[-8,.77,-40],[-3,.81,-20])}
+    <path class="pbz-bat" style="stroke-width:${(4*sc).toFixed(1)}" d="M${J(-3,.81,-20)} L${J(-15,1.19,-42)}"/>
   </g>`;
   // 비교용 물건: 실제 크기의 보통 의자(좌판 높이 약 45cm, 등받이 위 약 85cm), 홈플레이트 오른쪽
   const cp=(X,Y,Zd)=>pt(X,Y,Zd), c0=50;
