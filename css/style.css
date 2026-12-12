@@ -407,6 +407,7 @@ body.team #topbar h1{color:inherit}
 .md .ab-shot img{width:62%;border-radius:14px 14px 0 0;box-shadow:0 1px 6px rgba(0,0,0,.15);display:block;margin:0 auto}
 .md .ab-tx{padding:12px 14px 14px;font-size:14px}
 .md .ab-tx p{margin:4px 0}.md .ab-tx ul{padding-left:16px}
+.md .md-sm{font-size:12px;color:var(--sub)}
 .md .md-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 /* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
 .md a.nt-row{text-decoration:none}

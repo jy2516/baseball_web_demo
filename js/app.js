@@ -1232,6 +1232,7 @@ function mdHtml(t){
     if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue} // 구분선: ---
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
+    else if(/^※ /.test(line)) out+=`<p class="md-sm">${inl(line)}</p>`; // ※ 로 시작하면 작은 글씨 안내
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
   }
   close(0);endTb();return out;
