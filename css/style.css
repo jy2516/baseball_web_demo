@@ -408,6 +408,12 @@ body.team #topbar h1{color:inherit}
 .md .ab-tx{padding:12px 14px 14px;font-size:14px}
 .md .ab-tx p{margin:4px 0}.md .ab-tx ul{padding-left:16px}
 .md .md-sm{font-size:12px;color:var(--sub)}
+.md .md-fold{border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0;padding:0 14px}
+.md .md-fold>summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.md .md-fold>summary::-webkit-details-marker{display:none}
+.md .md-fold>summary::after{content:'펼치기 ▾';font-weight:400;font-size:13px;color:var(--sub);flex:none}
+.md .md-fold[open]>summary::after{content:'접기 ▴'}
+.md .md-fold[open]{padding-bottom:10px}
 .md .md-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 /* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
 .md a.nt-row{text-decoration:none}
