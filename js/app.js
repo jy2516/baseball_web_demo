@@ -74,7 +74,7 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   // 홈 제목은 마크와 한 덩어리로: Qrun은 굵게, 홈은 회색으로 한 단계 낮춰요
   if(title==='Qrun 홈') $title.innerHTML='<span class="th">홈</span>'; // Qrun 글자 로고(assets/qrun-wordmark.svg) 옆에 '홈'만
   // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+이름, 안쪽 화면은 ‹+이름. ☰는 어느 화면이든 오른쪽 끝 같은 자리
-  document.getElementById('brand').style.display=back?'none':'flex';
+  document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 선수·구단 화면은 KBO·구단 기록이라 큐런 로고 안 붙임
   $menu.style.display='block';
   $title.classList.remove('ts');$back.style.display=back?'block':'none';closeDrawer();
   setTheme(teamCode);
