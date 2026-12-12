@@ -70,7 +70,7 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   $title.textContent=title;$view.innerHTML=html;
   // 홈 제목은 마크와 한 덩어리로: Qrun은 굵게, 홈은 회색으로 한 단계 낮춰요
   if(title==='Qrun 홈') $title.innerHTML='<span class="th">홈</span>'; // Qrun 글자 로고(assets/qrun-wordmark.svg) 옆에 '홈'만
-  document.getElementById('brand').style.display=tab==='home'&&!back?'flex':'none'; // 큐런 마크는 홈에만
+  document.getElementById('brand').style.display=(tab==='home'&&!back)||teamCode?'flex':'none'; // 큐런 마크는 홈과 구단·선수 화면에 (어느 화면이든 같은 서비스로 보이게)
   // [SEARCH-07] 기록 화면(선수·순위·다가오는 기록)에서는 뒤로가기 ‹ 옆에 ☰도 둬서 다른 구단·기록으로 바로 넘어가요
   const both=!menu&&back&&tab==='records';
   $menu.style.display=menu||both?'block':'none';// ☰는 항상 오른쪽 끝, 메뉴도 오른쪽에서 열려요. 뒤로가기 ‹는 왼쪽 (서로 멀리)
