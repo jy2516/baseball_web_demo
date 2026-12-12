@@ -361,11 +361,18 @@ function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml(
 /* ---------- 플레이북 ---------- */
 /* [PB-05] 플레이북 맨 위 야구장 그림: 마운드 → 구종 분석, 홈플레이트 → 작전 분석 (두 항목은 아래 목록에서 뺌) */
 const PB_FIELD={pitch:{x:160,y:186,lx:160,ly:156},tactic:{x:160,y:240,lx:160,ly:270}};
+// [PB-07] 야구장 위치별 버튼: 마운드는 구종 화면으로, 나머지는 아래 칸에 작전·예외 상황 이름만 먼저 보여 줌
+const PB_SPOTS=[
+  {k:'bat',  t:'타석',x:160,y:240,lx:160,ly:272},
+  {k:'run',  t:'주루',x:214,y:184,lx:262,ly:214},
+  {k:'def',  t:'수비',lx:78, ly:140},
+  {k:'bench',t:'벤치',lx:66, ly:214},
+  {k:'park', t:'구장',lx:160,ly:72}];
 function pbField(){
-  const spot=(k,inner)=>{const f=PB_FIELD[k];return `<a class="pbf-spot" href="#/playbook/${k}" aria-label="${PLAYBOOK[k].title}">
-    <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/>${inner}
-    <circle cx="${f.x}" cy="${f.y}" r="30" fill="transparent"/>
-    <g class="pbf-tag"><rect x="${f.lx-40}" y="${f.ly-12}" width="80" height="24" rx="12"/><text x="${f.lx}" y="${f.ly+4.5}">${PLAYBOOK[k].title} ›</text></g></a>`};
+  const tag=(x,y,t)=>`<g class="pbf-tag"><rect x="${x-34}" y="${y-12}" width="68" height="24" rx="12"/><text x="${x}" y="${y+4.5}">${t} ›</text></g>`;
+  const f=PB_FIELD.pitch;
+  const spot=o=>`<a class="pbf-spot" href="javascript:void 0" data-spot="${o.k}" onclick="pbSpot('${o.k}')" aria-label="${o.t}">
+    ${o.x?`<circle class="pbf-ring" cx="${o.x}" cy="${o.y}" r="16"/><circle cx="${o.x}" cy="${o.y}" r="28" fill="transparent"/>`:''}${tag(o.lx,o.ly,o.t)}</a>`; // 위치 표시가 필요 없는 수비·벤치·구장은 동그라미 없이 이름표만
   return `<div class="pbf"><svg viewBox="0 32 320 254" role="img" aria-label="야구장 그림">
     <path class="pbf-grass" d="M160 240 L19 99 A200 200 0 0 1 301 99 Z"/>
     <path class="pbf-warn" d="M19 99 A200 200 0 0 1 301 99" fill="none"/>
@@ -376,9 +383,24 @@ function pbField(){
     <rect class="pbf-bag" x="209" y="179" width="10" height="10" transform="rotate(45 214 184)"/>
     <rect class="pbf-bag" x="155" y="125" width="10" height="10" transform="rotate(45 160 130)"/>
     <rect class="pbf-bag" x="101" y="179" width="10" height="10" transform="rotate(45 106 184)"/>
-    ${spot('pitch',`<circle class="pbf-dirt" cx="160" cy="186" r="11"/><rect class="pbf-bag" x="155" y="184" width="10" height="3"/>`)}
-    ${spot('tactic',`<circle class="pbf-dirt" cx="160" cy="240" r="13"/><path class="pbf-bag" d="M155 236 h10 v4 l-5 5 l-5 -5 z"/>`)}
-  </svg></div>`;
+    <circle class="pbf-dirt" cx="160" cy="240" r="13"/><path class="pbf-bag" d="M155 236 h10 v4 l-5 5 l-5 -5 z"/>
+    
+    <a class="pbf-spot" href="#/playbook/pitch" aria-label="${PLAYBOOK.pitch.title}">
+      <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/><circle class="pbf-dirt" cx="160" cy="186" r="11"/><rect class="pbf-bag" x="155" y="184" width="10" height="3"/>
+      <circle cx="${f.x}" cy="${f.y}" r="28" fill="transparent"/>${tag(f.lx,f.ly,'구종')}</a>
+    ${PB_SPOTS.map(spot).join('')}
+  </svg></div><div id="pbf-panel"><p class="muted pbf-hint">야구장 위 위치를 눌러 작전·규칙 보기</p></div>`;
+}
+const pbAcc=(i,open)=>`<details class="pbacc" id="pb-${i.id}"${open?' open':''}><summary>${i.name}</summary><p>${i.body}</p></details>`;
+// 묶음도 접어 두고, 눌러야 그 안의 항목 이름이 보임 (검색으로 들어온 항목이 있으면 그 묶음만 펼침)
+const pbGrp=(lab,a,item)=>{const on=a.some(i=>i.id===item);return `<details class="pbgrp"${on?' open':''}><summary>${lab}<span class="pbgrp-n">${a.length}</span></summary><div class="card pbacc-list">${a.map(i=>pbAcc(i,i.id===item)).join('')}</div></details>`};
+function pbSpot(k){
+  const o=PB_SPOTS.find(x=>x.k===k);
+  document.querySelectorAll('.pbf-spot').forEach(a=>a.classList.toggle('on',a.dataset.spot===k));
+  const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?pbGrp(lab,a):''};
+  const el=document.getElementById('pbf-panel');
+  el.innerHTML=`<h2>${o.t}</h2>`+part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황');
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 /* [PB-06] 구종 분석: 구종마다 궤적 애니메이션 (오른손 투수 기준, 회색 점선 = 직구)
    왼쪽 = 포수 시점(옆 움직임), 오른쪽 = 옆에서 본 모습(위아래 움직임), 아래 = 실밥 있는 공의 회전 방향.
@@ -463,6 +485,11 @@ function pitchAnimStart(){
     o.f.addEventListener('click',()=>play(o));
     o.f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(o)}})});
 }
+function pbGroups(items,card,item){
+  if(!items.some(i=>i.g)) return items.map(card).join('');
+  const gs=[];items.forEach(i=>{let g=gs.find(x=>x.n===i.g);if(!g)gs.push(g={n:i.g,a:[]});g.a.push(i)});
+  return gs.map(g=>pbGrp(g.n,g.a,item)).join('');
+}
 function playbook(sec,item){
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title})));
@@ -472,11 +499,11 @@ function playbook(sec,item){
     // [UX-04] 준비 중인 칸은 숨김 (자료가 없으면 제목째 빼고, 항목이 없는 분류도 목록에서 뺌)
     page('플레이북',pbField()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'')+`
       <h2>용어·개념 정리</h2>
-      <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+      <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&k!=='rare'&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
-  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+s.items.map(i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p></div>`).join('')+
+  page(s.title,(s.intro?`<p class="pb-intro">${s.intro}</p>`:'')+(sec==='pitch'?`<div class="pb-legend">오른손 투수 기준 · <i class="lg-trail"></i>공의 길 · <i class="lg-ghost"></i>직구와 비교</div>`:'')+(s.items.length?'':'<p class="muted">아직 올라온 자료 없음. 기사와 자료를 모아 곧 채울 예정</p>')+pbGroups(s.items,i=>`<div class="card pbitem" id="pb-${i.id}"><b>${i.name}</b>${i.formula?`<div class="pb-formula">${i.formula}</div>`:''}${sec==='pitch'?pitchAnim(i.id,i.name):''}<p style="margin:6px 0 0">${i.body}</p></div>`,item)+(sec==='tactic'?`<div class="list card"><a class="row" href="#/playbook/rare"><span><b>이럴 땐 어떻게? 예외 상황</b><br><span class="muted">낫아웃 · 인필드 플라이 · 보크 · 4번째 아웃 …</span></span></a></div>`:'')+
     `<div class="note">기록 화면에서 ⓘ 용어 설명의 '플레이북에서 자세히 ›'를 누르면 이 화면의 해당 설명으로 이동</div>`,{tab:'playbook',back:true});
   if(sec==='pitch') pitchAnimStart();
   if(item){const el=document.getElementById('pb-'+item);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
