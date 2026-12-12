@@ -694,13 +694,15 @@ function teamDetail(code){
   const favOn=fav.get().teams.includes(code);
   page('검색',` <!-- 맨 위 제목은 탭 이름 그대로, 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
     <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
-      <div class="hero">
-        <div style="display:flex;gap:14px;align-items:center">
-          <div class="t-logo"><img src="${EMBLEM[code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${code}.png'"></div>
-          <div style="flex:1"><div class="big" style="font-size:20px">${t.full}</div><div style="opacity:.85">${s.year} 정규시즌</div></div>
-          <button class="chip" onclick="fav.toggle('teams','${code}');route()">${favOn?'★ 관심':'☆ 관심'}</button>
-        </div>
-        <div class="stats"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.d}-${s.l}</b><small>승-무-패</small></div></div>${d.manager?`<div class="t-mgr">감독 <b>${esc(d.manager)}</b></div>`:''}${teamPayLine(code)}</div>
+      <div class="hero hx"> <!-- [REC-18] 선수 화면과 같은 틀: 이름 줄 → 한 줄 요약 → 핵심 숫자 → 연봉은 흰 줄로 -->
+        <div class="hx-top"><div class="hx-ph lg"><img src="${EMBLEM[code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${code}.png'"></div>
+          <div class="hx-id"><div class="hx-nm">${t.full}</div><div class="hx-sub">${s.year} 시즌${d.manager?` · 감독 ${esc(d.manager)}`:''}</div></div>
+          <button class="hx-fav${favOn?' on':''}" aria-label="${favOn?'관심 구단 해제':'관심 구단으로'}" onclick="fav.toggle('teams','${code}');route()">${favOn?'★':'☆'}</button></div>
+        ${(()=>{const ty=(d.tenYears||[]).filter(y=>y.y<s.year), best=ty.length?Math.min(...ty.map(y=>y.rank)):null; // 한 줄 요약: 최근 10년과 비교
+          const tail=best==null?'':s.rank<best?(s.rank===1?` · 최근 ${ty.length+1}년 중 첫 1위`:` · 최근 ${ty.length+1}년 중 최고 순위`):'';
+          return `<div class="hx-say"><i>${s.year}</i><span>최종 순위 ${s.rank}위${tail}</span></div>`})()}
+        <div class="hx-strip c3"><div><b>${s.rank}위</b><small>순위</small></div><div><b>${pct.toFixed(3)}</b><small>승률</small></div><div><b>${s.w}-${s.l}-${s.d}</b><small>승-패-무</small></div></div></div>
+      ${teamPayLine(code)}
       <div class="chips" style="margin-bottom:8px"> <!-- 그래프 전환. 처음엔 시즌 중이면 올해, 비시즌이면 최근 10년 -->
         <button class="chip ${!season?'on':''}" onclick="demoSeason=false;route()">최근 10년</button>
         <button class="chip ${season?'on':''}" onclick="demoSeason=true;route()">${s.year} 시즌</button></div>
@@ -810,8 +812,8 @@ function capYear(){const ys=Object.keys(SAL_CAP?.total||{}).sort();return ys[ys.
 function teamPayLine(code){
   const y=capYear(),tot=y&&SAL_CAP.total[y][code],cap=y&&SAL_CAP.cap[y];
   if(!tot||!cap)return'';
-  return `<a class="t-pay" href="#/records/team/${code}/pay"><span>총연봉 <b>${eok(tot)}</b> / 샐러리캡 ${eok(cap)}</span><i aria-hidden="true">›</i>
-    <span class="t-paybar"><i style="width:${Math.min(100,tot/cap*100).toFixed(1)}%"></i></span><small>${y} KBO 발표 · 상위 40명</small></a>`;
+  const r=Math.min(100,tot/cap*100);
+  return `<a class="hx-meta hx-pay" href="#/records/team/${code}/pay"><div class="r"><span class="k">${y} 연봉</span><div class="v"><b>${eok(tot)}</b><span class="m"> / 캡 ${eok(cap)}</span><span class="hx-bar"><i style="width:${r.toFixed(1)}%"></i></span><span class="m">${Math.round(tot/cap*100)}%</span><i class="go" aria-hidden="true">›</i></div></div></a>`;
 }
 const payWon=raw=>{const n=+String(raw||'').replace(/[^\d]/g,'');return /달러|\$|USD/i.test(raw||'')?null:n||null}; // 원화 연봉(만원), 달러는 따로
 function teamPay(code){
@@ -992,13 +994,7 @@ function playerDetail(id,sub='basic'){
     body=parksHtml(p,isP);
   }
   page(p.name,`
-    <div class="hero" style="display:flex;gap:14px;align-items:center">
-      <div class="p-side"><div class="face" style="border-color:#fff">${faceHtml(p)}</div> <!-- 사진 88px, 관심 버튼은 사진 아래 (오른쪽 글자 칸을 넓게) -->
-      <button class="chip" style="white-space:nowrap" onclick="fav.toggle('players','${id}');route()">${on?'★ 관심':'☆ 관심'}</button></div>
-      <div style="flex:1"><div class="big" style="font-size:20px">${p.name}${p.hand?`<span class="hand-chip">${esc(p.hand)}</span>`:''}</div>${milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:''}${inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:''}<div style="opacity:.85">${p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`}</div>${(()=>{const b=p.birthday?p.birthday.split('-').map(Number):null; // 생년월일 · 키 · 몸무게 (작게)
-        const parts=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean);
-        return parts.length?`<div class="p-body">${esc(parts.join(' · '))}</div>`:''})()}${careerPath(p)}${payLine(p)}${honorBadges(p)}</div>
-    </div>
+    ${playerHero(p,t,isP,id,on)}
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
     <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
       <h2 style="margin-top:0">선수 특징</h2>
@@ -1009,7 +1005,55 @@ function playerDetail(id,sub='basic'){
   `,{tab:'records',back:true,teamCode:inSangmu(p)?'sangmu':clubOf(p)});
   $title.classList.add('ts');titleOnScroll(); // 이름은 사진 옆에 있으니 맨 위 제목은 내려서 사진이 가려질 때만
   if(window.pctMount) pctMount(p);
+  heroRanks(p,isP);
   showHonorFocus();
+}
+
+/* [REC-18] 선수 화면 맨 위 '올해 요약판': 이름 줄 → 한 줄 요약 → 핵심 숫자 4칸(리그 순위) → 수상·이력·신체는 흰 줄로.
+   숫자는 올해 1군 기록(없으면 가장 최근 1군 시즌), 순위는 data/ranks/<기록>.json (비율 기록은 규정 충족 선수 중 순위) */
+function heroSeason(p){
+  const S=(p.seasons||[]).filter(s=>s.level==='1군').sort((a,b)=>a.y-b.y);
+  return S.at(-1)||[...(p.seasons||[])].sort((a,b)=>a.y-b.y).at(-1)||null;
+}
+function heroCols(p,isP,s){ // [순위 파일 키, 이름, 값]
+  if(!s) return [];
+  if(isP){const sv=s.SV||0,hd=s.HLD||0,w=s.W||0, mid=sv+hd>w?(sv>=hd?['SV','세이브',sv]:['HLD','홀드',hd]):['W','승',w];
+    return [['ERA','평균자책점',fx(s.ERA??s.era,2)],mid,['SO','탈삼진',s.SO??s.so??'-'],['WHIP','WHIP',fx(s.whip,2)]]}
+  return [['AVG','타율',fx(s.AVG??s.avg,3)],['HR','홈런',s.HR??s.hr??'-'],['RBI','타점',s.RBI??s.rbi??'-'],['OPS','OPS',fx(s.ops,3)]];
+}
+function playerHero(p,t,isP,id,on){
+  const s=heroSeason(p), cols=heroCols(p,isP,s), now=s&&s.level==='1군'&&s.y===(TOP?.season||REAL?.league?.season);
+  const sub=p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`;
+  const mil=(milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:'')
+    +(inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:'');
+  const note=p.features?.note&&p.features.note!=='없음'?p.features.note.replace(/^\d{4}\s*/,''):''; // 한 줄 요약의 뒤쪽 (예: 통산 1000타점까지 16개). 앞쪽 리그 순위는 heroRanks가 채움
+  const strip=cols.length?`<div class="hx-strip">${cols.map(([k,l,v])=>{const inner=`<b>${v}</b><small>${l}</small><em data-rk="${k}">&nbsp;</em>`;
+      return now&&v!=='-'?`<a href="#/records/rank/${k}/${esc(id)}">${inner}</a>`:`<div>${inner}</div>`}).join('')}</div>
+    <div class="hx-cap">${s.y} ${s.level}${now?' · 숫자 누르면 순위 보기':''}</div>`:'';
+  const b=p.birthday?p.birthday.split('-').map(Number):null;
+  const body=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean).join(' · ');
+  const path=careerPath(p).replace(/^<div class="p-path">|<\/div>$/g,''), pay=payLine(p), hb=honorBadges(p);
+  const row=(k,v)=>v?`<div class="r"><span class="k">${k}</span><div class="v">${v}</div></div>`:'';
+  return `<div class="hero hx">
+      <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
+        <div class="hx-id"><div class="hx-nm">${esc(p.name)}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
+        <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'★':'☆'}</button></div>
+      <div class="hx-say" id="hx-say"${note?'':' hidden'}><i>${s?s.y:''}</i><span data-say>${esc(note)}</span></div>
+      ${strip}
+    </div>
+    <div class="hx-meta">${row('수상',hb)}${row('이력',[path,pay].filter(Boolean).join(' · '))}${row('신체',body?esc(body):'')}</div>`;
+}
+async function heroRanks(p,isP){ // 숫자 아래 리그 순위 + 한 줄 요약 앞쪽 ('타율 리그 1위')
+  const s=heroSeason(p); if(!s||s.level!=='1군'||s.y!==(TOP?.season||REAL?.league?.season)) return;
+  const cols=heroCols(p,isP,s), id=String(p.id), got=[], say=document.getElementById('hx-say'); // 불러오는 사이 화면이 다시 그려지면 그 화면 것만 손대요
+  await Promise.all(cols.map(async([k,l])=>{
+    try{const d=RANKS[k]||(RANKS[k]=await getJSON('ranks/'+k+'.json'));if(d.season!==s.y)return;
+      const r=(d.rate?d.qualified:d.all).find(x=>x.id===id);
+      const el=say?.parentNode.querySelector(`.hx-strip [data-rk="${k}"]`);if(!r||!el)return;
+      el.textContent=`${r.r}위`;got.push([r.r,l]);}catch(e){}}));
+  const best=got.sort((a,b)=>a[0]-b[0])[0];
+  if(!best||best[0]>10||!say?.isConnected) return; // 리그 10위 안일 때만 요약에 올림
+  const sp=say.querySelector('[data-say]');sp.textContent=`${best[1]} 리그 ${best[0]}위`+(sp.textContent?' · '+sp.textContent:'');say.hidden=false;
 }
 
 // 다가오는 기록 기준: scraper/calc.py의 HITTER_GOALS·PITCHER_GOALS와 같아야 해요 (이름, 단위, 목표, 얼마나 남았을 때 보여줄지)

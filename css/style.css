@@ -625,3 +625,40 @@ i.tlogo{display:inline-block}
 .gwx{display:block;font-size:11px;color:#555;margin-top:1px;white-space:nowrap}
 .gwx.dome{color:var(--sub)}
 .gwx-note{margin:8px 0 0;font-size:12px;color:var(--sub)}
+
+/* [REC-18] 선수·구단 화면 맨 위 '올해 요약판' (두 화면 같은 틀)
+   이름 줄 → 한 줄 요약 → 핵심 숫자 칸(리그 순위) → 아래 흰 줄에 수상·이력·신체(선수) / 연봉(구단) */
+.hero.hx{margin:-14px -14px 0;padding:18px 16px 14px}
+.hx-top{display:flex;gap:14px;align-items:center}
+.hx-ph{width:72px;height:72px;border-radius:50%;overflow:hidden;background:#fff;flex:none;border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
+.hx-ph img{width:100%;height:100%;object-fit:cover}
+.hx-ph.lg{border-radius:16px;border:0}.hx-ph.lg img{width:56px;height:56px;object-fit:contain}
+.hx-id{flex:1;min-width:0}
+.hx-nm{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.hx-sub{font-size:13.5px;opacity:.88;margin-top:3px}
+.hx-fav{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:19px;flex:none;opacity:.85;cursor:pointer}
+.hx-fav.on{background:#fff;color:var(--team);border-color:#fff;opacity:1}
+.hx-say{margin-top:14px;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
+.hx-say[hidden]{display:none}
+.hx-say i{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--team-fg);color:var(--team)}
+.hx-strip{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,currentColor 13%,transparent);border-radius:14px;padding:12px 2px}
+.hx-strip.c3{grid-template-columns:repeat(3,1fr)}
+.hx-strip>*{text-align:center;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);color:inherit;text-decoration:none;min-width:0}
+.hx-strip>:first-child{border:0}
+.hx-strip b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.hx-strip small{font-size:11.5px;opacity:.8}
+.hx-strip em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px;min-height:1.2em}
+.hx-cap{font-size:11px;opacity:.7;margin-top:6px;text-align:right}
+.hx-meta{display:flex;flex-direction:column;gap:8px;background:#fff;margin:0 -14px 14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:#333;text-decoration:none}
+.hx-meta:empty{display:none}
+.hx-meta .r{display:flex;gap:8px;align-items:flex-start}
+.hx-meta .k{flex:none;color:#888;font-size:12px;min-width:30px;padding-top:3px}
+.hx-meta .v{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;line-height:1.5}
+.hx-meta .p-pay{display:inline;opacity:1;font-size:13px;margin:0}
+.hx-meta .hbs{margin:0;gap:6px}
+.hx-meta .hb{border:0;background:#f2f0ea;color:#222;padding:4px 10px;font-size:12.5px;font-weight:600}
+.hx-meta .hb b{color:var(--team)}.hx-meta .hb .hb-ic{color:var(--team)}
+.hx-meta .m{color:#888}
+.hx-bar{flex:1;height:6px;border-radius:3px;background:#eee;overflow:hidden;min-width:60px}.hx-bar i{display:block;height:100%;background:var(--team)}
+.hx-pay .go{font-style:normal;color:#999}
+body.fa .hx-meta .hb b,body.fa .hx-meta .hb .hb-ic{color:#111}
