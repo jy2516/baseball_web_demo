@@ -238,7 +238,7 @@ function favSlotHtml(c){
     open=`<div class="fo-box"><span class="k">${season} 개막까지</span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</div>`;
   }else open=`<div class="fo-box"><span class="k">${season} 개막</span><span class="v sm">일정 발표 전</span><small>KBO 발표 후 D-day 표시</small></div>`;
   const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,''); // 1차·2차 둘 다면 나라 이름은 빼고 도시만 (칸이 좁아서)
-  const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+' → '+esc(place(cp.second)):esc(cp.first)}</span>
+  const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+((place(cp.first)+place(cp.second)).length>9?'<br>→ ':' → ')+esc(place(cp.second)):esc(cp.first)}</span>
     <small>${cp.depart?(today>=cp.depart&&(!cp.return||today<=cp.return)?'캠프 진행 중':mdDot(cp.depart)+' 출국')+(cp.return?' · '+mdDot(cp.return)+' 귀국':''):esc(cp.note||'')}</small>`:`<span class="v sm">발표 전</span>`}</div>`;
   // 스토브리그: 이 구단에 들어온 사람 / 나간 사람 / 남은 사람 (최근 순)
   const rows=[];const M=FA_MKT&&FA_MKT.season===season?FA_MKT.players:[];
@@ -250,7 +250,8 @@ function favSlotHtml(c){
   // 구단 사이를 옮긴 이동(보상선수·트레이드 등)은 FA처럼 들어오면 '영입', 나가면 '이적'. 어떤 이동인지는 설명 줄에 (입대·전역·방출은 그대로)
   const own=['입대','전역','방출'];
   for(const m of O?.moves||[]){const det=' · '+esc(m.detail||m.kind);
-    if(m.to===c)rows.push({p:m,t:'in',tag:own.includes(m.kind)?m.kind:'영입',sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+(m.from?det:''),d:m.date});
+    if(m.to===c&&m.from===c)rows.push({p:m,t:'st',tag:'잔류',sub:esc(m.detail||m.kind),d:m.date}); // 같은 구단 재계약(외국인 등)
+    else if(m.to===c)rows.push({p:m,t:'in',tag:own.includes(m.kind)?m.kind:'영입',sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+(m.from?det:''),d:m.date});
     else if(m.from===c)rows.push({p:m,t:'out',tag:own.includes(m.kind)?m.kind:'이적',sub:(m.to?`→ ${nm(m.to)}`:esc(m.kind))+(m.to?det:''),d:m.date});}
   const ord={in:0,out:1,st:2};rows.sort((a,b)=>ord[a.t]-ord[b.t]||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류·미계약, 같은 칸은 최근 순
   const cnt=t=>rows.filter(r=>r.t===t).length;
