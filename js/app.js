@@ -1214,7 +1214,10 @@ function mdHtml(t){
     .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   let out='',lv=0;const close=n=>{while(lv>n){out+='</ul>';lv--}};
   let tb=null;const endTb=()=>{if(tb){out+=`<div class="card scroll md-tb"><table>${tb.join('')}</table></div>`;tb=null}};
+  let sl=null; // [MORE-15] '::: 넘기기' ~ ':::' 사이: 그림 한 줄마다 카드 한 장, 옆으로 넘기기 (큐런 소개 주요 기능)
   for(const line of t.split('\n')){
+    if(sl){if(line.trim()===':::'){out+=mdSlides(sl,mdHtml);sl=null}else sl.push(line);continue}
+    if(line.trim()==='::: 넘기기'){close(0);endTb();sl=[];continue}
     if(/^\|.*\|\s*$/.test(line)){ // 표: | 칸 | 칸 | (둘째 줄 |---| 는 구분선)
       const c=line.trim().slice(1,-1).split('|').map(x=>x.trim());
       if(c.every(x=>/^:?-+:?$/.test(x)))continue;
@@ -1232,6 +1235,16 @@ function mdHtml(t){
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
   }
   close(0);endTb();return out;
+}
+function mdSlides(lines,md){
+  const cards=[];for(const l of lines){const m=l.trim().match(/^!\[(.*?)\]\((assets\/[^)\s]+)\)$/);if(m)cards.push({src:m[2],alt:m[1],tx:[]});else if(cards.length)cards.at(-1).tx.push(l)}
+  if(!cards.length)return'';
+  return `<div class="ab-sl"><div class="ab-track">${cards.map(c=>`<div class="ab-card"><div class="ab-shot"><img src="${esc(c.src)}" alt="${esc(c.alt)}" loading="lazy"></div><div class="ab-tx">${md(c.tx.join('\n'))}</div></div>`).join('')}</div><div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(cards.length)}</div></div>`;
+}
+function abSlider(root){ // 넘기기 카드 아래 점: 지금 보이는 카드 표시
+  root.querySelectorAll('.ab-sl').forEach(box=>{const tr=box.querySelector('.ab-track'),dots=[...box.querySelectorAll('.news-dots b')],cards=[...tr.children];
+    const mark=()=>{const w=cards[0].offsetWidth+10,cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
+    tr.addEventListener('scroll',mark,{passive:true});mark()});
 }
 // [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
 function mdFold(t,unit){
@@ -1286,6 +1299,7 @@ function aboutPage(){
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     const body=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').trim();
     box.innerHTML=body?mdHtml(body):'<p class="muted">소개 글 없음</p>';
+    abSlider(box);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
