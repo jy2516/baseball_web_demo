@@ -1216,8 +1216,9 @@ function mdHtml(t){
   let tb=null;const endTb=()=>{if(tb){out+=`<div class="card scroll md-tb"><table>${tb.join('')}</table></div>`;tb=null}};
   let sl=null; // [MORE-15] '::: 넘기기' ~ ':::' 사이: 그림 한 줄마다 카드 한 장, 옆으로 넘기기 (큐런 소개 주요 기능)
   for(const line of t.split('\n')){
-    if(sl){if(line.trim()===':::'){out+=mdSlides(sl,mdHtml);sl=null}else sl.push(line);continue}
+    if(sl){if(line.trim()===':::'){out+=sl.fold!=null?`<details class="md-fold"><summary>${inl(sl.fold)}</summary>${mdHtml(sl.join('\n'))}</details>`:mdSlides(sl,mdHtml);sl=null}else sl.push(line);continue}
     if(line.trim()==='::: 넘기기'){close(0);endTb();sl=[];continue}
+    if(/^::: 접기 /.test(line.trim())){close(0);endTb();sl=[];sl.fold=line.trim().slice(7);continue} // '::: 접기 제목' ~ ':::': 눌러야 펼쳐지는 칸
     if(/^\|.*\|\s*$/.test(line)){ // 표: | 칸 | 칸 | (둘째 줄 |---| 는 구분선)
       const c=line.trim().slice(1,-1).split('|').map(x=>x.trim());
       if(c.every(x=>/^:?-+:?$/.test(x)))continue;
