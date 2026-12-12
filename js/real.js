@@ -1,11 +1,12 @@
 /* ===== 실제 데이터 연결 =====
- * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 data/*.json을 불러와 샘플을 바꿔 끼워요.
+ * GitHub Actions가 매일 KBO 공식 사이트에서 모아 둔 data/*.json을 불러와요. 못 불러오면 비워 두고 "불러오지 못함"을 알려요 [DATA-00].
  * 처음 접속할 때는 작은 파일만 읽어요: index(구단·선수 목록, 다가오는 기록), 순위, 일정.
  * 구단·선수 화면을 열 때 그 구단의 상세 기록(team.json, players.json)만 불러와요.
- * 불러오기에 실패하면 샘플 그대로 보여줘요.
+ * [DATA-00] 불러오기에 실패하면 가짜 값으로 채우지 않고 빈 칸 + '불러오지 못함'을 보여 줘요.
  */
 const DATA_URL='data/';
-const SAMPLE={}, LOADING={};
+const LOADING={};
+let DATA_STATE='loading'; // loading · ok · fail (화면 빈 칸 안내에 씀)
 const getJSON=p=>fetch(DATA_URL+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json()});
 
 /* 선수 목록용 가벼운 선수 정보 (상세 기록은 구단을 열 때) */
@@ -34,14 +35,11 @@ async function loadBase(){
 
   // 실제 데이터가 있는 구단: 우선 가벼운 목록만
   for(const code of index.teams){
-    if(TEAM_DATA[code]&&!SAMPLE[code]) SAMPLE[code]=TEAM_DATA[code];
     const t=TEAMS.find(t=>t.code===code); if(t) t.active=true;
     TEAM_DATA[code]={stub:true,players:Object.entries(index.players).filter(([,x])=>x.team===code).map(([id,x])=>stubPlayer(id,x))};
   }
-  // 다가오는 기록: 실제 구단은 공식 통산 기록으로 계산한 값, 나머지 구단은 샘플
-  const real=new Set(index.teams);
-  const keep=UPCOMING.filter(u=>!real.has(u.player.split('-')[0]));
-  UPCOMING.splice(0,UPCOMING.length,...index.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})),...keep);
+  // 다가오는 기록: 공식 통산 기록으로 계산한 값만
+  UPCOMING.splice(0,UPCOMING.length,...index.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})));
 
   const b=document.querySelector('.badge');
   if(b&&(meta.checked_at||meta.updated_at)){const [y,m,d]=(meta.checked_at||meta.updated_at).slice(0,10).split('-').map(Number); // 마지막으로 수집이 돈 날(한국 시간). 데이터가 그대로여도 그날 확인한 것 (해외 접속해도 같은 날짜)
@@ -61,9 +59,9 @@ function loadTeam(code){
       manager:t.manager||null, // 감독 (KBO 1군 등록 현황)
       real:true,
     };
-  }).catch(e=>{ // 실패하면 샘플(있으면)로
+  }).catch(e=>{ // [DATA-00] 실패하면 비워 둠 (화면엔 '불러오지 못함')
     console.warn(code+' 기록을 못 불러왔어요:',e);
-    if(SAMPLE[code]) TEAM_DATA[code]=SAMPLE[code]; else delete TEAM_DATA[code];
+    TEAM_DATA[code]={failed:true,players:[]};
     delete LOADING[code];
   });
   return LOADING[code];
@@ -85,4 +83,7 @@ route=function(){
   Promise.all(need.map(loadTeam)).then(()=>baseRoute());
 };
 
-loadBase().then(()=>route()).catch(e=>console.warn('실제 데이터를 못 불러와 샘플로 보여줘요:',e));
+loadBase().then(()=>{DATA_STATE='ok';route()}).catch(e=>{ // [DATA-00] 못 불러오면 빈 칸 그대로 + 맨 위 배지로 알림
+  console.warn('기록 데이터를 못 불러왔어요:',e);DATA_STATE='fail';
+  const b=document.querySelector('.badge');if(b){b.textContent='불러오기 실패';b.title=b.ariaLabel='기록 데이터를 불러오지 못함 · 새로고침 해 보기';b.classList.add('fail')}
+  route()});

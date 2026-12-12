@@ -1,10 +1,11 @@
-/* ===== 데모용 데이터 =====
- * 모든 수치는 구성 점검용 샘플이에요. 실제 데이터로 바꿀 때는 이 파일만 교체하면 돼요.
- * 구단 코드(code)를 기준으로 화면이 그려지므로, 다른 구단은 active:true + 데이터 추가로 확장해요.
+/* ===== 기본 틀 =====
+ * [DATA-00] 가짜(샘플) 기록은 절대 화면에 보여 주지 않아요. 실제 데이터(js/real.js가 data/*.json에서 불러옴)가 오기 전이나
+ * 못 불러왔을 때는 빈 칸으로 두고 '불러오는 중' / '불러오지 못함'을 그대로 알려요.
+ * 여기에는 구단 이름·색·구장처럼 바뀌지 않는 정보와 플레이북 글만 둬요.
  */
 const TEAMS = [
-  {code:'lg',      name:'LG',  full:'LG 트윈스',     color:'#C30452', active:true},
-  {code:'doosan',  name:'두산', full:'두산 베어스',    color:'#131230', active:true},
+  {code:'lg',      name:'LG',  full:'LG 트윈스',     color:'#C30452'},
+  {code:'doosan',  name:'두산', full:'두산 베어스',    color:'#131230'},
   {code:'kia',     name:'KIA', full:'KIA 타이거즈',   color:'#EA0029'},
   {code:'samsung', name:'삼성', full:'삼성 라이온즈',  color:'#074CA1'},
   {code:'lotte',   name:'롯데', full:'롯데 자이언츠',  color:'#041E42'},
@@ -15,89 +16,20 @@ const TEAMS = [
   {code:'kiwoom',  name:'키움', full:'키움 히어로즈',  color:'#820024'},
 ];
 
-/* 리그 순위 (샘플) */
-const STANDINGS = [
-  ['kt',144,90,5,49],['samsung',144,83,3,58],['kia',144,79,2,63],['lg',144,78,1,65],['doosan',144,73,5,66],
-  ['ssg',144,65,5,74],['lotte',144,64,3,77],['nc',144,64,2,78],['hanwha',144,57,4,83],['kiwoom',144,50,4,90]
-].map(([code,g,w,d,l])=>({code,g,w,d,l,pct:w/(w+l)})).sort((a,b)=>b.pct-a.pct);
+/* 리그 순위: 실제 데이터(league.json)로 채움. 오기 전엔 비어 있음 */
+const STANDINGS = [];
 
 /* 구장 (홈팀 기준) */
 const STADIUMS = {lg:'잠실', doosan:'잠실', kia:'광주', samsung:'대구', lotte:'사직', hanwha:'대전', ssg:'문학', nc:'창원', kt:'수원', kiwoom:'고척'};
 
-/* 경기 일정 (샘플): 날짜마다 같은 결과가 나오도록 날짜로 섞어서 만듦. 하루 최대 5경기 */
-function gamesOn(dateStr){
-  const d=new Date(dateStr+'T00:00:00'); if(d.getDay()===1) return []; // 월요일은 경기 없음
-  let seed=+dateStr.replace(/-/g,''); const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
-  const codes=TEAMS.map(t=>t.code).sort(()=>rnd()-.5);
-  const n=rnd()<.2?4:5, today=new Date(); today.setHours(0,0,0,0);
-  const games=[];
-  for(let i=0;i<n;i++){const away=codes[i*2], home=codes[i*2+1];
-    const done=d<today, a=Math.floor(rnd()*10), h=Math.floor(rnd()*10);
-    games.push({away, home, stadium:STADIUMS[home], time:i===0&&d.getDay()!==0&&d.getDay()!==6?'18:30':(d.getDay()===0||d.getDay()===6?'17:00':'18:30'), score:done?`${a} : ${h}`:null});}
-  return games;
-}
+/* 경기 일정: 실제 데이터(schedule.json)가 오면 real.js가 바꿔 끼움. 오기 전엔 경기 없음 */
+let gamesOn = dateStr => [];
 
-const NEWS = [
-  {title:'LG 트윈스, 2027 시즌 스프링캠프 일정 발표', tag:'뉴스'},
-  {title:'통산 2000안타까지 12개 남은 선수는?', tag:'기록'},
-  {title:'비시즌 FA 시장 동향 정리', tag:'뉴스'},
-];
+/* 구단별 상세 데이터: 실제 데이터로만 채움 */
+const TEAM_DATA = {};
 
-/* 구단별 상세 데이터 — 지금은 LG만 있음 */
-const TEAM_DATA = {
-  lg: {
-    season: {year:2026, rank:4, w:78, d:1, l:65},
-    monthly: [ // 시즌 중 월별 승률·순위
-      {m:'3월',pct:.600,rank:3},{m:'4월',pct:.560,rank:4},{m:'5월',pct:.520,rank:5},{m:'6월',pct:.580,rank:4},
-      {m:'7월',pct:.540,rank:4},{m:'8월',pct:.530,rank:4},{m:'9월',pct:.550,rank:4}],
-    tenYears: [ // 비시즌 최근 10년 순위
-      {y:2017,rank:6},{y:2018,rank:8},{y:2019,rank:4},{y:2020,rank:4},{y:2021,rank:3},
-      {y:2022,rank:2},{y:2023,rank:1},{y:2024,rank:3},{y:2025,rank:1},{y:2026,rank:4}],
-    players: buildPlayers('lg'),
-  },
-  doosan: {
-    season: {year:2026, rank:5, w:73, d:5, l:66},
-    monthly: [
-      {m:'3월',pct:.450,rank:7},{m:'4월',pct:.520,rank:6},{m:'5월',pct:.560,rank:4},{m:'6월',pct:.500,rank:5},
-      {m:'7월',pct:.550,rank:5},{m:'8월',pct:.510,rank:5},{m:'9월',pct:.530,rank:5}],
-    tenYears: [
-      {y:2017,rank:2},{y:2018,rank:1},{y:2019,rank:1},{y:2020,rank:3},{y:2021,rank:4},
-      {y:2022,rank:9},{y:2023,rank:5},{y:2024,rank:4},{y:2025,rank:9},{y:2026,rank:5}],
-    players: buildPlayers('doosan'),
-  }
-};
-
-/* 샘플 선수 생성 (이름은 자리표시) */
-function buildPlayers(team){
-  const list=[]; let id=1;
-  const rnd=(s)=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
-  const mk=(squad,pos,n)=>{for(let i=1;i<=n;i++){
-    const pid=team+'-'+(id++), isP=pos==='투수', seed=id*7+team.length*101;
-    const years=[2022,2023,2024,2025,2026].slice(Math.floor(rnd(seed)*3)); // 일부는 5년 미만
-    const seasons=years.map((y,k)=>isP?{
-      y, g:20+Math.round(rnd(seed+k)*40), era:+(2.8+rnd(seed+k*3)*2.4).toFixed(2),
-      k9:+(6+rnd(seed+k*5)*4).toFixed(1), ip:+(40+rnd(seed+k*7)*120).toFixed(1), w:Math.round(rnd(seed+k)*12), so:Math.round(40+rnd(seed+k*2)*120)
-    }:{
-      y, g:60+Math.round(rnd(seed+k)*80), avg:+(.230+rnd(seed+k*3)*.090).toFixed(3),
-      ops:+(.620+rnd(seed+k*5)*.300).toFixed(3), hr:Math.round(rnd(seed+k*7)*28), h:Math.round(60+rnd(seed+k)*110), rbi:Math.round(20+rnd(seed+k*4)*70)
-    });
-    list.push({id:pid, team, squad, pos, no:10+id, name:`${squad} ${pos} ${i}`, seasons,
-      pitchMix: isP? [['직구',45],['슬라이더',25],['체인지업',18],['커브',12]] : null});
-  }};
-  mk('1군','투수',7); mk('1군','포수',2); mk('1군','내야수',5); mk('1군','외야수',4);
-  mk('2군','투수',4); mk('2군','내야수',2); mk('2군','외야수',2);
-  return list;
-}
-
-/* 다가오는 기록 (샘플) */
-const UPCOMING = [
-  {player:'lg-1', title:'통산 1000탈삼진', left:'18개'},
-  {player:'lg-11', title:'통산 1500안타', left:'12개'},
-  {player:'lg-12', title:'통산 200홈런', left:'4개'},
-  {player:'lg-3', title:'통산 100승', left:'3승'},
-  {player:'doosan-2', title:'통산 500경기 등판', left:'7경기'},
-  {player:'doosan-15', title:'통산 300도루', left:'5개'},
-];
+/* 다가오는 기록: 실제 데이터(index.json)로만 채움 */
+const UPCOMING = [];
 
 /* 플레이북: id는 기록 탭 용어 링크의 목적지 */
 const PLAYBOOK = {
