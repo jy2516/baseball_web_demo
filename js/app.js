@@ -1322,7 +1322,6 @@ function games(){
   const off=isOffSeason();
   page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
-    ${off?'':wxCardHtml()}
     ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
 }
