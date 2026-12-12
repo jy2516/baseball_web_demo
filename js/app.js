@@ -459,10 +459,10 @@ function playbook(sec,item){
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
-    page('플레이북',pbField()+`<h2>볼만한 자료 <span class="muted" style="font-size:12px;font-weight:400">(추가 업로드 예정)</span></h2>
-      ${feed.length?art(feed[0],true)+`<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'<p class="muted">곧 채울 예정</p>'}
+    // [UX-04] 준비 중인 칸은 숨김 (자료가 없으면 제목째 빼고, 항목이 없는 분류도 목록에서 뺌)
+    page('플레이북',pbField()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'')+`
       <h2>용어·개념 정리</h2>
-      <div class="list card">${Object.entries(PLAYBOOK).filter(([k])=>!PB_FIELD[k]).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.length?v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')+' …':'자료 준비 중'}</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+      <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]
@@ -741,11 +741,7 @@ function teamLeaders(code,d,s){
 /* [REC-05] 선수 특징 3칸. 실제 데이터(features)가 없으면 샘플 */
 function featureHtml(p,isP){
   const f=p.features;
-  if(!f) return `<div class="feat-grid">
-        <div class="feat"><small>리그 상위 기록</small><b>${isP?'탈삼진 리그 3위':'타율 리그 5위'}</b></div>
-        <div class="feat"><small>최근 10경기</small><b>${isP?'ERA 1.80':'타율 0.380'}</b></div>
-        <div class="feat"><small>특이사항</small><b>없음</b></div></div>
-      <div class="muted" style="font-size:11px;margin-top:6px">※ 샘플</div>`;
+  if(!f) return ''; // [UX-04] 실제 기록(features)이 없으면 칸째 숨김 (예전엔 샘플 숫자를 보여 줘서 진짜처럼 보였음)
   // [REC-19] 최근 흐름 한 장: 최근 10경기를 시즌 성적과 나란히 + 다음 기록. 리그 상위 기록·특이사항은 맨 위 요약 줄에 있어서 여기선 뺌
   const r=f.recent, ss=(p.seasons||[]).filter(x=>r&&x.level===r.level).sort((a,b)=>a.y-b.y).at(-1);
   const rows=[], fut=r&&r.level==='퓨처스'?' <small>퓨처스</small>':'';
@@ -1019,10 +1015,10 @@ function playerDetail(id,sub='basic'){
   page(p.name,`
     ${playerHero(p,t,isP,id,on)}
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
-    <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
+    ${(()=>{const fh=featureHtml(p,isP);return fh?`<section class="feature"> <!-- [REC-05] 최근 흐름: KBO 공식 기록으로 자동 작성 -->
       <h2 style="margin-top:0">최근 흐름</h2>
-      ${featureHtml(p,isP)}
-    </section>
+      ${fh}
+    </section>`:''})()}
     <i id="subtop"></i><div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();keepSubY();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
     <div class="sub-body">${body}</div>
   `,{tab:'records',back:true,teamCode:inSangmu(p)?'sangmu':clubOf(p)});
@@ -1190,9 +1186,31 @@ function noticePage(n){
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
+/* [UX-03] 비시즌: 앞으로 7일 안에 경기가 없으면 (일정 발표 전이거나 개막이 멀었으면) 경기 탭 맨 위를 '비시즌 판'으로.
+   개막 D-day(일정이 나왔으면) + 구단별 스프링캠프(offseason.json). 지난 시즌 결과는 접어 두고, 구장 날씨는 숨김 */
+function isOffSeason(){
+  const t=kstToday(), n=findGameDay(t,1,true); // 오늘 포함 다음 경기일
+  return !n||(new Date(n)-new Date(t))/864e5>7;
+}
+function offSeasonHtml(){
+  const g=REAL?.schedule?.games||{}, today=kstToday(), ns=OFFSEASON?.season||nextSeason();
+  const opening=Object.keys(g).sort().find(d=>d.startsWith(ns+'-')&&d>=today&&(g[d]||[]).some(x=>!x.ex));
+  const dday=opening?`<div class="off-dd"><span>${ns} 정규시즌 개막까지</span><b>D-${Math.round((new Date(opening)-new Date(today))/864e5)}</b><small>${mdDot(opening)} (${'일월화수목금토'[new Date(opening+'T00:00:00Z').getUTCDay()]})</small></div>`
+    :`<div class="off-dd"><span>${ns} 정규시즌 개막</span><b class="sm">일정 발표 전</b><small>KBO 발표 후 D-day 표시</small></div>`;
+  const C=OFFSEASON?.camps||{}, place=x=>String(x||'').replace(/^\S+ /,'');
+  const rows=teamOrder().filter(t=>C[t.code]).map(t=>{const c=C[t.code];
+    return `<a class="off-row" href="#/records/team/${t.code}">${tlogo(t.code)}<b>${esc(t.name)}</b><span>${esc(place(c.first))}${c.second&&c.second!==c.first?' → '+esc(place(c.second)):''}</span><small>${c.depart?mdDot(c.depart)+' 출국':esc(c.note||'')}</small></a>`}).join('');
+  return `<p class="sched-note">${ns-1} 시즌 종료 · 비시즌</p>${dday}
+    ${rows?`<h2>스프링캠프 <span class="muted" style="font-size:12px;font-weight:400">1차 → 2차</span></h2><div class="card off-camps">${rows}</div>`:''}`;
+}
 function games(){
   loadWx();
-  page('경기',`<h2>경기 일정</h2> <!-- [HOME-03] -->
+  const off=isOffSeason();
+  page('경기',off?`${offSeasonHtml()} <!-- [UX-03] 비시즌 -->
+    <details class="fold off-past"><summary>${(REAL?.schedule?.season)||''} 경기 결과 다시 보기</summary><div class="card" id="sched">${scheduleHtml()}</div></details>
+    ${h2hHtml()}
+    ${legendHtml()}`
+  :`<h2>경기 일정</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
     ${wxCardHtml()}
     ${h2hHtml()}
