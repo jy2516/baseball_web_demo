@@ -1,12 +1,15 @@
+/* [TYPE-01] 글자 크기 6단계 (모바일). 새 규칙도 이 중에서만 고르기
+   11 라벨·태그(가장 작은 글자) · 12 보조 설명 · 13 작은 본문 · 14 본문·표 · 16 카드·목록 제목, 큰 숫자 · 20 화면 제목·이름
+   예외: 아이콘 글자(›, ☰, ‹ 등), 입력칸 16px(아이폰 확대 방지), 플레이북 그림 글자, 큐런 글자 로고 */
 /* 흑백 기본 + 구단·선수 화면에서만 --team 색 사용 */
 :root{--fg:#111;--sub:#666;--line:#e3e3e3;--bg:#fff;--soft:#f5f5f5;--team:#111;--team-fg:#fff}
 *{box-sizing:border-box}
 button,input,select,textarea{font-family:inherit} /* [FONT-01] 버튼·입력칸도 같은 글꼴 */
-html,body{margin:0;background:#ddd;color:var(--fg);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;line-height:1.45}
+html,body{margin:0;background:#ddd;color:var(--fg);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.45}
 a{color:inherit;text-decoration:none}
 #app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:64px}
 #topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
-#topbar h1{font-size:17px;margin:0;flex:1}
+#topbar h1{font-size:16px;margin:0;flex:1}
 #back{border:0;background:none;font-size:26px;line-height:1;padding:0 4px;cursor:pointer;color:inherit}
 .badge{font-size:11px;border:1px solid currentColor;border-radius:10px;padding:1px 7px;opacity:.6}
 body.team #topbar{background:var(--team);color:var(--team-fg);border-color:var(--team)}
@@ -35,7 +38,7 @@ body.team .chip.on{background:var(--team);border-color:var(--team)}
 .logo{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1.2;display:block}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .logo.off img{filter:grayscale(1);opacity:.45}
-.logo .tag{position:absolute;left:6px;bottom:6px;font-size:10px;background:#000;color:#fff;border-radius:6px;padding:1px 6px}
+.logo .tag{position:absolute;left:6px;bottom:6px;font-size:11px;background:#000;color:#fff;border-radius:6px;padding:1px 6px}
 .logo span.n{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 0 3px #000}
 .hero{background:var(--team);color:var(--team-fg);margin:-14px -14px 14px;padding:16px 14px}
 .hero .big{font-size:28px;font-weight:800}
@@ -46,13 +49,13 @@ body.team .chip.on{background:var(--team);border-color:var(--team)}
 .scrollhint{text-align:center;font-size:12px;color:var(--sub);padding:6px 0}
 .players{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
 .pl{text-align:center;font-size:12px}
-.face{width:100%;aspect-ratio:1;border-radius:50%;background:var(--soft);border:2px solid var(--team);display:flex;align-items:center;justify-content:center;font-size:22px;color:#aaa;margin-bottom:4px}
-.pl small{display:block;color:var(--sub);font-size:10px}
+.face{width:100%;aspect-ratio:1;border-radius:50%;background:var(--soft);border:2px solid var(--team);display:flex;align-items:center;justify-content:center;font-size:20px;color:#aaa;margin-bottom:4px}
+.pl small{display:block;color:var(--sub);font-size:11px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 12px}
 .seg a{flex:1;text-align:center;padding:8px 0;font-size:13px}
 .seg a.on{background:var(--team);color:var(--team-fg)}
 .term{border-bottom:1px dashed currentColor;cursor:pointer}
-.term:after{content:" ⓘ";font-size:10px;color:var(--sub)}
+.term:after{content:" ⓘ";font-size:11px;color:var(--sub)}
 .chart{width:100%;height:auto;display:block}
 .chartbox{border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;margin-bottom:10px}
 .chartbox h3{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between}
@@ -68,7 +71,7 @@ body.team .bar i{background:var(--team)}
 /* 경기 일정 */
 .datebar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}
 .datebar button{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:34px;font-size:20px;cursor:pointer}
-.date{position:relative;font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.date{position:relative;font-weight:700;font-size:16px;padding:6px 12px;border-radius:8px;cursor:pointer}
 .date:after{content:" ▾";font-size:11px;color:var(--sub)}
 .date input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .gamehead{display:grid;grid-template-columns:1fr 90px 1fr;font-size:11px;color:var(--sub);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -79,7 +82,7 @@ body.team .bar i{background:var(--team)}
 .game .mid b{display:block;font-size:14px}
 .game .mid small{color:var(--sub);font-size:11px}
 /* 더보기 구분선 */
-.section-h{font-weight:800;font-size:15px;margin:20px 2px 8px;padding-bottom:6px;border-bottom:2px solid #111}
+.section-h{font-weight:800;font-size:16px;margin:20px 2px 8px;padding-bottom:6px;border-bottom:2px solid #111}
 /* 선수 특징 */
 .feature{margin-bottom:12px}
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -114,7 +117,7 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 #presults{max-height:50vh;overflow-y:auto}
 .ps-item{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #eee;min-height:44px}
 .ps-item div{display:flex;flex-direction:column;min-width:0}
-.ps-item b{font-size:15px}.ps-item span{font-size:12px;color:#666}
+.ps-item b{font-size:16px}.ps-item span{font-size:12px;color:#666}
 .ps-face{flex:none;width:36px;height:36px;border-radius:50%;background:var(--soft,#eee);overflow:hidden}
 .face,.ps-face{background:var(--soft,#eee) url(../assets/qrun-mark.svg) center/64% no-repeat}
 .ps-face img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -133,11 +136,11 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .rk-note{font-size:11px;margin-top:6px}
 /* [REC-10] 리그 백분위 막대 */
 .pct-row{display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:8px;padding:7px 0}
-.pct-l{font-size:13px;line-height:1.2}.pct-l small{display:block;font-size:10px;color:var(--sub)}
+.pct-l{font-size:13px;line-height:1.2}.pct-l small{display:block;font-size:11px;color:var(--sub)}
 .pct-bar{position:relative;height:4px;background:#eee;border-radius:2px;margin-right:12px}
 .pct-bar::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px dashed #999}
 .pct-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
-.pct-bar b{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:20px;height:20px;border-radius:10px;font-size:10px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:1;border:2px solid #fff}
+.pct-bar b{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:20px;height:20px;border-radius:10px;font-size:11px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:1;border:2px solid #fff}
 .pct-bar .hi{background:var(--team)}.pct-bar .mid{background:#555}.pct-bar .lo{background:#c8c8c8}.pct-bar b.lo{color:#333}
 .pct-v{text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .pct-prog-t{font-size:14px;margin-bottom:6px}
@@ -176,20 +179,20 @@ body.drawer-open #drawer{transform:none;visibility:visible}
 .up-btn:active{background:#f2f0ea}
 .up-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border:2px solid #111;border-radius:50%}
 .up-btn span{flex:1;display:flex;flex-direction:column;gap:2px}
-.up-btn b{font-size:15px}
+.up-btn b{font-size:16px}
 .up-btn small{font-size:12px;color:#777}
 .up-btn em{font-style:normal;font-size:22px;line-height:1}
 
 /* 홈: 관심 구단·선수 미설정 시 크게 안내 (색 대신 굵은 테두리·그림자) */
 .onboard{display:flex;flex-direction:column;gap:6px;margin:6px 0 22px;padding:20px 18px;border:2px solid #111;border-radius:14px;background:#fff}
-.onboard b{font-size:19px}
+.onboard b{font-size:20px}
 .onboard span{font-size:14px;color:#555;line-height:1.5}
 .onboard em{font-style:normal;align-self:flex-start;margin-top:8px;padding:9px 14px;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:14px}
 .onboard:active{background:#f2f0ea}
 .more-link{display:block;text-align:right;font-size:13px;color:#555;margin:8px 4px 0}
 
 /* 관심 설정 확인 버튼 */
-.btn-ok{display:block;margin:22px 0 10px;padding:13px;border-radius:12px;background:#111;color:#fff;text-align:center;font-weight:700;font-size:15px}
+.btn-ok{display:block;margin:22px 0 10px;padding:13px;border-radius:12px;background:#111;color:#fff;text-align:center;font-weight:700;font-size:16px}
 /* 홈 순위: 행 전체를 눌러 구단 페이지로 */
 .st-row{cursor:pointer}.st-row:active{background:#f2f2f2}
 a.tn{color:inherit}
@@ -202,7 +205,7 @@ a.tn{color:inherit}
 .fb-row{display:grid;grid-template-columns:1fr 1fr;border:2px solid #111;border-radius:14px;overflow:hidden;background:#fff}
 .fb-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px;border-right:1px solid var(--line);background:var(--soft);text-align:center}
 .fb-team img{width:64px;height:54px;object-fit:contain}
-.fb-team b{font-size:15px}.fb-team span{font-size:12px;color:var(--sub)}
+.fb-team b{font-size:16px}.fb-team span{font-size:12px;color:var(--sub)}
 .fb-team em{font-style:normal;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:#fff}
 .fb-pl{display:flex;flex-direction:column;justify-content:center}
 .fb-p{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -218,7 +221,7 @@ a.tn{color:inherit}
 /* [HOME-09] 관심 구단 카드 아래 칸: 비시즌(개막·캠프·스토브리그) / 시즌 중(오늘 경기) */
 .fb-off{grid-column:1/-1;display:block;border-top:1px solid var(--line);padding:10px 12px 12px;background:#fff}
 .fb-row.tc .fb-off{border-top-color:color-mix(in srgb,var(--tc) 35%,#fff)}
-.fo-lbl{display:inline-block;font-size:10px;font-weight:700;color:var(--tc,#111);border:1px solid var(--tc,#111);border-radius:999px;padding:0 7px;margin-bottom:8px}
+.fo-lbl{display:inline-block;font-size:11px;font-weight:700;color:var(--tc,#111);border:1px solid var(--tc,#111);border-radius:999px;padding:0 7px;margin-bottom:8px}
 .fo-top{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fo-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
 .fo-box .k{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
@@ -237,12 +240,12 @@ a.tn{color:inherit}
 .fo-r .ps-face{width:30px;height:30px}.fo-r .ps-face img{width:100%;height:100%;object-fit:cover;display:block}
 .fo-r .tx{flex:1;min-width:0}.fo-r .tx b{font-size:13px}
 .fo-r .tx small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fo-t{flex:none;min-width:46px;text-align:center;font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;box-sizing:border-box}
+.fo-t{flex:none;min-width:46px;text-align:center;font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px;box-sizing:border-box}
 .fo-t.in{background:var(--tc,#111);color:#fff}.fo-t.out{border:1px solid #111;color:#111}.fo-t.st{border:1px solid var(--line);color:var(--sub)}
 .fo-game{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .fo-game .t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}.fo-game img{width:26px;height:26px;object-fit:contain}
 .fo-game+.fo-box{margin-top:8px}
-.ex-tag{font-style:normal;font-size:10px;font-weight:700;border:1px solid #c9a227;color:#8a6d00;border-radius:5px;padding:0 4px;margin-right:3px} /* 경기 탭 시범경기 표시 */
+.ex-tag{font-style:normal;font-size:11px;font-weight:700;border:1px solid #c9a227;color:#8a6d00;border-radius:5px;padding:0 4px;margin-right:3px} /* 경기 탭 시범경기 표시 */
 .fo-wide{display:flex;align-items:center;justify-content:space-between;gap:8px}.fo-wide .vs{font-size:13px;margin:0}
 .fo-game .r{text-align:right}.fo-game .r b{font-size:13px}.fo-game small{display:block;font-size:11px;color:var(--sub)}
 /* 클릭 표시: 밑줄 대신 행 전체 탭 + 오른쪽 › + 눌렀을 때 회색 */
@@ -289,7 +292,7 @@ a.tn{color:inherit}
 .hbs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
 .hb{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 8px;border:1.5px solid currentColor;border-radius:999px;background:rgba(255,255,255,.12)}
 .hb b{font-weight:800}.hb-ic{display:inline-flex;font-style:normal}.hbs em{font-style:normal;opacity:.8;margin-left:2px}
-.hn-h{font-size:15px;margin:6px 0 8px}.hn-h .muted{font-weight:400;font-size:12px}
+.hn-h{font-size:16px;margin:6px 0 8px}.hn-h .muted{font-weight:400;font-size:12px}
 .hn-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.hn-row:last-child{border-bottom:0}
 .hn-row small{display:block;font-size:12px;color:#666;margin-top:10px}
 .hn-ic{flex:none;width:30px;height:30px;border:1.5px solid #111;border-radius:8px;display:flex;align-items:center;justify-content:center}
@@ -297,11 +300,11 @@ a.tn{color:inherit}
 .hn-y{color:#666;font-variant-numeric:tabular-nums}.hn-t i{width:9px;height:9px;border-radius:50%;border:2px solid var(--team);background:#fff;justify-self:center}
 .trend-seg{margin-bottom:10px}
 /* [REC-17] 구장별 기록 */
-.pk-row{display:flex;align-items:center;gap:10px}.pk-n{flex:1;min-width:0}.pk-n small{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
-.pk-home{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:8px;background:var(--team,#111);color:#fff;margin-left:6px;vertical-align:2px}
+.pk-row{display:flex;align-items:center;gap:10px}.pk-n{flex:1;min-width:0}.pk-n small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.pk-home{font-style:normal;font-size:11px;padding:1px 6px;border-radius:8px;background:var(--team,#111);color:#fff;margin-left:6px;vertical-align:2px}
 .pk-bar{display:block;position:relative;height:6px;background:var(--soft);border-radius:3px;margin-top:6px}.pk-bar i{display:block;height:100%;border-radius:3px}
 .pk-bar i.up{background:var(--team,#111)}.pk-bar i.dn{background:#bbb}.pk-bar u{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;background:#111}
-.pk-v{font-size:17px;min-width:46px;text-align:right}.pk-row.dim{opacity:.45}
+.pk-v{font-size:16px;min-width:46px;text-align:right}.pk-row.dim{opacity:.45}
 body.fa .pk-bar i.up,body.fa .pk-home{background:#111}
 /* [SEARCH-05] 왼쪽 메뉴: 시즌·통산 순위 바로가기 */
 .dr-h span{font-weight:400;font-size:12px;color:#777;margin-left:6px}
@@ -351,14 +354,14 @@ body.team #topbar{background:var(--team)}
 .pb-feed .pb-art:last-child{border-bottom:0}
 .pb-th{flex:0 0 84px;height:64px;border-radius:10px;background:linear-gradient(135deg,#12224A,#2E4A8C);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center}
 .pb-tx{display:flex;flex-direction:column;gap:3px;min-width:0;word-break:keep-all}
-.pb-tx b{font-size:15px;line-height:1.35}
+.pb-tx b{font-size:16px;line-height:1.35}
 .pb-cat{font-size:11px;font-weight:700;color:#2E4A8C}
 .pb-src{font-size:11px;color:var(--sub)}
 .pb-desc{font-size:13px;color:#444}
 .pb-art.big{flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;margin-bottom:4px}
 .pb-art.big .pb-th{flex:none;width:100%;height:150px;border-radius:0;font-size:56px}
 .pb-art.big .pb-tx{padding:12px 14px 14px}
-.pb-art.big b{font-size:18px}
+.pb-art.big b{font-size:16px}
 .pb-feed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
 /* 기록 화면 용어 한 줄 설명 */
 #termtip{position:fixed;z-index:20;background:#12224A;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3px;word-break:keep-all}
@@ -368,24 +371,24 @@ body.team #topbar{background:var(--team)}
 #brand{width:28px;height:28px;background:none;border-radius:0;margin-right:-2px}
 #brand img{width:28px;height:28px}
 #title .tw{font-size:20px;font-weight:700;letter-spacing:-.5px;color:#12224A}
-#title .th{font-size:17px;font-weight:600;color:#666;margin-left:6px}
+#title .th{font-size:16px;font-weight:600;color:#666;margin-left:6px}
 /* 홈 상단: 마크가 Q 역할 → 마크를 키우고 손잡이가 'r' 밑으로 살짝 겹치게 (시안 2) */
 #brand{width:34px;height:34px;margin-right:-14px}
 #brand img{width:34px;height:34px}
 #title .tw{font-size:25px;letter-spacing:-.7px;line-height:1;position:relative;top:4px}
 #title .th{margin-left:8px}
 /* 다른 탭 제목도 홈의 '홈' 글씨와 같은 스타일. 구단 색 상단바는 흰 글씨 그대로 */
-#topbar h1{font-size:17px;font-weight:600;color:#666}
+#topbar h1{font-size:16px;font-weight:600;color:#666}
 body.team #topbar h1{color:inherit}
 
 /* [MORE-08] 문의 메일 아래 피드백 버튼: 눈에 띄게 */
 .fb-btn{display:block;margin:14px auto 4px;max-width:320px;padding:12px 16px;border-radius:12px;background:#12224A;color:#fff!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(18,34,74,.25)}
-.fb-btn b{display:block;font-size:15px}
+.fb-btn b{display:block;font-size:16px}
 .fb-btn b:after{content:" ›"}
 /* [MORE-07] 개발 기록 */
 .md{font-size:14px;line-height:1.65}
 .md h2{font-size:16px;margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid #111}
-.md h3{font-size:15px;margin:18px 0 6px}
+.md h3{font-size:16px;margin:18px 0 6px}
 .md p{margin:6px 0}
 .md ul{margin:4px 0;padding-left:18px}
 .md li{margin:3px 0}
@@ -395,14 +398,14 @@ body.team #topbar h1{color:inherit}
 /* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
 .md a.nt-row{text-decoration:none}
 .nt-row{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;padding:14px 2px;border-bottom:1px solid var(--line)}
-.nt-row b{font-size:15px;font-weight:600}
+.nt-row b{font-size:16px;font-weight:600}
 .nt-row span{grid-row:2;color:var(--sub);font-size:12px;margin-top:3px}
 .nt-row:after{content:"›";color:#bbb;font-size:18px;grid-column:2;grid-row:1/3;align-self:center}
 .nt-head{padding:4px 0 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.nt-head b{display:block;font-size:17px;line-height:1.4}
+.nt-head b{display:block;font-size:16px;line-height:1.4}
 .nt-head span{display:block;color:var(--sub);font-size:12px;margin-top:4px}
 .fold{border-bottom:1px solid var(--line)}
-.fold summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;list-style:none;font-size:15px}
+.fold summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;list-style:none;font-size:16px}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary b{flex:1}
 .fold summary span{color:var(--sub);font-size:12px}
@@ -427,8 +430,8 @@ body.team #topbar h1{color:inherit}
 /* [REC-11] 투수 올해 추가 기록: 3칸 격자 */
 .p-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
 .p-extra .pe small{display:block;font-size:12px;color:var(--sub)}
-.p-extra .pe b{display:block;font-size:18px;margin:1px 0}
-.p-extra .pe i{display:block;font-style:normal;font-size:10.5px;color:#999;line-height:1.3}
+.p-extra .pe b{display:block;font-size:16px;margin:1px 0}
+.p-extra .pe i{display:block;font-style:normal;font-size:11px;color:#999;line-height:1.3}
 .up-rule{margin:24px 0 8px;font-size:12px;color:#888;line-height:1.7;text-align:center}
 .pb-intro{margin:4px 2px 14px;font-size:13px;color:#666;line-height:1.7}
 .pb-formula{display:block;margin:8px 0 2px;padding:6px 10px;border-radius:8px;background:#f2f1ec;font-size:13px;font-weight:600;color:#1a1a3a;line-height:1.5}
@@ -436,7 +439,7 @@ body.team #topbar h1{color:inherit}
 .a2hs{position:relative;display:flex;gap:14px;align-items:flex-start;margin:6px 0 18px;padding:16px 16px 16px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
 .a2hs img{flex:none;border-radius:12px}
 .a2hs div{display:flex;flex-direction:column;gap:4px;padding-right:18px}
-.a2hs b{font-size:15px}.a2hs span{font-size:13px;color:#555}
+.a2hs b{font-size:16px}.a2hs span{font-size:13px;color:#555}
 .a2hs small{margin-top:6px;font-size:12px;color:#777;line-height:1.6}.a2hs small b{font-size:12px;color:#333}
 .ios-share{display:inline-block;width:13px;height:15px;margin:0 1px;vertical-align:-2px;fill:none;stroke:#333;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .a2hs-go{align-self:flex-start;margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;font-size:13px}
@@ -483,7 +486,7 @@ i.tlogo{display:inline-block}
 .fa-r .tx small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fa-r .dt{font-size:11px;color:#999}
 .fa-lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:2px}
-.fa-tag{font-size:10px;border:1px solid #111;border-radius:8px;padding:0 5px;margin-left:4px;vertical-align:1px}.fa-tag.mv{background:#111;color:#fff}
+.fa-tag{font-size:11px;border:1px solid #111;border-radius:8px;padding:0 5px;margin-left:4px;vertical-align:1px}.fa-tag.mv{background:#111;color:#fff}
 .fa-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.fa-grid .fa-r{padding:6px 0}
 .fa-gap{height:1px;background:#111;opacity:.15;margin:10px 0}
 .fa-card .fa-x{display:none}.fa-card.open .fa-x{display:flex}
@@ -491,21 +494,21 @@ i.tlogo{display:inline-block}
 .fa-more .c,.fa-card.open .fa-more .o{display:none}.fa-card.open .fa-more .c{display:inline}
 .roster-seg a small{font-size:11px;opacity:.7;font-weight:400}
 .mil-team{display:flex;align-items:center;gap:8px;margin:18px 0 10px;color:inherit;text-decoration:none}
-.mil-team img{width:26px;height:26px;object-fit:contain}.mil-team b{flex:1;font-size:15px}.mil-team span{font-size:12px;color:#666}
+.mil-team img{width:26px;height:26px;object-fit:contain}.mil-team b{flex:1;font-size:16px}.mil-team span{font-size:12px;color:#666}
 /* [GAME-01] 경기 탭 준비 중 안내 */
 /* [GAME-03] 상대전적 히트맵 */
 .hh-card{padding:8px 6px}
 .hh{table-layout:fixed;font-size:11px}
 .hh th,.hh td{padding:0;border:0;text-align:center}
 .hh .hh-c{width:44px}
-.hh-col{height:40px;vertical-align:bottom;font-size:10px;color:var(--sub);font-weight:500}
+.hh-col{height:40px;vertical-align:bottom;font-size:11px;color:var(--sub);font-weight:500}
 .hh-col .tlogo{width:18px;height:18px;object-fit:contain;display:block;margin:0 auto 1px}
 .hh-col span{display:block;white-space:nowrap}
 .hh-row{text-align:left!important;font-size:11px;font-weight:600;color:var(--fg);padding-left:2px!important;white-space:nowrap}
 .hh-row .tlogo{display:inline-block;width:15px;height:15px;object-fit:contain;vertical-align:-3px;margin:0 3px 0 0}
 .hh td{height:34px;border:1px solid #fff;line-height:1.05}
 .hh td b{display:block;font-size:12px;font-weight:600;letter-spacing:-.3px}
-.hh td small{display:block;font-size:9px;color:#333;opacity:.7}
+.hh td small{display:block;font-size:11px;color:#333;opacity:.7}
 .hh td.hh-x{background:repeating-linear-gradient(45deg,#f4f4f4 0 3px,#e9e9e9 3px 6px)}
 .hh tr.me td,.hh tr.me th.hh-row{border-top:2px solid #111;border-bottom:2px solid #111}
 .hh tr.me td:last-child{border-right:2px solid #111}
@@ -540,13 +543,13 @@ i.tlogo{display:inline-block}
 .t-paybar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:6px 0 3px;overflow:hidden}
 .t-paybar i{display:block;height:100%;background:currentColor;border-radius:3px}
 .t-pay small{opacity:.7;font-size:11px}
-.pay-sum .pay-big{display:flex;justify-content:space-between;align-items:baseline}.pay-big b{font-size:22px}
+.pay-sum .pay-big{display:flex;justify-content:space-between;align-items:baseline}.pay-big b{font-size:20px}
 .pay-bar{height:8px;border-radius:4px;background:var(--soft);margin:8px 0 4px;overflow:hidden}.pay-bar i{display:block;height:100%;background:var(--fg);border-radius:4px}
 .pay-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
 .pay-row{gap:10px;justify-content:flex-start}.pay-row.me{background:var(--soft)}
 .pay-n{width:22px;color:var(--sub);font-size:13px;text-align:right}.pay-p{flex:1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pay-p small{color:var(--sub);font-size:12px;width:100%}
 .pay-v{white-space:nowrap}
-.pay-tag{font-style:normal;font-size:10px;border:1px solid var(--line);border-radius:8px;padding:0 6px;color:var(--sub)}
+.pay-tag{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:0 6px;color:var(--sub)}
 .pay-more summary{padding:10px 0 2px;text-align:center;color:var(--sub);font-size:13px;cursor:pointer;list-style:none}
 
 /* [PB-05] 플레이북 야구장 그림 */
@@ -554,7 +557,7 @@ i.tlogo{display:inline-block}
 .pbf-grass{fill:#cfe2c0}.pbf-warn{stroke:#e2cfa9;stroke-width:6}.pbf-dirt{fill:#e7d3ae}
 .pbf-line,.pbf-base{stroke:#fff;stroke-width:2}.pbf-bag{fill:#fff;stroke:#12224A;stroke-width:1}
 .pbf-ring{fill:none;stroke:#12224A;stroke-width:2} /* 깜빡이는 효과는 뺌, 동그라미만 그대로 */
-.pbf-tag rect{fill:#12224A}.pbf-tag text{fill:#fff;font-size:12.5px;font-weight:700;text-anchor:middle}
+.pbf-tag rect{fill:#12224A}.pbf-tag text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
 .pbf-spot{cursor:pointer;-webkit-tap-highlight-color:transparent}.pbf-spot:active .pbf-tag rect{fill:#2E4A8C}
 /* [PB-06] 구종 궤적 애니메이션 */
 .pb-anim{margin:10px 0 4px;padding:6px;border-radius:12px;background:#f2f1ec;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s}
@@ -562,7 +565,7 @@ i.tlogo{display:inline-block}
 .pa-hint{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:#12224A;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .pa-hint svg{width:16px;height:16px;fill:currentColor}.pa-again,.pb-anim.done .pa-play{display:none}.pb-anim.done .pa-again{display:block}.pb-anim.on .pa-hint{visibility:hidden}
 .pb-anim>svg{display:block;width:100%;height:auto;background:#faf9f5;border-radius:8px}
-.pb-anim figcaption{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#333;padding:2px 4px}
+.pb-anim figcaption{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#333;padding:2px 4px}
 .pa-spin{flex:0 0 34px;width:34px;height:34px}
 .pa-h{font-size:9.5px;font-weight:700;fill:#12224A}
 .pa-plate{fill:#fff;stroke:#bbb;stroke-width:1}.pa-zone{fill:#fff;stroke:#12224A;stroke-width:1.4}.pa-grid{stroke:#d9d6cc;stroke-width:1}
@@ -580,8 +583,8 @@ i.tlogo{display:inline-block}
 .lg-row:last-child{border-bottom:0}
 .lg-row img{width:34px;height:34px;object-fit:contain;flex:none}
 .lg-tx{flex:1;min-width:0;word-break:keep-all}
-.lg-tx b{display:block;font-size:14.5px;line-height:1.35}
-.lg-tx small{color:var(--sub);font-size:12.5px}
+.lg-tx b{display:block;font-size:14px;line-height:1.35}
+.lg-tx small{color:var(--sub);font-size:13px}
 .lg-play{flex:none;width:32px;height:32px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
 .lg-play svg{width:11px;height:11px;margin-left:2px}
 /* [PB-05] 이번주 미니게임 (js/minigame.js, 플레이북 첫 화면) */
@@ -596,15 +599,15 @@ i.tlogo{display:inline-block}
 .news-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .news-track::-webkit-scrollbar{display:none}
 .news-card{flex:0 0 86%;color:inherit;text-decoration:none;scroll-snap-align:start;box-sizing:border-box;min-height:118px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;position:relative}
-.news-tag{align-self:flex-start;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:#12224A;background:#eef1f7;border-radius:10px;padding:3px 8px;margin-bottom:10px}
+.news-tag{align-self:flex-start;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:#12224A;background:#eef1f7;border-radius:10px;padding:3px 8px;margin-bottom:10px}
 .news-card.ph i{display:block;height:12px;border-radius:6px;background:#eef0f3;margin-bottom:7px}
 .news-card.ph i:nth-of-type(2){width:72%}
 .news-card.ph i:nth-of-type(3){width:40%;height:9px;margin:auto 0 0}
-.news-card small{position:absolute;right:14px;top:15px;font-size:11.5px;color:var(--sub)}
+.news-card small{position:absolute;right:14px;top:15px;font-size:12px;color:var(--sub)}
 .news-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
 .news-dots b{width:6px;height:6px;border-radius:3px;background:#d5d8dd;transition:width .2s}
 .news-dots b.on{width:16px;background:#12224A}
-.news-card b{font-size:15px;line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-card b{font-size:16px;line-height:1.4;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .news-time{margin-top:auto;padding-top:8px;font-size:12px;color:var(--sub)}
 /* 개발 기록 맨 아래 README 표 (데이터 수집·연결된 서비스) */
 .md-tb td,.md-tb th{text-align:left}
@@ -626,7 +629,7 @@ i.tlogo{display:inline-block}
 .gwx.dome{color:var(--sub)}
 .gwx-note{margin:8px 0 0;font-size:12px;color:var(--sub)}
 
-/* 모바일 글자 크기 단계 (선수·구단 상자): 이름 20 · 큰 숫자 17 · 요약 13.5 · 본문 12.5~13 · 라벨 11. 홈 카드(14~15)보다 한 단계만 크게
+/* 글자 크기 단계는 맨 위 [TYPE-01] 참고 (선수·구단 상자: 이름 20 · 큰 숫자 16 · 요약 13 · 라벨 11)
    [REC-18] 선수·구단 화면 맨 위 '올해 요약판' (두 화면 같은 틀)
    이름 줄 → 한 줄 요약 → 핵심 숫자 칸(리그 순위) → 아래 흰 줄에 수상·이력·신체(선수) / 연봉(구단)
    [REC-19] 홈 '내 관심 구단·선수' 카드와 같은 말투: 흰 카드 + 구단 색 테두리, 숫자 칸만 구단 색을 연하게.
@@ -640,17 +643,17 @@ body.team #topbar h1{color:#111}
 .hx-ph.lg{border-radius:0;border:0;background:none}.hx-ph.lg img{width:52px;height:46px;object-fit:contain}
 .hx-id{flex:1;min-width:0}
 .hx-nm{font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
-.hx-sub{font-size:12.5px;color:#555;margin-top:3px}
+.hx-sub{font-size:13px;color:#555;margin-top:3px}
 .hx-fav{align-self:flex-start;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--team);background:#fff;color:var(--team);font-size:16px;flex:none;cursor:pointer}
 .hx-fav.on{background:var(--team);color:var(--team-fg)}
-.hx-say{margin-top:12px;font-size:13.5px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
+.hx-say{margin-top:12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
 .hx-say[hidden]{display:none}
 .hx-say i{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--team);color:var(--team-fg)}
 .hx-strip{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--team) 9%,#fff);border-radius:12px;padding:9px 2px}
 .hx-strip.c3{grid-template-columns:repeat(3,1fr)}
 .hx-strip>*{text-align:center;border-left:1px solid color-mix(in srgb,var(--team) 22%,#fff);color:inherit;text-decoration:none;min-width:0}
 .hx-strip>:first-child{border:0}
-.hx-strip b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.hx-strip b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
 .hx-strip small{font-size:11px;color:#666}
 .hx-strip em{display:block;font-style:normal;font-size:11px;font-weight:700;margin-top:2px;min-height:1.2em;color:var(--team)}
 .hx-cap{font-size:11px;color:#888;margin-top:6px;text-align:right}
@@ -661,7 +664,7 @@ body.team #topbar h1{color:#111}
 .hx-meta .v{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;line-height:1.5}
 .hx-meta .p-pay{display:inline;opacity:1;font-size:13px;margin:0}
 .hx-meta .hbs{margin:0;gap:6px}
-.hx-meta .hb{border:0;background:#f2f0ea;color:#222;padding:4px 10px;font-size:12.5px;font-weight:600}
+.hx-meta .hb{border:0;background:#f2f0ea;color:#222;padding:4px 10px;font-size:13px;font-weight:600}
 .hx-meta .hb b,.hx-meta .hb .hb-ic{color:var(--team)}
 .hx-meta .m{color:#888}
 .hx-bar{flex:1;height:6px;border-radius:3px;background:#eee;overflow:hidden;min-width:60px}.hx-bar i{display:block;height:100%;background:var(--team)}
@@ -672,15 +675,15 @@ body.fa .hx-strip em,body.fa .hx-meta .hb b,body.fa .hx-meta .hb .hb-ic,body.fa 
 .fx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px}
 .fx-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0ede4;font-size:14px;color:inherit;text-decoration:none}
 .fx-row:last-child{border-bottom:0}
-.fx-row .l{flex:none;width:76px;color:#777;font-size:12.5px}
+.fx-row .l{flex:none;width:76px;color:#777;font-size:13px}
 .fx-row .v{flex:1;min-width:0;font-weight:700}
 .fx-row .v small{font-weight:500;color:#888;font-size:12px;margin-left:6px}
-.fx-big{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
-.fx-tag{flex:none;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.fx-big{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.fx-tag{flex:none;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
 .fx-tag.up{background:var(--team);color:var(--team-fg)}.fx-tag.dn{background:#e8e8e8;color:#333}
 .fx-next{margin:0 -14px;padding:11px 14px;background:color-mix(in srgb,var(--team) 9%,#fff);border-radius:0 0 13px 13px}
 .fx-next em{font-style:normal;color:var(--team)}.fx-next>i{font-style:normal;color:#aaa}
-.fx-info{font-size:11.5px;color:#888;margin-top:6px;line-height:1.5}.fx-info summary{cursor:pointer;list-style:none}.fx-info summary::-webkit-details-marker{display:none}
+.fx-info{font-size:12px;color:#888;margin-top:6px;line-height:1.5}.fx-info summary{cursor:pointer;list-style:none}.fx-info summary::-webkit-details-marker{display:none}
 /* 구단 화면 다가오는 기록: 구단 색을 연하게 (홈 관심 구단 칸과 같은 9%) */
 .card.up-tint{background:color-mix(in srgb,var(--team) 9%,#fff);border-color:color-mix(in srgb,var(--team) 30%,#fff)}
 .card.up-tint .row{border-bottom-color:color-mix(in srgb,var(--team) 18%,#fff)}.card.up-tint .row:last-child{border-bottom:0}
@@ -689,12 +692,12 @@ body.fa .fx-tag.up{background:#111;color:#fff}body.fa .fx-next em,body.fa .card.
 .fx-row:first-child .v small{display:block;margin:2px 0 0}
 /* [REC-20] 구단 요약판 안 '팀 내 1위' 4칸 (흰 칸 + 연한 구단 색 테두리, 사진 테두리는 구단 색) */
 .ldr{margin-top:12px}
-.ldr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ldr-h b{font-size:12.5px;color:#444}.ldr-h a{font-size:12px;color:#888}
+.ldr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ldr-h b{font-size:13px;color:#444}.ldr-h a{font-size:12px;color:#888}
 .ldr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .ldr-g a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--team) 25%,#fff);color:inherit;text-decoration:none;text-align:center;min-width:0}
 .ldr-g a:active{background:#f6f6f6}
 .ldr-g i{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid var(--team);background:var(--soft);margin-bottom:3px}.ldr-g i img{width:100%;height:100%;object-fit:cover}
-.ldr-g small{font-size:10.5px;color:var(--team);font-weight:800;white-space:nowrap}
-.ldr-g b{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ldr-g span{font-size:11.5px;color:#555;font-variant-numeric:tabular-nums}
+.ldr-g small{font-size:11px;color:var(--team);font-weight:800;white-space:nowrap}
+.ldr-g b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldr-g span{font-size:12px;color:#555;font-variant-numeric:tabular-nums}
 body.fa .ldr-g small{color:#111}
