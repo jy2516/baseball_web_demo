@@ -2,6 +2,12 @@
  "source": "네이버 뉴스 검색",
  "items": [
   {
+   "title": "'308억 FA' 구자욱 보상선수 첫인사, 고향팀 떠나 대구행→삼성맨 시작...",
+   "press": "마이데일리",
+   "url": "https://www.mydaily.co.kr/page/view/2026121211173079150",
+   "time": "2026-12-12T22:42+09:00"
+  },
+  {
    "title": "\"우승 위한 마지막 퍼즐\"...'308억의 사나이' 구자욱 영입 효과, SSG 선수...",
    "press": "마이데일리",
    "url": "https://www.mydaily.co.kr/page/view/2026121216075728536",
@@ -24,12 +30,6 @@
    "press": "OSEN",
    "url": "http://www.osen.co.kr/article/G1112922444",
    "time": "2026-12-12T17:42+09:00"
-  },
-  {
-   "title": "'변화보다는 안정' 롯데의 스토브리그 기조…외국인·AQ 모두 재계약 FA...",
-   "press": "마이데일리",
-   "url": "https://www.mydaily.co.kr/page/view/2026121216225766972",
-   "time": "2026-12-12T16:25+09:00"
   }
  ]
 }
