@@ -7,6 +7,10 @@ GitHub Actions(.github/workflows/news.yml)가 한국 시간 낮(8시~23시)에 �
   - 검색어: 프로야구, KBO (최신순) + 메이저리그 한국 선수 주요 소식용 2개
   - 네이버 뉴스 제휴 언론사 기사만 (응답의 link가 네이버 뉴스 주소인 것)
   - 제목에 news_exclude.txt의 말이 있으면 뺌 (사진·영상 기사, 도박·광고, 일본 야구, 아마추어 야구, 치어리더)
+  - KBO 기사만 (2026-12-12): 네이버는 본문까지 찾아서 '일본 프로야구', '미국 프로야구 메이저리그' 기사도 걸리고,
+    제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
+      · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
+      · 제목·요약 어디에도 KBO 표시(KBO, 10개 구단 이름, 퓨처스 등)가 없으면 뺌
   - 메이저리그 기사: 한국 선수(news_mlb_players.txt) 이름이 있고 부상·이적·복귀 같은 주요 소식일 때만.
     경기 기사(홈런·안타·등판 등)는 뺌
   - 같은 일을 여러 언론사가 쓴 기사는 제목이 비슷하면 먼저 나온 하나만
@@ -51,6 +55,10 @@ MLB_MARK = ['MLB', '메이저리그', '빅리그', '빅리거', '코리안리거
             '양키스', '메츠', '컵스', '레드삭스', '블루제이스', '에인절스', '매리너스', '파이리츠', '타이거스', '애스트로스', '레인저스']
 # KBO 구단 이름에도 있는 말은 메이저리그 표시에서 뺄 때 씀 (롯데 자이언츠, KIA 타이거즈와 헷갈리지 않게)
 KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG', 'NC', 'KT', '키움']
+# 다른 리그(메이저리그 말 + 일본·대만 리그). 요약문에서 찾을 때 씀
+OTHER_LEAGUE = MLB_MARK + ['미국 프로야구', '일본 프로야구', '일본프로야구', 'NPB', '대만 프로야구', '대만프로야구', 'CPBL']
+# KBO 기사라는 표시. 제목이나 요약에 하나는 있어야 남김
+KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈']
 # 메이저리그 기사 중 남길 주요 소식
 MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적 (정연, 2026-12-11)
 # 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
@@ -106,18 +114,21 @@ def has(title, ws):
     return any(w in title for w in ws)
 
 
+def no_kbo_team(text):
+    for k in KBO_TEAM:  # '롯데 자이언츠', 'KIA 타이거즈' 같은 KBO 구단 이름은 지우고 봄
+        text = re.sub(k + r'\s*(자이언츠|타이거즈|타이거스)', '', text)
+    return text
+
+
 def is_mlb(title, players):
     if has(title, players):
         return True
-    t = title
-    for k in KBO_TEAM:  # '롯데 자이언츠', 'KIA 타이거즈' 같은 KBO 구단 이름은 지우고 봄
-        t = re.sub(k + r'\s*(자이언츠|타이거즈|타이거스)', '', t)
-    return has(t, MLB_MARK)
+    return has(no_kbo_team(title), MLB_MARK)
 
 
 def keep(item, exclude, players, mlb=False):
     """이 기사를 남길지, 뺀다면 왜 빼는지."""
-    t = item['title']
+    t, d = item['title'], item.get('desc', '')
     if not (urlparse(item['link']).hostname or '') in NAVER_HOSTS:
         return '제휴 언론사 아님'
     if has(t, exclude):
@@ -129,6 +140,11 @@ def keep(item, exclude, players, mlb=False):
             return '메이저리그 경기 기사'
         if not has(t, MLB_MAJOR):
             return '메이저리그(주요 소식 아님)'
+        return None
+    if not has(t, KBO_SIGN) and has(no_kbo_team(d), OTHER_LEAGUE):
+        return '다른 리그(요약문으로 판단)'
+    if not has(t + ' ' + d, KBO_SIGN):
+        return 'KBO 표시 없음'
     return None
 
 
@@ -207,7 +223,7 @@ def main():
     now = datetime.now(KST)
     seen, cand, why = set(), [], {}
     for it in raw:
-        item = {'title': clean(it.get('title')), 'link': it.get('link', ''), 'url': it.get('originallink') or it.get('link', '')}
+        item = {'title': clean(it.get('title')), 'desc': clean(it.get('description')), 'link': it.get('link', ''), 'url': it.get('originallink') or it.get('link', '')}
         try:
             when = parsedate_to_datetime(it.get('pubDate')).astimezone(KST)
         except Exception:
