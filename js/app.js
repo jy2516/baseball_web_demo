@@ -486,6 +486,65 @@ function pbSpotPage(k){
   const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?`<h2 class="pb-gh">${lab}</h2>`+a.map(i=>pbCard(i)).join(''):''};
   page(o.t,part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});
 }
+// [PB-08] 내 키로 보는 스트라이크존: KBO ABS는 타자 키에 비례해 존 위·아래를 정함 (좌우는 키와 상관없이 같음)
+// 2026 시즌 값(2025년과 같음): 위 = 키의 55.75%, 아래 = 키의 27.04%, 좌우 폭 47.18cm(홈플레이트 43.18cm + 양쪽 2cm)
+// 판정: 홈플레이트 중간면과 끝면 두 곳에서 모두 존을 지나야 스트라이크
+const ABS_ZONE={top:.5575,bot:.2704,w:47.18,base:'2026 시즌 KBO 기준'};
+function pbZone(){
+  return `<h2>내 키로 보는 스트라이크존 <span class="muted">ABS</span></h2>
+  <div class="card pbz"><svg class="pbz-svg" viewBox="0 0 320 240" role="img" aria-label="키에 따른 스트라이크존 그림"><g id="pbz-g"></g></svg>
+    <label class="pbz-row"><span>내 키</span><input id="pbz-h" type="range" min="150" max="200" step="1" value="175" oninput="pbZoneDraw()" aria-label="키 고르기"><b id="pbz-v"></b></label>
+    <p id="pbz-t" class="pbz-t"></p>
+    <p class="muted pbz-src">${ABS_ZONE.base} · 위 키의 ${(ABS_ZONE.top*100).toFixed(2)}%, 아래 ${(ABS_ZONE.bot*100).toFixed(2)}% · 좌우 ${ABS_ZONE.w}cm</p></div>`;
+}
+function pbZoneDraw(){
+  const inp=document.getElementById('pbz-h');if(!inp)return;
+  // 포수 뒤 왼쪽 위에서 비스듬히 본 입체 그림(우타자 기준). 1cm = 1칸, 투수 쪽(깊이)은 오른쪽 위로 비스듬히
+  const h=+inp.value, Z=ABS_ZONE, CX=178, G=232;
+  const pr=(X,Y,Zd)=>[CX+X+Zd*.62, G-Y-Zd*.38];      // Zd: 홈플레이트 뒤 끝에서 투수 쪽으로 cm
+  const pt=(X,Y,Zd)=>pr(X,Y,Zd).map(v=>v.toFixed(1)).join(' ');
+  const top=h*Z.top, bot=h*Z.bot, hw=Z.w/2;
+  const plane=(Zd,cls)=>`<path class="${cls}" d="M${pt(-hw,bot,Zd)} L${pt(hw,bot,Zd)} L${pt(hw,top,Zd)} L${pt(-hw,top,Zd)} Z"/>`;
+  const edge=(X,Y)=>`M${pt(X,Y,43.18)} L${pt(X,Y,0)}`;
+  const plate=`<path class="pbz-plate3" d="M${pt(-21.59,0,43.18)} L${pt(21.59,0,43.18)} L${pt(21.59,0,21.59)} L${pt(0,0,0)} L${pt(-21.59,0,21.59)} Z"/>`;
+  // 타자 픽토그램(올림픽 픽토그램처럼 간결하게): 홈플레이트 왼쪽, 플레이트를 보고 선 옆모습. 사람 비율(머리 1/8, 엉덩이 0.5)
+  const [bx,gy]=pr(-78,0,22), k=1, P=(u,v)=>`${(bx+u*h*k).toFixed(1)} ${(gy-v*h*k).toFixed(1)}`, W=w=>(w*h*k).toFixed(1);
+  const L=(w,d)=>`<path class="pbz-limb" style="stroke-width:${W(w)}" d="${d}"/>`;
+  // 타격 준비 자세(참고 그림처럼 비스듬한 앞모습): 다리를 어깨보다 넓게 벌리고 무릎을 굽힘, 손은 뒤쪽(존 쪽) 어깨 옆, 배트는 세움
+  // 타격 준비 자세 옆모습(플레이트 쪽을 봄): 엉덩이를 뒤로 빼고 상체를 앞으로 숙임, 두 무릎 모두 앞으로 굽힘,
+  // 손은 뒤쪽 어깨 위에 모으고 배트는 뒤로 살짝 눕혀 세움
+  const man=`<g class="pbz-man">
+    ${L(.07,`M${P(-.04,.47)} L${P(-.045,.27)} L${P(-.13,.035)}`)}${L(.07,`M${P(-.005,.47)} L${P(.095,.28)} L${P(.12,.035)}`)}
+    ${L(.125,`M${P(-.025,.49)} L${P(.04,.715)}`)}
+    <path class="pbz-bat" style="stroke-width:${W(.022)}" d="M${P(-.04,.79)} L${P(-.13,1.04)}"/>
+    ${L(.04,`M${P(.02,.73)} L${P(-.11,.735)} L${P(-.04,.79)}`)}${L(.042,`M${P(.05,.715)} L${P(-.005,.655)} L${P(-.04,.79)}`)}
+    <circle cx="${(bx+.065*h*k).toFixed(1)}" cy="${(gy-.845*h*k).toFixed(1)}" r="${W(.06)}"/>
+  </g>`;
+  // 비교용 물건: 실제 크기의 보통 의자(좌판 높이 약 45cm, 등받이 위 약 85cm), 홈플레이트 오른쪽
+  const cp=(X,Y,Zd)=>pt(X,Y,Zd), c0=50;
+  const chair=`<g class="pbz-obj">
+    <path d="M${cp(c0,0,18)} L${cp(c0,45,18)} M${cp(c0+40,0,18)} L${cp(c0+40,45,18)} M${cp(c0,0,50)} L${cp(c0,45,50)} M${cp(c0+40,0,50)} L${cp(c0+40,85,50)} M${cp(c0,45,50)} L${cp(c0,85,50)}"/>
+    <path class="pbz-seat" d="M${cp(c0,45,18)} L${cp(c0+40,45,18)} L${cp(c0+40,45,50)} L${cp(c0,45,50)} Z"/>
+    <path class="pbz-seat" d="M${cp(c0,62,50)} L${cp(c0+40,62,50)} L${cp(c0+40,85,50)} L${cp(c0,85,50)} Z"/>
+    <text class="pbz-gt off" x="${pr(c0+20,85,50)[0]}" y="${(pr(0,85,50)[1]-20).toFixed(1)}" text-anchor="middle"><tspan>보통 의자</tspan><tspan x="${pr(c0+20,85,50)[0]}" dy="12">앉는 곳 45cm</tspan></text>
+  </g>`;
+  // 존 위·아래 높이를 타자 쪽으로 잇는 점선
+  const [zlx,zty]=pr(-hw,top,21.59), zby=pr(-hw,bot,21.59)[1]; // 타자와 같은 깊이인 중간면에 맞춤
+  const guide=`<path class="pbz-guide" d="M4 ${zty.toFixed(1)} H${zlx.toFixed(1)} M4 ${zby.toFixed(1)} H${zlx.toFixed(1)}"/>
+    <text class="pbz-gt" x="4" y="${(zty-4).toFixed(1)}">키의 ${(Z.top*100).toFixed(2)}%</text>
+    <text class="pbz-gt" x="4" y="${(zby-4).toFixed(1)}">키의 ${(Z.bot*100).toFixed(2)}%</text>`;
+  document.getElementById('pbz-g').innerHTML=`
+    <ellipse class="pbz-dirt" cx="${pr(-20,0,22)[0]}" cy="${pr(0,0,22)[1]}" rx="150" ry="16"/>
+    ${plate}${guide}${chair}${man}
+    ${plane(43.18,'pbz-pl off')}
+    <path class="pbz-edge" d="${edge(-hw,bot)} ${edge(hw,bot)} ${edge(hw,top)} ${edge(-hw,top)}"/>
+    ${plane(21.59,'pbz-pl on')}${plane(0,'pbz-pl on')}
+    <rect class="pbz-pl on" x="222" y="10" width="12" height="10"/><text class="pbz-tag3" x="239" y="19">중간면·끝면 판정</text>
+    <rect class="pbz-pl off" x="222" y="26" width="12" height="10"/><text class="pbz-tag3 off" x="239" y="35">앞면 판정 안 함</text>`;
+  document.getElementById('pbz-v').textContent=h+'cm';
+  const d=(top-bot);
+  document.getElementById('pbz-t').innerHTML=`땅에서 <b>${bot.toFixed(1)}~${top.toFixed(1)}cm</b> 높이, 존 높이 <b>${(top-bot).toFixed(1)}cm</b>. 공이 <b>중간면과 끝면 두 곳 모두</b>에서 이 높이 안을 지나야 스트라이크`;
+}
 function playbook(sec,item){
   if(sec==='at') return pbSpotPage(item);
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
@@ -494,9 +553,9 @@ function playbook(sec,item){
       <span class="pb-th" aria-hidden="true">${l.ic||'⚾'}</span>
       <span class="pb-tx"><span class="pb-cat">${l.cat}</span><b>${l.head||l.name}</b>${big?`<span class="pb-desc">${l.desc.replace(/\s*\(영문\)/,'')}</span>`:''}<span class="pb-src">${l.src||''}${/영문/.test(l.desc)?' · 영문':''} · 새 창</span></span></a>`;
     // [UX-04] 준비 중인 칸은 숨김 (자료가 없으면 제목째 빼고, 항목이 없는 분류도 목록에서 뺌)
-    page('플레이북',pbField()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'')+`
+    page('플레이북',pbField()+pbZone()+(feed.length?`<h2>볼만한 자료</h2>${art(feed[0],true)}<div class="pb-feed">${feed.slice(1).map(l=>art(l)).join('')}</div>`:'')+`
       <h2>용어·개념 정리</h2>
-      <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&k!=='rare'&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});
+      <div class="list card">${Object.entries(PLAYBOOK).filter(([k,v])=>!PB_FIELD[k]&&k!=='rare'&&v.items.length).map(([k,v])=>`<a class="row" href="#/playbook/${k}"><span><b>${v.title}</b><br><span class="muted">${v.items.map(i=>i.name.split(' ')[0]).slice(0,4).join(' · ')} …</span></span></a>`).join('')}</div>`,{tab:'playbook'});pbZoneDraw();
     return;
   }
   const s=PLAYBOOK[sec]; // [PB-02] [PB-03] [PB-04]

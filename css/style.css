@@ -729,3 +729,20 @@ body.fa .ldr-g small{color:#111}
 .pbf-tag rect{fill:#fff;stroke:#12224A;stroke-width:1.5}.pbf-tag text{fill:#12224A}
 .pbf-spot:active .pbf-tag rect{fill:#12224A}.pbf-spot:active .pbf-tag text{fill:#fff}
 
+
+/* [PB-08] 내 키로 보는 스트라이크존 */
+.pbz{padding:12px 14px}.pbz-svg{display:block;width:100%;height:auto}
+.pbz-ground{stroke:#b9ab90;stroke-width:2}.pbz-dirt{fill:#e7d3ae}.pbz-plate{stroke:#12224A;stroke-width:5}
+.pbz-zone{fill:rgba(120,170,255,.35);stroke:#7FB0FF;stroke-width:2.5}.pbz-grid{stroke:#7FB0FF;stroke-width:1;opacity:.9}
+.pbz-ref{stroke:#999;stroke-width:1;stroke-dasharray:3 3}.pbz-reft{font-size:9px;fill:#777}
+.pbz-man circle,.pbz-man path,.pbz-man ellipse{fill:#12224A}.pbz-man .pbz-limb{fill:none;stroke:#12224A;stroke-linecap:round;stroke-linejoin:round}
+.pbz-man .pbz-bat{fill:none;stroke:#12224A;stroke-linecap:round}
+.pbz-dim{stroke:#12224A;stroke-width:1}.pbz-lab{font-size:11px;font-weight:700;fill:#12224A}
+.pbz-row{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-weight:700}.pbz-row input{flex:1;accent-color:#12224A}
+.pbz-t{margin:6px 0 4px;line-height:1.6}.pbz-src{font-size:12px;margin:0}
+.pbz-plate3{fill:#fff;stroke:#c9bfae;stroke-width:1}
+.pbz-pl{stroke-width:1.6}.pbz-pl.on{fill:rgba(18,34,74,.14);stroke:#12224A}.pbz-pl.off{fill:none;stroke:#9aa3b5;stroke-dasharray:3 3}
+.pbz-edge{stroke:#9aa3b5;stroke-width:1;fill:none}
+.pbz-tag3{font-size:10px;font-weight:700;fill:#12224A}.pbz-tag3.off{fill:#8a93a6;font-weight:500}
+.pbz-guide{stroke:#12224A;stroke-width:1;stroke-dasharray:4 3;opacity:.6}.pbz-gt{font-size:10px;font-weight:700;fill:#12224A}
+.pbz-obj path{stroke:#8a93a6;stroke-width:3;stroke-linecap:round;fill:none}.pbz-obj .pbz-seat{fill:#c9cfdb;stroke:#8a93a6;stroke-width:1.5}.pbz-gt.off{fill:#6b7385;font-weight:500}
