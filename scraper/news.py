@@ -11,6 +11,8 @@ GitHub Actions(.github/workflows/news.yml)가 한국 시간 낮(8시~23시)에 �
     제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
       · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
       · 제목·요약 어디에도 KBO 표시(KBO, 10개 구단 이름, 퓨처스 등)가 없으면 뺌
+      · 현재 KBO 선수 이름(data/teams/*/players.json, 세 글자 이상)도 KBO 표시로 봄.
+        제목이 메이저리그 이야기여도 KBO 선수에 대한 기사면 남김 (정연, 2026-12-12)
   - 메이저리그 기사: 한국 선수(news_mlb_players.txt) 이름이 있고 부상·이적·복귀 같은 주요 소식일 때만.
     경기 기사(홈런·안타·등판 등)는 뺌
   - 같은 일을 여러 언론사가 쓴 기사는 제목이 비슷하면 먼저 나온 하나만
@@ -126,7 +128,18 @@ def is_mlb(title, players):
     return has(no_kbo_team(title), MLB_MARK)
 
 
-def keep(item, exclude, players, mlb=False):
+def kbo_players():
+    """현재 KBO 구단(상무·FA 포함) 선수 이름. 두 글자 이름은 다른 말과 헷갈려서 뺌."""
+    names = set()
+    for f in (ROOT / 'data' / 'teams').glob('*/players.json'):
+        try:
+            names |= {p.get('name', '') for p in json.loads(f.read_text(encoding='utf-8')).get('players', [])}
+        except Exception as e:
+            print(f'선수 명단 읽기 실패: {f}: {e}', file=sys.stderr)
+    return sorted(n for n in names if len(n) >= 3)
+
+
+def keep(item, exclude, players, mlb=False, kbo=()):
     """이 기사를 남길지, 뺀다면 왜 빼는지."""
     t, d = item['title'], item.get('desc', '')
     if not (urlparse(item['link']).hostname or '') in NAVER_HOSTS:
@@ -141,9 +154,9 @@ def keep(item, exclude, players, mlb=False):
         if not has(t, MLB_MAJOR):
             return '메이저리그(주요 소식 아님)'
         return None
-    if not has(t, KBO_SIGN) and has(no_kbo_team(d), OTHER_LEAGUE):
+    if not has(t, KBO_SIGN) and not has(t, kbo) and has(no_kbo_team(d), OTHER_LEAGUE):
         return '다른 리그(요약문으로 판단)'
-    if not has(t + ' ' + d, KBO_SIGN):
+    if not has(t + ' ' + d, KBO_SIGN) and not has(t + ' ' + d, kbo):
         return 'KBO 표시 없음'
     return None
 
@@ -196,6 +209,7 @@ def main():
     a = ap.parse_args()
 
     exclude, players = words('news_exclude.txt'), words('news_mlb_players.txt')
+    kbo = [n for n in kbo_players() if n not in players]
     raw = []
     if a.sample:
         s = json.loads(Path(a.sample).read_text(encoding='utf-8'))
@@ -231,7 +245,7 @@ def main():
         if item['url'] in seen or now - when > timedelta(hours=MAX_AGE_H):
             continue
         seen.add(item['url'])
-        r = keep(item, exclude, players, it.get('_mlb'))
+        r = keep(item, exclude, players, it.get('_mlb'), kbo)
         if r:
             why.setdefault(r, []).append(item['title'] + ('  <' + (urlparse(item['link']).hostname or '') + '>' if r == '제휴 언론사 아님' else ''))
             continue
