@@ -397,6 +397,18 @@ body.team #topbar h1{color:inherit}
 .md code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
 .md a{text-decoration:underline}
 .md .md-img{display:block;width:96px;height:96px;border-radius:22px;margin:8px 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.md .md-imgs{display:flex;align-items:center;gap:16px;margin:8px 0 10px}.md .md-imgs .md-img{margin:0}
+.md .md-img.md-wm{width:auto;height:40px;border-radius:0;box-shadow:none}
+.md .ab-sl{margin:10px 0 6px}
+.md .ab-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.md .ab-track::-webkit-scrollbar{display:none}
+.md .ab-card{flex:0 0 88%;scroll-snap-align:start;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.md .ab-shot{background:var(--soft);padding:14px 0 0;text-align:center;height:380px;overflow:hidden}
+.md .ab-shot img{width:62%;border-radius:14px 14px 0 0;box-shadow:0 1px 6px rgba(0,0,0,.15);display:block;margin:0 auto}
+.md .ab-tx{padding:12px 14px 14px;font-size:14px}
+.md .ab-tx p{margin:4px 0}.md .ab-tx ul{padding-left:16px}
+.md .md-sm{font-size:12px;color:var(--sub)}
+.md .md-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 /* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
 .md a.nt-row{text-decoration:none}
 .nt-row{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;padding:14px 2px;border-bottom:1px solid var(--line)}

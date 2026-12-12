@@ -682,7 +682,7 @@ function screenList(){
   add('아바타 설정','더보기','#/more/avatar','아바타 캐릭터');
   add('구단별 공식 홈페이지','더보기 · 관련 사이트','#/more/homepages','홈페이지 공식 사이트 링크 예매 티켓');
   for(const l of LINKS) L.push({t:l.name,s:'관련 사이트 · 새 창',h:l.url,k:nrm(l.name),ext:true});
-  add('공지사항','더보기','#/more/notice','공지 알림 소식');
+  add('서비스 소개','더보기','#/more/about','서비스 소개 큐런 소개 공지 알림 소식 about');
   add('개발 기록','더보기','#/more/log','업데이트 변경 패치');
   return L;
 }
@@ -1214,7 +1214,10 @@ function mdHtml(t){
     .replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   let out='',lv=0;const close=n=>{while(lv>n){out+='</ul>';lv--}};
   let tb=null;const endTb=()=>{if(tb){out+=`<div class="card scroll md-tb"><table>${tb.join('')}</table></div>`;tb=null}};
+  let sl=null; // [MORE-15] '::: 넘기기' ~ ':::' 사이: 그림 한 줄마다 카드 한 장, 옆으로 넘기기 (큐런 소개 주요 기능)
   for(const line of t.split('\n')){
+    if(sl){if(line.trim()===':::'){out+=mdSlides(sl,mdHtml);sl=null}else sl.push(line);continue}
+    if(line.trim()==='::: 넘기기'){close(0);endTb();sl=[];continue}
     if(/^\|.*\|\s*$/.test(line)){ // 표: | 칸 | 칸 | (둘째 줄 |---| 는 구분선)
       const c=line.trim().slice(1,-1).split('|').map(x=>x.trim());
       if(c.every(x=>/^:?-+:?$/.test(x)))continue;
@@ -1223,13 +1226,26 @@ function mdHtml(t){
     const m=line.match(/^(\s*)- (.*)$/);
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
-    const img=line.trim().match(/^!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)$/); // [MORE-14] 그림 한 줄: ![설명](assets/…) 
-    if(img){out+=`<img class="md-img" src="${esc(img[2])}" alt="${esc(img[1])}" loading="lazy">`;continue}
+    const IMG=/!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)/g; // [MORE-14] 그림만 있는 줄: ![설명](assets/…). 한 줄에 여러 개면 나란히
+    if(line.trim()&&!line.replace(IMG,'').trim()){const ims=[...line.matchAll(IMG)].map(m=>`<img class="md-img${/wordmark/.test(m[2])?' md-wm':''}" src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">`);
+      out+=ims.length>1?`<div class="md-imgs">${ims.join('')}</div>`:ims[0];continue}
+    if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue} // 구분선: ---
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
+    else if(/^※ /.test(line)) out+=`<p class="md-sm">${inl(line)}</p>`; // ※ 로 시작하면 작은 글씨 안내
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
   }
   close(0);endTb();return out;
+}
+function mdSlides(lines,md){
+  const cards=[];for(const l of lines){const m=l.trim().match(/^!\[(.*?)\]\((assets\/[^)\s]+)\)$/);if(m)cards.push({src:m[2],alt:m[1],tx:[]});else if(cards.length)cards.at(-1).tx.push(l)}
+  if(!cards.length)return'';
+  return `<div class="ab-sl"><div class="ab-track">${cards.map(c=>`<div class="ab-card"><div class="ab-shot"><img src="${esc(c.src)}" alt="${esc(c.alt)}" loading="lazy"></div><div class="ab-tx">${md(c.tx.join('\n'))}</div></div>`).join('')}</div><div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(cards.length)}</div></div>`;
+}
+function abSlider(root){ // 넘기기 카드 아래 점: 지금 보이는 카드 표시
+  root.querySelectorAll('.ab-sl').forEach(box=>{const tr=box.querySelector('.ab-track'),dots=[...box.querySelectorAll('.news-dots b')],cards=[...tr.children];
+    const mark=()=>{const w=cards[0].offsetWidth+10,cur=Math.min(cards.length-1,Math.round(tr.scrollLeft/w));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
+    tr.addEventListener('scroll',mark,{passive:true});mark()});
 }
 // [MORE-10] ## 제목마다 접었다 펼치는 묶음으로 보여줘요. 날짜(YYYY-MM-DD)로 시작하는 제목은 최신이 위로 오고, 맨 위 하나만 펼쳐 둬요.
 function mdFold(t,unit){
@@ -1277,20 +1293,14 @@ function logPage(){
     box.innerHTML=prChart(log)+(/^## /m.test(up)?mdFold(up,h=>n[h.slice(0,10)]?`업데이트 ${n[h.slice(0,10)]}회`:''):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
-// [MORE-13] 공지사항: NOTICES.md의 "## 날짜 · 제목"마다 한 개. 번호는 파일에 적힌 순서(1부터)라 새 공지를 아래에 붙여도 주소가 안 바뀌어요
-function noticePage(n){
-  page('공지사항','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
+// [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
+function aboutPage(){
+  page('서비스 소개','<div class="md muted">불러오는 중…</div>',{tab:'more',back:true});
   fetch('NOTICES.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
-    const list=t.replace(/<!--[\s\S]*?-->/g,'').split(/^## /m).slice(1).map((x,i)=>{
-      const k=x.indexOf('\n'),h=(k<0?x:x.slice(0,k)).trim(),m=h.match(/^(\d{4})-(\d\d)-(\d\d)(?:\s+(\d{1,2}):(\d\d))?\s*·?\s*(.*)$/); // "## 2026-12-09 09:22 · 제목" (시각은 처음 올린 때, 한국 시간. 없어도 돼요)
-      return {no:i+1,day:m?`${m[1]}.${m[2]}.${m[3]}`:'',time:m&&m[4]?`${m[4].padStart(2,'0')}:${m[5]}`:'',title:m?m[6]:h,body:k<0?'':x.slice(k+1)};
-    });
-    if(!list.length){box.innerHTML='<p class="muted">아직 올라온 공지 없음</p>';return}
-    if(n){const it=list.find(x=>x.no===+n);
-      box.innerHTML=it?`<div class="nt-head"><b>${esc(it.title)}</b><span>${it.day}${it.time?' '+it.time:''}</span></div>${mdHtml(it.body)}`:'<p class="muted">없는 공지</p>';return}
-    list.sort((a,b)=>b.day.localeCompare(a.day)||b.time.localeCompare(a.time)||b.no-a.no);
-    box.innerHTML=`<div class="nt-list">${list.map(x=>`<a class="nt-row" href="#/more/notice/${x.no}"><b>${esc(x.title)}</b><span>${x.day}</span></a>`).join('')}</div>`;
+    const body=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').trim();
+    box.innerHTML=body?mdHtml(body):'<p class="muted">소개 글 없음</p>';
+    abSlider(box);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
@@ -1312,7 +1322,6 @@ function games(){
   const off=isOffSeason();
   page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
-    ${off?'':wxCardHtml()}
     ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
 }
@@ -1397,7 +1406,7 @@ function more(sub,arg){
       <div class="section-h">관련 사이트</div> <!-- [MORE-04] -->
       <div class="card list"><a class="row" href="#/more/homepages"><span>구단별 공식 홈페이지</span></a>${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>
       <div class="section-h">기타</div> <!-- [MORE-07] -->
-      <div class="card list"><a class="row" href="#/more/notice"><span>공지사항</span></a><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
+      <div class="card list"><a class="row" href="#/more/about"><span>서비스 소개</span></a><a class="row" href="#/more/log"><span>개발 기록</span></a></div>
       <footer class="site-foot"> <!-- [MORE-06] -->
         <p>이 웹페이지는 상업적인 활용 목적이 없습니다.</p>
         <p>기록 출처: KBO 공식 홈페이지</p>
@@ -1423,8 +1432,8 @@ function more(sub,arg){
   }else if(sub==='homepages'){ // [MORE-05] 로고를 누르면 그 구단 공식 홈페이지 (새 창)
     page('구단별 공식 홈페이지',`<div class="tp-grid">${teamOrder().map(t=>`<a class="tp-item" href="${HOMEPAGES[t.code]}" target="_blank" rel="noopener"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><b>${t.full}</b></a>`).join('')}</div>
       <div class="note">로고를 누르면 각 구단 공식 홈페이지가 새 창으로 열림</div>`,{tab:'more',back:true});
-  }else if(sub==='notice'){ // [MORE-11] NOTICES.md(공지사항): 목록엔 날짜·제목만, 누르면 본문 화면. 저장소에서 파일을 고치면 바로 반영돼요
-    noticePage(arg);
+  }else if(sub==='about'||sub==='notice'){ // [MORE-11] 서비스 소개(NOTICES.md). 예전 공지사항 주소(#/more/notice/…)도 여기로
+    aboutPage();
   }else if(sub==='log'){ // [MORE-07] 개발 기록: 그래프는 CHANGELOG.md(PR마다 자동), 목록은 UPDATE.md(주요 업데이트, 직접 적음), 맨 아래는 README의 데이터 수집·연결된 서비스 [MORE-10]
     logPage();
   }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
