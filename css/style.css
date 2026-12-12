@@ -717,3 +717,7 @@ body.fa .ldr-g small{color:#111}
 .st-row td{padding-top:9px;padding-bottom:9px}
 /* [UX-07] 회색 글자 대비: #999(2.6:1)·#888(3.3:1)·#777(4.1:1) → --sub2 #707070 (크림 바탕 4.5:1, 흰 바탕 4.9:1). WCAG AA 본문 기준 4.5:1 */
 /* [UX-08] 선택 표시 규칙: 글자 탭은 밑줄+굵게, 칩·묶음 버튼은 채움. 색은 구단·선수 화면이면 구단색, 그 밖엔 검정 */
+.ob2{cursor:default}.ob2 b{font-size:16px}.ob2 span{font-size:13px}.ob2:active{background:#fff}
+.ob-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.ob-g button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.ob-g button:active{background:#f2f0ea}.ob-g img{width:32px;height:32px;object-fit:contain}.ob-g i{font-style:normal;font-size:12px;font-weight:600}

@@ -83,6 +83,14 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
 $back.onclick=()=>history.back();
 
 /* ---------- 홈 ---------- */
+/* [UX-01] 첫 화면 설정 카드: 구단 엠블럼을 바로 깔아 두고, 누르면 페이지 이동 없이 그 자리에서 관심 보드로 바뀜. 순서는 ABC → 가나다 */
+function obPick(){
+  const ko=t=>/^[가-힣]/.test(t.name)?1:0;
+  const ts=TEAMS.filter(t=>EMBLEM[t.code]).sort((a,b)=>ko(a)-ko(b)||a.name.localeCompare(b.name,'ko'));
+  return `<div class="onboard ob2"><b>내 구단 고르기</b><span>누르면 바로 여기에 순위·관심 선수 표시</span>
+    <div class="ob-g">${ts.map(t=>`<button type="button" onclick="obSet('${t.code}')"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><i>${t.name}</i></button>`).join('')}</div></div>`;
+}
+function obSet(code){const f=fav.get();if(!f.teams.includes(code))f.teams.push(code);fav.set(f);home();scrollTo(0,0)}
 function home(){ // [HOME-01]
   const f=fav.get();
   // [HOME-02] 관심 보드: 구단별 한 줄. 왼쪽 절반은 구단(로고·순위), 오른쪽 절반은 그 구단 관심 선수
@@ -101,7 +109,7 @@ function home(){ // [HOME-01]
   const empty=!(f.teams.length||f.players.length);
   page('Qrun 홈',`
     ${pcQrHtml()}${a2hsHtml()}
-    ${empty?`<a class="onboard" href="#/more/fav"><b>내 관심 구단·선수 고르기</b><span>고르면 홈 맨 위에서 순위와 기록을 바로 확인</span><em>관심 구단·선수 설정하기 ›</em></a>`
+    ${empty?obPick()
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
     <div class="news-sl">${newsCards()}</div>
