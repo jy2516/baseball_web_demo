@@ -701,12 +701,5 @@ body.fa .fx-tag.up{background:#111;color:#fff}body.fa .fx-next em,body.fa .card.
 .ldr-g b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ldr-g span{font-size:12px;color:#555;font-variant-numeric:tabular-nums}
 body.fa .ldr-g small{color:#111}
-/* [UX-03] 비시즌 경기 탭: 개막 D-day + 구단별 스프링캠프 */
-.off-dd{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid #111;border-radius:14px;padding:14px 16px;margin:4px 0 6px}
-.off-dd span{font-size:12px;color:#555}.off-dd b{font-size:20px;font-weight:800}.off-dd b.sm{font-size:16px}.off-dd small{font-size:12px;color:#555}
-.off-camps{padding:2px 14px}
-.off-row{display:grid;grid-template-columns:auto 44px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.off-row:last-child{border-bottom:0}
-.off-row .tlogo,.off-row img{grid-row:1/3}
-.off-row b{font-size:14px}.off-row span{font-size:14px;grid-column:3}.off-row small{grid-column:3;font-size:12px;color:#555}
-.off-past{margin-top:18px}.off-past summary{font-weight:700}
+/* [UX-03] 비시즌 경기 탭: 맨 위 한 줄 안내 */
+.off-note{margin:4px 0 0;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;color:#333}.off-note b{font-size:14px}

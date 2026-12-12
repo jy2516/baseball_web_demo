@@ -332,7 +332,7 @@ function scheduleHtml(){
   // 안내: 앞으로 남은 경기가 없으면 다음 시즌 일정 발표 전. 발표됐고 아직 개막 전이면 개막일 표시
   // 개막일은 정규시즌 일정에서만 찾아요(시범경기 제외). 시범경기 날을 보고 있으면 '시범경기 기간' 안내
   const ns=String(nextSeason()), opening=regOpening(ns), xs=games.some(g=>g.ex)&&REAL?.schedule?.exhibition, xo=xs&&regOpening(xs.season);
-  const notice=!findGameDay(today,1,true)?`<p class="sched-note">${ns}시즌 경기 일정 발표 전</p>`
+  const notice=!findGameDay(today,1,true)?'' /* [UX-03] 비시즌 안내는 경기 탭 맨 위 한 줄(offSeasonNote)에 */
     :xs?`<p class="sched-note">시범경기 기간${xo?` · 정규시즌 개막 ${mdDot(xo)}`:''}</p>`
     :opening&&today<opening&&schedDate===opening?`<p class="sched-note">${ns}시즌 개막일</p>`:'';
   let wxAny=false;
@@ -1186,33 +1186,24 @@ function noticePage(n){
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
-/* [UX-03] 비시즌: 앞으로 7일 안에 경기가 없으면 (일정 발표 전이거나 개막이 멀었으면) 경기 탭 맨 위를 '비시즌 판'으로.
-   개막 D-day(일정이 나왔으면) + 구단별 스프링캠프(offseason.json). 지난 시즌 결과는 접어 두고, 구장 날씨는 숨김 */
+/* [UX-03] 비시즌: 앞으로 7일 안에 경기가 없으면 (일정 발표 전이거나 개막이 멀었으면) 맨 위에 한 줄 안내(개막 D-day 또는 일정 발표 전)만.
+   경기 일정은 그대로 보여 줘서 지난 시즌 마지막 경기(한국시리즈)가 첫 화면에 나와요. 구장 날씨는 숨김.
+   스프링캠프는 관심 구단만 의미가 있어서 홈 관심 구단 카드에만 둬요 */
 function isOffSeason(){
   const t=kstToday(), n=findGameDay(t,1,true); // 오늘 포함 다음 경기일
   return !n||(new Date(n)-new Date(t))/864e5>7;
 }
-function offSeasonHtml(){
+function offSeasonNote(){
   const g=REAL?.schedule?.games||{}, today=kstToday(), ns=OFFSEASON?.season||nextSeason();
   const opening=Object.keys(g).sort().find(d=>d.startsWith(ns+'-')&&d>=today&&(g[d]||[]).some(x=>!x.ex));
-  const dday=opening?`<div class="off-dd"><span>${ns} 정규시즌 개막까지</span><b>D-${Math.round((new Date(opening)-new Date(today))/864e5)}</b><small>${mdDot(opening)} (${'일월화수목금토'[new Date(opening+'T00:00:00Z').getUTCDay()]})</small></div>`
-    :`<div class="off-dd"><span>${ns} 정규시즌 개막</span><b class="sm">일정 발표 전</b><small>KBO 발표 후 D-day 표시</small></div>`;
-  const C=OFFSEASON?.camps||{}, place=x=>String(x||'').replace(/^\S+ /,'');
-  const rows=teamOrder().filter(t=>C[t.code]).map(t=>{const c=C[t.code];
-    return `<a class="off-row" href="#/records/team/${t.code}">${tlogo(t.code)}<b>${esc(t.name)}</b><span>${esc(place(c.first))}${c.second&&c.second!==c.first?' → '+esc(place(c.second)):''}</span><small>${c.depart?mdDot(c.depart)+' 출국':esc(c.note||'')}</small></a>`}).join('');
-  return `<p class="sched-note">${ns-1} 시즌 종료 · 비시즌</p>${dday}
-    ${rows?`<h2>스프링캠프 <span class="muted" style="font-size:12px;font-weight:400">1차 → 2차</span></h2><div class="card off-camps">${rows}</div>`:''}`;
+  return `<p class="off-note">${ns-1} 시즌 종료 · ${opening?`${ns} 개막 <b>D-${Math.round((new Date(opening)-new Date(today))/864e5)}</b> (${mdDot(opening)})`:`${ns} 개막 일정 발표 전`}</p>`;
 }
 function games(){
   loadWx();
   const off=isOffSeason();
-  page('경기',off?`${offSeasonHtml()} <!-- [UX-03] 비시즌 -->
-    <details class="fold off-past"><summary>${(REAL?.schedule?.season)||''} 경기 결과 다시 보기</summary><div class="card" id="sched">${scheduleHtml()}</div></details>
-    ${h2hHtml()}
-    ${legendHtml()}`
-  :`<h2>경기 일정</h2> <!-- [HOME-03] -->
+  page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
-    ${wxCardHtml()}
+    ${off?'':wxCardHtml()}
     ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
 }
