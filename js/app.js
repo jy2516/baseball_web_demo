@@ -83,10 +83,10 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
 $back.onclick=()=>history.back();
 
 /* ---------- 홈 ---------- */
-/* [UX-01] 첫 화면 설정 카드: 구단 엠블럼을 바로 깔아 두고, 누르면 페이지 이동 없이 그 자리에서 관심 보드로 바뀜. 순서는 순위 순(없으면 가나다) */
+/* [UX-01] 첫 화면 설정 카드: 구단 엠블럼을 바로 깔아 두고, 누르면 페이지 이동 없이 그 자리에서 관심 보드로 바뀜. 순서는 ABC → 가나다 */
 function obPick(){
-  const codes=STANDINGS.length?STANDINGS.map(s=>s.code):teamOrder().map(t=>t.code);
-  const ts=codes.filter(c=>EMBLEM[c]).map(team).filter(Boolean);
+  const ko=t=>/^[가-힣]/.test(t.name)?1:0;
+  const ts=TEAMS.filter(t=>EMBLEM[t.code]).sort((a,b)=>ko(a)-ko(b)||a.name.localeCompare(b.name,'ko'));
   return `<div class="onboard ob2"><b>내 구단 고르기</b><span>누르면 바로 여기에 순위·관심 선수 표시</span>
     <div class="ob-g">${ts.map(t=>`<button type="button" onclick="obSet('${t.code}')"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><i>${t.name}</i></button>`).join('')}</div></div>`;
 }
