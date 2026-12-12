@@ -361,7 +361,7 @@ function refreshSched(){document.getElementById('sched').innerHTML=scheduleHtml(
 /* ---------- 플레이북 ---------- */
 /* [PB-05] 플레이북 맨 위 야구장 그림: 마운드 → 구종 분석, 홈플레이트 → 작전 분석 (두 항목은 아래 목록에서 뺌) */
 const PB_FIELD={pitch:{x:160,y:186,lx:160,ly:156},tactic:{x:160,y:240,lx:160,ly:270}};
-// [PB-07] 야구장 위치별 버튼: 마운드는 구종 화면으로, 나머지는 아래 칸에 작전·예외 상황 이름만 먼저 보여 줌
+// [PB-07] 야구장 위치별 버튼: 마운드는 구종 화면, 나머지는 그 위치의 작전·예외 상황 화면(#/playbook/at/위치)을 엶
 const PB_SPOTS=[
   {k:'bat',  t:'타석',x:160,y:240,lx:160,ly:272},
   {k:'run',  t:'주루',x:214,y:184,lx:262,ly:214},
@@ -371,7 +371,7 @@ const PB_SPOTS=[
 function pbField(){
   const tag=(x,y,t)=>`<g class="pbf-tag"><rect x="${x-34}" y="${y-12}" width="68" height="24" rx="12"/><text x="${x}" y="${y+4.5}">${t} ›</text></g>`;
   const f=PB_FIELD.pitch;
-  const spot=o=>`<a class="pbf-spot" href="javascript:void 0" data-spot="${o.k}" onclick="pbSpot('${o.k}')" aria-label="${o.t}">
+  const spot=o=>`<a class="pbf-spot" href="#/playbook/at/${o.k}" aria-label="${o.t}">
     ${o.x?`<circle class="pbf-ring" cx="${o.x}" cy="${o.y}" r="16"/><circle cx="${o.x}" cy="${o.y}" r="28" fill="transparent"/>`:''}${tag(o.lx,o.ly,o.t)}</a>`; // 위치 표시가 필요 없는 수비·벤치·구장은 동그라미 없이 이름표만
   return `<div class="pbf"><svg viewBox="0 32 320 254" role="img" aria-label="야구장 그림">
     <path class="pbf-grass" d="M160 240 L19 99 A200 200 0 0 1 301 99 Z"/>
@@ -389,18 +389,7 @@ function pbField(){
       <circle class="pbf-ring" cx="${f.x}" cy="${f.y}" r="16"/><circle class="pbf-dirt" cx="160" cy="186" r="11"/><rect class="pbf-bag" x="155" y="184" width="10" height="3"/>
       <circle cx="${f.x}" cy="${f.y}" r="28" fill="transparent"/>${tag(f.lx,f.ly,'구종')}</a>
     ${PB_SPOTS.map(spot).join('')}
-  </svg></div><div id="pbf-panel"><p class="muted pbf-hint">야구장 위 위치를 눌러 작전·규칙 보기</p></div>`;
-}
-const pbAcc=(i,open)=>`<details class="pbacc" id="pb-${i.id}"${open?' open':''}><summary>${i.name}</summary><p>${i.body}</p></details>`;
-// 묶음도 접어 두고, 눌러야 그 안의 항목 이름이 보임 (검색으로 들어온 항목이 있으면 그 묶음만 펼침)
-const pbGrp=(lab,a,item)=>{const on=a.some(i=>i.id===item);return `<details class="pbgrp"${on?' open':''}><summary>${lab}<span class="pbgrp-n">${a.length}</span></summary><div class="card pbacc-list">${a.map(i=>pbAcc(i,i.id===item)).join('')}</div></details>`};
-function pbSpot(k){
-  const o=PB_SPOTS.find(x=>x.k===k);
-  document.querySelectorAll('.pbf-spot').forEach(a=>a.classList.toggle('on',a.dataset.spot===k));
-  const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?pbGrp(lab,a):''};
-  const el=document.getElementById('pbf-panel');
-  el.innerHTML=`<h2>${o.t}</h2>`+part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황');
-  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  </svg></div>`;
 }
 /* [PB-06] 구종 분석: 구종마다 궤적 애니메이션 (오른손 투수 기준, 회색 점선 = 직구)
    왼쪽 = 포수 시점(옆 움직임), 오른쪽 = 옆에서 본 모습(위아래 움직임), 아래 = 실밥 있는 공의 회전 방향.
@@ -485,12 +474,20 @@ function pitchAnimStart(){
     o.f.addEventListener('click',()=>play(o));
     o.f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(o)}})});
 }
+const pbCard=(i,item)=>`<div class="card pbitem${i.id===item?' hl':''}" id="pb-${i.id}"><b>${i.name}</b><p style="margin:6px 0 0">${i.body}</p></div>`;
 function pbGroups(items,card,item){
   if(!items.some(i=>i.g)) return items.map(card).join('');
   const gs=[];items.forEach(i=>{let g=gs.find(x=>x.n===i.g);if(!g)gs.push(g={n:i.g,a:[]});g.a.push(i)});
-  return gs.map(g=>pbGrp(g.n,g.a,item)).join('');
+  return gs.map(g=>`<h2 class="pb-gh">${g.n}</h2>`+g.a.map(i=>pbCard(i,item)).join('')).join('');
+}
+// 위치 화면: 작전과 예외 상황을 바로 펼쳐서 보여 줌
+function pbSpotPage(k){
+  const o=PB_SPOTS.find(x=>x.k===k);if(!o){location.hash='#/playbook';return}
+  const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?`<h2 class="pb-gh">${lab}</h2>`+a.map(i=>pbCard(i)).join(''):''};
+  page(o.t,part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});
 }
 function playbook(sec,item){
+  if(sec==='at') return pbSpotPage(item);
   if(!sec){ // [PB-01] 볼만한 자료를 기사처럼 맨 위에, 용어 정리(구종·작전 등)는 아래로
     const feed=Object.entries(PLAYBOOK).flatMap(([k,v])=>(v.links||[]).map(l=>({...l,cat:v.title})));
     const art=(l,big)=>`<a class="pb-art${big?' big':''}" href="${l.url}" target="_blank" rel="noopener">
