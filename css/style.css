@@ -397,6 +397,9 @@ body.team #topbar h1{color:inherit}
 .md code{background:var(--soft);border-radius:4px;padding:0 4px;font-size:13px}
 .md a{text-decoration:underline}
 .md .md-img{display:block;width:96px;height:96px;border-radius:22px;margin:8px 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.md .md-imgs{display:flex;align-items:center;gap:16px;margin:8px 0 10px}.md .md-imgs .md-img{margin:0}
+.md .md-img.md-wm{width:auto;height:40px;border-radius:0;box-shadow:none}
+.md .md-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 /* [MORE-10] 접었다 펼치는 묶음 (개발 기록 날짜·공지) */
 .md a.nt-row{text-decoration:none}
 .nt-row{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;padding:14px 2px;border-bottom:1px solid var(--line)}

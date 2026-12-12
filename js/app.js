@@ -1223,8 +1223,10 @@ function mdHtml(t){
     const m=line.match(/^(\s*)- (.*)$/);
     if(m){const d=Math.floor(m[1].length/2)+1;while(lv<d){out+='<ul>';lv++}close(d);out+=`<li>${inl(m[2])}</li>`;continue}
     close(0);
-    const img=line.trim().match(/^!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)$/); // [MORE-14] 그림 한 줄: ![설명](assets/…) 
-    if(img){out+=`<img class="md-img" src="${esc(img[2])}" alt="${esc(img[1])}" loading="lazy">`;continue}
+    const IMG=/!\[(.*?)\]\(((?:assets\/)[^)\s]+|https:[^)\s]+)\)/g; // [MORE-14] 그림만 있는 줄: ![설명](assets/…). 한 줄에 여러 개면 나란히
+    if(line.trim()&&!line.replace(IMG,'').trim()){const ims=[...line.matchAll(IMG)].map(m=>`<img class="md-img${/wordmark/.test(m[2])?' md-wm':''}" src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy">`);
+      out+=ims.length>1?`<div class="md-imgs">${ims.join('')}</div>`:ims[0];continue}
+    if(/^-{3,}\s*$/.test(line.trim())){out+='<hr class="md-hr">';continue} // 구분선: ---
     if(/^### /.test(line)) out+=`<h3>${inl(line.slice(4))}</h3>`;
     else if(/^## /.test(line)) out+=`<h2>${inl(line.slice(3))}</h2>`;
     else if(line.trim()) out+=`<p>${inl(line)}</p>`;
