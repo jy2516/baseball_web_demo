@@ -531,7 +531,7 @@ function pbZoneDraw(){
     <path d="M${cp(c0,0,18)} L${cp(c0,45,18)} M${cp(c0+40,0,18)} L${cp(c0+40,45,18)} M${cp(c0,0,50)} L${cp(c0,45,50)} M${cp(c0+40,0,50)} L${cp(c0+40,85,50)} M${cp(c0,45,50)} L${cp(c0,85,50)}"/>
     <path class="pbz-seat" d="M${cp(c0,45,18)} L${cp(c0+40,45,18)} L${cp(c0+40,45,50)} L${cp(c0,45,50)} Z"/>
     <path class="pbz-seat" d="M${cp(c0,62,50)} L${cp(c0+40,62,50)} L${cp(c0+40,85,50)} L${cp(c0,85,50)} Z"/>
-    <text class="pbz-gt off" x="${pr(c0+20,85,50)[0]}" y="${(pr(0,85,50)[1]-20).toFixed(1)}" text-anchor="middle"><tspan>보통 의자</tspan><tspan x="${pr(c0+20,85,50)[0]}" dy="12">앉는 곳 45cm</tspan></text>
+    <text class="pbz-gt off" x="${pr(c0+20,85,50)[0]}" y="${(pr(0,85,50)[1]-20).toFixed(1)}" text-anchor="middle"><tspan>보통 의자</tspan><tspan x="${pr(c0+20,85,50)[0]}" dy="12">앉는 높이 45cm</tspan></text>
   </g>`;
   // 존 위·아래 높이를 타자 쪽으로 잇는 점선
   const [zlx,zty]=pr(-hw,top,21.59), zby=pr(-hw,bot,21.59)[1]; // 타자와 같은 깊이인 중간면에 맞춤
