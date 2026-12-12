@@ -75,7 +75,8 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   if(title==='Qrun 홈') $title.innerHTML='<span class="th">홈</span>'; // Qrun 글자 로고(assets/qrun-wordmark.svg) 옆에 '홈'만
   // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+이름, 안쪽 화면은 ‹+이름. ☰는 어느 화면이든 오른쪽 끝 같은 자리
   document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 선수·구단 화면은 KBO·구단 기록이라 큐런 로고 안 붙임
-  $menu.style.display='block';
+  // [UX-09] 오른쪽 위: 선수·구단·순위 같은 기록 화면에만 공유 버튼. 탭 첫 화면은 비움 (화면 이동은 아래 탭바)
+  $menu.style.display=teamCode||(back&&tab==='records')?'flex':'none';
   $title.classList.remove('ts');$back.style.display=back?'block':'none';closeDrawer();
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
@@ -763,7 +764,14 @@ function searchPlayers(q,boxId='presults'){
     :'<div class="ps-more">찾는 선수 없음</div>';
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
-$menu.onclick=openDrawer;
+$menu.onclick=shareHere;
+function shareHere(){
+  const url=location.href, title=document.title;
+  if(navigator.share){navigator.share({title,url}).catch(()=>{});return} // 휴대폰: 카톡·문자 등 공유 창
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>shareToast('링크 복사됨'),()=>shareToast('복사 실패 · 주소창에서 복사하기'));
+}
+function shareToast(t){let el=document.getElementById('share-toast');if(!el){el=document.createElement('div');el.id='share-toast';document.body.appendChild(el)}
+  el.textContent=t;el.classList.add('on');clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 function titleOnScroll(){if(!$title.classList.contains('ts'))return;const h=document.querySelector('#view .hero');$title.classList.toggle('show',!!h&&h.getBoundingClientRect().bottom<60)}
 window.addEventListener('scroll',titleOnScroll,{passive:true});
 // [SEARCH-06] 아래 검색 탭을 누르면 이전 검색어 없이 항상 기본 검색 화면
@@ -1457,6 +1465,9 @@ function route(){
 let subY=null;
 const subTopY=()=>{const m=document.getElementById('subtop');return m?Math.max(0,m.getBoundingClientRect().top+window.scrollY-52):null};
 function keepSubY(){const t=subTopY();subY=t==null?null:window.scrollY>=t?'tab':window.scrollY}
-window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;route()});
+// [UX-10] 탭·페이지를 옮기면 항상 맨 위부터. 브라우저가 예전 스크롤을 되살리거나, 휴대폰 관성 스크롤이 남는 경우까지 그린 뒤 한 번 더 맨 위로
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;
+  const keep=subY!=null||!!JUMP;route();if(!keep) requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}))});
 route();
 countView();
