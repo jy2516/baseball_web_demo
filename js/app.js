@@ -25,6 +25,9 @@ let rosterTab={code:null,tab:'1군'}; // 구단 화면 선수 탭
 const seasonTag=(s,t)=>s.level==='퓨처스'?' <small class="muted">퓨처스</small>':s.team&&s.team!==t.name?' <small class="muted">'+s.team+'</small>':'';
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
 const clubOf=p=>p&&(p.club||p.team);
+/* [DATA-00] 실제 데이터가 없을 때 빈 칸에 쓰는 안내 (가짜 값은 절대 채우지 않음). DATA_STATE는 real.js */
+const dataMsg=what=>`<p class="muted data-msg">${typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?`${what} 불러오지 못함 · 새로고침 해 보기`:`${what} 불러오는 중…`}</p>`;
+const dataOk=()=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='ok';
 const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
 const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
   set(v){localStorage.setItem('fav',JSON.stringify(v))},
@@ -106,7 +109,7 @@ function home(){ // [HOME-01]
     ${xs?`<h2 id="sec-standings">${xs.season} 시범경기 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>무</th><th>승률</th></tr>
       ${xs.rows.map(s=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${s.rank}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${s.pct.toFixed(3)}</td></tr>`).join('')}
-    </table></div>`:`<h2 id="sec-standings">KBO 순위</h2>
+    </table></div>`:!STANDINGS.length?`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위')}</div>`:`<h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>`}
@@ -124,10 +127,10 @@ function home(){ // [HOME-01]
 let NEWS_LIVE=null;
 const newsAgo=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
 function newsCards(){
-  const list=(NEWS_LIVE||[]).slice(0,5),n=list.length||5;
+  const list=(NEWS_LIVE||[]).slice(0,5),n=list.length;
   const cards=list.length?list.map((x,i)=>`<a class="news-card" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="news-tag">${esc(x.press)}</span><b>${esc(x.title)}</b><span class="news-time">${newsAgo(x.time)}</span><small>${i+1} / ${n}</small></a>`)
-    :Array.from({length:5},()=>`<div class="news-card ph"><span class="news-tag">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</span><i></i><i></i><i></i></div>`);
-  return `<div class="news-track" aria-label="주요 뉴스">${cards.join('')}</div><div class="news-dots" aria-hidden="true">${'<b></b>'.repeat(n)}</div>`;
+    :[`<div class="news-card ph"><span class="news-tag">${NEWS_LIVE?'뉴스 없음':'뉴스 불러오는 중…'}</span></div>`]; // [DATA-00] 비었으면 한 장만, 가짜 줄 없이
+  return `<div class="news-track" aria-label="주요 뉴스">${cards.join('')}</div><div class="news-dots" aria-hidden="true">${n>1?'<b></b>'.repeat(n):''}</div>`;
 }
 /* 카드 넘기기: 손으로 밀어 넘기고, 가만히 두면 4초마다 다음 장. 손대면 자동 넘김 멈춤 */
 function newsSlider(){
@@ -518,7 +521,7 @@ function searchAll(){
       <div class="qchips"><b class="qh">투수</b>${SEASON_META.filter(m=>m[2]==='p').map(rkChip).join('')}</div>
       <div class="sub-h sub-gap">통산 <span class="muted">현역 선수만</span></div>
       <div class="qchips">${CAREER_META.map(rkChip).join('')}</div>
-      <a class="up-btn" style="margin-top:16px" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>달성이 코앞인 통산 기록 ${UPCOMING.length}개</small></span><em aria-hidden="true">›</em></a>`;
+      <a class="up-btn" style="margin-top:16px" href="#/records/upcoming"><i class="up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></i><span><b>다가오는 기록 모아보기</b><small>${UPCOMING.length?`달성이 코앞인 통산 기록 ${UPCOMING.length}개`:dataOk()?'지금 코앞인 기록 없음':DATA_STATE==='fail'?'불러오지 못함':'불러오는 중…'}</small></span><em aria-hidden="true">›</em></a>`;
     return;
   }
   if(/^\d{1,3}$/.test(q)){ // [SEARCH-04] 등번호 검색: 숫자만 넣으면 전 구단에서 그 번호 선수 (경기 중 이름이 안 보일 때)
@@ -642,7 +645,7 @@ function openDrawer(){
     <a class="dr-item dr-up" href="#/records/upcoming"><span>다가오는 기록 모아보기</span></a>`;
   document.body.classList.add('drawer-open');document.getElementById('drawer-bg').hidden=false;
 }
-/* 선수 검색: 이름 일부 또는 초성(ㅇㅅㅌ). 실제 데이터 구단은 index.json 목록, 아니면 샘플 */
+/* 선수 검색: 이름 일부 또는 초성(ㅇㅅㅌ). index.json 목록 + 불러온 구단 기록만 (가짜 없음) */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const initials=t=>[...t].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -674,7 +677,7 @@ document.getElementById('drawer-bg').onclick=closeDrawer;
 
 function teamDetail(code){
   const t=team(code), d=TEAM_DATA[code];
-  if(!d){page(t.full,'<p class="muted">준비 중인 구단</p>',{tab:'records',menu:true});return}
+  if(!d||d.failed){page(t.full,dataMsg('구단 기록'),{tab:'records',menu:true});return}
   drawerTeam=code;
   const season=demoSeason??isSeason(), s=d.season, pct=s.pct??s.w/(s.w+s.l);
   const graph=season?
@@ -738,7 +741,7 @@ function teamLeaders(code,d,s){
   return `<div class="ldr"><div class="ldr-h"><b>팀 내 1위</b><a href="#roster" onclick="event.preventDefault();document.getElementById('roster')?.scrollIntoView({behavior:'smooth'})">선수 명단 ›</a></div>
     <div class="ldr-g">${items.map(([l,r,f])=>`<a href="#/records/player/${r.p.id}"><i>${faceHtml(r.p)}</i><small>${l} ${r.tie?'공동 ':''}1위</small><b>${esc(r.p.name)}</b><span>${f(r.v)}</span></a>`).join('')}</div></div>`;
 }
-/* [REC-05] 선수 특징 3칸. 실제 데이터(features)가 없으면 샘플 */
+/* [REC-05] 선수 특징 3칸. → 최근 흐름 카드. features 없으면 숨김 */
 function featureHtml(p,isP){
   const f=p.features;
   if(!f) return ''; // [UX-04] 실제 기록(features)이 없으면 칸째 숨김 (예전엔 샘플 숫자를 보여 줘서 진짜처럼 보였음)
@@ -837,7 +840,7 @@ function teamPayLine(code){
 const payWon=raw=>{const n=+String(raw||'').replace(/[^\d]/g,'');return /달러|\$|USD/i.test(raw||'')?null:n||null}; // 원화 연봉(만원), 달러는 따로
 function teamPay(code){
   const t=team(code),d=TEAM_DATA[code];
-  if(!d){page(t.full,'<p class="muted">준비 중인 구단</p>',{tab:'records',back:true});return}
+  if(!d||d.failed){page(t.full,dataMsg('구단 기록'),{tab:'records',back:true});return}
   const y=capYear(),tot=y&&SAL_CAP.total[y][code],cap=y&&SAL_CAP.cap[y],fl=SAL_CAP?.floor?.[+y+2]||Object.values(SAL_CAP?.floor||{})[0];
   const ps=d.players.filter(p=>p.salary),won=ps.filter(p=>payWon(p.salary)).sort((a,b)=>payWon(b.salary)-payWon(a.salary)),usd=ps.filter(p=>!payWon(p.salary));
   const tag=p=>{const c=CONTRACTS.filter(c=>c.id===String(p.id)&&c.to>=(REAL?.league?.season||0)).sort((a,b)=>b.from-a.from)[0];return c?`<em class="pay-tag">${esc(c.type)}</em>`:''};
@@ -966,7 +969,7 @@ function playerDetail(id,sub='basic'){
   const p=findPlayer(id);
   if(!p){
     if(INDEX&&!INDEX.players?.[id]){offRosterPlayer(id);return} // 지금 구단 명단에 없는 선수 (FA·방출 등)
-    page('선수','<p class="muted">선수 정보 불러오는 중…</p>',{tab:'records',back:true});return}
+    page('선수',dataMsg('선수 기록'),{tab:'records',back:true});return}
   const t=team(clubOf(p))||team(p.team), isP=p.pos==='투수', f=fav.get(), on=f.players.includes(id);
   if(sub==='upcoming'){HONOR_FOCUS='up';location.replace(`#/records/player/${id}/honors`);return} // 예전 '다가오는 기록' 탭 주소는 수상·달성 탭의 그 칸으로
   const tabs=[['basic','기본 기록'],['trend','연도별 추세'],['honors','수상·달성'],['parks','구장별 기록']];
@@ -1200,6 +1203,7 @@ function offSeasonNote(){
 }
 function games(){
   loadWx();
+  if(!dataOk()){page('경기',`<h2>경기 일정</h2><div class="card">${dataMsg('경기 일정')}</div>`,{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
   const off=isOffSeason();
   page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
