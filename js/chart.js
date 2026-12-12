@@ -22,12 +22,12 @@ function lineChart(points,{invert=false,min,max,fmt=v=>v,bar=false,compact=false
     if(!bar) s+=`<circle cx="${x}" cy="${y}" r="${compact?(key?3.5:2.2):3.5}" fill="${key?'var(--chart,var(--team))':'#fff'}" stroke="var(--chart,var(--team))" stroke-width="${compact?1.5:2}"/>`;
     // 이웃 점보다 아래에 있으면 숫자를 점 아래에 (선과 겹치지 않게)
     const below=compact&&!bar&&[points[i-1],points[i+1]].some(q=>q&&ys(q.v)<y-2)&&y<H-P.b-16;
-    if(showV(i)) s+=`<text class="val" x="${Math.min(W-6,Math.max(6,x))}" y="${below?y+15:y-7}" font-size="10" font-weight="${key?700:400}" text-anchor="${compact&&i===n-1?'end':compact&&i===0?'start':'middle'}" fill="#111">${fmt(p.v)}</text>`;
-    if(showX(i)) s+=`<text x="${x}" y="${H-6}" font-size="10" text-anchor="middle" fill="#666">${p.x}</text>`});
+    if(showV(i)) s+=`<text class="val" x="${Math.min(W-6,Math.max(6,x))}" y="${below?y+15:y-7}" font-size="11" font-weight="${key?700:400}" text-anchor="${compact&&i===n-1?'end':compact&&i===0?'start':'middle'}" fill="#111">${fmt(p.v)}</text>`;
+    if(showX(i)) s+=`<text x="${x}" y="${H-6}" font-size="11" text-anchor="middle" fill="#666">${p.x}</text>`});
   if(compact){ // 점을 누르는 영역(세로 띠)과 말풍선
     const cw=(W-P.l-P.r)/Math.max(1,n-1);
     points.forEach((p,i)=>{s+=`<rect class="hit" x="${xs(i)-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent" data-x="${xs(i)}" data-y="${ys(p.v)}" data-t="${p.x} · ${fmt(p.v)}" onclick="chartTip(this)"/>`});
-    s+=`<g class="tip" style="display:none" pointer-events="none"><line y1="${P.t-6}" y2="${H-P.b}" stroke="#999" stroke-dasharray="2 2"/><rect y="0" height="16" rx="8" fill="#111"/><text y="11.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle"></text></g>`;
+    s+=`<g class="tip" style="display:none" pointer-events="none"><line y1="${P.t-6}" y2="${H-P.b}" stroke="#999" stroke-dasharray="2 2"/><rect y="0" height="16" rx="8" fill="#111"/><text y="11.5" font-size="11" font-weight="700" fill="#fff" text-anchor="middle"></text></g>`;
   }
   return s+'</svg>';
 }
