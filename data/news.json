@@ -2,6 +2,12 @@
  "source": "네이버 뉴스 검색",
  "items": [
   {
+   "title": "'GG 10회' 전설의 3루수, 커리어 첫 포지션 변신…은퇴 전 '버킷리스트'...",
+   "press": "스포츠조선",
+   "url": "https://www.sportschosun.com/baseball/2026-12-12/202612120100072610005599",
+   "time": "2026-12-12T10:41+09:00"
+  },
+  {
    "title": "육성선수 연봉이 4억? 24살 베네수엘라 선수 이례적 대형 계약 \"곧 빅리...",
    "press": "스포티비뉴스",
    "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024885",
@@ -24,12 +30,6 @@
    "press": "OSEN",
    "url": "http://www.osen.co.kr/article/G1112922408",
    "time": "2026-12-12T08:13+09:00"
-  },
-  {
-   "title": "‘ERA 4.96’ 외인 투수, 왜 롯데는 연봉 인상까지 해주며 재계약했을까...",
-   "press": "OSEN",
-   "url": "http://www.osen.co.kr/article/G1112922381",
-   "time": "2026-12-12T07:11+09:00"
   }
  ]
 }
