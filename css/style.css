@@ -667,3 +667,22 @@ body.team #topbar h1{color:#111}
 .hx-pay .go{font-style:normal;color:#999}
 body.fa .hero.hx{border-color:#bbb}body.fa .hx-say i,body.fa .hx-fav.on{background:#111;color:#fff}
 body.fa .hx-strip em,body.fa .hx-meta .hb b,body.fa .hx-meta .hb .hb-ic,body.fa .hx-fav{color:#111}
+/* [REC-19] 선수 화면 '최근 흐름' 한 장 (예전 선수 특징 3칸). 칸 대신 줄: 라벨 왼쪽, 값 오른쪽 */
+.fx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.fx-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0ede4;font-size:14px;color:inherit;text-decoration:none}
+.fx-row:last-child{border-bottom:0}
+.fx-row .l{flex:none;width:76px;color:#777;font-size:12.5px}
+.fx-row .v{flex:1;min-width:0;font-weight:700}
+.fx-row .v small{font-weight:500;color:#888;font-size:12px;margin-left:6px}
+.fx-big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.fx-tag{flex:none;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.fx-tag.up{background:var(--team);color:var(--team-fg)}.fx-tag.dn{background:#e8e8e8;color:#333}
+.fx-next{margin:0 -14px;padding:11px 14px;background:color-mix(in srgb,var(--team) 9%,#fff);border-radius:0 0 13px 13px}
+.fx-next em{font-style:normal;color:var(--team)}.fx-next>i{font-style:normal;color:#aaa}
+.fx-info{font-size:11.5px;color:#888;margin-top:6px;line-height:1.5}.fx-info summary{cursor:pointer;list-style:none}.fx-info summary::-webkit-details-marker{display:none}
+/* 구단 화면 다가오는 기록: 구단 색을 연하게 (홈 관심 구단 칸과 같은 9%) */
+.card.up-tint{background:color-mix(in srgb,var(--team) 9%,#fff);border-color:color-mix(in srgb,var(--team) 30%,#fff)}
+.card.up-tint .row{border-bottom-color:color-mix(in srgb,var(--team) 18%,#fff)}.card.up-tint .row:last-child{border-bottom:0}
+.card.up-tint .up-left{color:var(--team)}
+body.fa .fx-tag.up{background:#111;color:#fff}body.fa .fx-next em,body.fa .card.up-tint .up-left{color:#111}
+.fx-row:first-child .v small{display:block;margin:2px 0 0}

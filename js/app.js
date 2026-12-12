@@ -709,7 +709,7 @@ function teamDetail(code){
       <div class="card">${graph}</div>
     </section>
     ${(()=>{const ups=upSorted().filter(u=>findPlayer(u.player)?.team===code).slice(0,3); // [REC-11] 팀별 다가오는 기록 3개
-      return ups.length?`<h2>다가오는 기록</h2><div class="card list">${ups.map(u=>{const p=findPlayer(u.player);
+      return ups.length?`<h2>다가오는 기록</h2><div class="card list up-tint">${ups.map(u=>{const p=findPlayer(u.player);
         return `<a class="row" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();honorFocus('up',this.href)"><span><b>${u.title}</b><br><span class="muted">${p.name}</span></span><span class="up-left">${u.left}</span></a>`}).join('')}</div>
         <a class="more-link" href="#/records/upcoming">전체 구단 다가오는 기록 보기 ›</a>`:''})()}
     ${(()=>{ // [REC-03·04] 선수 명단: 1군 · 2군 · 군 복무(상무) 탭. 처음엔 1군, 구단을 바꾸면 다시 1군
@@ -731,13 +731,21 @@ function featureHtml(p,isP){
         <div class="feat"><small>최근 10경기</small><b>${isP?'ERA 1.80':'타율 0.380'}</b></div>
         <div class="feat"><small>특이사항</small><b>없음</b></div></div>
       <div class="muted" style="font-size:11px;margin-top:6px">※ 샘플</div>`;
-  const r=f.recent, lv=r&&r.level==='퓨처스'?' <span class="muted">퓨처스</span>':'';
-  const recent=!r?'기록 없음':isP?`ERA ${fx(r.era,2)} · ${r.so}탈삼진${lv}`:`타율 ${fx(r.avg,3)} · ${r.hr}홈런 ${r.rbi}타점${lv}`;
-  return `<div class="feat-grid">
-        <div class="feat"><small>${f.top?.scope==='팀'?'팀 내 상위 기록':'리그 상위 기록'}</small><b>${f.top?`${f.top.text} (${f.top.value})`:'-'}</b></div>
-        <div class="feat"><small>최근 10경기${r&&r.games<10?` (${r.games}경기)`:''}</small><b>${recent}</b></div>
-        <div class="feat"><small>특이사항</small><b>${f.note||'없음'}</b></div></div>
-      <div class="muted" style="font-size:11px;margin-top:6px">※ KBO 공식 기록 기준${r?` · 최근 경기 ${r.from}~${r.to}`:''}. 리그 순위는 규정타석·규정이닝을 채운 선수 중 순위</div>`;
+  // [REC-19] 최근 흐름 한 장: 최근 10경기를 시즌 성적과 나란히 + 다음 기록. 리그 상위 기록·특이사항은 맨 위 요약 줄에 있어서 여기선 뺌
+  const r=f.recent, ss=(p.seasons||[]).filter(x=>r&&x.level===r.level).sort((a,b)=>a.y-b.y).at(-1);
+  const rows=[], fut=r&&r.level==='퓨처스'?' <small>퓨처스</small>':'';
+  if(r){
+    const cur=isP?r.era:r.avg, sea=ss?(isP?ss.ERA??ss.era:ss.AVG??ss.avg):null;
+    const d=typeof cur==='number'&&typeof sea==='number'?(isP?sea-cur:cur-sea):null, cut=isP?0.75:0.03; // 투수는 평균자책점이 낮을수록 좋음
+    const tag=d==null?'':d>=cut?'<span class="fx-tag up">▲ 시즌보다 좋음</span>':d<=-cut?'<span class="fx-tag dn">▼ 시즌보다 주춤</span>':'<span class="fx-tag">시즌과 비슷</span>';
+    rows.push(`<div class="fx-row"><span class="l">최근 ${r.games<10?r.games:10}경기</span><span class="v"><span class="fx-big">${isP?fx(cur,2):fx(cur,3)}</span><small>${isP?'평균자책점':'타율'}${sea!=null?` · 시즌 ${isP?fx(sea,2):fx(sea,3)}`:''}</small></span>${tag}</div>`);
+    rows.push(`<div class="fx-row"><span class="l">${isP?'이닝·탈삼진':'홈런·타점'}</span><span class="v">${isP?`${(()=>{const w=Math.floor(r.ip+1e-6),t=Math.round((r.ip-w)*3);return t?`${w} ${t}/3`:w})()}이닝 · ${r.so}탈삼진` /* 14.667 → 14 2/3 (KBO 이닝 표기) */:`${r.hr}홈런 · ${r.rbi}타점`}${fut}<small>${r.from}~${r.to}</small></span></div>`);
+  } else rows.push(`<div class="fx-row"><span class="l">최근 경기</span><span class="v">기록 없음</span></div>`);
+  if(f.top?.scope==='팀') rows.push(`<div class="fx-row"><span class="l">팀 내 상위</span><span class="v">${esc(f.top.text)}<small>${esc(String(f.top.value))}</small></span></div>`);
+  const u=[...UPCOMING].filter(x=>x.player===String(p.id)).sort((a,b)=>(parseInt(a.left)||0)-(parseInt(b.left)||0))[0];
+  if(u) rows.push(`<a class="fx-row fx-next" href="#/records/player/${p.id}/honors" onclick="event.preventDefault();honorFocus('up',this.href)"><span class="l">다음 기록</span><span class="v">${esc(u.title)}까지 <em>${esc(u.left)}</em></span><i aria-hidden="true">›</i></a>`);
+  return `<div class="fx-card">${rows.join('')}</div>
+      <details class="fx-info"><summary>KBO 공식 기록 기준 ⓘ</summary>${r?`최근 경기 ${r.from}~${r.to}. `:''}시즌 비교는 같은 군(1군·퓨처스) 시즌 기록과. 타율 ±0.030, 평균자책점 ±0.75 넘게 차이 나면 좋음·주춤으로 표시</details>`;
 }
 /* [SEARCH-03] 선수 페이지의 올해 1군 기록 숫자 → 그 기록 순위 (그 선수 줄 강조) */
 const RANK_OF={avg:'AVG',hr:'HR',rbi:'RBI',era:'ERA',w:'W',so:'SO',ops:'OPS',whip:'WHIP'};
@@ -997,7 +1005,7 @@ function playerDetail(id,sub='basic'){
     ${playerHero(p,t,isP,id,on)}
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
     <section class="feature"> <!-- [REC-05] 선수 특징: KBO 공식 기록으로 자동 작성 -->
-      <h2 style="margin-top:0">선수 특징</h2>
+      <h2 style="margin-top:0">최근 흐름</h2>
       ${featureHtml(p,isP)}
     </section>
     <i id="subtop"></i><div class="sticky-sub"><div class="seg" style="margin:0">${tabs.map(([k,l])=>`<a class="${k===sub?'on':''}" href="#/records/player/${id}/${k}" onclick="event.preventDefault();keepSubY();location.replace(this.href)">${l}</a>`).join('')}</div></div> <!-- 탭 이동은 방문 기록에 남기지 않아서, 뒤로가기는 선수 화면에 들어오기 전 화면(구단 홈 등)으로 가요 -->
