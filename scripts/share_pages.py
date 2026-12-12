@@ -7,6 +7,7 @@
 import json, os, re, sys, html
 
 SITE = 'https://qrunkbo.com'
+OG = f'{SITE}/assets/og-qrun.png'  # 큐런 로고(크림 바탕). 구단 미리보기, 사진 없는 선수
 data, out = sys.argv[1], sys.argv[2]
 
 # 구단 이름은 js/data.js의 TEAMS에서
@@ -71,7 +72,7 @@ for code in sorted(os.listdir(os.path.join(data, 'teams'))):
         s = t.get('season') or {}
         if full and s.get('rank') is not None:
             desc = f"{YEAR} 최종 순위 {s['rank']}위 · {s['w']}승 {s['l']}패 {s.get('d', 0)}무 · 승률 {s['pct']:.3f}".strip()
-            page(f's/t/{code}.html', full, desc, f'{SITE}/assets/logos/{code}.png', f'#/records/team/{code}'); n += 1
+            page(f's/t/{code}.html', full, desc, OG, f'#/records/team/{code}'); n += 1
     except (OSError, KeyError, TypeError, ValueError):
         pass
     try:
@@ -83,5 +84,5 @@ for code in sorted(os.listdir(os.path.join(data, 'teams'))):
             continue
         tf = FULL.get(code, '') if code not in ('fa',) else ''
         title = f"{p['name']}" + (f" · {tf}" if tf else '')
-        page(f"s/p/{p['id']}.html", title, player_desc(p) or '큐런에서 기록 보기', p.get('photo') or '', f"#/records/player/{p['id']}"); n += 1
+        page(f"s/p/{p['id']}.html", title, player_desc(p) or '큐런에서 기록 보기', p.get('photo') or OG, f"#/records/player/{p['id']}"); n += 1
 print('share pages', n)
