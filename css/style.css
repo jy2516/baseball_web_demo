@@ -721,3 +721,4 @@ body.fa .ldr-g small{color:#111}
 .ob-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
 .ob-g button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit;cursor:pointer}
 .ob-g button:active{background:#f2f0ea}.ob-g img{width:32px;height:32px;object-fit:contain}.ob-g i{font-style:normal;font-size:12px;font-weight:600}
+.s-br{font-size:16px;font-weight:800;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--line)} /* [UX-02] 검색 아래 '둘러보기' */

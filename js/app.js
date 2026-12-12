@@ -74,7 +74,7 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   // 홈 제목은 마크와 한 덩어리로: Qrun은 굵게, 홈은 회색으로 한 단계 낮춰요
   if(title==='Qrun 홈') $title.innerHTML='<span class="th">홈</span>'; // Qrun 글자 로고(assets/qrun-wordmark.svg) 옆에 '홈'만
   // [UX-08] 맨 위 줄 규칙: 탭 첫 화면은 로고+이름, 안쪽 화면은 ‹+이름. ☰는 어느 화면이든 오른쪽 끝 같은 자리
-  document.getElementById('brand').style.display=back?'none':'flex';
+  document.getElementById('brand').style.display=back||teamCode?'none':'flex'; // 선수·구단 화면은 KBO·구단 기록이라 큐런 로고 안 붙임
   $menu.style.display='block';
   $title.classList.remove('ts');$back.style.display=back?'block':'none';closeDrawer();
   setTheme(teamCode);
@@ -513,7 +513,7 @@ const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
 function recordsHome(){
-  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="팀, 선수, 기록, 용어, 등번호로 찾기" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+  page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="선수·구단·기록·용어·등번호 검색" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
@@ -521,7 +521,7 @@ function searchAll(){
   const box=document.getElementById('sresults'), raw=searchQ.trim(), q=raw.replace(/\s+/g,'').toLowerCase();
   if(!q){ // 검색 전 화면
     // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
-    box.innerHTML=`<div class="sub-h">구단 선택</div>
+    box.innerHTML=`<div class="s-br">둘러보기</div><div class="sub-h">구단 선택</div>
       <div class="tgrid">${teamOrder().map(t=>`<a href="#/records/team/${t.code}"><img src="${EMBLEM[t.code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${t.code}.png'"><span>${t.name}${fav.get().teams.includes(t.code)?' ★':''}</span></a>`).join('')}${milOf().length?`<a href="#/records/sangmu" aria-label="상무 복무 선수"><img src="${SANGMU_EMBLEM}" alt="" onerror="this.onerror=null;this.src='assets/logos/sangmu.png'"><span>상무</span></a>`:''}</div> <!-- 상무 복무 선수 (원소속 구단별) -->
       <div class="sub-h">${TOP?.season||''} 시즌 <span class="muted">누르면 순위</span></div>
       <div class="qchips"><b class="qh">타자</b>${SEASON_META.filter(m=>m[2]==='h').map(rkChip).join('')}</div>
@@ -703,7 +703,7 @@ function teamDetail(code){
     const part=(lab,list)=>list.length?`<h3 class="plsub">${lab}</h3><div class="players">${list.sort(order(sq)).map(p=>cell(p,sq)).join('')}</div>`:'';
     return part(`투수 <span class="muted">이닝 많은 순</span>`,ps.filter(isP))+part(`야수 <span class="muted">${sq==='1군'?'타석':'경기'} 많은 순</span>`,ps.filter(p=>!isP(p)))};
   const favOn=fav.get().teams.includes(code);
-  page('검색',` <!-- 맨 위 제목은 탭 이름 그대로, 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
+  page(t.full,` <!-- [UX-02] 맨 위 제목은 구단 이름. 구단 이름은 로고 옆 (선수 화면의 사진·이름과 같은 배치) -->
     <section class="teamtop"> <!-- [REC-02] 모바일 한 화면 안 -->
       <div class="hero hx"> <!-- [REC-18] 선수 화면과 같은 틀: 이름 줄 → 한 줄 요약 → 핵심 숫자 → 연봉은 흰 줄로 -->
         <div class="hx-top"><div class="hx-ph lg"><img src="${EMBLEM[code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${code}.png'"></div>
