@@ -2,6 +2,12 @@
  "source": "네이버 뉴스 검색",
  "items": [
   {
+   "title": "‘내부 정리 완료’ 삼성, 그래서 외부 FA는?…“지금은 외국인 선수가...",
+   "press": "스포츠서울",
+   "url": "https://www.sportsseoul.com/news/read/1656170?ref=naver",
+   "time": "2026-12-13T10:38+09:00"
+  },
+  {
    "title": "이런 외국인 에이스가 또 있을까…어린 시절의 꿈은 美에서, 야구 인생...",
    "press": "OSEN",
    "url": "http://www.osen.co.kr/article/G1112922758",
@@ -24,12 +30,6 @@
    "press": "OSEN",
    "url": "http://www.osen.co.kr/article/G1112922664",
    "time": "2026-12-13T05:12+09:00"
-  },
-  {
-   "title": "'308억 보상선수'까지 끝났다…여전히 뜨거운 삼성의 겨울, 외부 FA 영입...",
-   "press": "스포츠조선",
-   "url": "https://www.sportschosun.com/baseball/2026-12-13/202612130100074740005766",
-   "time": "2026-12-13T01:20+09:00"
   }
  ]
 }
