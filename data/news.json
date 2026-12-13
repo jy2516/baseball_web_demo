@@ -2,6 +2,12 @@
  "source": "네이버 뉴스 검색",
  "items": [
   {
+   "title": "[SW포커스] 허인서 성장 이끈 ‘선배의 힘’… FA 최재훈이 그려갈 다음...",
+   "press": "스포츠월드",
+   "url": "https://www.sportsworldi.com/newsView/20261213504425",
+   "time": "2026-12-13T11:32+09:00"
+  },
+  {
    "title": "‘내부 정리 완료’ 삼성, 그래서 외부 FA는?…“지금은 외국인 선수가...",
    "press": "스포츠서울",
    "url": "https://www.sportsseoul.com/news/read/1656170?ref=naver",
@@ -24,12 +30,6 @@
    "press": "뉴시스",
    "url": "https://www.newsis.com/view/NISX20261211_0003905928",
    "time": "2026-12-13T07:00+09:00"
-  },
-  {
-   "title": "‘충격’ 구자욱-홍창기 다 놓쳤다→前감독대행+前2군 감독 어깨 왜 무...",
-   "press": "OSEN",
-   "url": "http://www.osen.co.kr/article/G1112922664",
-   "time": "2026-12-13T05:12+09:00"
   }
  ]
 }
