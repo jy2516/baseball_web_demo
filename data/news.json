@@ -2,6 +2,12 @@
  "source": "네이버 뉴스 검색",
  "items": [
   {
+   "title": "김호령·박동원은 어디로, 1000억원은 식은 죽 먹기? FA 누적 817억원 돌...",
+   "press": "마이데일리",
+   "url": "https://www.mydaily.co.kr/page/view/2026121321104185777",
+   "time": "2026-12-13T22:00+09:00"
+  },
+  {
    "title": "'연봉 8억 대박' 김도영, 일본도 주목…\"한국의 홈런왕, 더 높은 곳과 K...",
    "press": "엑스포츠뉴스",
    "url": "https://www.xportsnews.com/article/2228702",
@@ -24,12 +30,6 @@
    "press": "연합뉴스TV",
    "url": "http://www.yonhapnewstv.co.kr/news/MYH20261213184330pOd",
    "time": "2026-12-13T18:44+09:00"
-  },
-  {
-   "title": "KBO MVP Kim Do-yeong signs record-breaking contract for 2027 season",
-   "press": "연합뉴스",
-   "url": "https://en.yna.co.kr/view/AEN20261213002600315?input=2106m",
-   "time": "2026-12-13T18:01+09:00"
   }
  ]
 }
