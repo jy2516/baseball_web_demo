@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry1.outputs.page_url || steps.retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,5 +67,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # 배포 단계가 가끔 'No artifacts named "github-pages" were found'로 실패해요(방금 올린 파일을 GitHub가 바로 못 찾는 문제).
+      # 2026-12-14 19시·20시 뉴스가 이것 때문에 사이트에 안 올라갔어요. 그래서 잠깐 기다렸다가 2번 더 시도해요.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: retry1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.retry1.outcome == 'failure'
+        run: sleep 90
+      - id: retry2
+        if: steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v4
