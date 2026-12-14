@@ -264,13 +264,20 @@ function favSlotHtml(c){
     if(m.to===c&&m.from===c)rows.push({p:m,t:'st',tag:'잔류',sub:esc(m.detail||m.kind),d:m.date}); // 같은 구단 재계약(외국인 등)
     else if(m.to===c)rows.push({p:m,t:'in',tag:own.includes(m.kind)?m.kind:'영입',sub:(m.from?`${nm(m.from)}에서`:esc(m.kind))+(m.from?det:''),d:m.date});
     else if(m.from===c)rows.push({p:m,t:'out',tag:own.includes(m.kind)?m.kind:'이적',sub:(m.to?`→ ${nm(m.to)}`:esc(m.kind))+(m.to?det:''),d:m.date});}
-  const ord={in:0,out:1,st:2};rows.sort((a,b)=>ord[a.t]-ord[b.t]||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류·미계약, 같은 칸은 최근 순
+  // 외국인·아시아쿼터(모두 단년 계약): 재계약은 '잔류', 새로 데려오면 '영입', 보류 명단 제외는 '결별', 보류 명단에만 있으면 '미계약'
+  for(const f of O?.foreign?.[c]||[]){const tm=f.term?' · '+esc(f.term):'';
+    if(f.status==='재계약')rows.push({p:f,t:'st',tag:'잔류',sub:`${esc(f.type)} 재계약${tm}`,d:f.date||''});
+    else if(f.status==='신규')rows.push({p:f,t:'in',tag:'영입',sub:`${esc(f.type)} 신규${tm}`,d:f.date||''});
+    else if(f.status==='결별')rows.push({p:f,t:'out',tag:'결별',sub:esc(f.type)+(f.note?' · '+esc(f.note):''),d:f.date||''});
+    else if(f.status==='미계약')rows.push({p:f,t:'st',tag:'미계약',sub:esc(f.type),d:''});}
+  const ord=r=>r.tag==='미계약'?3:{in:0,out:1,st:2}[r.t];rows.sort((a,b)=>ord(a)-ord(b)||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류 → 미계약, 같은 칸은 최근 순
   const cnt=t=>rows.filter(r=>r.t===t).length;
   const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
   return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
     ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(O?.updated||today)} 기준</span></div>
-    <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i></div>
-    ${rows.map(r=>`<a class="fo-r" href="#/records/player/${r.p.id}"><span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.name)}</b><small>${r.sub}</small></span></a>`).join('')}`:''}
+    <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i><i>미계약 <b>${rows.filter(r=>r.tag==='미계약').length}</b></i></div>
+    ${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.name)}</b><small>${r.sub}</small></span>`;
+      return r.p.id?`<a class="fo-r" href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r">${inner}</div>`}).join('')}`:''}
   </div>`;
 }
 
