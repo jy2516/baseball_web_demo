@@ -1,7 +1,232 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-14T23:01+09:00",
+ "updated": "2026-12-15T08:00+09:00",
  "items": [
+  {
+   "time": "2026-12-15T07:20+09:00",
+   "press": "스포티비뉴스",
+   "title": "'LG 계약파기' 결코 쉽게 생각하지 않았다, 그래서 더 독하게 준비 중인...",
+   "desc": "여러 구단들이 보상금과 보상선수가 필요하지 않은 함덕주에게 관심을 드러냈고, 키움이 2년 총액 12억원의 계약을 안기며, 그의 마음을 사로잡았다. 키움을 비롯한 복수 구단의 관심을 받은 상황에서 키움을 택한 이유는...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025208",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000643882",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T06:41+09:00",
+   "press": "뉴스1",
+   "title": "클라우드 뚫리자 '해킹 도미노'…NHN 發 기업 연쇄 피해 확산",
+   "desc": "기아샵에서는 고객 약 90만 명의 회원정보뿐 아니라 차대번호와 차량번호, 차량 계약번호 등 차량 관련... 일본 프로야구단 닛폰햄 파이터스도 티켓 판매 등에 차질을 빚었다. 다만 NHN클라우드 측은 \"일본 사례는 NHN...",
+   "url": "https://www.news1.kr/it-science/security-hacking/6386363",
+   "naver": "https://n.news.naver.com/mnews/article/421/0009344838?sid=105",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T06:37+09:00",
+   "press": "maniareport.com",
+   "title": "'제2의 박찬호 사태' 불 보듯 뻔한데 뭘 망설이나'...KIA, '윈나우'라면...",
+   "desc": "보상선수 출혈이 없는 C등급 FA인 김호령은 중견수 보강이 시급한 타 구단 입장에서 충분히 매력적인 카드다. KIA가 머뭇거리는 사이 시장의 변수가 터져 나온다면 속수무책으로 뒷문을 내줄 위험이 크다. 무엇보다 100억...",
+   "url": "https://www.maniareport.com/view.php?ud=20261215062207842691b55a0d56_19",
+   "naver": "https://m.sports.naver.com/kbaseball/article/425/0000216126",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T06:20+09:00",
+   "press": "thesportstimes.co.kr",
+   "title": "키움, 좌완 함덕주와 2년 총액 12억 원에 FA 계약...LG에서 3시즌 채우고...",
+   "desc": "함덕주는 방출 선수 신분이라 키움은 보상금이나 보상 선수 없이 그를 영입할 수 있었다. 원주고를 졸업하고 2013년 신인 드래프트 5라운드(전체 43순위)로 두산 베어스의 지명을 받은 함덕주는 선발과 불펜을...",
+   "url": "https://www.thesportstimes.co.kr/news/articleView.html?idxno=378375",
+   "naver": "https://m.sports.naver.com/kbaseball/article/472/0000042854",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T05:42+09:00",
+   "press": "마이데일리",
+   "title": "낭만 삼성, 호주 국대 이어 ML 17승 투수도 다시 데려올까?…이종열 단장...",
+   "desc": "이제 삼성의 숙제는 르윈 디아즈, 아리엘 후라도와 재계약, 그리고 새로운 외국인 선수 영입이다. 크리스 페덱이 일본프로야구(NPB) 치바 롯데 마린스로 떠났기 때문. 삼성은 1선발급 외국인 선수를 데려오려 한다....",
+   "url": "https://www.mydaily.co.kr/page/view/2026121414213516651",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004133217",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T05:27+09:00",
+   "press": "뉴스핌",
+   "title": "[핌 포커스] '부상에 빼앗긴 전성기' 좌완 함덕주, 키움에서 다시 꽃피...",
+   "desc": "함덕주가 일반적인 FA 이적과 달리 보상선수와 보상금이 발생하지 않는다는 점도 키움에는 매력적인 조건이었다. 젊은 선수 중심으로 전력을 구성하는 키움에 통산 480경기에서 39승 26패, 60세이브, 59홀드,를...",
+   "url": "https://www.newspim.com/news/view/20261214000886",
+   "naver": "https://www.newspim.com/news/view/20261214000886",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T05:15+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "김도영 ML 언제 가? 일본도 관심 폭발…\"빠르면 2028시즌 종료 후 포스팅...",
+   "desc": "일본 스포츠 전문 매체 '스포니치 아넥스'는 14일 \"올해 KBO리그 홈런왕 KIA의 김도영이 KBO 6년차 선수... 국제대회 출전에 따른 '국가대표 보상 포인트'까지 반영하면, 현재 기준으로 가장 빠른 해외 진출 시점은...",
+   "url": "https://www.xportsnews.com/article/2228983",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002089982",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T05:13+09:00",
+   "press": "OSEN",
+   "title": "'LG 옵트 아웃' 함덕주, 12억에 영입했지만...키움 샐러리캡 하한액 위반...",
+   "desc": "프로야구 키움 히어로즈가 왼손 불펜투수 함덕주를 영입했다. 키움은 14일 \"자유계약선수인 좌완투수 함덕주와 계약기간 2년, 옵션 포함 총액 12억 원에 계약했다\"라고 공식 발표했다. 함덕주는 올 시즌을 마치고 LG...",
+   "url": "http://www.osen.co.kr/article/G1112923265",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005653547",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T05:06+09:00",
+   "press": "서울신문",
+   "title": "흥행 정점의 프로야구, 1000억 ‘FA 빅뱅’ 터진다",
+   "desc": "구자욱·원태인 합쳐 500억 ‘대박’ KIA 홍창기 영입에 100억 추가 11명 확정… 2021년 989억 넘을 듯 김호령·정수빈 등 준척급 대기 중 내년으로 출범 45년에 접어드는 한국프로야구 KBO리그가 사상 첫 자유계약선수...",
+   "url": "https://www.seoul.co.kr/news/sport/baseball/2026/12/15/20261215035002?wlog_tag3=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/081/0003708930",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T05:00+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "[공식발표] \"7번 선수\", \"그 분\" 헐뜯어도…10년째 손흥민 천하 변함 없...",
+   "desc": "올해 프로야구(KBO) 최우수선수상(MVP)과 수비상, 골든글러브 등을 석권한 김도영(KIA 타이거즈·8.7%), 한국 남자 펜싱의 에이스 오상욱(대전광역시청·7.1%), 미국 프로야구 메이저리그(MLB) 샌프란시스코 자이언츠의...",
+   "url": "https://www.xportsnews.com/article/2229034",
+   "naver": "https://m.sports.naver.com/general/article/311/0002089980",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-15T04:51+09:00",
+   "press": "스포티비뉴스",
+   "title": "[오피셜] 26세에 깜짝 현역 은퇴 선언…'이치로 이후 처음' 천재 타자 그...",
+   "desc": "프로 입단 첫해인 2019년 7월 정식 선수 계약을 따냈다. 시즌이 시작된 지 불과 몇 달 만에 육성선수 신분을 벗어났다. 무엇보다 일본 야구계를 놀라게 했던 것은 2군에서 거둔 성적이었다. 야마시타는 타율 0.332를...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025236",
+   "naver": "https://m.sports.naver.com/wbaseball/article/477/0000643877",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T04:36+09:00",
+   "press": "동아일보",
+   "title": "탈꼴찌 목표 키움, 4년만에 FA 참전",
+   "desc": "올해까지 4년 연속 최하위에 머문 프로야구 키움이 ‘탈꼴찌’를 위해 모처럼 목돈을 풀었다. 키움은 “자유계약선수(FA) 함덕주(31)와 계약 기간 2년, 옵션 포함 총액 12억 원에 계약했다”고 14일 밝혔다. 키움이...",
+   "url": "https://www.donga.com/news/Sports/article/all/20261215/135199922/2",
+   "naver": "https://m.sports.naver.com/kbaseball/article/020/0003769839",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T04:31+09:00",
+   "press": "한국일보",
+   "title": "몸값 300억 원 시대, 네일이 던진 절제의 가치 [36.5˚C]",
+   "desc": "연평균 최대 38억5,000만 원을 약속한 SSG 계약 조건을 둘러싼 과다 출혈 우려 또한 여전하다. 프로야구 1,200만 관중 시대, '윈 나우(Win now)' 기조에서 촉발된 묻지마 투자를 향한 조용하고 묵직한 직구가 꽂힌 셈이다.",
+   "url": "https://www.hankookilbo.com/news/article/A2026121413330005165?did=NA",
+   "naver": "https://n.news.naver.com/mnews/article/469/0000971428?sid=110",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T01:06+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "100억 대박! 그런데 출혈 어쩌나…KIA, 15일까지 20인 보호명단 작성→'...",
+   "desc": "A등급 홍창기의 보상선수는 누구일까. KIA 타이거즈가 20인 보호명단 작성에 고심을 거듭한다. LG 트윈스로서는 즉시전력감과 유망주 지명 후보군을 두고 행복한 고민에 빠질 전망이다. KIA는 지난 10일 광주-기아...",
+   "url": "https://www.xportsnews.com/article/2229001",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002089962",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T01:04+09:00",
+   "press": "스타뉴스",
+   "title": "'ML 꿈은 세인트루이스, 커리어는 광주에서' KIA 외인 한국 사랑... 美도...",
+   "desc": "어린 시절부터 꿈꿨던 세인트루이스 카디널스 유니폼을 입고 미국프로야구 메이저리그(MLB) 마운드까지... KIA는 지난 11일 네일과 계약금 20만 달러, 연봉 140만 달러, 인센티브 20만 달러 등 총액 180만 달러에...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/15/2026121500560671008",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003495362",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:30+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "308억 보상선수로 떠난 10R 좌완…\"내년에 충분히 활용할 수 있겠다\" 캠...",
+   "desc": "삼성 라이온즈는 지난 11일 FA(자유계약)를 통해 SSG 유니폼을 입은 외야수 구자욱의 보상선수로 박시후를 지명했다. 앞서 SSG는 지난 3일 구자욱과 8년 총액 308억원 규모의 KBO 역대 최고액 계약을 체결했다. 이틀 뒤...",
+   "url": "https://www.xportsnews.com/article/2228830",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002089956",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T00:23+09:00",
+   "press": "스포츠조선",
+   "title": "日매체 \"잠실行 유력 로클리어→100만 달러 제한…사토 보내고 지갑 두...",
+   "desc": "일본 프로야구(NPB)에 올 법한 유형의 유망주가 아니라고 분석했다. 그럼에도 로클리어의 아시아행... 구단과 계약을 추진하고 있다는 보도가 나왔다. 아쉽게도 현재 협상 상대는 한국의 두산 베어스라는 이야기가...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-14/202612150100085190006606",
+   "naver": "https://m.sports.naver.com/wbaseball/article/076/0004475163",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:19+09:00",
+   "press": "스타뉴스",
+   "title": "'ERA 2.49인데 고작 6승' 삼성 불운의 에이스 기억나나요... 37세 외인, M...",
+   "desc": "시즌 뒤 자유계약선수(FA)가 된 그는 탬파베이와 다시 마이너 계약을 맺었다. 가족까지 야구팬들에게 익숙하다. 친동생 로버트 수아레즈(35)는 일본프로야구(NPB)에서 2년 연속 세이브왕을 차지한 뒤 샌디에이고...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/15/2026121423325918125",
+   "naver": "https://m.sports.naver.com/wbaseball/article/108/0003495359",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:11+09:00",
+   "press": "OSEN",
+   "title": "꼴찌팀 미쳤다! 롯데와 깜짝 트레이드→4년 만에 FA 12억 투자…‘ERA 꼴...",
+   "desc": "프로야구 키움 히어로즈는 14일 “자유계약선수인 좌완투수 함덕주와 계약기간 2년, 옵션 포함 총액 12억원에 계약했다”라고 공식 발표했다. 2022년 11월 원종현, 이형종 이후 무려 4년 만에 성사된 키움의 외부...",
+   "url": "http://www.osen.co.kr/article/G1112923289",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005653527",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:10+09:00",
+   "press": "스포츠조선",
+   "title": "삭감·동결·인상 다 납득된다…'부상 이탈' VS 'PS 괴력투' 팽팽한 삼성...",
+   "desc": "당초 삼성은 크리스 페덱, 후라도, 르윈 디아즈와 모두 재계약하는 그림을 그리며 총 460만 달러 한도 내에서 계약을 마쳐야 했다. 하지만 페덱이 일본 프로야구 진출을 택하면서 자금 운용에 상대적인 여유가 생겼다....",
+   "url": "https://www.sportschosun.com/baseball/2026-12-14/202612150100085320006614",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475161",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:06+09:00",
+   "press": "스포탈코리아",
+   "title": "\"은퇴까지 생각했는데\"...난치병→ 롯데서 방출→142구 완봉승→SSG 입단...",
+   "desc": "일본 매체 '이시카와 TV'는 14일(이하 한국시간) 최근 SSG와 계약을 체결한 이와시타와의 인터뷰를 공개했다. SSG는 지난달 29일 \"2027시즌 아시아쿼터 선수로 일본 프로야구(NPB) 출신 우완 투수 이와시타 다이키를 총액 15만...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553784104",
+   "naver": "https://m.sports.naver.com/kbaseball/article/139/0002257435",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:02+09:00",
+   "press": "bntnews.co.kr",
+   "title": "쏠퀴즈 정답 12월 15일",
+   "desc": "않은 선수는? 쏠퀴즈 정답은 '김도영'이다. 신한SOL페이 퀴즈팡팡 정답은 '1'이다. 신한슈퍼SOL 출석퀴즈는... 다만, 많은 앱이 소액의 보상을 제공하므로 꾸준한 사용이 필요하다. 쏠퀴즈 이벤트 일정은 KBO 및 은행 사정에...",
+   "url": "https://www.bntnews.co.kr/article/view/bnt202612140282",
+   "naver": "https://www.bntnews.co.kr/article/view/bnt202612140282",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-15T00:01+09:00",
+   "press": "스포탈코리아",
+   "title": "'대충격' 한화 떠나 올해의 투수상까지 받았는데…1년 만에 처참한 추락...",
+   "desc": "베네수엘라 프로야구리그(LVBP) 공식 홈페이지는 14일(이하 한국시간) '마가야네스, 시즌 막바지를 앞두고... 설상가상으로 마가야네스는 최근 두산 베어스와 계약한 호세 수아레즈에 이어 선발 자원 2명의 추가...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553782629",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257434",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T00:01+09:00",
+   "press": "중앙일보",
+   "title": "프로야구 FA 1000억 시대 열리나",
+   "desc": "프로야구에 자유계약선수(FA) 제도가 도입된 1999년 말, 첫 FA 대상자 5명의 계약 총액은 24억2500만원이었다. 그로부터 27년이 지난 올겨울, KBO리그 FA 시장이 ‘총액 1000억원 시대’를 눈앞에 뒀다. 이번...",
+   "url": "https://www.joongang.co.kr/article/25487465",
+   "naver": "https://m.sports.naver.com/kbaseball/article/025/0003572450",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T23:27+09:00",
+   "press": "연합뉴스TV",
+   "title": "KT, 김상수와 최대 18억 FA 계약…키움은 함덕주 영입",
+   "desc": "프로야구 KT 위즈가 내야수 김상수와 FA 계약을 맺었습니다. KT는 김상수와 계약금 6억원, 연봉 총액 9억원, 인센티브 3억원 등 최대 18억원에 계약했습니다. 보장 기간은 2년으로, 옵션 달성 시 1년이 추가됩니다....",
+   "url": "http://www.yonhapnewstv.co.kr/news/MYH20261214232651czW",
+   "naver": "https://m.sports.naver.com/kbaseball/article/422/0000936258",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-14T22:41+09:00",
    "press": "마이데일리",
@@ -2448,60 +2673,6 @@
    "desc": "프로야구 삼성 라이온즈가 내부 자유계약선수(FA)였던 내야수 전병우와 잔류 계약을 체결했다. 계약... 삼성 구단은 8일 이 같은 계약 내용을 공식 발표했다. 전병우는 이번이 첫 FA 자격 취득이었으며, 원소속팀과의...",
    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16296361",
    "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16296361",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T07:41+09:00",
-   "press": "OSEN",
-   "title": "5G 연속 QS는 우연이 아니었다…돌아온 호주 국대 출신 AQ, 삼성에 6년 만...",
-   "desc": "다시 프로야구 삼성 라이온즈 유니폼을 입게 된 좌완 투수 잭 오러클린의 내년 활약이 벌써부터... 체결했다고 공식 발표했다. 2000년생인 오러클린은 키 196cm, 몸무게 101kg의 뛰어난 신체 조건을 갖춘 좌완 투수다. 지난...",
-   "url": "http://www.osen.co.kr/article/G1112920546",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005650684",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T07:12+09:00",
-   "press": "OSEN",
-   "title": "ML 파업인데 못 기다렸을까, 왜 LG는 ‘ERA 4점대, 11패’ 외인 투수와 ...",
-   "desc": "프로야구 LG 트윈스는 고심 끝에 외국인 투수 앤더스 톨허스트와 한 시즌 더 동행하기로 결정했다. LG는 7일 톨허스트와 1년 120만 달러(계약금 30만 달러, 연봉 70만 달러, 인센티브 20만 달러) 재계약에 합의했다고 공식...",
-   "url": "http://www.osen.co.kr/article/G1112920547",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005650680",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T07:07+09:00",
-   "press": "wowtv.co.kr",
-   "title": "\"아이도 어른도 오픈런 준비?\"…열도 뒤집은 '이것' 상륙한다",
-   "desc": "공식 발표 이전부터 SNS와 온라인 커뮤니티에서는 치이카와 해피밀 토이의 국내 출시 일정과 제품 구성... 프로야구 LG 트윈스도 올해 치이카와와 협업한 유니폼과 응원용품 등을 세 차례에 걸쳐 선보이는 등 캐릭터 IP...",
-   "url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612080014&t=NN",
-   "naver": "https://n.news.naver.com/mnews/article/215/0001275356?sid=101",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T06:09+09:00",
-   "press": "스포츠조선",
-   "title": "\"열심히 움직이고 있습니다\" 대체 외인→아시아쿼터 재회라니…페덱 놓...",
-   "desc": "지난 7월 삼성에 합류해 후반기 마운드를 지켰던 페덱이 일본 프로야구(NPB) 지바 롯데 마린스로 떠났다. 지바롯데는 지난 5일 페덱의 영입을 공식 발표했다. 페덱은 삼성에서 '커리어 반전'을 이뤄냈다. 올 시즌...",
-   "url": "https://www.sportschosun.com/baseball/2026-12-07/202612070100046780003480",
-   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004473261",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T01:40+09:00",
-   "press": "스포티비뉴스",
-   "title": "[오피셜] 이런 156km 좌완은 KBO 올수 없나…결국 일본행 확정 \"새로운 ...",
-   "desc": "일본프로야구 야쿠르트 스왈로즈는 7일 \"미국 출신 좌완투수 재러드 슈스터(28)와 계약을 체결했다\"라고 공식 발표했다. 신장 190cm, 몸무게 100kg으로 건장한 체격을 자랑하는 슈스터는 2020년 메이저리그 신인...",
-   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024059",
-   "naver": "https://m.sports.naver.com/wbaseball/article/477/0000642846",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-08T00:42+09:00",
-   "press": "마이데일리",
-   "title": "'김도영 상대 1구 SV' 이 선수 없었으면 삼성 'V9' 불가능, 좋은 기억 남...",
-   "desc": "삼성은 7일 잭 오러클린을 2027시즌 아시아쿼터로 영입했다고 공식 발표했다. 총액 20만 달러(계약금 5만... 2025년까지 일본프로야구에서 뛰며 69경기 2승 3패 10홀드 1세이브 평균자책점 5.10을 기록했다. 미야지 유라의...",
-   "url": "https://www.mydaily.co.kr/page/view/2026120722103377316",
-   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004131271",
    "query": "프로야구 공식발표"
   }
  ]
