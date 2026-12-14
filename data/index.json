@@ -1194,20 +1194,6 @@
     "AVG": 0.24
    }
   },
-  "79402": {
-   "team": "fa",
-   "club": null,
-   "name": "김상수",
-   "pos": "내야수",
-   "squad": "FA",
-   "no": null,
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79402.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": null,
-    "AVG": 0.282
-   }
-  },
   "64504": {
    "team": "fa",
    "club": null,
@@ -5191,6 +5177,19 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.277
+   }
+  },
+  "79402": {
+   "team": "kt",
+   "name": "김상수",
+   "pos": "내야수",
+   "squad": "1군",
+   "no": "7",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79402.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.282
    }
   },
   "53036": {

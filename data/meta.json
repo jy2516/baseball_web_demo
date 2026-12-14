@@ -1,18 +1,28 @@
 {
- "checked_at": "2026-12-13T16:50:29+09:00",
- "updated_at": "2026-12-13T16:50:29+09:00",
+ "checked_at": "2026-12-14T11:42:19+09:00",
+ "updated_at": "2026-12-14T11:42:19+09:00",
  "changed": [
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
+  "teams/kt/players.json",
   "teams/kiwoom/players.json",
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
   "teams/kiwoom/players.json",
-  "teams/sangmu/players.json",
+  "teams/fa/players.json",
+  "ranks/AVG.json",
+  "ranks/OBP.json",
+  "ranks/OPS.json",
+  "ranks/HR.json",
+  "ranks/H.json",
+  "ranks/RBI.json",
+  "ranks/SB.json",
+  "ranks/C_HR.json",
+  "ranks/C_SB.json",
   "index.json"
  ]
 }
