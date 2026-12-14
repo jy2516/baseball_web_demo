@@ -1,6 +1,13 @@
 {
+ "updated": "2026-12-14T12:00+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
+  {
+   "title": "[오피셜] 함덕주 키움행, 계약 기간 2년에 옵션 포함 총액 12억원",
+   "press": "스포츠경향",
+   "url": "https://sports.khan.co.kr/article/202612141130003?pt=nv",
+   "time": "2026-12-14T11:31+09:00"
+  },
   {
    "title": "[오피셜] 'KS 우승 5회' 좌완 함덕주, 고척돔에 둥지틀었다…'키움行' 2...",
    "press": "스포츠조선",
@@ -14,22 +21,16 @@
    "time": "2026-12-14T11:03+09:00"
   },
   {
-   "title": "[공식] KT, 김상수와 2+1년 최대 18억원 계약…잠잠하던 KT, 내부 FA 6명 ...",
-   "press": "스포츠서울",
-   "url": "https://www.sportsseoul.com/news/read/1656352?ref=naver",
-   "time": "2026-12-14T10:10+09:00"
+   "title": "프로야구 키움, 자유계약선수 함덕주와 2년 총액 12억원 계약",
+   "press": "MBC",
+   "url": "https://imnews.imbc.com/news/2026/sports/article/10000346_36946.html",
+   "time": "2026-12-14T11:43+09:00"
   },
   {
-   "title": "[공식발표] 6명 무더기 FA 신청→드디어 1호 계약 떴다! 김상수 2+1년 18...",
-   "press": "OSEN",
-   "url": "http://www.osen.co.kr/article/G1112923162",
-   "time": "2026-12-14T10:04+09:00"
-  },
-  {
-   "title": "키움, '옵트아웃 행사' 함덕주 영입…2년 최대 12억 원에 계약",
-   "press": "뉴스1",
-   "url": "https://www.news1.kr/sports/baseball/6385816",
-   "time": "2026-12-14T11:16+09:00"
+   "title": "키움, '옵트아웃' 좌완 불펜 함덕주 영입…2년 총액 12억원에 계약",
+   "press": "뉴시스",
+   "url": "https://www.newsis.com/view/NISX20261214_0003907603",
+   "time": "2026-12-14T11:35+09:00"
   }
  ]
 }
