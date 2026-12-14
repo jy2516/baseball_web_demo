@@ -281,7 +281,7 @@ def main():
     if not out:
         print('남은 기사 없음: 이전 news.json을 그대로 둠', file=sys.stderr)
         return 0
-    OUT.write_text(json.dumps({'source': '네이버 뉴스 검색', 'items': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%dT%H:%M+09:00'), 'source': '네이버 뉴스 검색', 'items': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'data/news.json: {len(out)}개')
     return 0
 

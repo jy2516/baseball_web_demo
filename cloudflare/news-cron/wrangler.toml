@@ -1,9 +1,9 @@
-# [HOME-08] 주요 뉴스 예약 실행기 설정 (Cloudflare 대시보드에 붙여 넣어 쓸 때는 이 파일 없이도 돼요)
+# 예약 실행기 설정 (뉴스 · KBO 기록 수집 · 구장 날씨) (Cloudflare 대시보드에 붙여 넣어 쓸 때는 이 파일 없이도 돼요)
 name = "qrun-news-cron"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = false   # 공개 주소 끄기
 
 [triggers]
-# UTC 기준. 한국 8시(UTC 23시) + 한국 9시~23시(UTC 0~14시), 매시 정각
-crons = ["0 23 * * *", "0 0-14 * * *"]
+# 매시 정각(뉴스 한국 8~23시, 기록 수집 한국 4시) + 매시 50분(구장 날씨). 어떤 시각에 무엇을 누를지는 worker.js가 한국 시간으로 골라요
+crons = ["0 * * * *", "50 * * * *"]

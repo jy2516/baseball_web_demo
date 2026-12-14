@@ -41,10 +41,33 @@ async function loadBase(){
   // 다가오는 기록: 공식 통산 기록으로 계산한 값만
   UPCOMING.splice(0,UPCOMING.length,...index.upcoming.map(u=>({player:u.player,title:u.title,left:u.left})));
 
-  const b=document.querySelector('.badge');
-  if(b&&(meta.checked_at||meta.updated_at)){const [y,m,d]=(meta.checked_at||meta.updated_at).slice(0,10).split('-').map(Number); // 마지막으로 수집이 돈 날(한국 시간). 데이터가 그대로여도 그날 확인한 것 (해외 접속해도 같은 날짜)
-    b.textContent=`${y}.${m}.${d} 기준`;b.title=b.ariaLabel=`데이터 갱신 ${y}년 ${m}월 ${d}일 · KBO 공식 사이트 기준`;}
+  const b=document.querySelector('.badge'),t=asofParts(meta.checked_at||meta.updated_at);
+  if(b&&t){ // 마지막으로 수집이 돈 시각(한국 시간). 데이터가 그대로여도 그때 확인한 것 (해외 접속해도 같은 시각)
+    b.textContent=`${t.m}.${t.d} ${t.hm} 기준`;b.classList.add('on');b.title=b.ariaLabel=`KBO 기록 ${t.y}년 ${t.m}월 ${t.d}일 ${t.hm} 기준 · 누르면 데이터별 기준 시각`;}
 }
+
+/* [DATA-01] 맨 위 기준 시각: 배지는 KBO 기록 수집 시각, 누르면 데이터 종류별 실제 갱신 시각 (파일에 적힌 값만, 없으면 '불러오지 못함')
+   - KBO 기록·순위·일정: data/meta.json checked_at (하루 1번)
+   - 주요 뉴스: data/news.json updated (매시간)
+   - 구장 날씨: data/weather.json updated (시즌 중 낮 매시간, 그 밖엔 3시간마다) */
+function asofParts(iso){const x=/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(iso||'');return x&&{y:+x[1],m:+x[2],d:+x[3],hm:x[4]}} // 파일에 적힌 한국 시간 그대로
+const asofText=iso=>{const t=asofParts(iso);return t?`${t.m}.${t.d} ${t.hm}`:'불러오지 못함'};
+function asofPop(){
+  const b=document.getElementById('asof');let p=document.getElementById('asof-pop');
+  if(p){p.remove();b.setAttribute('aria-expanded','false');return}
+  if(!b.classList.contains('on'))return;
+  p=document.createElement('div');p.id='asof-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','데이터 기준 시각');
+  const row=(k,v,id)=>`<div class="ao-row"><span>${k}</span><span${id?` id="${id}"`:''}>${v}</span></div>`;
+  p.innerHTML=`<b>데이터 기준 시각</b>${row('KBO 기록·순위·일정',asofText(REAL.meta.checked_at||REAL.meta.updated_at))}${row('주요 뉴스','불러오는 중…','ao-news')}${row('구장 날씨','불러오는 중…','ao-wx')}<div class="ao-note">KBO 기록은 하루 1번 수집 · 한국 시간</div>`;
+  document.body.appendChild(p);b.setAttribute('aria-expanded','true');
+  for(const [f,id] of [['news.json','ao-news'],['weather.json','ao-wx']])
+    getJSON(f).then(d=>d.updated,()=>null).then(u=>{const e=document.getElementById(id);if(e)e.textContent=asofText(u)});
+}
+document.getElementById('asof')?.addEventListener('click',e=>{e.stopPropagation();asofPop()});
+const asofClose=()=>{if(document.getElementById('asof-pop'))asofPop()};
+document.addEventListener('click',e=>{if(!e.target.closest('#asof-pop'))asofClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')asofClose()});
+addEventListener('hashchange',asofClose);
 
 /* 구단 상세 기록 불러오기 (한 번만) */
 function loadTeam(code){
