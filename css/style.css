@@ -670,7 +670,7 @@ body.team #topbar h1{color:#111}
 .hx-id{flex:1;min-width:0}
 .hx-nm{font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
 .hx-sub{font-size:13px;color:#555;margin-top:3px}
-.hx-fav{align-self:flex-start;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--team);background:#fff;color:var(--team);font-size:16px;flex:none;cursor:pointer}
+.hx-fav{align-self:center;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--team);background:#fff;color:var(--team);font-size:13px;font-weight:700;white-space:nowrap;flex:none;cursor:pointer} /* 관심 버튼: 별 대신 '+ 관심' / '✓ 관심' 글자 버튼 */
 .hx-fav.on{background:var(--team);color:var(--team-fg)}
 .hx-say{margin-top:12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
 .hx-say[hidden]{display:none}
@@ -738,7 +738,7 @@ body.fa .ldr-g small{color:#111}
 .chip{min-height:34px}
 .qchips .chip,.dr-chips .chip{padding:7px 12px}
 .fa-more{padding:12px 0 6px}
-.hx-fav{width:44px;height:44px}
+.hx-fav{min-height:40px}
 .st-row td{padding-top:9px;padding-bottom:9px}
 /* [UX-07] 회색 글자 대비: #999(2.6:1)·#888(3.3:1)·#777(4.1:1) → --sub2 #707070 (크림 바탕 4.5:1, 흰 바탕 4.9:1). WCAG AA 본문 기준 4.5:1 */
 /* [UX-08] 선택 표시 규칙: 글자 탭은 밑줄+굵게, 칩·묶음 버튼은 채움. 색은 구단·선수 화면이면 구단색, 그 밖엔 검정 */
