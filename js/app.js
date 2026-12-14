@@ -813,7 +813,7 @@ function teamDetail(code){
       <div class="hero hx"> <!-- [REC-18] 선수 화면과 같은 틀: 이름 줄 → 한 줄 요약 → 핵심 숫자 → 연봉은 흰 줄로 -->
         <div class="hx-top"><div class="hx-ph lg"><img src="${EMBLEM[code]}" alt="" onerror="this.onerror=null;this.src='assets/logos/${code}.png'"></div>
           <div class="hx-id"><div class="hx-nm">${t.full}</div><div class="hx-sub">${s.year} 시즌${d.manager?` · 감독 ${esc(d.manager)}`:''}</div></div>
-          <button class="hx-fav${favOn?' on':''}" aria-label="${favOn?'관심 구단 해제':'관심 구단으로'}" onclick="fav.toggle('teams','${code}');route()">${favOn?'★':'☆'}</button></div>
+          <button class="hx-fav${favOn?' on':''}" aria-label="${favOn?'관심 구단 해제':'관심 구단으로'}" onclick="fav.toggle('teams','${code}');route()">${favOn?'✓ 관심':'+ 관심'}</button></div>
         ${(()=>{const ty=(d.tenYears||[]).filter(y=>y.y<s.year), best=ty.length?Math.min(...ty.map(y=>y.rank)):null; // 한 줄 요약: 최근 10년과 비교
           const tail=best==null?'':s.rank<best?(s.rank===1?` · 최근 ${ty.length+1}년 중 첫 1위`:` · 최근 ${ty.length+1}년 중 최고 순위`):'';
           return `<div class="hx-say"><i>${s.year}</i><span>최종 순위 ${s.rank}위${tail}</span></div>`})()}
@@ -1171,7 +1171,7 @@ function playerHero(p,t,isP,id,on){
   return `<div class="hero hx">
       <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
         <div class="hx-id"><div class="hx-nm">${esc(p.name)}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
-        <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'★':'☆'}</button></div>
+        <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'✓ 관심':'+ 관심'}</button></div>
       <div class="hx-say" id="hx-say"${note?'':' hidden'}><i>${s?s.y:''}</i><span data-say>${esc(note)}</span></div>
       ${strip}
     </div>
