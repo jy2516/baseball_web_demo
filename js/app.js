@@ -276,7 +276,7 @@ function favSlotHtml(c){
   return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
     ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(O?.updated||today)} 기준</span></div>
     <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i><i>미계약 <b>${rows.filter(r=>r.tag==='미계약').length}</b></i></div>
-    ${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.name)}</b><small>${r.sub}</small></span>`;
+    ${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.full||fullName(r.p.id,r.p.name))}</b><small>${r.sub}</small></span>`;
       return r.p.id?`<a class="fo-r" href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r">${inner}</div>`}).join('')}`:''}
   </div>`;
 }
@@ -765,9 +765,9 @@ function searchPlayers(q,boxId='presults'){
   const order=teamOrder().map(t=>t.code);
   const hits=num?searchList().filter(p=>p.no!=null&&String(p.no).trim()!==''&&String(+p.no)===String(+q))
       .sort((a,b)=>(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||order.indexOf(a.team)-order.indexOf(b.team))
-    :searchList().filter(p=>jamoOnly?initials(p.name).includes(q):p.name.toLowerCase().includes(q.toLowerCase()))
+    :searchList().filter(p=>{const n=fullName(p.id,p.name);return jamoOnly?initials(p.name).includes(q)||initials(n).includes(q):[p.name,n].some(x=>x.replace(/\s+/g,'').toLowerCase().includes(q.toLowerCase()))})
     .sort((a,b)=>{const s=x=>(jamoOnly?initials(x.name):x.name).startsWith(q)?0:1;return s(a)-s(b)||(a.squad==='1군'?0:1)-(b.squad==='1군'?0:1)||a.name.localeCompare(b.name,'ko')});
-  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(p.name)}</b><span>${esc(team(clubOf(p))?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 · 더 입력해서 좁히기</div>`:'')
+  box.innerHTML=hits.length?hits.slice(0,10).map(p=>`<a class="ps-item" href="#/records/player/${esc(p.id)}"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><div><b>${esc(fullName(p.id,p.name))}</b><span>${esc(team(clubOf(p))?.name||'')} · ${esc(p.squad)} · ${esc(p.pos)} · No.${esc(p.no??'-')}</span></div></a>`).join('')+(hits.length>10?`<div class="ps-more">${hits.length-10}명 더 · 더 입력해서 좁히기</div>`:'')
     :'<div class="ps-more">찾는 선수 없음</div>';
 }
 function closeDrawer(){document.body.classList.remove('drawer-open');document.getElementById('drawer-bg').hidden=true}
@@ -925,6 +925,8 @@ function careerPath(p){
 /* [REC-15] 연봉 한 줄 (입단·이적 아래). FA·다년계약은 data/contracts.json(직접 적는 파일, 기사 기준) → 'FA 4년 최대 50억', '다년계약 5년 107억'.
    그 밖의 선수는 KBO 선수 프로필의 등록 연봉 → '연봉 2.5억', '연봉 4천'. 새 연봉이 나오기 전엔 지난해 값 그대로. 누르면 출처(기사·KBO 선수 페이지)로 */
 let CONTRACTS=[];
+let FULL_NAMES={}; // 외국인·아시아쿼터 풀네임: id → {full}. 기록표·라인업은 KBO 등록명 그대로
+const fullName=(id,name)=>FULL_NAMES[String(id)]?.full||name;
 function payMoney(raw){ // '50000만원' → '5억', '22500만원' → '2.25억', '4000만원' → '4천', '100000달러' → '10만 달러'
   const n=+String(raw||'').replace(/[^\d]/g,''); if(!n)return'';
   if(/달러|\$|USD/i.test(raw)) return n>=10000?`${+(n/10000).toFixed(2)}만 달러`:`${n.toLocaleString()} 달러`;
@@ -1127,7 +1129,7 @@ function playerDetail(id,sub='basic'){
     loadParks(id);
     body=parksHtml(p,isP);
   }
-  page(p.name,`
+  page(fullName(id,p.name),`
     ${playerHero(p,t,isP,id,on)}
     <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
     ${(()=>{const fh=featureHtml(p,isP);return fh?`<section class="feature"> <!-- [REC-05] 최근 흐름: KBO 공식 기록으로 자동 작성 -->
@@ -1170,7 +1172,7 @@ function playerHero(p,t,isP,id,on){
   const row=(k,v)=>v?`<div class="r"><span class="k">${k}</span><div class="v">${v}</div></div>`:'';
   return `<div class="hero hx">
       <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
-        <div class="hx-id"><div class="hx-nm">${esc(p.name)}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
+        <div class="hx-id"><div class="hx-nm">${esc(fullName(p.id,p.name))}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
         <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'✓ 관심':'+ 관심'}</button></div>
       <div class="hx-say" id="hx-say"${note?'':' hidden'}><i>${s?s.y:''}</i><span data-say>${esc(note)}</span></div>
       ${strip}

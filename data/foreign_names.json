@@ -1,0 +1,201 @@
+{
+ "_note": "외국인·아시아쿼터 선수 풀네임(이름+성, 미들네임 뺌). 직접 적는 파일. KBO 등록명은 그대로 두고, 관심 구단 카드·선수 화면 이름·검색에서만 이 풀네임을 씀(정연, 2026-12-14). 기사·구단 공식 표기만, source가 그 기사. 한 단어 이름(예: 왕옌청)은 넣지 않음.",
+ "updated": "2026-12-14",
+ "names": {
+  "52043": {
+   "name": "벤자민",
+   "full": "웨스 벤자민",
+   "source": "https://www.xportsnews.com/article/2224529"
+  },
+  "53123": {
+   "name": "오스틴",
+   "full": "오스틴 딘",
+   "source": "https://isplus.com/article/view/isp202612070138"
+  },
+  "53375": {
+   "name": "후라도",
+   "full": "아리엘 후라도",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "53827": {
+   "name": "에레디아",
+   "full": "기예르모 에레디아",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "54400": {
+   "name": "디아즈",
+   "full": "르윈 디아즈",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "54529": {
+   "name": "레이예스",
+   "full": "빅터 레이예스",
+   "source": "https://www.wikitree.co.kr/articles/1182504"
+  },
+  "54640": {
+   "name": "네일",
+   "full": "제임스 네일",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024782"
+  },
+  "54730": {
+   "name": "페라자",
+   "full": "요나단 페라자",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "54843": {
+   "name": "시라카와",
+   "full": "시라카와 게이쇼",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024782"
+  },
+  "54944": {
+   "name": "데이비슨",
+   "full": "맷 데이비슨",
+   "source": "https://www.xportsnews.com/article/2220949"
+  },
+  "55130": {
+   "name": "톨허스트",
+   "full": "앤더스 톨허스트",
+   "source": "https://isplus.com/article/view/isp202612070138"
+  },
+  "55239": {
+   "name": "잭로그",
+   "full": "잭 로그",
+   "source": "https://www.xportsnews.com/article/2224529"
+  },
+  "55633": {
+   "name": "올러",
+   "full": "아담 올러",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024782"
+  },
+  "55903": {
+   "name": "라일리",
+   "full": "라일리 톰슨",
+   "source": "https://www.mksports.co.kr/news/sports/11489984"
+  },
+  "55912": {
+   "name": "로건",
+   "full": "로건 앨런",
+   "source": "https://isplus.com/article/view/isp202612040036"
+  },
+  "56002": {
+   "name": "대니엘",
+   "full": "데이비스 대니엘",
+   "source": "https://isplus.com/article/view/isp202612040036"
+  },
+  "56011": {
+   "name": "스기모토",
+   "full": "스기모토 고우키",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56034": {
+   "name": "힐리어드",
+   "full": "샘 힐리어드",
+   "source": "https://isplus.com/article/view/isp202612040036"
+  },
+  "56103": {
+   "name": "카라스코",
+   "full": "카를로스 카라스코",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56168": {
+   "name": "케네디",
+   "full": "존 케네디",
+   "source": "https://isplus.com/article/view/isp202612070138"
+  },
+  "56212": {
+   "name": "타카다",
+   "full": "타카다 타쿠토",
+   "source": "https://www.xportsnews.com/article/2224529"
+  },
+  "56236": {
+   "name": "세베리노",
+   "full": "유니오 세베리노",
+   "source": "https://www.xportsnews.com/article/2224529"
+  },
+  "56348": {
+   "name": "유토",
+   "full": "가나쿠보 유토",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56459": {
+   "name": "페덱",
+   "full": "크리스 페덱",
+   "source": "https://www.samsunglions.com/history/stat_6_5.asp"
+  },
+  "56464": {
+   "name": "오러클린",
+   "full": "잭 오러클린",
+   "source": "https://www.samsunglions.com/history/stat_6_5.asp"
+  },
+  "56474": {
+   "name": "사토시",
+   "full": "미야모리 사토시",
+   "source": "https://www.samsunglions.com/history/stat_6_5.asp"
+  },
+  "56503": {
+   "name": "이이무라",
+   "full": "이이무라 쇼타",
+   "source": "https://www.wikitree.co.kr/articles/1182504"
+  },
+  "56523": {
+   "name": "비슬리",
+   "full": "제레미 비슬리",
+   "source": "https://www.wikitree.co.kr/articles/1182504"
+  },
+  "56531": {
+   "name": "로드리게스",
+   "full": "엘빈 로드리게스",
+   "source": "https://www.wikitree.co.kr/articles/1182504"
+  },
+  "56626": {
+   "name": "카스트로",
+   "full": "해럴드 카스트로",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024782"
+  },
+  "56724": {
+   "name": "화이트",
+   "full": "오웬 화이트",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56799": {
+   "name": "짐머맨",
+   "full": "브루스 짐머맨",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56801": {
+   "name": "아빌라",
+   "full": "페드로 아빌라",
+   "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+  },
+  "56823": {
+   "name": "타케다",
+   "full": "타케다 쇼타",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56855": {
+   "name": "해치",
+   "full": "토마스 해치",
+   "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+  },
+  "56911": {
+   "name": "토다",
+   "full": "토다 나츠키",
+   "source": "https://www.mksports.co.kr/news/sports/11489984"
+  },
+  "56950": {
+   "name": "블레인",
+   "full": "블레인 크림",
+   "source": "https://sports.khan.co.kr/article/202607011538003"
+  },
+  "56966": {
+   "name": "테일러",
+   "full": "커티스 테일러",
+   "source": "https://www.mksports.co.kr/news/sports/11489984"
+  },
+  "69045": {
+   "name": "알칸타라",
+   "full": "라울 알칸타라",
+   "source": "https://www.xportsnews.com/article/2220949"
+  }
+ }
+}
