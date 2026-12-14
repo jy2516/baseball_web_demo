@@ -1,7 +1,322 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-14T14:00+09:00",
+ "updated": "2026-12-14T17:00+09:00",
  "items": [
+  {
+   "time": "2026-12-14T17:00+09:00",
+   "press": "동아일보",
+   "title": "‘탈꼴찌’ 노리는 키움, ‘우승 반지 5개’ 함덕주와 2년 12억 계약",
+   "desc": "올해까지 4년 연속 최하위에 머문 프로야구 키움이 ‘탈꼴찌’를 위해 모처럼 목돈을 풀었다. 키움은 “자유계약선수(FA) 함덕주(31)와 계약 기간 2년, 옵션 포함 총액 12억 원에 계약했다”고 14일 밝혔다. 키움이...",
+   "url": "https://www.donga.com/news/Sports/article/all/20261214/135197107/1",
+   "naver": "https://m.sports.naver.com/kbaseball/article/020/0003769657",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:48+09:00",
+   "press": "매일신문",
+   "title": "'내년 2연패로 왕조 재건할 것' 매일신문사 찾은 삼성 라이온즈 일행",
+   "desc": "\"내년 이맘때 다시 웃으며 들르겠습니다.\" 프로야구 우승팀은 연말 인사차 주요 언론사를 찾는 게 관례다.... 원태인은 올 시즌 후 자유계약선수(FA) 자격을 얻은 뒤 삼성에 남아 더욱 화제를 뿌렸다. 계약 규모는 4년 195억원....",
+   "url": "https://www.imaeil.com/page/view/2026121416161535342",
+   "naver": "https://m.sports.naver.com/kbaseball/article/088/0001045815",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:46+09:00",
+   "press": "jasm.co.kr",
+   "title": "LG 떠난 함덕주, 키움서 새 출발…2년 최대 12억 원",
+   "desc": "프로야구 키움 히어로즈가 LG 트윈스에서 뛰던 왼손 투수 함덕주를 영입했다. 키움은 14일 함덕주와 계약 기간 2년, 옵션을 포함해 최대 12억 원에 계약했다고 밝혔다. 두산 베어스와 LG를 거친 함덕주는 키움에서...",
+   "url": "https://www.jasm.co.kr/news/view/328211/?sc=Naver",
+   "naver": "https://www.jasm.co.kr/news/view/328211/?sc=Naver",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:34+09:00",
+   "press": "스포츠조선",
+   "title": "'함덕주 깜짝 영입' 키움, 팬들에게 오랜만에 \"잘했다\" 박수 받는 이유",
+   "desc": "여기에 옵트아웃을 거쳐 자유계약 신분이 되면서 보상선수나 보상금 부담이 따르지 않는 영입이라는 점도 장점으로 꼽힌다. 이번 계약은 키움이 외부 자원 영입에 지갑을 연 지 오랜만이라는 점에서도 눈길을...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-14/202612140100082300006344",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475087",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T16:30+09:00",
+   "press": "maniareport.com",
+   "title": "프로야구 키움, FA 왼손 투수 함덕주 영입...2년 총액 12억원",
+   "desc": "왼손 투수 함덕주가 14일 키움 히어로즈와 2년 총액 12억원(옵션 포함)에 FA 계약을 했다. 2013년 두산 베어스에 전체 43순위로 입단한 그는 선발과 불펜을 오갔다. 2019년 61경기 2승 5패 7홀드 16세이브(평균자책점...",
+   "url": "https://www.maniareport.com/view.php?ud=202612141354574055dad9f33a29_19",
+   "naver": "https://m.sports.naver.com/kbaseball/article/425/0000216118",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:25+09:00",
+   "press": "뉴시스",
+   "title": "\"배울 점이 많다\" KT 안현민이 힐리어드의 잔류를 반긴 이유",
+   "desc": "프로야구 KT 위즈의 강타자 안현민이 샘 힐리어드의 재계약을 누구보다 반겼다. \"배울 점이 많다\"는 이유에서다. 2022년 KT에 입단하며 프로 생활을 시작한 안현민은 지난해 혜성처럼 등장했다. 군 복무 시절 웨이트...",
+   "url": "https://www.newsis.com/view/NISX20261214_0003908048",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014382375",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:20+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "'제발 한국인이면 토트넘 팬'인데…LG 장현식 \"난 아스널\" 깜짝 고백→축...",
+   "desc": "프로야구 LG 트윈스 투수 장현식이 남다른 축구 사랑을 드러냈다. 야구장이 아닌 축구 관련 방송에 깜짝... 입단해 프로 생활을 시작한 뒤 KIA를 거쳐 LG에 둥지를 틀었다. 2024시즌 KIA의 통합우승에 기여한 뒤 자유계약선수...",
+   "url": "https://www.xportsnews.com/article/2228923",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002089877",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T16:10+09:00",
+   "press": "m-i.kr",
+   "title": "베테랑 내야수 김상수, kt와 '최대 18억원' FA 계약",
+   "desc": "매일일보 = 성승환 기자 | 프로야구 베테랑 내야수 김상수가 소속팀 kt 위즈와 자유계약선수(FA) 계약을 맺으며 동행을 이어간다. kt 구단은 14일 김상수와 2+1년, 최대 18억원(계약금 6억원, 연봉 총액 9억원...",
+   "url": "https://www.m-i.kr/news/articleView.html?idxno=2030862",
+   "naver": "https://www.m-i.kr/news/articleView.html?idxno=2030862",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:59+09:00",
+   "press": "TV리포트",
+   "title": "'정철원과 파경' 김지연, 결혼 한 달 만 이혼 후유증…\"남자라는 존재,...",
+   "desc": "2024년 3월 프로야구 선수 정철원과 공개 열애 중 혼전 임신 소식을 전했고, 같은 해 8월 아들을 낳았다. 두... 롯데 자이언츠 소속이던 정철원은 지난달 20일 트레이드를 통해 키움 히어로즈로 이적했다. / 사진= 김지연",
+   "url": "https://www.tvreport.co.kr/star/article/1098517/",
+   "naver": "https://m.entertain.naver.com/article/213/0001411722",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-14T15:44+09:00",
+   "press": "newsq.co.kr",
+   "title": "숨 가쁜 KIA의 겨울, 목표는 오직 우승 [프로야구]",
+   "desc": "지난 7일부터 13일까지 일주일 동안 8명과 최대 252억원에 달하는 계약을 마무리했다. 1년 만에 가을야구 무대로 돌아온 KIA는 기존 전력 유지에 그치지 않고 적극적인 보강에 나섰다. 목표는 통산 13번째 한국시리즈...",
+   "url": "https://www.newsq.co.kr/news/articleView.html?idxno=501318",
+   "naver": "https://www.newsq.co.kr/news/articleView.html?idxno=501318",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:41+09:00",
+   "press": "스포츠동아",
+   "title": "‘유강남·채은성·최원태·홍창기’ 2년 주기 LG의 A등급 보상 선수 고...",
+   "desc": "KBO FA 규약에 따르면, A등급 자원을 영입한 구단은 해당 선수의 원소속구단에 전년도 연봉의 200%와 ‘20인 보호선수 외 1명’의 보상선수 또는 전년도 연봉의 300%를 지급해야 한다. 공교롭게도 LG는 2년 주기로...",
+   "url": "https://sports.donga.com/sports/article/all/20261214/135196640/1",
+   "naver": "https://m.sports.naver.com/kbaseball/article/382/0001310300",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T15:26+09:00",
+   "press": "kihoilbo.co.kr",
+   "title": "kt위즈, 내야수 김상수와 2+1년 최대 18억원에 FA 재계약",
+   "desc": "기호일보, KIHOILBO 프로야구 kt위즈와 FA 계약을 체결하며 잔류한 베테랑 내야수 김상수가 기념사진을 촬영하고 있다. 프로야구 kt위즈가 베테랑 내야수 김상수(36)와 동행을 이어간다. kt는 \"내야수 김상수와 2+1년...",
+   "url": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3044066",
+   "naver": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3044066",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:24+09:00",
+   "press": "ajunews.com",
+   "title": "프로야구 키움, LG 떠난 함덕주 영입…2년 총액 12억원",
+   "desc": "옵트아웃 후 자유계약 신분…보상금·보상선수 없어 아주경제=강상헌 기자 ksh@ajunews.com 프로야구 키움 히어로즈 함덕주. [사진=키움 히어로즈] 프로야구 키움 히어로즈가 베테랑 왼손 투수 함덕주를 영입하며...",
+   "url": "https://www.ajunews.com/view/20261214152116331",
+   "naver": "https://www.ajunews.com/view/20261214152116331",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:24+09:00",
+   "press": "sedaily.com",
+   "title": "두산·LG 거친 왼손 함덕주, 이번엔 키움으로",
+   "desc": "프로야구 키움 히어로즈가 왼손투수 함덕주(31)를 영입했다. 4년 만에 영입한 외부 자유계약선수(FA)다. KBO리그 키움 구단은 함덕주와 계약 기간 2년, 옵션 포함 총액 12억 원에 계약했다고 14일 밝혔다. 올해 LG...",
+   "url": "https://www.sedaily.com/article/20126451?ref=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/011/0004692621",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:21+09:00",
+   "press": "마이데일리",
+   "title": "'와 전격 주목' 슈퍼스타 김도영 8억 받는다, 왜 일본도 관심일까…\"홈...",
+   "desc": "\" 김도영(KIA 타이거즈)의 2027시즌 연봉 계약, 일본도 관심이 많다. 일본 스포니치아넥스는 14일... 또한 2026 월드베이스볼클래식(WBC), 2026 아이치·나고야 아시안게임, 2026 아시아프로야구챔피언십(APBC)에서...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121409324084743",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004133123",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:18+09:00",
+   "press": "TV조선",
+   "title": "키움, 투수 함덕주와 2년 총액 12억원에 FA 계약",
+   "desc": "프로야구 키움이 자유계약선수 좌완 투수 함덕주를 영입했다. 키움은 14일 \"함덕주와 계약기간 2년, 옵션 포함 총액 12억원에 계약했다\"고 밝혔다. 지난 2023년 LG와 3+1년 총액 38억원에 FA 계약을 체결했던 함덕주는 올...",
+   "url": "https://news.tvchosun.com/site/data/html_dir/2026/12/14/2026121490175.html",
+   "naver": "https://m.sports.naver.com/kbaseball/article/448/0000657292",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:06+09:00",
+   "press": "ftimes.kr",
+   "title": "홍창기는 4년 100억, 김상수는 3년 최대 18억…이 정도면 너무한 거 아닌...",
+   "desc": "프로야구 자유계약선수(FA) 시장에서 선수들의 몸값이 극명하게 엇갈리고 있다. 홍창기가 KIA 타이거즈와 4년 총액 100억원의 대형 계약을 체결한 가운데 베테랑 내야수 김상수는 KT 위즈와 2+1년 최대 18억원에...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41662",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41662",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:03+09:00",
+   "press": "매일경제",
+   "title": "손흥민, 갤럽 선정 2026년 올해를 빛낸 스포츠 선수 1위 선정",
+   "desc": "KBO리그 MVP와 골든글러브 등 각종 상을 석권한 KIA타이거즈 3루수 김도영은 8.7%로 프로야구 선수 중 가장... 8%) 최근 SSG랜더스와 8년 총액 308억 원에 계약한 구자욱(1.4%) 피겨 여왕 김연아(1.3%) ‘코리안 특급’ 박찬호...",
+   "url": "https://www.mk.co.kr/article/12233624",
+   "naver": "https://m.sports.naver.com/general/article/410/0001150200",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T15:00+09:00",
+   "press": "스포티비뉴스",
+   "title": "'12억 키움행' 떠나는 함덕주가 LG 팬들에게 \"뭐라 드릴 말씀이 없을 정...",
+   "desc": "이때 함덕주가 보상선수와 보상금이 필요 없는 완전한 자유계약선수가 된 만큼 키움이 매우 적극적으로 움직였다. 키움은 반드시 불펜 보강이 필요했기 때문. 그 결과 2년 총액 12억원의 계약을 안겨주며, 함덕주의...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025186",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000643822",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:55+09:00",
+   "press": "데일리안",
+   "title": "‘옵트아웃’ 함덕주, 2년 총액 12억원에 키움행",
+   "desc": "함덕주는 방출 선수 신분이라 키움은 보상금이나 보상 선수 없이 영입에 성공했다. 키움은 함덕주 영입으로 좌완 불펜을 보강하고 투수진 뎁스를 한층 강화할 수 있게 됐다. 다섯 차례 한국시리즈 우승을 경험하고...",
+   "url": "https://www.dailian.co.kr/news/view/1727080/?sc=Naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/119/0003166180",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:52+09:00",
+   "press": "mhnse.com",
+   "title": "‘감독과 단장이 경기 뛸 거야’…7위 롯데, 용병교체와 FA 수혈도 없다...",
+   "desc": "물론 KIA는 외국인 선수 3명의 재계약 총액 상한이라는 제약이 있었기에 두 구단의 계약을 단순 비교하는 것은 무리가 있다. 그럼에도 한정된 예산으로 최대한의 전력을 구축해야 하는 프로야구 프런트의 투자...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1735872",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000498301",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:50+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "\"보상 선수도, 보상금도 0원\"… 키움, '우승 반지 5개' 함덕주 2년 12억에...",
+   "desc": "방출 선수 신분으로 풀린 덕분에 키움은 별도의 보상금이나 보상 선수 유출 없이 즉시전력감 좌완을 확보할 수 있었다. 함덕주는 KBO리그에서 풍부한 경험과 우승 DNA를 두루 갖춘 베테랑이다. 원주고를 졸업하고...",
+   "url": "https://www.fnnews.com/news/202612141447501312",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005618847",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:46+09:00",
+   "press": "etoday.co.kr",
+   "title": "LG 떠난 함덕주, 키움 유니폼 입는다⋯2년 총액 12억원 계약",
+   "desc": "이투데이=박상군 기자 | 프로야구 키움 히어로즈가 다섯 차례 한국시리즈 우승을 경험한 베테랑 좌완 투수 함덕주(31)를 영입하며 불펜 전력을 보강했다. 키움은 14일 자유계약선수 신분인 함덕주와 계약 기간...",
+   "url": "https://www.etoday.co.kr/news/view/2660566",
+   "naver": "https://www.etoday.co.kr/news/view/2660566",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:46+09:00",
+   "press": "thepowernews.co.kr",
+   "title": "LG와 남은 1년 포기한 함덕주, 키움과 2년 12억원 새 출발",
+   "desc": "프로야구 키움 히어로즈가 LG 트윈스와의 잔여 계약을 포기하고 자유계약선수가 된 좌완 투수 함덕주를 영입했다. 키움은 14일 함덕주와 계약기간 2년, 옵션을 포함해 총액 12억원에 계약했다고 발표했다. 이번...",
+   "url": "https://www.thepowernews.co.kr/view.php?ud=202612141443284677de3f0aa1be_7",
+   "naver": "https://www.thepowernews.co.kr/view.php?ud=202612141443284677de3f0aa1be_7",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:46+09:00",
+   "press": "yeongnam.com",
+   "title": "12년 만에 V9 이룬 삼성 라이온즈 박진만 감독 “원태인이 미래 삼성 감...",
+   "desc": "감독님 하시는 걸 잘 보고 배우겠습니다.\"(원태인)12년 만에 프로야구 한국시리즈 왕좌를 탈환한 삼성... FA(자유계약선수) 자격을 얻어 팀에 잔류한 '푸른 피의 에이스' 원태인의 그간 행보가 단연 화제였다. 손인락 사장이...",
+   "url": "https://www.yeongnam.com/web/view.php?key=20261214022126627",
+   "naver": "https://www.yeongnam.com/web/view.php?key=20261214022126627",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:42+09:00",
+   "press": "스포츠동아",
+   "title": "4연속 시즌 최하위 키움 ‘마운드 보강’에 집중…좌완 계투 함덕주와 ...",
+   "desc": "함덕주는 시즌 종료 후 이를 행사해 시장에 나왔는데, 방출 선수 신분이어서 영입에 따른 보상금이나 보상 선수가 발생하지 않았다. 불펜 보강이 필요했던 키움이 가장 적극적으로 움직였다. 함덕주와 키움...",
+   "url": "https://sports.donga.com/sports/article/all/20261214/135195109/1",
+   "naver": "https://m.sports.naver.com/kbaseball/article/382/0001310282",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:36+09:00",
+   "press": "ftimes.kr",
+   "title": "일주일 만에 252억원 쓴 KIA…무서운 건 아직 끝이 아니라는 것",
+   "desc": "타 구단이 영입할 경우 보상선수 없이 전년도 연봉의 150%를 원소속팀에 지급하면 된다. 영입 구단의 보상 부담이 비교적 적다는 점에서 KIA로서도 경쟁 가능성을 배제할 수 없다. 홍창기를 영입했지만 전문 중견수인...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41660",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41660",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:22+09:00",
+   "press": "한겨레",
+   "title": "LG 떠난 함덕주, 키움과 2년 최대 12억원 계약",
+   "desc": "지난달 30일 공시된 2027년 보류선수 명단에서 빠졌고, 키움은 엘지에 보상금이나 보상선수를 내주지 않고 그를 영입했다. 원주고를 나온 함덕주는 2013년 신인드래프트 5라운드 전체 43순위로 두산에 입단했다....",
+   "url": "https://www.hani.co.kr/arti/sports/baseball/1291902.html",
+   "naver": "https://m.sports.naver.com/kbaseball/article/028/0002836758",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T14:17+09:00",
+   "press": "스포탈코리아",
+   "title": "초대박! 류현진도 아꼈던 한화 6주 알바생, 드디어 해냈다! 5이닝 5K 감격...",
+   "desc": "단기 계약을 체결하며 한국 땅을 밟았다. 당초 선발진의 공백을 메우기 위해 영입됐으나 불펜진의 사정에... 한국을 떠난 뒤 멕시코 프로야구 리그를 거쳐 생애 처음으로 윈터리그 무대에 입성한 쿠싱은 다시 선발...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553782409",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257422",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:16+09:00",
+   "press": "topstarnews.net",
+   "title": "키움 히어로즈, FA 함덕주 2년 총액 12억 원 영입…왼손 불펜 보강",
+   "desc": "프로야구 키움 히어로즈가 자유계약선수(FA) 왼손 투수 함덕주를 영입하며 마운드를 보강했다. 키움 구단은 14일 함덕주와 계약기간 2년, 옵션을 포함한 총액 12억 원에 계약을 체결했다고 밝혔다. 원주고를 졸업한...",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16300552",
+   "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16300552",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:12+09:00",
+   "press": "스포츠월드",
+   "title": "“젊은 투수에게 도움 주고파” 키움, 자유계약선수 함덕주 영입",
+   "desc": "사진=키움 히어로즈 제공 프로야구 키움이 자유계약선수인 좌완투수 함덕주와 계약기간 2년, 옵션 포함 총액 12억원에 계약했다. 원주고를 졸업한 함덕주는 2013년 KBO 신인드래프트에서 5라운드 전체 43순위로 두산의...",
+   "url": "https://www.sportsworldi.com/newsView/20261214506505",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000763667",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:11+09:00",
+   "press": "YTN",
+   "title": "키움, 자유계약선수 함덕주 2년 총액 12억 원에 영입",
+   "desc": "프로야구 키움 히어로즈가 자유계약선수 신분인 왼손 투수 함덕주를 계약 기간 2년, 옵션 포함 최대 12억 원에 영입했습니다. 2013년 두산 베어스에서 프로 생활을 시작한 함덕주는 선발과 불펜으로...",
+   "url": "https://www.ytn.co.kr/_ln/0107_202612141411247816",
+   "naver": "https://m.sports.naver.com/kbaseball/article/052/0002446482",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:11+09:00",
+   "press": "스포츠월드",
+   "title": "‘두 번째 FA도 KT와 함께’ 베테랑 김상수, 2+1년 최대 18억원에 잔류",
+   "desc": "프로야구 KT가 김상수(36)와 동행을 이어간다. KT는 14일 김상수와 2+1년 최대 18억원(계약금 6억원·연봉 총액 9억원·인센티브 3억원)에 자유계약(FA)을 체결했다. 2년 최대 13억원의 계약으로, 옵션 달성에 따라 1년 최대...",
+   "url": "https://www.sportsworldi.com/newsView/20261214504741",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000763659",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T14:00+09:00",
+   "press": "연합뉴스",
+   "title": "키움 히어로즈, 함덕주 2년 총액 12억원에 영입",
+   "desc": "프로야구 키움 히어로즈는 14일 자유계약선수(FA) 왼팔 투수 함덕주와 계약기간 2년, 옵션 포함 총액 12억원에 계약했다고 밝혔다. 사진은 계약서에 서명하는 함덕주. 2026.12.14 [키움 히어로즈 제공. 재판매 및 DB...",
+   "url": "https://www.yna.co.kr/view/PYH20261214069500007?input=1196m",
+   "naver": "https://m.sports.naver.com/kbaseball/article/001/0016497687",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T13:59+09:00",
+   "press": "연합뉴스",
+   "title": "키움 히어로즈, 함덕주 2년 총액 12억원에 영입",
+   "desc": "프로야구 키움 히어로즈는 14일 자유계약선수(FA) 왼팔 투수 함덕주와 계약기간 2년, 옵션 포함 총액 12억원에 계약했다고 밝혔다. 사진은 포즈를 취하는 함덕주. 2026.12.14 [키움 히어로즈 제공. 재판매 및 DB 금지]",
+   "url": "https://www.yna.co.kr/view/PYH20261214069600007?input=1196m",
+   "naver": "https://m.sports.naver.com/kbaseball/article/001/0016497673",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-14T13:58+09:00",
    "press": "연합뉴스TV",
@@ -2034,96 +2349,6 @@
    "desc": "프로야구 삼성 라이온즈의 투수 원태인이 타 구단의 거액 제안에도 잔류를 선택한 가운데 포수 강민호가... 체결했다고 공식 발표했다. 세부 계약 조건은 계약금 100억 원, 연봉 총액 80억 원, 인센티브 15억 원이다....",
    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16295517",
    "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16295517",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T16:49+09:00",
-   "press": "일간스포츠",
-   "title": "우승의 순간에도 잊지 않았던 동료...삼성과 오러클린, 다시 함께한다",
-   "desc": "삼성은 7일 \"2027시즌 아시아쿼터 선수로 호주 출신 좌완 투수 오러클린을 영입했다\"고 공식 발표했다. 계약... 삼성은 페덱을 일본프로야구(NPB) 지바 롯데 마린스로 떠나보냈지만, 지난 6일 원태인과 4년 최대 195억원의...",
-   "url": "https://isplus.com/article/view/isp202612070165",
-   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003545672",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T16:34+09:00",
-   "press": "OSEN",
-   "title": "‘화끈하게 집안 단속’ KIA, 전상현 이어 김태군도 잡았다…3년 총액 2...",
-   "desc": "프로야구 KIA 타이거즈가 내부 FA 포수 김태군과 재계약에 성공했다. KIA는 7일 “광주-기아 챔피언스 필드에서 김태군과 계약 기간 3년에 계약금 10억원 포함 총액 25억원에 계약했다”고 발표했다. 부산고를 졸업한...",
-   "url": "http://www.osen.co.kr/article/G1112920376",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005650500",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T16:33+09:00",
-   "press": "엑스포츠뉴스",
-   "title": "삼성 깜짝 뉴스…외인이 亞 쿼터로 컴백! 오러클린과 계약 완료→\"대구...",
-   "desc": "마쳤다\"고 발표했다. 2000년생인 오러클린은 키 196cm, 체중 101kg의 우수한 신체 조건을 갖췄다. 2018년부터... 페덱이 일본프로야구(NPB) 지바 롯데 머린스와 계약하며 한국을 떠난 가운데, 삼성은 후라도, 르윈...",
-   "url": "https://www.xportsnews.com/article/2226799",
-   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002087808",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T16:24+09:00",
-   "press": "sports.hankooki.com",
-   "title": "KIA, '필승조' 전상현과 '4년 56억원' 비FA 다년 계약…구단 역대 최고액...",
-   "desc": "프로야구 KIA 타이거즈가 핵심 불펜 자원인 우완 전상현(30)을 4년 최대 56억원이라는 파격적인 조건으로... 체결했다\"고 공식 발표했다. 자유계약선수(FA) 시장에 풀리기 전 구단 차원에서 선제적으로 집토끼 단속에...",
-   "url": "https://sports.hankooki.com/news/articleView.html?idxno=6944912",
-   "naver": "https://sports.hankooki.com/news/articleView.html?idxno=6944912",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T15:31+09:00",
-   "press": "파이낸셜뉴스",
-   "title": "아시아쿼터론 '최상위권'… 원태인 잔류+오러클린 가세, 타선 공백은 있...",
-   "desc": "프로야구 삼성 라이온즈가 2027시즌 아시아쿼터 카드로 '구면'의 좌완 투수를 낙점하며 마운드의 높이를... 체결했다고 공식 발표했다. 2000년생인 오러클린은 신장 196cm, 체중 101kg의 우수한 신체 조건을 갖춘 젊은 좌완...",
-   "url": "https://www.fnnews.com/news/202612071529032637",
-   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005615399",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T15:19+09:00",
-   "press": "스포츠동아",
-   "title": "KS 우승 ‘숨은 공헌자’…오러클린 삼성으로 컴백, 2억6000만 원 아시아...",
-   "desc": "삼성 구단은 7일 “호주 출신 좌완 오러클린과 2027시즌 아시아쿼터 계약을 체결했다”고 발표했다.... 6월부터 지난해 연말 호주프로야구(ABL)와 3월 호주 야구대표팀으로 제6회 월드베이스볼(WBC)에 출전한 여파로...",
-   "url": "https://sports.donga.com/sports/article/all/20261207/135155857/1",
-   "naver": "https://m.sports.naver.com/kbaseball/article/382/0001308884",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T15:10+09:00",
-   "press": "OSEN",
-   "title": "\"에이스로 한 단계 도약할 수 있다\" LG, '12승11패' 톨허스트와 120만 달...",
-   "desc": "프로야구 LG 트윈스가 외국인 선수 영입을 완료했다. LG 트윈스는 7일 외국인 선수 앤더스 톨허스트(Anders Tolhurst)와 1년 120만 달러(계약금 30만 달러, 연봉 70만 달러, 인센티브 20만 달러) 재계약에 합의했다고 공식발...",
-   "url": "http://www.osen.co.kr/article/G1112920293",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005650446",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T15:05+09:00",
-   "press": "매일신문",
-   "title": "삼성 라이온즈, 새 아시아쿼터는 잭 오러클린",
-   "desc": "프로야구 삼성 라이온즈가 새 아시아쿼터 선수를 잡았다. 한데 낯익다. 호주 출신 왼손 투수 잭... 삼성은 7일 아시아쿼터로 오러클린을 영입했다고 공식 발표했다. 계약 규모는 총액 20만달러(계약금 5만달러, 연봉...",
-   "url": "https://www.imaeil.com/page/view/2026120715033000402",
-   "naver": "https://m.sports.naver.com/kbaseball/article/088/0001044399",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T14:52+09:00",
-   "press": "마이데일리",
-   "title": "[오피셜] 원태인 FA 재계약 이어 오러클린 총액 20만 달러 재영입 삼성,...",
-   "desc": "7일 공식 발표했다. 2000년생으로 호주 출신인 오러클린은 신장 196㎝ 몸무게 101㎏라는 체격 조건을 갖춘... 페덱은 일본 프로야구 지바 롯데 마린스와 계약했다. 오러클린은 이번에는 외국인 선수가 아닌 AQ로 다시 삼성...",
-   "url": "https://www.mydaily.co.kr/page/view/2026120714495337004",
-   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004131168",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T14:49+09:00",
-   "press": "일간스포츠",
-   "title": "아시아쿼터로 다시 삼성 유니폼 입는 오러클린 \"대구로 돌아가게 돼 기...",
-   "desc": "삼성은 \"2027시즌 아시아쿼터 선수로 호주 출신 좌완 투수 오러클린을 영입했다\"고 7일 공식 발표했다. 계약... 아리엘 후라도, 르윈 디아즈와의 재계약을 추진하는 한편 일본프로야구 지바롯데 마린스로 떠난 크리스...",
-   "url": "https://isplus.com/article/view/isp202612070137",
-   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003545642",
    "query": "프로야구 공식발표"
   }
  ]
