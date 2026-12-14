@@ -58,7 +58,7 @@ function asofPop(){
   if(!b.classList.contains('on'))return;
   p=document.createElement('div');p.id='asof-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label','데이터 기준 시각');
   const row=(k,v,id)=>`<div class="ao-row"><span>${k}</span><span${id?` id="${id}"`:''}>${v}</span></div>`;
-  p.innerHTML=`<b>데이터 기준 시각</b>${row('KBO 기록·순위·일정',asofText(REAL.meta.checked_at||REAL.meta.updated_at))}${row('주요 뉴스','불러오는 중…','ao-news')}${row('구장 날씨','불러오는 중…','ao-wx')}<div class="ao-note">KBO 기록은 하루 1번 수집 · 한국 시간</div>`;
+  p.innerHTML=`<b>데이터 기준 시각</b>${row('KBO 기록·순위·일정',asofText(REAL.meta.checked_at||REAL.meta.updated_at))}${row('주요 뉴스','불러오는 중…','ao-news')}${row('구장 날씨','불러오는 중…','ao-wx')}<div class="ao-note">한국 시간</div>`;
   document.body.appendChild(p);b.setAttribute('aria-expanded','true');
   for(const [f,id] of [['news.json','ao-news'],['weather.json','ao-wx']])
     getJSON(f).then(d=>d.updated,()=>null).then(u=>{const e=document.getElementById(id);if(e)e.textContent=asofText(u)});
