@@ -99,7 +99,7 @@
    "source": "https://www.yna.co.kr/view/AKR20261214073600007"
   }
  ],
- "foreign_note": "외국인·아시아쿼터 선수의 다음 시즌 계약 상태. status: 재계약(화면 '잔류'), 신규('영입'), 결별(보류 명단 제외·다른 리그 이적 등, '결별'), 미계약(보류 명단에 있지만 계약 발표 전). 공식 발표·보류선수 명단 공시 기사로 확인된 것만 적고, 금액·날짜가 기사에 없으면 비워 둠. id는 KBO 선수 id(새 선수는 없음).",
+ "foreign_note": "외국인·아시아쿼터 선수의 다음 시즌 계약 상태. status: 재계약(화면 '잔류'), 신규('영입'), 결별(보류 명단 제외·다른 리그 이적 등, '결별'), 미계약(보류 명단에 있지만 계약 발표 전). 공식 발표·보류선수 명단 공시 기사로 확인된 것만 적고, 금액·날짜가 기사에 없으면 비워 둠. id는 KBO 선수 id(새 선수는 없음). full: 아직 KBO 선수 id가 없는 선수의 풀네임(기사 표기). id가 있는 선수의 풀네임은 data/foreign_names.json.",
  "foreign": {
   "samsung": [
    {
@@ -135,10 +135,11 @@
     "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
    },
    {
-    "name": "미야모리",
+    "name": "사토시",
     "type": "아시아쿼터",
     "status": "미계약",
-    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56474"
    }
   ],
   "kia": [
@@ -227,12 +228,14 @@
     "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
    },
    {
-    "name": "리처드슨",
+    "name": "리차드슨",
     "type": "외국인",
     "status": "신규",
     "term": "총액 100만 달러",
     "date": "2026-11-12",
-    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "라이언 리차드슨",
+    "full_source": "https://isplus.com/article/view/isp202611120193"
    },
    {
     "name": "이와시타",
@@ -240,7 +243,9 @@
     "status": "신규",
     "term": "총액 15만 달러",
     "date": "2026-11-29",
-    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "이와시타 다이키",
+    "full_source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
    },
    {
     "name": "하인즈",
@@ -248,7 +253,9 @@
     "status": "신규",
     "term": "총액 87만 8000달러",
     "date": "2026-12-02",
-    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti",
+    "full": "리스 하인즈",
+    "full_source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
    },
    {
     "name": "에레디아",
@@ -282,15 +289,19 @@
     "status": "신규",
     "term": "총액 100만 달러",
     "date": "2026-11-11",
-    "source": "https://isplus.com/article/view/isp202611110107"
+    "source": "https://isplus.com/article/view/isp202611110107",
+    "full": "트로이 왓슨",
+    "full_source": "https://www.mediapen.com/news/view/1139120"
    },
    {
-    "name": "숄턴스",
+    "name": "숄튼스",
     "type": "외국인",
     "status": "신규",
     "term": "총액 87만 5000달러",
     "date": "2026-11-22",
-    "source": "https://www.koreatimes.co.kr/sports/20261122/eagles-sign-ex-mlb-pitcher-scholtens"
+    "source": "https://www.koreatimes.co.kr/sports/20261122/eagles-sign-ex-mlb-pitcher-scholtens",
+    "full": "제시 숄튼스",
+    "full_source": "https://www.mediapen.com/news/view/1139120"
    },
    {
     "name": "왕옌청",
@@ -319,7 +330,8 @@
     "type": "외국인",
     "status": "결별",
     "date": "2026-11-30",
-    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56799"
    }
   ],
   "kiwoom": [
@@ -347,14 +359,18 @@
     "status": "재계약",
     "term": "총액 80만 달러",
     "date": "2026-11-20",
-    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher",
+    "full": "케스턴 히우라",
+    "full_source": "https://www.xportsnews.com/article/2220949"
    },
    {
     "name": "후쿠타니",
     "type": "아시아쿼터",
     "status": "신규",
     "date": "2026-11-20",
-    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher",
+    "full": "후쿠타니 코지",
+    "full_source": "https://www.xportsnews.com/article/2220949"
    },
    {
     "name": "유토",
@@ -390,7 +406,9 @@
     "status": "신규",
     "term": "총액 20만 달러",
     "date": "2026-12-03",
-    "source": "https://isplus.com/article/view/isp202612040036"
+    "source": "https://isplus.com/article/view/isp202612040036",
+    "full": "루이스 소프",
+    "full_source": "https://isplus.com/article/view/isp202612040036"
    },
    {
     "name": "로건",
@@ -437,11 +455,12 @@
     "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
    },
    {
-    "name": "크림",
+    "name": "블레인",
     "type": "외국인",
     "status": "결별",
     "date": "2026-11-30",
-    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684",
+    "id": "56950"
    }
   ],
   "doosan": [
@@ -451,7 +470,9 @@
     "status": "신규",
     "term": "총액 100만 달러",
     "date": "2026-11-24",
-    "source": "https://www.mydaily.co.kr/page/view/2026112411151253050"
+    "source": "https://www.mydaily.co.kr/page/view/2026112411151253050",
+    "full": "호세 수아레즈",
+    "full_source": "https://www.xportsnews.com/article/2224529"
    },
    {
     "name": "타카다",
@@ -508,7 +529,9 @@
     "type": "외국인",
     "status": "신규",
     "term": "총액 87만 8000달러",
-    "source": "https://isplus.com/article/view/isp202612070138"
+    "source": "https://isplus.com/article/view/isp202612070138",
+    "full": "트리스탄 벡",
+    "full_source": "https://isplus.com/article/view/isp202612070138"
    },
    {
     "name": "케네디",
