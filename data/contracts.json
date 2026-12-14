@@ -1,6 +1,6 @@
 {
  "_note": "선수 화면 연봉 줄에 쓰는 FA·다년계약 명단. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). 금액은 구단 발표·기사 기준이고 source가 그 기사. type은 'FA' 또는 '다년계약', term은 화면에 그대로 보이는 '몇년 얼마'(옵션이 있으면 '최대'). from~to는 계약 시즌. 옵션 연장(+N년)은 발표 당시 표기 그대로 두고, 연장·해지 기사가 나오면 고쳐요. 은퇴·방출된 선수는 빼요. 화면은 to가 올 시즌 이후인 계약 중 가장 최근 것을 쓰고, 없으면 KBO 등록 연봉을 보여줘요.",
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "contracts": [
   {"id": "62404", "name": "구자욱", "type": "FA", "term": "8년 최대 308억", "from": 2027, "to": 2034, "source": "https://www.osen.co.kr/article/G1112918522"},
   {"id": "78122", "name": "김태군", "type": "FA", "term": "3년 25억", "from": 2027, "to": 2029, "source": "https://www.wikitree.co.kr/articles/1181149"},
@@ -58,7 +58,8 @@
   {"id": "79109", "name": "오지환", "type": "FA", "term": "6년 최대 124억", "from": 2024, "to": 2029, "source": "https://osen.co.kr/article/G1112250525"},
   {"id": "61101", "name": "임찬규", "type": "FA", "term": "4년 최대 50억", "from": 2024, "to": 2027, "source": "https://osen.co.kr/article/G1112250525"},
   {"id": "78513", "name": "전준우", "type": "FA", "term": "4년 최대 47억", "from": 2024, "to": 2027, "source": "https://osen.co.kr/article/G1112250525"},
-  {"id": "63248", "name": "함덕주", "type": "FA", "term": "4년 최대 38억", "from": 2024, "to": 2027, "source": "https://osen.co.kr/article/G1112250525"},
+  {"id": "63248", "name": "함덕주", "type": "FA", "term": "4년 최대 38억", "from": 2024, "to": 2026, "source": "https://osen.co.kr/article/G1112250525", "note": "마지막 1년(2027) 옵트아웃으로 LG 계약 종료"},
+  {"id": "63248", "name": "함덕주", "type": "FA", "term": "2년 최대 12억", "from": 2027, "to": 2028, "source": "https://www.yna.co.kr/view/AKR20261214073600007", "note": "옵트아웃 후 키움과 FA 계약"},
   {"id": "65933", "name": "구창모", "type": "다년계약", "term": "6+1년 최대 132억", "from": 2023, "to": 2028, "source": "https://osen.co.kr/article/G1112839364", "note": "기사엔 '7년 132억'. 상무 복무로 기간 조정 여부 확인 필요"},
   {"id": "62907", "name": "박민우", "type": "FA", "term": "5+3년 최대 140억", "from": 2023, "to": 2027, "source": "https://isplus.com/article/view/isp202211230140", "note": "+3년(2028~30)은 2026·27 성적으로 발동"},
   {"id": "64021", "name": "박세웅", "type": "다년계약", "term": "5년 90억", "from": 2023, "to": 2027, "source": "https://osen.co.kr/article/G1112839364"},
