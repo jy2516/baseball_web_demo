@@ -1,26 +1,520 @@
 {
  "_note": "홈 관심 구단 카드의 비시즌 칸에 쓰는 파일. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). FA 이적·잔류는 fa_market.json에서 저절로 가져오니 여기엔 FA 말고 다른 이동만 적어요: 보상선수·트레이드·방출·외국인·입대·전역. moves의 from/to는 구단 코드(입대는 from만, 전역은 to만), date는 발표일, source는 기사. 한 줄을 적으면 from 구단엔 '나감', to 구단엔 '들어옴'으로 보여요. from과 to가 같으면(재계약) '잔류'. camps는 구단별 스프링캠프(1년에 한 번): first/second는 장소, depart/return은 출국·귀국일(발표 전이면 null, 그동안 note를 보여 줌). 개막일·개막전 상대는 schedule.json(KBO 일정)에서 저절로 계산하고, 개막일부터는 이 칸이 오늘 경기로 바뀌어요.",
  "season": 2027,
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "camps_source": "https://www.koreajoongangdaily.com/sports/only-two-kbo-teams-to-hold-2027-spring-training-in-the-us/13019278",
  "camps": {
-  "samsung": {"first": "괌", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "kt":      {"first": "호주 질롱", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "kia":     {"first": "일본 아마미오시마", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "lg":      {"first": "미국 스코츠데일", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 말 출국 예정"},
-  "doosan":  {"first": "호주 시드니", "second": "일본 미야자키", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "ssg":     {"first": "미국 베로비치", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 말 출국 예정"},
-  "lotte":   {"first": "일본 오키나와", "second": "일본 미야자키", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "nc":      {"first": "대만 타이난", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "hanwha":  {"first": "호주 멜버른", "second": "일본 오키나와", "depart": null, "return": null, "note": "1월 하순 출국 예정"},
-  "kiwoom":  {"first": "대만 가오슝", "second": null, "depart": null, "return": null, "note": "1월 하순 출국 예정"}
+  "samsung": {
+   "first": "괌",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kt": {
+   "first": "호주 질롱",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kia": {
+   "first": "일본 아마미오시마",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "lg": {
+   "first": "미국 스코츠데일",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 말 출국 예정"
+  },
+  "doosan": {
+   "first": "호주 시드니",
+   "second": "일본 미야자키",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "ssg": {
+   "first": "미국 베로비치",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 말 출국 예정"
+  },
+  "lotte": {
+   "first": "일본 오키나와",
+   "second": "일본 미야자키",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "nc": {
+   "first": "대만 타이난",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "hanwha": {
+   "first": "호주 멜버른",
+   "second": "일본 오키나와",
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  },
+  "kiwoom": {
+   "first": "대만 가오슝",
+   "second": null,
+   "depart": null,
+   "return": null,
+   "note": "1월 하순 출국 예정"
+  }
  },
  "moves": [
-  {"id": "50812", "name": "박시후", "pos": "투수", "kind": "보상선수", "from": "ssg", "to": "samsung", "detail": "구자욱 FA 보상선수", "date": "2026-12-11", "source": "http://www.osen.co.kr/article/G1112922291"},
-  {"id": "54640", "name": "네일", "pos": "투수", "kind": "외국인", "from": "kia", "to": "kia", "detail": "외국인 재계약 24억", "date": "2026-12-11", "source": "https://www.news1.kr/sports/baseball/6384006"},
-  {"id": "55633", "name": "올러", "pos": "투수", "kind": "외국인", "from": "kia", "to": "kia", "detail": "외국인 재계약 20억", "date": "2026-12-11", "source": "https://www.news1.kr/sports/baseball/6384006"},
-  {"id": "56626", "name": "카스트로", "pos": "외야수", "kind": "외국인", "from": "kia", "to": "kia", "detail": "외국인 재계약 17억", "date": "2026-12-11", "source": "https://www.news1.kr/sports/baseball/6384006"},
-  {"id": "56531", "name": "로드리게스", "pos": "투수", "kind": "외국인", "from": "lotte", "to": "lotte", "detail": "외국인 재계약", "date": "2026-12-11", "source": "https://www.hankookilbo.com/news/article/A2026121114520001089?did=NA"},
-  {"id": "56523", "name": "비슬리", "pos": "투수", "kind": "외국인", "from": "lotte", "to": "lotte", "detail": "외국인 재계약", "date": "2026-12-11", "source": "https://www.hankookilbo.com/news/article/A2026121114520001089?did=NA"}
- ]
+  {
+   "id": "50812",
+   "name": "박시후",
+   "pos": "투수",
+   "kind": "보상선수",
+   "from": "ssg",
+   "to": "samsung",
+   "detail": "구자욱 FA 보상선수",
+   "date": "2026-12-11",
+   "source": "http://www.osen.co.kr/article/G1112922291"
+  }
+ ],
+ "foreign_note": "외국인·아시아쿼터 선수의 다음 시즌 계약 상태. status: 재계약(화면 '잔류'), 신규('영입'), 결별(보류 명단 제외·다른 리그 이적 등, '결별'), 미계약(보류 명단에 있지만 계약 발표 전). 공식 발표·보류선수 명단 공시 기사로 확인된 것만 적고, 금액·날짜가 기사에 없으면 비워 둠. id는 KBO 선수 id(새 선수는 없음).",
+ "foreign": {
+  "samsung": [
+   {
+    "name": "오러클린",
+    "id": "56464",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 20만 달러",
+    "date": "2026-12-07",
+    "source": "https://www.wikitree.co.kr/articles/1181123"
+   },
+   {
+    "name": "페덱",
+    "id": "56459",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-05",
+    "note": "일본 지바 롯데",
+    "source": "https://www.wikitree.co.kr/articles/1181123"
+   },
+   {
+    "name": "후라도",
+    "id": "53375",
+    "type": "외국인",
+    "status": "미계약",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "디아즈",
+    "id": "54400",
+    "type": "외국인",
+    "status": "미계약",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "미야모리",
+    "type": "아시아쿼터",
+    "status": "미계약",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "kia": [
+   {
+    "name": "네일",
+    "id": "54640",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 180만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "올러",
+    "id": "55633",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 150만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "카스트로",
+    "id": "56626",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 130만 달러",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   },
+   {
+    "name": "시라카와",
+    "id": "54843",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "date": "2026-12-11",
+    "source": "https://mydaily.co.kr/page/view/2026121114064383849"
+   }
+  ],
+  "lotte": [
+   {
+    "name": "레이예스",
+    "id": "54529",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 180만 달러",
+    "date": "2026-11-26",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "로드리게스",
+    "id": "56531",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 130만 달러",
+    "date": "2026-12-11",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "비슬리",
+    "id": "56523",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-12-11",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   },
+   {
+    "name": "이이무라",
+    "id": "56503",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 20만 달러",
+    "date": "2026-12-05",
+    "source": "https://www.wikitree.co.kr/articles/1182504"
+   }
+  ],
+  "ssg": [
+   {
+    "name": "아빌라",
+    "id": "56801",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "최대 2년 총액 310만 달러",
+    "date": "2026-10-16",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "리처드슨",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-12",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "이와시타",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 15만 달러",
+    "date": "2026-11-29",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "하인즈",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 8000달러",
+    "date": "2026-12-02",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "에레디아",
+    "id": "53827",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-02",
+    "source": "https://supple.kr/news/cmx5sd9nm6of4qv7icmoaa5ti"
+   },
+   {
+    "name": "해치",
+    "id": "56855",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "타케다",
+    "id": "56823",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "hanwha": [
+   {
+    "name": "왓슨",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-11",
+    "source": "https://isplus.com/article/view/isp202611110107"
+   },
+   {
+    "name": "숄턴스",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 5000달러",
+    "date": "2026-11-22",
+    "source": "https://www.koreatimes.co.kr/sports/20261122/eagles-sign-ex-mlb-pitcher-scholtens"
+   },
+   {
+    "name": "왕옌청",
+    "id": "56719",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "source": "https://isplus.com/article/view/isp202611110107"
+   },
+   {
+    "name": "페라자",
+    "id": "54730",
+    "type": "외국인",
+    "status": "미계약",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "화이트",
+    "id": "56724",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "짐머맨",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "kiwoom": [
+   {
+    "name": "알칸타라",
+    "id": "69045",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "데이비슨",
+    "id": "54944",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 110만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "히우라",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 80만 달러",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "후쿠타니",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "date": "2026-11-20",
+    "source": "https://www.koreatimes.co.kr/sports/20261120/heroes-bring-back-3-foreign-players-from-2026-season-acquire-new-japanese-pitcher"
+   },
+   {
+    "name": "유토",
+    "id": "56348",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "kt": [
+   {
+    "name": "힐리어드",
+    "id": "56034",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 150만 달러",
+    "date": "2026-12-04",
+    "source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "대니엘",
+    "id": "56002",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 120만 달러",
+    "date": "2026-12-04",
+    "source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "소프",
+    "type": "아시아쿼터",
+    "status": "신규",
+    "term": "총액 20만 달러",
+    "date": "2026-12-03",
+    "source": "https://isplus.com/article/view/isp202612040036"
+   },
+   {
+    "name": "로건",
+    "id": "55912",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "스기모토",
+    "id": "56011",
+    "type": "아시아쿼터",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "nc": [
+   {
+    "name": "토다",
+    "id": "56911",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 21만 달러",
+    "date": "2026-12-01",
+    "source": "https://www.starnewskorea.com/sports/2026/12/14/2026121407115954303"
+   },
+   {
+    "name": "라일리",
+    "id": "55903",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-12-01",
+    "note": "미국 메츠",
+    "source": "https://www.wikitree.co.kr/articles/1179325"
+   },
+   {
+    "name": "테일러",
+    "id": "56966",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "크림",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "doosan": [
+   {
+    "name": "수아레즈",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-11-24",
+    "source": "https://www.mydaily.co.kr/page/view/2026112411151253050"
+   },
+   {
+    "name": "타카다",
+    "id": "56212",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "source": "https://www.xportsnews.com/article/2224529"
+   },
+   {
+    "name": "잭로그",
+    "id": "55239",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "벤자민",
+    "id": "52043",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   },
+   {
+    "name": "세베리노",
+    "id": "56236",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ],
+  "lg": [
+   {
+    "name": "오스틴",
+    "id": "53123",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 200만 달러",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "톨허스트",
+    "id": "55130",
+    "type": "외국인",
+    "status": "재계약",
+    "term": "총액 120만 달러",
+    "date": "2026-12-07",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "벡",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 87만 8000달러",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "케네디",
+    "id": "56168",
+    "type": "아시아쿼터",
+    "status": "재계약",
+    "term": "총액 20만 달러",
+    "source": "https://isplus.com/article/view/isp202612070138"
+   },
+   {
+    "name": "카라스코",
+    "id": "56103",
+    "type": "외국인",
+    "status": "결별",
+    "date": "2026-11-30",
+    "source": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022684"
+   }
+  ]
+ }
 }
