@@ -6,8 +6,9 @@ name: KBO 데이터 수집
 
 on:
   schedule:
-    - cron: "0 19 * * *"       # 매일 한국 새벽 4시 (UTC 19시). 전날 밤 경기까지 끝난 뒤라 하루 1번으로 충분해요
-  workflow_dispatch:            # Actions 탭에서 'Run workflow' 버튼으로 바로 실행
+    - cron: "0 19 * * *"       # 예비용. 매일 한국 새벽 4시는 Cloudflare(cloudflare/news-cron)가 실행 버튼을 눌러요.
+                               # GitHub 예약은 13시간씩 늦기도 해서, Cloudflare가 실패한 날에만 늦게라도 돌아요 (그날 이미 모았으면 건너뜀)
+  workflow_dispatch:            # Cloudflare 예약 실행기 + Actions 탭에서 'Run workflow' 버튼으로 바로 실행
     inputs:
       force:
         description: "오늘 이미 모았어도 다시 모으기 (꼭 필요할 때만)"
