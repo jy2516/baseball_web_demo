@@ -1,7 +1,133 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-14T17:00+09:00",
+ "updated": "2026-12-14T20:01+09:00",
  "items": [
+  {
+   "time": "2026-12-14T19:56+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "\"ERA 5.03 기록했음에도…\" 韓 진출 첫해 8승→몸값 60% 껑충, 日도 주목...",
+   "desc": "NC 다이노스 아시아쿼터 투수 토다 나츠키가 재계약을 체결한 가운데, 일본 언론도 그의 행보에 관심을... 2000년생인 토다는 2020년 육성선수 드래프트 7순위로 일본프로야구(NPB) 요미우리의 지명을 받았으며, NPB...",
+   "url": "https://www.xportsnews.com/article/2228782",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002089928",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T19:41+09:00",
+   "press": "마이데일리",
+   "title": "'초대박' 美 깜짝 전망 떴다! \"키움 데이비슨 한국에서 은퇴할 가능성 ...",
+   "desc": "데이비슨은 2024시즌을 앞두고 NC 다이노스와 계약하며 KBO리그에 입단했다. 2024시즌 131경기 154안타... 이어 \"데이비슨은 2023년 일본프로야구(NPB) 히로시마 도요 카프에서 평균적인 타격 성적을 기록했다\"라며...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121409214744077",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004133177",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T18:56+09:00",
+   "press": "스포츠월드",
+   "title": "판 커진 FA 시장, 짙어진 쏠림… 사상 첫 ‘1000억’ 벽 허무나",
+   "desc": "유례없는 열기에 휩싸인 프로야구 자유계약(FA) 시장의 두 얼굴이다. 전인미답의 1000억원 고지가 가시권에 들어왔다. 베테랑 내야수 김상수가 14일 KT와 2+1년 최대 18억원에 잔류 계약을 맺었다. FA 승인 선수 22명 중...",
+   "url": "https://www.sportsworldi.com/newsView/20261214517532",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000763717",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T18:41+09:00",
+   "press": "스포티비뉴스",
+   "title": "보상금+보상선수도 필요 없는데…키움은 왜 함덕주에게 고작 2년 계약만...",
+   "desc": "함덕주는 옵트아웃을 통해 자유계약선수 신분이 된 만큼 보상금과 보상선수가 전혀 필요 없었다. 이 점은 유망주가 많은 키움 입장에서는 매력적으로 다가왔고, 불펜 뎁스를 강화하기 위해 2년 총액 12억원의 계약을...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025190",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000643856",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T18:11+09:00",
+   "press": "오마이뉴스",
+   "title": "새판 짜는 LG, '세대 교체'와 '우승 도전' 갈림길에 서다",
+   "desc": "홍창기의 이적은 보상선수 지명 기회도 남겼다. LG는 KIA 보호선수 20명 외 1명과 보상금 10억4000만 원, 또는 선수 없이 15억6000만 원을 받을 수 있다. 특히 선발 경험이 있는 투수나 즉시 전력 불펜이 풀린다면 올시즌...",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294281&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://m.sports.naver.com/kbaseball/article/047/0002539513",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T17:40+09:00",
+   "press": "kgnews.co.kr",
+   "title": "KT 위즈, FA 김상수 붙잡았다…2+1년 최대 18억 원 재계약",
+   "desc": "KT가 보유한 내부 FA 선수 가운데 계약을 마친 것은 김상수가 처음이다. [ 경기신문 = 김우혁 기자 ] 프로야구 KT 위즈와 자유계약선수(FA) 계약을 체결한 내야수 김상수. (사진=KT 위즈)",
+   "url": "https://www.kgnews.co.kr/news/article.html?no=923729",
+   "naver": "https://www.kgnews.co.kr/news/article.html?no=923729",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T17:36+09:00",
+   "press": "일간스포츠",
+   "title": "'내부 FA 최다' KT, 드디어 첫 계약 나왔다…남은 집토끼는 5명",
+   "desc": "한화 이글스 필승조로 활약하다 2026시즌을 앞두고 강백호의 FA 보상선수로 KT에 합류한 한승혁은 이적 첫해 35경기에서 3승 2패 10홀드 평균자책점 6.68을 기록했다. 김민수 역시 39경기에 등판해 평균자책점 5.70에...",
+   "url": "https://isplus.com/article/view/isp202612140107",
+   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003546770",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T17:34+09:00",
+   "press": "namdonews.com",
+   "title": "[2026전남광주 스포츠 결산](1)KIA 타이거즈 하위권 전망 뒤집고 가을까...",
+   "desc": "시즌 개막 전 하위권 전망을 뒤집은 프로야구 KIA 타이거즈의 반전과 숱한 위기 속에서도 극적으로 잔류에... 실제 지난 7일부터 KIA는 연이어 계약 소식을 전했다. 불펜 핵심 자원인 전상현과 4년 총액 56억원 규모의 비FA...",
+   "url": "https://www.namdonews.com/news/articleView.html?idxno=932292",
+   "naver": "https://www.namdonews.com/news/articleView.html?idxno=932292",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T17:22+09:00",
+   "press": "스포츠조선",
+   "title": "[오피셜] '100억 이적 승인' 드디어 공시, KIA 고민의 시간 '단 하루' 남...",
+   "desc": "LG는 15일 KIA로부터 보호선수 명단을 받으면 마찬가지로 3일 안에 보상선수를 발표해야 한다. 보상선수 발표 마감일은 오는 18일이다. KIA는 가능하면 지난 7일 정해영 한재승 윤도현 등이 상무에 입대한 이후에 외부...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-14/202612140100084370006486",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475108",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T17:20+09:00",
+   "press": "asiatoday.co.kr",
+   "title": "키움, 함덕주와 2년 최대 12억원 계약…보상 없이 영입",
+   "desc": "LG의 보류선수 명단에서 제외되면서 키움은 보상금이나 보상선수 없이 그를 데려올 수 있었다.키움은 경기 후반 리드를 지키는 과정에서 함덕주를 여러 역할로 활용할 수 있다. KBO리그 480경기에서 거둔 세이브...",
+   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261214010005540",
+   "naver": "https://www.asiatoday.co.kr/kn/view.php?key=20261214010005540",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-14T17:11+09:00",
+   "press": "OSEN",
+   "title": "'KBO 출신 또 빅리그 대박?' 25승 에이스, NEW 역수출 신화 주인공 될까...",
+   "desc": "프로야구 NC 다이노스를 떠나 다시 미국 무대로 향하는 라일리 톰슨이 뉴욕 메츠에 성공적으로 안착할까.... com'은 지난 1일(이하 한국시간) \"메츠가 우완 투수 라일리 톰슨과 2년 700만 달러(약 93억 원) 계약에 합의했다...",
+   "url": "http://www.osen.co.kr/article/G1112923227",
+   "naver": "https://m.sports.naver.com/wbaseball/article/109/0005653384",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T17:09+09:00",
+   "press": "mhnse.com",
+   "title": "오타니 키워낸 구단이 또 한 명의 이도류를 키운다! 'ERA 2점대·타율 3할...",
+   "desc": "오타니 쇼헤이(32·LA 다저스)를 세계적인 이도류 선수로 키워낸 일본프로야구(NPB) 닛폰햄 파이터스가 또 한... 원)에 계약했다. 내년 시즌에는 투타 겸업에 본격적으로 나설 계획이다. 시바타는 올해 2군에서의 경험을...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1736088",
+   "naver": "https://m.sports.naver.com/wbaseball/article/445/0000498348",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T17:05+09:00",
+   "press": "스포츠조선",
+   "title": "롯데 재계약 로드리게스, 내년 시즌 성공後 빅리그 재입성 OK?…美매체 ...",
+   "desc": "이후 2023~2024년 일본프로야구(NPB) 야쿠르트 스왈로즈에서 뛰며 2024년 불펜으로 45이닝 평균자책점(ERA) 1.80를 기록해 커리어 하이를 찍었다. 2025년 밀워키 브루어스와 메이저리그 계약을 맺고 미국으로...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-14/202612140100082940006373",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475101",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-14T17:01+09:00",
+   "press": "스타뉴스",
+   "title": "'39세 양의지 55억·37세 김태군 25억' 36세 박동원 얼마가 적정가인가....",
+   "desc": "B등급 FA라 타 구단이 영입할 경우 보상 부담도 따라붙는다. 그렇다고 LG가 느긋하게 기다릴 수 있는... 나로서는 선수 입장을 많이 배려하지 못해 많이 미안할 뿐\"이라고 덧붙였다. LG가 박동원을 붙잡고 싶지...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/14/2026121414513836850",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003495296",
+   "query": "보상선수"
+  },
   {
    "time": "2026-12-14T17:00+09:00",
    "press": "동아일보",
@@ -2322,33 +2448,6 @@
    "desc": "더 좋은 외국인 투수를 찾으려 했지만, 예상보다 좁은 선수 시장에 미국 프로야구 메이저리그(MLB)... 재계약했다고 공식 발표했다. 지난해와 총액은 같지만 계약금과 연봉의 비중을 조정했다. 애초 LG는 톨허스트보다...",
    "url": "https://www.starnewskorea.com/sports/2026/12/07/2026120715212187205",
    "naver": "https://m.sports.naver.com/kbaseball/article/108/0003493746",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T19:11+09:00",
-   "press": "OSEN",
-   "title": "'폰세 신화' 또 나올 수 있나? 美 매체 \"한화로 간 숄튼스, 가치 보여준...",
-   "desc": "프로야구 한화 이글스의 새 외국인 투수 제시 숄튼스가 과연 한국 무대에서 어떤 모습을 보여주게 될까.... 계약했다고 공식 발표했다. 앞서 트로이 왓슨을 30만달러, 연봉 70만달러 등 총액 100만달러에 영입한 한화는...",
-   "url": "http://www.osen.co.kr/article/G1112920399",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005650544",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T17:36+09:00",
-   "press": "wikitree.co.kr",
-   "title": "이게 되네… 구자욱 떠나보낸 삼성, 놀랍게도 ‘이 선수’ 재영입 성공...",
-   "desc": "일본프로야구(NPB) 지바 롯데 마린스는 5일 패덕 영입을 공식 발표했다. 계약 조건은 공개되지 않았지만, 최소 250만 달러(약 33억 원) 규모라는 보도가 나왔다. 삼성은 11월 30일 발표한 2027시즌 보류선수 명단에 패덕을...",
-   "url": "https://www.wikitree.co.kr/articles/1181123",
-   "naver": "https://www.wikitree.co.kr/articles/1181123",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-07T17:26+09:00",
-   "press": "topstarnews.net",
-   "title": "강민호, 삼성 잔류 원태인에 \"레전드로 성장하길\"",
-   "desc": "프로야구 삼성 라이온즈의 투수 원태인이 타 구단의 거액 제안에도 잔류를 선택한 가운데 포수 강민호가... 체결했다고 공식 발표했다. 세부 계약 조건은 계약금 100억 원, 연봉 총액 80억 원, 인센티브 15억 원이다....",
-   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16295517",
-   "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16295517",
    "query": "프로야구 공식발표"
   }
  ]
