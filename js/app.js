@@ -1285,7 +1285,7 @@ function mdPage(title,file,unit,empty,chart){
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 // [MORE-07] 개발 기록 화면: 맨 위 그래프는 CHANGELOG.md(PR마다 자동으로 붙는 줄)로 날짜별 업데이트 수를 세고,
-// 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요. 날짜 옆 숫자는 그날 업데이트 수
+// 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요
 // 개발 기록 맨 아래: README.md의 '데이터 수집'·'연결된 서비스' 두 묶음을 그대로 (README를 고치면 여기도 같이 바뀜)
 function readmeInfo(t){
   return ['데이터 수집','연결된 서비스'].map(h=>{const m=t.match(new RegExp('^## '+h+'\\s*\\n([\\s\\S]*?)(?=^#{1,2} |$(?![\\s\\S]))','m'));
@@ -1296,9 +1296,7 @@ function logPage(){
   const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
   Promise.all([get('CHANGELOG.md'),get('UPDATE.md'),get('README.md').catch(()=>'')]).then(([log,up,rd])=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
-    const n={};let cur=null;
-    for(const l of log.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){cur=m[1];n[cur]=0}else if(cur&&/^- \*\*PR /.test(l))n[cur]++}
-    box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up,h=>n[h.slice(0,10)]?`PR 머지 ${n[h.slice(0,10)]}회`:''):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
+    box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 // [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
