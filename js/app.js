@@ -1266,14 +1266,14 @@ function mdFold(t,unit){
   const cnt=b=>(b.match(/^- /gm)||[]).length;
   return (intro?mdHtml(intro):'')+secs.map((x,i)=>`<details class="fold"${i?'':' open'}><summary><b>${esc(x.h)}</b>${typeof unit==='function'?(unit(x.h)?`<span>${unit(x.h)}</span>`:''):unit&&cnt(x.body)?`<span>${cnt(x.body)}${unit}</span>`:''}</summary><div class="fold-b">${mdHtml(x.body)}</div></details>`).join('');
 }
-// [MORE-12] 개발 기록 맨 위: 날짜별 업데이트(PR) 수 막대그래프 (최근 14일, 왼쪽이 오래된 날)
+// [MORE-12] 개발 기록 맨 위: 날짜별 PR 머지 횟수 막대그래프 (최근 14일, 왼쪽이 오래된 날)
 function prChart(t){
   const days=[];let cur=null;
   for(const l of t.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){cur={d:m[1],n:0};days.push(cur)}else if(cur&&/^- \*\*PR /.test(l))cur.n++}
   days.sort((a,b)=>a.d.localeCompare(b.d));
   const show=days.slice(-14),max=Math.max(1,...show.map(x=>x.n)),total=days.reduce((a,x)=>a+x.n,0);
   if(!show.length)return'';
-  return `<div class="prc"><div class="prc-h"><b>날짜별 업데이트 수</b><span>지금까지 ${total}회</span></div>
+  return `<div class="prc"><div class="prc-h"><b>날짜별 PR 머지 횟수</b><span>지금까지 ${total}회</span></div>
     <div class="prc-bars">${show.map(x=>`<div class="prc-c"><i>${x.n}</i><div class="prc-b" style="height:${Math.round(x.n/max*100)}%"></div><em>${+x.d.slice(5,7)}/${+x.d.slice(8)}</em></div>`).join('')}</div></div>`;
 }
 // 마크다운 파일을 불러와 접는 목록으로 그려요 (개발 기록·공지사항)
@@ -1298,7 +1298,7 @@ function logPage(){
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     const n={};let cur=null;
     for(const l of log.split('\n')){const m=l.match(/^## (\d{4}-\d\d-\d\d)/);if(m){cur=m[1];n[cur]=0}else if(cur&&/^- \*\*PR /.test(l))n[cur]++}
-    box.innerHTML=prChart(log)+(/^## /m.test(up)?mdFold(up,h=>n[h.slice(0,10)]?`업데이트 ${n[h.slice(0,10)]}회`:''):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
+    box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up,h=>n[h.slice(0,10)]?`PR 머지 ${n[h.slice(0,10)]}회`:''):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
   }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
 }
 // [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
