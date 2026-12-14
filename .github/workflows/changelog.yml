@@ -1,4 +1,5 @@
 # PR이 main에 머지되면 CHANGELOG.md(개발 기록)에 한 줄을 자동으로 붙여요.
+# '개발기록 제외' 라벨이 붙은 PR은 건너뛰어요.
 # 되돌린 PR(Revert)도 "↩ 되돌림"으로 남겨서, 언제 넣고 언제 뺐는지 기록돼요.
 name: 개발 기록 자동 추가
 
@@ -16,7 +17,8 @@ permissions:
 
 jobs:
   changelog:
-    if: github.event.pull_request.merged == true
+    # PR에 '개발기록 제외' 라벨이 붙어 있으면 기록하지 않아요.
+    if: github.event.pull_request.merged == true && !contains(github.event.pull_request.labels.*.name, '개발기록 제외')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
