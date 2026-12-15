@@ -10504,77 +10504,6 @@
    "hand": "우투우타"
   },
   {
-   "id": "56664",
-   "team": "kia",
-   "squad": "2군",
-   "pos": "투수",
-   "no": "64",
-   "name": "김현수",
-   "birthday": "2007-11-08",
-   "body": "189cm, 100kg",
-   "school": "송정동초-화순중-광남고BC",
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56664.jpg",
-   "seasons": [
-    {
-     "team": "KIA",
-     "level": "퓨처스",
-     "ERA": 54.0,
-     "G": 1,
-     "W": 0,
-     "L": 0,
-     "SV": 0,
-     "HLD": 0,
-     "WPCT": null,
-     "IP": "1/3",
-     "H": 1,
-     "HR": 0,
-     "BB": 1,
-     "HBP": 0,
-     "SO": 0,
-     "R": 2,
-     "ER": 2,
-     "AVG": 0.5,
-     "y": 2026,
-     "ip": 0.333,
-     "k9": 0.0,
-     "bb9": 27.0,
-     "h9": 27.0,
-     "hr9": 0.0,
-     "whip": 6.0,
-     "kbb": 0.0
-    }
-   ],
-   "career": {},
-   "recent10": {
-    "games": 1,
-    "level": "퓨처스",
-    "from": "03.22",
-    "to": "03.22",
-    "ip": 0.333,
-    "er": 2,
-    "so": 0,
-    "era": 54.0
-   },
-   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56664",
-   "features": {
-    "top": null,
-    "recent": {
-     "games": 1,
-     "level": "퓨처스",
-     "from": "03.22",
-     "to": "03.22",
-     "ip": 0.333,
-     "er": 2,
-     "so": 0,
-     "era": 54.0
-    },
-    "note": null
-   },
-   "joined": "26KIA",
-   "salary": "3000만원",
-   "hand": "우투우타"
-  },
-  {
    "id": "69516",
    "team": "kia",
    "squad": "1군",
@@ -10855,6 +10784,77 @@
     "note": null
    },
    "salary": "5500만원",
+   "hand": "우투우타"
+  },
+  {
+   "id": "56664",
+   "team": "kia",
+   "squad": "2군",
+   "pos": "투수",
+   "no": "64",
+   "name": "김현수",
+   "birthday": "2007-11-08",
+   "body": "189cm, 100kg",
+   "school": "송정동초-화순중-광남고BC",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56664.jpg",
+   "seasons": [
+    {
+     "team": "KIA",
+     "level": "퓨처스",
+     "ERA": 54.0,
+     "G": 1,
+     "W": 0,
+     "L": 0,
+     "SV": 0,
+     "HLD": 0,
+     "WPCT": null,
+     "IP": "1/3",
+     "H": 1,
+     "HR": 0,
+     "BB": 1,
+     "HBP": 0,
+     "SO": 0,
+     "R": 2,
+     "ER": 2,
+     "AVG": 0.5,
+     "y": 2026,
+     "ip": 0.333,
+     "k9": 0.0,
+     "bb9": 27.0,
+     "h9": 27.0,
+     "hr9": 0.0,
+     "whip": 6.0,
+     "kbb": 0.0
+    }
+   ],
+   "career": {},
+   "recent10": {
+    "games": 1,
+    "level": "퓨처스",
+    "from": "03.22",
+    "to": "03.22",
+    "ip": 0.333,
+    "er": 2,
+    "so": 0,
+    "era": 54.0
+   },
+   "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56664",
+   "features": {
+    "top": null,
+    "recent": {
+     "games": 1,
+     "level": "퓨처스",
+     "from": "03.22",
+     "to": "03.22",
+     "ip": 0.333,
+     "er": 2,
+     "so": 0,
+     "era": 54.0
+    },
+    "note": null
+   },
+   "joined": "26KIA",
+   "salary": "3000만원",
    "hand": "우투우타"
   },
   {

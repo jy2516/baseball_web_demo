@@ -1,16 +1,20 @@
 {
- "checked_at": "2026-12-15T04:00:51+09:00",
- "updated_at": "2026-12-15T04:00:51+09:00",
+ "checked_at": "2026-12-16T04:00:52+09:00",
+ "updated_at": "2026-12-16T04:00:52+09:00",
  "changed": [
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
+  "teams/hanwha/players.json",
   "teams/kiwoom/players.json",
   "teams/doosan/players.json",
   "teams/kia/players.json",
   "teams/samsung/players.json",
   "teams/lotte/players.json",
-  "teams/kiwoom/players.json"
+  "teams/kiwoom/players.json",
+  "ranks/W.json",
+  "ranks/C_W.json",
+  "index.json"
  ]
 }

@@ -2111,19 +2111,6 @@
     "AVG": 0.29
    }
   },
-  "56709": {
-   "team": "hanwha",
-   "name": "박준영",
-   "pos": "투수",
-   "squad": "2군",
-   "no": "68",
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56709.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": 7.56,
-    "AVG": 0.266
-   }
-  },
   "52731": {
    "team": "hanwha",
    "name": "박준영",
@@ -2135,6 +2122,19 @@
     "y": 2026,
     "ERA": 6.06,
     "AVG": 0.261
+   }
+  },
+  "56709": {
+   "team": "hanwha",
+   "name": "박준영",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "68",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56709.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 7.56,
+    "AVG": 0.266
    }
   },
   "69974": {
@@ -3352,19 +3352,6 @@
     "AVG": 0.287
    }
   },
-  "56664": {
-   "team": "kia",
-   "name": "김현수",
-   "pos": "투수",
-   "squad": "2군",
-   "no": "64",
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56664.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": 54.0,
-    "AVG": 0.5
-   }
-  },
   "69516": {
    "team": "kia",
    "name": "김현수",
@@ -3376,6 +3363,19 @@
     "y": 2026,
     "ERA": 0.0,
     "AVG": 0.25
+   }
+  },
+  "56664": {
+   "team": "kia",
+   "name": "김현수",
+   "pos": "투수",
+   "squad": "2군",
+   "no": "64",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56664.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": 54.0,
+    "AVG": 0.5
    }
   },
   "55629": {
