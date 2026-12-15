@@ -1,7 +1,169 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-15T17:00+09:00",
+ "updated": "2026-12-15T20:01+09:00",
  "items": [
+  {
+   "time": "2026-12-15T19:56+09:00",
+   "press": "연합뉴스",
+   "title": "하현승 \"매년 연말 바빴으면…투타겸업·144경기 버틸 체력부터\"",
+   "desc": "받고 프로선수가 됐다. 계약금 16억원은 2006년 한기주(기아 타이거즈)가 받은 종전 신인 계약금 최고액 10억원을 훌쩍 뛰어넘은 금액이다. 하현승은 지난 9월 18세 이하(U-18) 아시아청소년야구선수권대회에서 3경기 3승...",
+   "url": "https://www.yna.co.kr/view/AKR20261215182400007?input=1195m",
+   "naver": "https://m.sports.naver.com/kbaseball/article/001/0016501217",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T19:55+09:00",
+   "press": "아시아경제",
+   "title": "'무쇠팔' 최동원, 야구인 최초 '대한민국 스포츠영웅' 헌액",
+   "desc": "최동원은 1988년 현재 프로야구선수협회의 모태 격인 선수회 창립을 주도하다가 구단들의 강력한 대응으로 무산된 뒤 소속팀 롯데로부터 보복성 트레이드를 당하기도 했다. 최동원의 아들 최기호씨가 유가족을...",
+   "url": "https://view.asiae.co.kr/article/2026121519554690926",
+   "naver": "https://m.sports.naver.com/kbaseball/article/277/0005856887",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-15T19:40+09:00",
+   "press": "wikitree.co.kr",
+   "title": "LG, 연봉 상위 40명 137억 원으로 1위…키움과 격차 88억 원 벌어졌다",
+   "desc": "프로야구 LG 트윈스가 2026시즌 연봉 상위 40명 합계 금액 137억2886만 원으로 10개 구단 가운데 1위에... 연평균 계약금을 합산한 수치다. 올해 상한액은 143억9723만 원이었고 이를 넘긴 구단은 한 곳도 없었다.LG...",
+   "url": "https://www.wikitree.co.kr/articles/1183532",
+   "naver": "https://www.wikitree.co.kr/articles/1183532",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T19:24+09:00",
+   "press": "스타뉴스",
+   "title": "'8년 만에 日 꺾고 정상' 하현승 상복 터졌다! '타율 0.492' LG 신인 김건...",
+   "desc": "미국프로야구 메이저리그(MLB) 뉴욕 양키스의 300만 달러 입단 제안을 거절하고 국내 잔류를 선택한 하현승은 지난 9월 2027 KBO 신인드래프트에서 1라운드 전체 1순위로 키움의 지명을 받았다. 계약금은 무려 16억 원....",
+   "url": "https://www.starnewskorea.com/sports/2026/12/15/2026121516231147067",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003495599",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T18:46+09:00",
+   "press": "뉴스1",
+   "title": "진영고 김건, 이영민 타격상 수상…'한국의 오타니' 하현승 우수선수상",
+   "desc": "아시아청소년야구선수권 대회에서 눈부신 피칭으로 아시아 정상을 이끌었다. 신인 드래프트에서 전체 1순위로 키움 유니폼을 입은 하현승은 역대 신인 최고 계약금인 16억 원에 계약했다. 프로 무대에서도 '투타 겸업...",
+   "url": "https://www.news1.kr/sports/baseball/6388008",
+   "naver": "https://m.sports.naver.com/kbaseball/article/421/0009346888",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T18:32+09:00",
+   "press": "오마이뉴스",
+   "title": "유리몸 꼬리표 뗀 구창모, 2027년엔 다승왕 도전?",
+   "desc": "2022년 말 NC가 7년 최대 132억 원이라는 파격적인 비FA 다년계약을 안긴 이후에도 크고 작은 부상이... [KBO야매카툰] [기록 참조: 야구기록실 케이비리포트(KBREPORT), KBO기록실] 덧붙이는 글 | (글: 민상현 / ) 프로야구/MLB...",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294649&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://m.sports.naver.com/kbaseball/article/047/0002539662",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T18:30+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "페덱 대체자? '前 자이언츠' 특급 우완, 한국행 임박했나→\"마타 메디컬...",
+   "desc": "일본프로야구(NPB) 요미우리 자이언츠를 떠난 베네수엘라 출신 투수 브라이언 마타가 KBO리그 입성을... 구단과 계약을 마무리할 것으로 예상된다\"고 전했다. 현재 2027시즌 외국인 투수 계약이 필요한 구단은 삼성...",
+   "url": "https://www.xportsnews.com/article/2229273",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002090192",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:54+09:00",
+   "press": "동아일보",
+   "title": "“마, 함 해보입시더”…‘무쇠팔’ 최동원, 야구 선수 최초 ‘스포츠영...",
+   "desc": "최동원의 경남고, 프로야구 롯데 후배인 이대호(44)는 15일 서울 노원구 태릉선수촌 챔피언하우스에서 열린... 최동원은 이후 캐나다 연고 메이저리그 팀 토론토와 계약했지만 병역 문제 등으로 미국 무대를 밟지는...",
+   "url": "https://www.donga.com/news/People/article/all/20261215/135204525/1",
+   "naver": "https://n.news.naver.com/mnews/article/020/0003770001?sid=102",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:38+09:00",
+   "press": "ajunews.com",
+   "title": "프로야구 '역대급 쩐의 전쟁'…사상 첫 FA 1000억 시대 임박",
+   "desc": "[사진=연합뉴스·삼성 라이온즈·KIA 타이거즈] 프로야구 자유계약선수(FA) 시장이 사상 첫 단일 시즌 총액 1000억원 돌파를 눈앞에 뒀다. 3년 연속 역대 최다 관중을 기록한 리그 흥행 속에 구단들이 전력 보강에...",
+   "url": "https://www.ajunews.com/view/20261215172740241",
+   "naver": "https://www.ajunews.com/view/20261215172740241",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:35+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "AI로 돌아온 '무쇠팔'의 감사 인사, 끝내 눈시울 붉혔다… 故 최동원, 야...",
+   "desc": "실제로 고인은 1988년 프로야구선수협회의 모태가 된 선수회 창립을 주도하다 구단들의 거센 반발 속에 보복성 트레이드를 감수해야 했다. 허구연 한국야구위원회(KBO) 총재 역시 \"뛰어난 경기력과 더불어 후배들을...",
+   "url": "https://www.fnnews.com/news/202612151731354264",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005619655",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-15T17:34+09:00",
+   "press": "노컷뉴스",
+   "title": "연봉 상위 40명 몸값 1위는 LG, 최하위 키움의 3배 수준…샐러리캡 하한...",
+   "desc": "올해 프로야구 연봉 상위 40명에게 가장 많은 지출을 한 구단은 LG로 가장 적은 키움의 3배 정도 되는... 연평균 계약금을 포함)의 금액을 합산한 구단의 연평균 금액의 120%인 114억 2638만 원의 경쟁균형세...",
+   "url": "https://www.nocutnews.co.kr/news/6622261?utm_source=naver&utm_medium=article&utm_campaign=20261215173315",
+   "naver": "https://m.sports.naver.com/kbaseball/article/079/0004220571",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:32+09:00",
+   "press": "dailysportshankook.co.kr",
+   "title": "'투혼의 상징' 고 최동원, 야구인 최초 스포츠영웅 헌액…별세 15년 만의...",
+   "desc": "최동원은 1988년 현재 프로야구선수협회의 모태 격인 선수회 창립을 주도했으나 구단들의 강력한 대응으로 무산됐고, 이후 소속팀 롯데로부터 보복성 트레이드를 당했다. 선수로서 남긴 발자취도 뚜렷하다. 1984년...",
+   "url": "https://www.dailysportshankook.co.kr/news/articleView.html?idxno=436733",
+   "naver": "https://www.dailysportshankook.co.kr/news/articleView.html?idxno=436733",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-15T17:22+09:00",
+   "press": "newstnt.com",
+   "title": "MLB 직장폐쇄 장기화 우려…한국 선수들 거취에 관심",
+   "desc": "미국프로야구 메이저리그(MLB)가 5년 만에 직장폐쇄에 돌입하면서 한국인 메이저리거들의 KBO리그 복귀... 구단과 계약이 남은 선수들은 상황이 다르다. MLB 구단주 측과 선수노조는 지난 1일(현지시간) 노사단체협약(CBA)...",
+   "url": "https://www.newstnt.com/news/articleView.html?idxno=734235",
+   "naver": "https://www.newstnt.com/news/articleView.html?idxno=734235",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:18+09:00",
+   "press": "KBS",
+   "title": "프로야구 전 구단 ‘샐러리캡’ 준수…키움은 48억으로 최하위",
+   "desc": "프로야구 LG 트윈스가 2026시즌 연봉 상위 40명(외국인 선수 제외)에게 가장 많은 돈을 쓴 구단으로... 연평균 계약금, 옵션 실지급액의 50%는 경쟁균형세 상한액 산출에서 제외할 수 있습니다. 경쟁균형세...",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739337&ref=A",
+   "naver": "https://m.sports.naver.com/kbaseball/article/056/0012313651",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:06+09:00",
+   "press": "joongboo.com",
+   "title": "김상수 잔류시킨 KT, 내부 FA 협상 신중함 유지 방침...외국인 투수 영입...",
+   "desc": "14일 KT 위즈와 2+1년 최대 18억 원 규모의 FA 계약을 체결한 내야수 김상수(사진 왼쪽)가 나도현 단장과 사진 촬영을 하고 있다. 사진=KT 위즈프로야구 KT 위즈가 스토브리그서 끝까지 서두르지 않겠다는 방침을 밝혔다....",
+   "url": "https://www.joongboo.com/news/articleView.html?idxno=363745396",
+   "naver": "https://www.joongboo.com/news/articleView.html?idxno=363745396",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:01+09:00",
+   "press": "오마이뉴스",
+   "title": "'통 큰 기부' 원태인 선수 '아너소사이어티' 회원 됐다",
+   "desc": "ⓒ 대구시 프로야구 삼성 라이온즈를 12년 만에 우승으로 이끌고 FA(자유계약선수) 계약에서 삼성 잔류를 선택한 원태인 선수가 통큰 기부를 하고 대구 아너 소사이어티 회원이 됐다. 원 선수는 15일 대구시청...",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294646&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://n.news.naver.com/mnews/article/047/0002539637?sid=102",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:00+09:00",
+   "press": "뉴스핌",
+   "title": "[프로야구] '137억 LG·48억 키움' 선수단 연봉 격차 88억원…내년부터 ...",
+   "desc": "외국인 선수와 신인 선수를 제외한 각 구단의 연봉 상위 40명을 대상으로 연봉과 옵션 실지급액, 연평균 계약금 등을 합산한 결과다. 프로야구 2026년 구단별 연봉 상위 40명 합계 금액. [사진 = KBO] 2026.12.15...",
+   "url": "https://www.newspim.com/news/view/20261215001145",
+   "naver": "https://www.newspim.com/news/view/20261215001145",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-15T17:00+09:00",
+   "press": "wikileaks-kr.org",
+   "title": "[게임 NOW] 네오위즈·스마일게이트·넥슨·컴투스·카카오게임즈·넷마...",
+   "desc": "이번 행사에는 '서머너즈 워: 천공의 아레나'와 KBO 리그 기반 '컴투스프로야구' 시리즈 3종, '낚시의 신'이... ■ 카카오게임즈, 신작 모바일 게임 '드래곤 플라이트 키우기' 퍼블리싱 계약 체결 카카오게임즈는...",
+   "url": "https://www.wikileaks-kr.org/news/articleView.html?idxno=196340",
+   "naver": "https://www.wikileaks-kr.org/news/articleView.html?idxno=196340",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-15T16:58+09:00",
    "press": "ikbc.co.kr",
