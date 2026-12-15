@@ -1,12 +1,18 @@
 {
- "updated": "2026-12-15T14:00+09:00",
+ "updated": "2026-12-15T15:01+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
   {
-   "title": "195억 FA 계약한 지 열흘도 안 됐는데 1억 쾌척이라니…이래서 원태인이...",
-   "press": "OSEN",
-   "url": "http://www.osen.co.kr/article/G1112923598",
-   "time": "2026-12-15T13:40+09:00"
+   "title": "NC, 이재준 신임 대표이사 선임",
+   "press": "SBS",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008893983&plink=ORI&cooper=NAVER",
+   "time": "2026-12-15T14:52+09:00"
+  },
+  {
+   "title": "원태인, 사회복지공동모금회에 1억원 기부…\"우승, 팬들에 감사\"",
+   "press": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261215119600053?input=1195m",
+   "time": "2026-12-15T14:30+09:00"
   },
   {
    "title": "'롯데 영입설' 160㎞ 초특급 용병, 헛소문이었나 → 결국 한국 안 왔다 ...",
@@ -21,16 +27,10 @@
    "time": "2026-12-15T13:02+09:00"
   },
   {
-   "title": "삼성 원태인 \"우승의 기쁨, 나눔으로\"",
-   "press": "뉴스1",
-   "url": "https://www.news1.kr/photos/8264239",
-   "time": "2026-12-15T12:55+09:00"
-  },
-  {
-   "title": "'우승의 기쁨, 나눔으로' 삼성 원태인, 통근 기부",
-   "press": "뉴스1",
-   "url": "https://www.news1.kr/photos/8264215",
-   "time": "2026-12-15T12:54+09:00"
+   "title": "삼성 라이온즈 원태인, 어려운 이웃 위해 1억 기부",
+   "press": "동아일보",
+   "url": "https://www.donga.com/news/Society/article/all/20261215/135203595/1",
+   "time": "2026-12-15T14:58+09:00"
   }
  ]
 }
