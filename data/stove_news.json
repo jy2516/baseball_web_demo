@@ -1,7 +1,223 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-16T23:00+09:00",
+ "updated": "2026-12-17T08:01+09:00",
  "items": [
+  {
+   "time": "2026-12-17T07:30+09:00",
+   "press": "스포츠경향",
+   "title": "키움 상위 40명 연봉 합쳐도, 구자욱 8년 연봉 절반도 안돼…짠물 경영...",
+   "desc": "구자욱(SSG), 노시환(한화) 등이 300억대 계약을 체결하며 프로야구 선수의 몸값 폭등을 이끄는 한편, 키움은 극단적으로 적은 투자로 경쟁에서 뒤처지고 있다. 키움의 2026년 연봉 상위 40명 합계 금액은 48억...",
+   "url": "https://sports.khan.co.kr/article/202612170730006?pt=nv",
+   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001155413",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T06:47+09:00",
+   "press": "스포츠서울",
+   "title": "“확실한 선수 데려와야 한다”…‘페덱 OUT-마타 IN?’ 삼성, 더 이상 ...",
+   "desc": "일찌감치 일본프로야구(NPB) 지바 롯데로 향한 페덱의 대체자도 필요하다. 이종열 단장은 “외국인 선수를... 구단과 계약을 최종 마무리할 전망”이라고 전했다. 아직 외국인 선수 구성을 마치지 못한 구단은 삼성과 KT...",
+   "url": "https://www.sportsseoul.com/news/read/1657107?ref=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/468/0001288276",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T06:30+09:00",
+   "press": "마이데일리",
+   "title": "김호령은 KIA로 돌아올 운명인가…키움은 제안 없고 관망, KIA 외부 FA 추...",
+   "desc": "남아있는 11명 중 김호령을 제외한 10명은 전부 보상금 혹은 보상선수가 발생하는 A~B등급이다. KIA는 보상을 감수하고 데려올 선수가 있는지 탐색하는 듯하다. 현재 KIA의 전력구성만 놓고 보면 투수 보강이 필요해...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121706290353118",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004133829",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T06:12+09:00",
+   "press": "OSEN",
+   "title": "두산 초대박 소식! 진짜 이정후 전 동료 영입하나→ML 87G 우완 KBO행 임...",
+   "desc": "프로야구 두산 베어스가 진짜 이정후(샌프란시스코 자이언츠) 전 동료를 영입하는 걸까. 도미니카공화국... 구단과 계약을 체결하며 우리 구단과는 더 이상 함께하지 않게 됐다”라고 발표했다. 이어 “우리 구단을...",
+   "url": "http://www.osen.co.kr/article/G1112924433",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654474",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T06:02+09:00",
+   "press": "sports.hankooki.com",
+   "title": "보상선수 선택 앞둔 LG, 또 즉시전력감 투수 선택할까[초점]",
+   "desc": "이제 반대급부로 보상선수를 고를 때이다. 차명석 단장-염경엽 감독 체제에서 보상선수로 투수를 선택했던 LG가 또다시 투수를 선택할지 관심을 모으고 있다. KIA는 지난 10일 자유계약선수(FA) 홍창기와 4년 최대...",
+   "url": "https://sports.hankooki.com/news/articleView.html?idxno=6945454",
+   "naver": "https://sports.hankooki.com/news/articleView.html?idxno=6945454",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T05:23+09:00",
+   "press": "뉴스핌",
+   "title": "[핌 포커스] MLB 빅리거 日 진출 증가, KBO는 샐러리캡에 외면",
+   "desc": "사진은 독자의 이해를 돕기 위해 AI로 제작한 표.(명령어: KBO FA 계약 ,미계약 선수를 그래픽으로 정리해줘)[그래픽=CHAT GPT] 2026.12.14 willowdy@newspim.com 하지만 최근 미국프로야구(MLB) 구단주와 선수노조가 새...",
+   "url": "https://www.newspim.com/news/view/20261216001192",
+   "naver": "https://www.newspim.com/news/view/20261216001192",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T05:20+09:00",
+   "press": "ggilbo.com",
+   "title": "베테랑 내야수 김상수, KT 잔류 확정... 최대 18억원",
+   "desc": "사진= kt wiz 프로야구 KT 위즈가 내부 자유계약선수(FA) 김상수(36)를 붙잡는 데 성공했다. 지난 14일 KT는 김상수와 계약 기간 2+1년, 총액 최대 18억원에 FA 계약을 마무리했다고 밝혔다. 계약금은 6억원이며 연봉 총액...",
+   "url": "https://www.ggilbo.com/news/articleView.html?idxno=1199267",
+   "naver": "https://www.ggilbo.com/news/articleView.html?idxno=1199267",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T05:05+09:00",
+   "press": "서울신문",
+   "title": "아름다운 동행… 야잘잘 형들과 ‘미리 캠프’",
+   "desc": "●비활동 기간 활용해 내년 시즌 대비 프로야구에서는 선수들의 휴식권을 보장하기 위해 11월 24일부터... 연평균 기준 역대 최대 규모(연 48억 7500만원) 자유계약선수(FA) 계약을 맺으며 삼성 라이온즈에 남은 투수...",
+   "url": "https://www.seoul.co.kr/news/sport/baseball/2026/12/17/20261217034002?wlog_tag3=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/081/0003709661",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T04:34+09:00",
+   "press": "동아일보",
+   "title": "‘키움 오타니’ 꿈꾸는 하현승… “10년만의 ‘키움 신인왕’ 도전”",
+   "desc": "키움은 하현승의 계약금 기준을 2012년 12월 오타니가 일본프로야구(NPB) 니혼햄에 입단하면서 받은 1억 엔(당시 환율 기준 약 12억 원)으로 삼았다. 16억 원에는 오타니보다 더 좋은 선수가 되기를 바라는 뜻을 담았다....",
+   "url": "https://www.donga.com/news/Sports/article/all/20261217/135214650/2",
+   "naver": "https://m.sports.naver.com/kbaseball/article/020/0003770401",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T04:31+09:00",
+   "press": "한국일보",
+   "title": "연속 꼴찌에도 몸값 줄이던 키움... 연봉 하한선 걱정까지",
+   "desc": "프로야구 키움의 올해 연봉 상위 40명 합계가 내년 처음 도입되는 경쟁균형세(샐러리캡) 하한액에 못... KBO는 외국인 선수와 신인을 제외한 소속 선수의 연봉에 연평균 계약금과 실제 지급한 옵션 등을 더해...",
+   "url": "https://www.hankookilbo.com/news/article/A2026121613380002168?did=NA",
+   "naver": "https://m.sports.naver.com/kbaseball/article/469/0000971920",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T02:49+09:00",
+   "press": "스포티비뉴스",
+   "title": "KIA는 1차지명 특급 유망주 데려갔다…LG도 보상선수 역습 가능? 100억 F...",
+   "desc": "LG는 오는 18일까지 보상선수 지명을 결정해야 한다. A등급 FA가 타팀으로 이적할 경우에는 보호선수 20명 외 보상선수 1명과 직전년도 연봉 200% 또는 직전년도 연봉 300%를 보상해야 한다. 과연 KIA는 어떤 선수들을...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025559",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000644145",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T02:06+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "KIA '100억 계약' 후폭풍 어쩌나…멀티 내야 백업? 즉시 전력 불펜? 살 떨...",
+   "desc": "A등급 FA 홍창기의 보상선수는 누가 될까. 보호명단 20인을 제출한 KIA 타이거즈는 숨죽이고 있고, LG 트윈스는 18일까지 행복한 고민을 이어간다. KIA는 지난 10일 홍창기와 계약 기간 4년, 보장 80억원, 인센티브...",
+   "url": "https://www.xportsnews.com/article/2229683",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002090618",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T01:24+09:00",
+   "press": "스포티비뉴스",
+   "title": "\"속이 새카맣다\"던 박진만, 또 반복할 순 없다…164km 파이어볼러 삼성...",
+   "desc": "중남미 선수들의 소식을 주로 전하는 에드윈 에르난데스 주니어는 지난 15일(한국시간) \"일본프로야구(NPB) 요미우리 자이언츠에서 뛰었던 마타가 KBO리그 구단과 계약 직전 단계에 있다. 마타는 메디컬 테스트를 위해...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025550",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000644140",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T01:21+09:00",
+   "press": "스포탈코리아",
+   "title": "'한화 팬들 그리워할 만하네' 8G 타율 0.364·12타점 폭발! 리베라토, 만...",
+   "desc": "한화와 재계약에 이르지 못한 리베라토는 올해 대만프로야구(CPBL) 푸방 가디언스에서 새로운 도전에 나섰다. 그러나 19경기에서 타율 0.229(70타수 16안타)에 그쳤고 홈런은 단 한 개도 때려내지 못했다. 지난 5월에는...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553789555",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257529",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T01:11+09:00",
+   "press": "OSEN",
+   "title": "4년 동안 2차례 우승 주역 포수였는데…FA 박동원, 4년 계약 제안도 못 ...",
+   "desc": "프로야구 LG 트윈스가 FA 박동원을 붙잡을 수 있을까. 4년 계약 기간 동안 2차례 우승을 이끈 박동원(36)은 LG와 FA 협상에서 만족스러운 제안을 받지 못한 상황이다. 박동원은 FA 재취득이다. 박동원은 2022시즌이...",
+   "url": "http://www.osen.co.kr/article/G1112924418",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654458",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T01:11+09:00",
+   "press": "스타뉴스",
+   "title": "박동원, LG 단독 입찰 중론 맞지만... 업계의 다른 시선 \"진심을 보는 선...",
+   "desc": "보는 선수\"라는 자신의 사견을 전했다. 사실 최근 시장 상황만 놓고 보면 LG가 협상의 주도권을 쥔 모양새다.... 여기에 만 36세라는 나이와 FA B등급 보상 규정에 따른 부담, 각 구단의 포수 세대교체 기조까지 맞물리며 타...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/17/2026121618114252808",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003495890",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T01:05+09:00",
+   "press": "국민일보",
+   "title": "한국판 오타니 떴다",
+   "desc": "일구대상 고교야구 최우수선수(MVP)에 선정된 데 이어 프로야구대상 신인 특별상인 ‘마르티 커리지... 내년 신인 드래프트 전체 1순위로 하현승을 지명한 키움은 역대 신인 계약금 최고액인 16억원을 안겼다. 한기주가...",
+   "url": "https://www.kmib.co.kr/article/20261216502365",
+   "naver": "https://m.sports.naver.com/kbaseball/article/005/0001891765",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T00:57+09:00",
+   "press": "스포츠조선",
+   "title": "'FA인데 에이전트도 없이' 해외여행 다녀온 김호령의 배짱…믿는 구석 ...",
+   "desc": "김호령이 FA C등급으로 분류돼 보상선수 지출 없이 직전 연봉의 150%만 지급하면 영입할 수 있다는 점 때문에 막판 경쟁 구도가 형성될 여지는 남아 있다. 특히 가장 유력한 대항마로 꼽혔던 키움 히어로즈는 KIA와의...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-17/202612170100099450007659",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475847",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T00:30+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "'해외여행 끝' 김호령, 키움이 변수? 16일 KIA 첫 대면 협상→곧 잔류 결...",
+   "desc": "C등급 FA여서 영입 구단은 보상선수 없이 올해 연봉 2억5000만원의 150%인 3억7500만원만 KIA에 내면 된다. 그럼에도 시장 반응은 조용했다. 중견수 보강이 필요한 구단들이 적극적으로 움직이지 않으면서 의미 있는...",
+   "url": "https://www.xportsnews.com/article/2229691",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002090610",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T00:30+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "[오피셜] 깜짝 '공식발표' 2022년 신인왕, 4년 만에 '충격 은퇴'…아직 ...",
+   "desc": "불과 4년 전 일본프로야구(NPB) 퍼시픽리그의 신인왕으로 선정되며 많은 기대를 받았던 투수 미즈카미 요시노부가 28세 나이에 은퇴를 선언했다. 2021년 사이타마 세이부 라이온즈에 입단, 프로 2년 차였던 2022년 신인왕과...",
+   "url": "https://www.xportsnews.com/article/2229688",
+   "naver": "https://m.sports.naver.com/wbaseball/article/311/0002090609",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-17T00:21+09:00",
+   "press": "스포탈코리아",
+   "title": "'이글스→타이거즈' 한화 출신 외야수, 시즌 처음으로 터졌다! 4안타 3타...",
+   "desc": "미첼리에서 열린 2026-2027 도미니카공화국 프로야구 리그(LIDOM) 정규시즌 토로스 델 에스테와의 원정... 마이너리그 시절 한때 촉망받는 유망주였던 플로리얼은 지난해 한화와 계약하면서 KBO리그에 입성했다. 시즌...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553791085",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257526",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T00:04+09:00",
+   "press": "hansbiz.co.kr",
+   "title": "삼성, KBO리그 구단 관심도 1위… KIA 0.6점 차 추격",
+   "desc": "한국체대 AI융합 스포츠분석센터 제공 | 서울=한스경제 김성진 기자 | 삼성 라이온즈가 프로야구... KIA가 지난 10일 자유계약선수(FA) 외야수 홍창기를 4년 총액 100억원에 영입한 것이 관심도 상승에 영향을...",
+   "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=895169",
+   "naver": "http://www.hansbiz.co.kr/news/articleView.html?idxno=895169",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T00:01+09:00",
+   "press": "스포탈코리아",
+   "title": "[공식발표] \"한국 구단과 계약\" 이정후 前 동료 비벤스, KBO 입성 눈앞까...",
+   "desc": "도미니카공화국 프로야구 리그(LIDOM) 에스트레야스 오리엔탈레스 구단은 지난 15일(이하 한국시각) 공식 SNS 등을 통해 \"스펜서 비벤스가 한국 팀과 계약을 체결함에 따라 우리 구단을 떠난다\"라며 \"팀을 위해 헌신해...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553791211",
+   "naver": "https://m.sports.naver.com/kbaseball/article/139/0002257520",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T23:00+09:00",
+   "press": "YTN",
+   "title": "스토브리그서 달라진 키움...내년 탈꼴찌 기대감",
+   "desc": "프로야구에서 4년 연속 최하위 불명예를 쓴 키움이 이번 겨울 분주한 모습입니다. 약점으로 꼽힌 불펜... [기자] 지난 14일 키움은 왼손 투수 함덕주를 계약 기간 2년, 12억 원에 영입했습니다. 키움이 외부 선수를 10억 원이...",
+   "url": "https://www.ytn.co.kr/_ln/0107_202612162300277525",
+   "naver": "https://m.sports.naver.com/kbaseball/article/052/0002447867",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-16T22:46+09:00",
    "press": "spochoo.com",
@@ -4465,42 +4681,6 @@
    "url": "https://www.slist.kr/news/articleView.html?idxno=788762",
    "naver": "https://www.slist.kr/news/articleView.html?idxno=788762",
    "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T07:35+09:00",
-   "press": "스포티비뉴스",
-   "title": "'KBO 복귀 기회 안 주어지나' KIA 두 번 왔던 외국인 투수, 다시 미국 도...",
-   "desc": "프로야구 KIA 타이거즈에서 두 차례 외국인 투수로 활약했던 토마스 파노니(32)가 메이저리그 데뷔의 꿈을... 미국 메이저리그 이적시장 소식을 다루는 MLB트레이드루머스는 10일(한국시간) 토론토가 왼손 투수...",
-   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1024520",
-   "naver": "https://m.sports.naver.com/wbaseball/article/477/0000643270",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-10T04:00+09:00",
-   "press": "엑스포츠뉴스",
-   "title": "\"KBO리그 새 역사! 우리나라 선수가 해냈어\"…롯데 레이예스, 211안타 신...",
-   "desc": "이 같은 활약을 바탕으로 일본프로야구(NPB) 구단들의 관심까지 받은 것으로 알려진 레이예스지만 그의 선택은 한국 잔류였다. 롯데는 지난달 26일 레이예스와 총액 180만 달러 규모의 재계약을 체결했다고 공식 발표했...",
-   "url": "https://www.xportsnews.com/article/2227535",
-   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002088591",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T01:12+09:00",
-   "press": "스포츠조선",
-   "title": "'롯데行' 페덱, 삼성 말고도 韓여러팀 접촉있었다…영입전 비화→\"KBO 제...",
-   "desc": "KBO리그를 평정했던 삼성 라이온즈의 '우승 청부사' 크리스 페덱(30)이 일본프로야구(NPB) 지바 롯데 마린스... 합의했다고 공식 발표했다. 메이저리그(MLB) 텍사스 레인저스에서 방출된 뒤 올해 7월 대체 외국인 선수로...",
-   "url": "https://www.sportschosun.com/baseball/2026-12-10/202612100100060780004652",
-   "naver": "https://m.sports.naver.com/wbaseball/article/076/0004473946",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T00:01+09:00",
-   "press": "스포탈코리아",
-   "title": "이래서 MLB서 버티는구나! '삼성 출신' 37세 우완 에이스, 6K 호투로 시즌...",
-   "desc": "베네수엘라 프로야구리그(LVBP) 카리베스 데 안소아테기와의 경기에 선발 등판했다. 1회부터 삼자범퇴로... 이적 관련 소식을 전문으로 전하는 현지 매체 'MLB 트레이드루머스(MLBTR)'는 \"탬파베이 선발 로테이션엔...",
-   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553770884",
-   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257232",
-   "query": "프로야구 트레이드"
   }
  ]
 }
