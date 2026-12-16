@@ -1,7 +1,52 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-16T20:01+09:00",
+ "updated": "2026-12-16T23:00+09:00",
  "items": [
+  {
+   "time": "2026-12-16T22:46+09:00",
+   "press": "spochoo.com",
+   "title": "2022년 한화 캠프 찾은 류현진처럼?…이정후·김하성·김혜성·송성문, ...",
+   "desc": "한국시간으로 지난 2일 오후 2시 1분부터 FA 계약과 트레이드를 비롯한 선수 관련 업무가 전면 중단됐고, 40인... 디 애슬레틱이 공개한 문건대로라면 빅리거들은 멕시코리그는 물론 일본프로야구에서도 뛸 수 있다. 일본이...",
+   "url": "http://www.spochoo.com/news/articleView.html?idxno=133039",
+   "naver": "https://m.sports.naver.com/wbaseball/article/529/0000079566",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T21:35+09:00",
+   "press": "spochoo.com",
+   "title": "'페디는 여기서 미국에 남는 선택을 해버려' MLB 직장폐쇄 찬스 기대했...",
+   "desc": "일본프로야구 쪽으로 방향을 틀려는 선수가 나올 수 있다. 하지만 KBO리그 구단들로선 그때까지 마냥 기다릴 수 없다. 가능한 한 올해 안에 외국인 선수 계약을 마무리 짓고 1월 말 스프링캠프부터 함께해야 차질 없이...",
+   "url": "http://www.spochoo.com/news/articleView.html?idxno=133038",
+   "naver": "https://m.sports.naver.com/kbaseball/article/529/0000079565",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T21:04+09:00",
+   "press": "ggilbo.com",
+   "title": "LG 트윈스, 홍창기 FA 보상 방식 선택 임박… 어떤 선택을 할까?",
+   "desc": "사진= LG 트윈스 인스타그램 LG 트윈스가 보상선수 지명을 앞두고 있는 가운데, 팬들의 관심이 쏠리고 있다. 지난 10일 홍창기는 KIA 타이거즈와 4년 최대 100억 원의 FA 계약을 체결했다. 이어 12일 KBO가 홍창기의 FA...",
+   "url": "https://www.ggilbo.com/news/articleView.html?idxno=1200086",
+   "naver": "https://www.ggilbo.com/news/articleView.html?idxno=1200086",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T20:33+09:00",
+   "press": "경향신문",
+   "title": "방망이 아닌 주먹과 맞선다…공 울린 ‘프로 인생 2막’",
+   "desc": "프로야구 선수 생활을 접고 취직했다. 꼬박꼬박 월급이 나왔다. 성적에 대한 부담도, 살아남기 위한 경쟁도... 다 보상받는 느낌이었다”고 말했다. 키움 시절부터 절친했던 김하성(디트로이트)도 처음에는 걱정했다....",
+   "url": "https://www.khan.co.kr/article/202612162033005",
+   "naver": "https://n.news.naver.com/mnews/article/032/0003489493?sid=102",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T20:26+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "[오피셜] 롯데 자이언츠 빅뉴스 터졌다!…부산시 5만 수용 '초대형 돔구...",
+   "desc": "그는 16일 열린 주간정책회의에서 현장실사 및 발표평가와 관련해 \"직접 PPT 발표를 해서 북항이 가진 입지적... 또한 다른 두 도시와 달리 국내 최고 인기 프로야구단 롯데 자이언츠를 연고 팀으로 두고 있어 완공 뒤 1년...",
+   "url": "https://www.xportsnews.com/article/2229663",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002090582",
+   "query": "프로야구 공식발표"
+  },
   {
    "time": "2026-12-16T20:00+09:00",
    "press": "파이낸셜뉴스",
