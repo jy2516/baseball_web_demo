@@ -1,7 +1,196 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-16T14:00+09:00",
+ "updated": "2026-12-16T17:00+09:00",
  "items": [
+  {
+   "time": "2026-12-16T16:54+09:00",
+   "press": "동아일보",
+   "title": "16억 계약금 안긴 ‘키움의 오타니’ 하현승…“내년 신인왕 목표”",
+   "desc": "키움은 하현승의 계약금 기준을 2012년 12월 오타니가 일본프로야구(NPB) 니혼햄에 입단하면서 받은 1억 엔(당시 환율 기준 약 12억 원)으로 삼았다. 16억 원에는 오타니보다 더 좋은 선수가 되기를 바라는 뜻을 담았다....",
+   "url": "https://www.donga.com/news/Sports/article/all/20261216/135211129/1",
+   "naver": "https://m.sports.naver.com/kbaseball/article/020/0003770263",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T16:48+09:00",
+   "press": "뉴시스",
+   "title": "\"돈은 KIA가 더 많이 줬는데\"…최형우가 삼성으로 돌아온 이유",
+   "desc": "프로야구 삼성 라이온즈의 최형우(43)가 KIA 타이거즈의 더 높은 계약 금액 제안에도 삼성을 선택한 이유를 밝혔다. 계약 기간에 대한 구단의 대우가 이적을 결정하는 데 영향을 미쳤다는 설명이다. 최형우는 지난 15일...",
+   "url": "https://www.newsis.com/view/NISX20261216_0003911919",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014387954",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T16:32+09:00",
+   "press": "스포탈코리아",
+   "title": "[오피셜] '31세에 깜짝 은퇴' 前 SSG 엔더슨 절친, 방출 통보 52일 만에 ...",
+   "desc": "통해 \"야구선수로서의 커리어를 끝내기로 했다!\"며 현역 은퇴를 공식 발표했다. 이어 \"히로시마 도요 카프에서 보낸 9년은 내게 평생의 보물이다. 너무 못했는데도 여기까지 해낸 것이 기적이다\"라며 지난 프로 생활을...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553789373",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257511",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-16T16:30+09:00",
+   "press": "newsq.co.kr",
+   "title": "키움·NC·롯데, 샐러리캡 두고 서로 다른 고민 [프로야구]",
+   "desc": "대형 계약의 연이은 만료로 상한액에 대한 부담은 줄어들겠지만 갈수록 높아지는 하한액도 염두에 둬야 한다. 오랜 기간 가을야구 무대를 밟지 못한 롯데로선 내부 FA 단속과 외부 보강 모두 중요한 과제다. 다시...",
+   "url": "https://www.newsq.co.kr/news/articleView.html?idxno=501360",
+   "naver": "https://www.newsq.co.kr/news/articleView.html?idxno=501360",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T16:09+09:00",
+   "press": "뉴스1",
+   "title": "美하원, 외국인 선수 20% 상한 담은 대학스포츠 개혁법안 통과",
+   "desc": "법안 설계를 주도한 공화당 테드 크루즈 상원의원은 선수 보상과 보호의 필요성을 강조했다. 하지만 노동조합(선수도 노동자로 간주)과 시민권 단체, 양당 일부 의원들은 \"선수 권익을 희생해 NCAA만 살려주는 법...",
+   "url": "https://www.news1.kr/world/usa-canada/6389077",
+   "naver": "https://n.news.naver.com/mnews/article/421/0009348999?sid=104",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T16:05+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "\"조금 서운했다\" 최형우, 1년 전 KIA 협상 속내 고백 화제…\"삼성 제안 ...",
+   "desc": "C등급이었던 만큼 KIA에 보상금 15억원을 내준 걸 고려하면 삼성이 최형우에게 투자한 금액은 총 41억원에... 최형우는 \"삼성 떠날 때와 비교해 프런트 선수단 구성 다 바뀌었으니까 애들이 어린데 에너지가 미친다....",
+   "url": "https://www.xportsnews.com/article/2229533",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002090461",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T16:02+09:00",
+   "press": "스포츠경향",
+   "title": "구자욱 8년 연봉 절반도 안 되는 키움 연봉 상위 40명 총합···2027년 샐...",
+   "desc": "구자욱(SSG), 노시환(한화) 등이 300억대 계약을 체결하며 프로야구 선수의 몸값 폭등을 이끄는 한편, 키움은 극단적으로 적은 투자로 경쟁에서 뒤처지고 있다. 키움의 2026년 연봉 상위 40명 합계 금액은 48억...",
+   "url": "https://sports.khan.co.kr/article/202612161601003?pt=nv",
+   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001155307",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T15:56+09:00",
+   "press": "mhnse.com",
+   "title": "'유리몸' 마타 정말 괜찮을까…메디컬 테스트는 매닝도 통과, 삼성 이번...",
+   "desc": "아직 마타와 계약을 추진하고 있는 구단이 구체적으로 공개된 것은 아니지만 외국인 선수 시장의 흐름과 각... 일본 프로야구에서도 건강 문제는 마타의 발목을 잡았다. 올 시즌 요미우리 자이언츠에서 평균자책점 2.65를...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1738849",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000498853",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T15:52+09:00",
+   "press": "JTBC",
+   "title": "\"돈은 KIA가 더 많았지만…\" 최형우, 삼성 택한 '진짜 이유' 들어보니",
+   "desc": "프로야구 삼성 라이온즈를 12년 만에 한국시리즈 정상에 올려놓은 '우승 청부사' 최형우(43)가 KIA... 결국 선택을 결정지은 건 금액이 아니라 '계약 기간 보장'이었습니다. [최형우 삼성라이온즈 (지난 15일) / 유튜브 채널...",
+   "url": "https://news.jtbc.co.kr/article/NB12333300?influxDiv=NAVER",
+   "naver": "https://m.sports.naver.com/kbaseball/article/437/0000525868",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T15:51+09:00",
+   "press": "오마이뉴스",
+   "title": "우승 승부수 던진 SSG... 김광현·최정에게 달렸다",
+   "desc": "야구장)에서 보내는 마지막 시즌을 앞두고 두 번째 우승을 노리는 구단의 의지가 역대 최고액 계약서에... 케이비리포트(KBREPORT), KBO기록실] 덧붙이는 글 | (글: 민상현 / ) 프로야구/MLB 객원기자 지원하기[ ]",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294717&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://m.sports.naver.com/kbaseball/article/047/0002539759",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T15:20+09:00",
+   "press": "mhnse.com",
+   "title": "야구선수♥아이돌 부부 탄생…\"축하\" VS \"연습 먼저\" 팬들 반응 '시끌' ...",
+   "desc": "일본 프로야구 요미우리 자이언츠 내야수 스나가와 리처드(すながわりちゃーど·27)와 걸그룹 HKT48 출신... 소프트뱅크 호크스에서 프로 생활을 시작해 지난해 시즌 도중 트레이드로 요미우리 유니폼을 입었다. 이번...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1738798",
+   "naver": "https://m.entertain.naver.com/article/445/0000498845",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-16T15:19+09:00",
+   "press": "스포츠경향",
+   "title": "실컷 경쟁했는데, 가혹한 ‘20인’…100억 FA 보상선수, LG가 투수만 뽑...",
+   "desc": "지난 10일 LG로부터 영입한 FA 홍창기의 보상선수 지명을 대비해 14일 긴 회의를 거쳐 최종 20명을 묶었다. FA 등급 A인 홍창기를 영입한 KIA는 보호선수 20인 외 1명과 올해 연봉 200%인 10억4000만원을 LG에 줘야 한다....",
+   "url": "https://sports.khan.co.kr/article/202612161518003?pt=nv",
+   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001155294",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T15:06+09:00",
+   "press": "kjdaily.com",
+   "title": "KIA, 김호령이 여전히 필요한 이유",
+   "desc": "/사진=KIA 구단 제공[광주매일신문= 주홍철 기자] 프로야구 KIA 타이거즈가 16일 마지막 내부 자유계약선수(FA)인 김호령과 만난다. KIA 구단 관계자는 이날 본보와의 통화에서 “그동안 계속 연락을 주고받았다. 오늘...",
+   "url": "http://www.kjdaily.com/article.php?aid=1797397189695594255",
+   "naver": "http://www.kjdaily.com/article.php?aid=1797397189695594255",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T15:03+09:00",
+   "press": "뉴시스",
+   "title": "홍창기 떠나보낸 LG, 또 보상선수로 투수 선택할까",
+   "desc": "홍창기를 KIA 타이거즈로 떠나보낸 LG 트윈스가 보상선수 지명을 놓고 고심하고 있다. 이번에도 투수를 선택해 마운드 보강에 나설지 관심이 쏠린다. 홍창기는 지난 10일 KIA와 계약 기간 4년, 총액 100억원에...",
+   "url": "https://www.newsis.com/view/NISX20261216_0003911369",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014387477",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T15:01+09:00",
+   "press": "서울신문",
+   "title": "키움은 왜 4년 만에 꽁꽁 싸맨 돈보따리를 풀었을까?",
+   "desc": "보상금과 보상선수가 없을 뿐 사실상의 외부 FA 영입이다. 이를 두고 ‘키움도 선수 영입에 투자를 한다’며 신기하게 바라보는 시선이 적지 않았다. 키움이 외부 FA를 데려온 것은 2022년 원종현(4년 총액 25억원)...",
+   "url": "https://www.seoul.co.kr/news/sport/baseball/2026/12/16/20261216500193?wlog_tag3=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/081/0003709428",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T15:00+09:00",
+   "press": "ftimes.kr",
+   "title": "페덱 놓친 삼성이 찾은 160km 괴물 투수…그런데 팔꿈치가 문제다",
+   "desc": "그러나 정규시즌 13경기에서 7승 3패, 평균자책점 2.95를 기록한 페덱이 일본프로야구 지바롯데 마린스로 떠나면서 선발진에 공백이 발생했다. 페덱은 지바롯데로부터 250만 달러 이상의 계약 조건을 제시받은 것으로...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41690",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41690",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T14:36+09:00",
+   "press": "wikitree.co.kr",
+   "title": "삼성 원태인, 류중일·진갑용 잇는 대구 아너소사이어티 293호…우승 기...",
+   "desc": "2025년에는 프로야구대상에서 최고투수상을 받았다. 올해 삼성의 한국시리즈 우승은 그가 힘을 실어... 시민과 팬들 사이에서는 ‘푸른 피의 에이스’로 불린다.기부에 앞서 원태인은 FA(자유계약선수) 자격을 얻어...",
+   "url": "https://www.wikitree.co.kr/articles/1183775",
+   "naver": "https://www.wikitree.co.kr/articles/1183775",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T14:20+09:00",
+   "press": "스타뉴스",
+   "title": "KIA 특급 신인도 배웠다! 이호민 등 18명, 프로 데뷔 앞두고 SNS·인터뷰...",
+   "desc": "프로야구 KIA 타이거즈 신인 선수들이 야구 실력뿐 아니라 팬과 소통하는 방법까지 배우며 프로 데뷔를... 이후 계약금 3억 5000만 원에 입단 계약을 체결했다. 고교 시절부터 장타력을 갖춘 내야수로 주목받았다. 올해...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/16/2026121614143560388",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003495733",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T14:19+09:00",
+   "press": "mhnse.com",
+   "title": "FA 보상선수 투수 뽑아 재미 못 본 LG '홍창기 보상선수' 이번에도 투수...",
+   "desc": "FA 보상선수로 투수를 지명해 이렇다 할 성과를 내지 못했던 LG가 다시 한번 비슷한 유형의 선수들을 놓고 고민해야 하는 상황을 맞았다. KIA 타이거즈의 보호선수 명단에서 빠른 공을 던질 수 있는 투수들이 제법...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1738664",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000498823",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-16T14:02+09:00",
+   "press": "스포츠경향",
+   "title": "매닝→오러클린→페덱, 그리고 새 외인 물색…삼성, 이번에는 시행착오...",
+   "desc": "올 시즌에는 일본프로야구 요미우리와 계약했고 7경기 34이닝을 소화하며 2승 1패 평균자책 2.65의 성적을 냈다. 미국, 일본의 경험을 모두 갖춘 마타는 최근 KBO리그에서 원하는 외국인 투수 유형에 적합한 경력을 가지고...",
+   "url": "https://sports.khan.co.kr/article/202612161401003?pt=nv",
+   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001155284",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-16T14:02+09:00",
+   "press": "stoo.com",
+   "title": "'최고 164km' 강속구 투수 마타, KBO리그행 임박?…\"메디컬 테스트 위해...",
+   "desc": "이후 마타는 2026시즌을 앞두고 일본프로야구(NPB) 요미우리 자이언츠와 계약하며 아시아 무대에 진출했다. 마타는 올해 요미우리에서 7경기에 출전해 34이닝을 던지며 2승 1패 평균자책점 2.65를 기록했다....",
+   "url": "http://www.stoo.com/article.php?aid=110397020467",
+   "naver": "http://www.stoo.com/article.php?aid=110397020467",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-16T13:52+09:00",
    "press": "스포탈코리아",
@@ -4150,51 +4339,6 @@
    "url": "https://www.starnewskorea.com/sports/2026/12/09/2026120913582236545",
    "naver": "https://m.sports.naver.com/kbaseball/article/108/0003494239",
    "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-09T16:43+09:00",
-   "press": "OSEN",
-   "title": "KIA 발표! 초대형 트레이드 주인공 결혼한다, 5년 연애 끝 창원서 화촉 ...",
-   "desc": "프로야구 KIA 타이거즈의 초대형 트레이드 주인공이 웨딩마치를 울린다. KIA 타이거즈는 9일 \"투수 김시훈(27)이 백년가약을 맺는다\"라고 발표했다. 김시훈은 오는 13일 오전 11시 경남 창원 창원컨벤션센터(CECO) 3층...",
-   "url": "http://www.osen.co.kr/article/G1112921235",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651369",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-09T16:32+09:00",
-   "press": "스포츠조선",
-   "title": "[오피셜] '전격 은퇴 선언' 37살 베테랑 포수, 코치로 새출발…\"다양한...",
-   "desc": "아직 더 뛰고 싶은 마음도 있었지만….\" 일본프로야구(NPB) 라쿠텐 골든이글스 베테랑 포수 이토 히카루가... 입단해 프로 생활을 시작했다. 2018년 7월 요코하마 DeNA 베이스타즈로 트레이드됐고, 2025년 비시즌 라쿠텐과 FA...",
-   "url": "https://www.sportschosun.com/baseball/2026-12-09/202612090100058560004464",
-   "naver": "https://m.sports.naver.com/wbaseball/article/076/0004473840",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-09T15:10+09:00",
-   "press": "wikitree.co.kr",
-   "title": "‘은퇴식도 취소됐다’… 만취 음주운전 사고 낸 레전드 야구선수, 1년...",
-   "desc": "/ 뉴스1프로야구 키움 히어로즈 전 플레잉 코치 이용규는 올 시즌을 끝으로 현역 생활을 마치겠다고 2월에... 프로 첫해 성적은 62타수 8안타였다. 그해 11월 2일 기아 타이거즈로 트레이드됐고, 2005년에는 타율 0.266에...",
-   "url": "https://www.wikitree.co.kr/articles/1181739",
-   "naver": "https://www.wikitree.co.kr/articles/1181739",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-09T15:10+09:00",
-   "press": "namdonews.com",
-   "title": "사랑이 꽃피는 스토브리그…KIA 선수·코치·프런트 5명 웨딩마치",
-   "desc": "프로야구의 겨울은 선수 연봉 협상과 트레이드, 전력 보강 등으로 분주한 스토브리그다. 그라운드에서는 잠시 승부의 열기가 식지만, KIA 타이거즈 구성원들에게는 사랑의 결실을 맺는 따뜻한 계절이 찾아왔다. 선수와...",
-   "url": "https://www.namdonews.com/news/articleView.html?idxno=931784",
-   "naver": "https://www.namdonews.com/news/articleView.html?idxno=931784",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-09T15:01+09:00",
-   "press": "스타뉴스",
-   "title": "'창원 시민과 끝까지 함께' 김휘집의 진심, NC 홈런 18개가 지역 아동 위...",
-   "desc": "\" 2024년 키움 히어로즈에서 NC 다이노스로 트레이드된 지 두 달 만에 김휘집(24)이 스타뉴스와 인터뷰에서... 당시까지 약 600명의 지역 어린이가 NC의 홈경기를 관람하며 프로야구를 경험했다. 이번 전달식에는 구태근...",
-   "url": "https://www.starnewskorea.com/sports/2026/12/09/2026120914165898667",
-   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003494214",
-   "query": "프로야구 트레이드"
   }
  ]
 }
