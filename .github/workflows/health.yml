@@ -1,0 +1,23 @@
+# 자동 갱신 점검: 뉴스·날씨·KBO 수집이 멈췄거나 Cloudflare용 토큰 만료가 가까우면 실패로 끝나요 → GitHub가 실패 메일을 보내요.
+# 이 점검은 Cloudflare를 거치지 않고 GitHub 자체 예약으로 돌아요 (Cloudflare가 멈춰도 알 수 있게).
+# GitHub 예약은 늦거나 건너뛸 수 있어서 하루 4번 돌려요.
+name: 자동 갱신 점검
+
+on:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"   # 한국 시간 10:17, 16:17, 22:17, 04:17
+  workflow_dispatch:                # Actions 탭에서 'Run workflow'로 바로 점검
+  pull_request:
+    paths: ["scripts/check_fresh.py", ".github/workflows/health.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 마지막 갱신 시각 점검
+        run: python3 scripts/check_fresh.py
