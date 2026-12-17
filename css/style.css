@@ -518,7 +518,7 @@ i.tlogo{display:inline-block}
 .fa-lg{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:2px}
 .fa-tag{font-size:11px;border:1px solid #111;border-radius:8px;padding:0 5px;margin-left:4px;vertical-align:1px}.fa-tag.mv{background:#111;color:#fff}
 .fa-gr{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;font-size:10.5px;font-weight:800;border-radius:50%;margin-left:5px;vertical-align:2px;color:#fff;font-style:normal} /* [HOME-11] FA 등급 배지: 금·은·동 동그라미 (흑백 잔류·이적 태그와 모양·색 둘 다 다르게) */
-.fa-gr.A{background:#8f6b00}.fa-gr.B{background:#6e757e}.fa-gr.C{background:#9a5530}
+.fa-gr.A{background:#b07d10}.fa-gr.B{background:#6e757e}.fa-gr.C{background:#9a5530}
 .fa-r .fa-cp{display:block;font-size:12px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fa-cp i{font-style:normal;color:var(--sub2)}
 .fa-lgd{border-top:1px solid var(--line);margin-top:8px;padding-top:9px;font-size:12px;color:#555}
 .fa-lgd .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}.fa-lgd .h b{color:var(--fg)}.fa-lgd .h span{color:var(--sub2);font-size:11px;text-align:right}
