@@ -246,7 +246,7 @@ function raceData(){
 function raceHtml(){
   const R=raceData();
   if(!R||RACE===undefined)return dataMsg('순위');
-  if(!R.pts.length)return `<p class="muted rc-empty">개막일부터 매일 쌓임</p>`;
+  if(!R.pts.length)return `<p class="muted rc-empty">개막일부터 출발!</p>`;
   const last=R.pts.at(-1).rows,codes=TEAMS.filter(t=>!t.fa&&last.some(r=>r.team===t.code)).map(t=>t.code);
   const favs=fav.get().teams.filter(c=>codes.includes(c));
   const sel=codes.includes(RACE_SEL)?RACE_SEL:favs[0]||[...last].sort((a,b)=>a.rank-b.rank)[0].team;
