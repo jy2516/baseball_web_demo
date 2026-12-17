@@ -610,6 +610,31 @@ def fa_excluded():
     return _id_file(FA_EXCLUDE)
 
 
+PREV_DIR = "prev"  # 직전 시즌 순위 보관 (data/prev/leaders.json, top.json, ranks/*.json). 순위 화면 시즌 스위치에 써요
+
+
+def archive_prev_season(out, this_year):
+    """시즌이 바뀌어 처음 수집할 때(leaders.json 시즌 < 올해) 직전 시즌 순위를 data/prev/ 로 옮겨 둬요.
+    통산 순위(C_*)는 현역 기준이라 보관하지 않아요. 직전 시즌 하나만 두고, 그보다 오래된 보관본은 지워요."""
+    last = load(out / "leaders.json").get("season")
+    if not last or last >= this_year:
+        return []
+    prev = out / PREV_DIR
+    if prev.exists():
+        for f in sorted(prev.rglob("*.json"), reverse=True):
+            f.unlink()
+    changed = []
+    for name in ("leaders.json", "top.json"):
+        if (out / name).exists() and save(prev / name, load(out / name)):
+            changed.append(f"{PREV_DIR}/{name}")
+    for f in sorted((out / "ranks").glob("*.json")):
+        d = load(f)
+        if not d.get("career") and save(prev / "ranks" / f.name, d):
+            changed.append(f"{PREV_DIR}/ranks/{f.name}")
+    print(f"  {last} 시즌 순위를 {PREV_DIR}/ 에 보관 ({len(changed)}개 파일)")
+    return changed
+
+
 RELEASED = "released.json"  # 방출(fa_exclude.txt)로 선수 화면에서 뺀 선수의 올해 1군 기록. 기록별 순위에만 써요
 
 
@@ -1399,6 +1424,7 @@ def main():
     print("  비시즌(남은 경기 없음)" if season_over else "  시즌 중")
 
     print("기록순위 수집")
+    changed += archive_prev_season(out, this_year)  # 새 시즌 첫 수집이면 직전 시즌 순위를 먼저 보관해요
     old_leaders = load(out / "leaders.json")
     if season_over and old_leaders.get("season") == this_year and old_leaders.get("final") and "top" in old_leaders:
         leaders = old_leaders  # 끝난 시즌 순위는 다시 받지 않아요
