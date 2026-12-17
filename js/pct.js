@@ -6,6 +6,8 @@
 (function(){
   let LEADERS=null, loading=null;
   const loadLeaders=()=>loading||(loading=getJSON('leaders.json').then(d=>LEADERS=d).catch(()=>null));
+  let PREV=null, ploading=null; // 직전 시즌 규정 충족 목록 (data/prev/leaders.json, 규정 목록 화면의 시즌 스위치)
+  const loadPrev=()=>ploading||(ploading=getJSON('prev/leaders.json').then(d=>PREV=d).catch(()=>null));
   const div=(a,b)=>a!=null&&b?a/b:null;
   const ipOf=r=>{const m=String(r.IP??'').match(/^\s*(\d+)?\s*(?:(\d)\/3)?\s*$/);return m&&(m[1]||m[2])?(+(m[1]||0))+(+(m[2]||0))/3:null};
   const ITEMS={
@@ -54,18 +56,21 @@
     if(!QCOLS[kind]){location.hash='#/records';return}
     const name=kind==='pitcher'?'규정이닝 투수':'규정타석 타자';
     page(name,'<p class="muted">명단 불러오는 중…</p>',{tab:'records',back:true});
-    loadLeaders().then(()=>{
+    const prev=window.QUAL_PREV===kind&&!!PREV_TOP;
+    (prev?loadPrev():loadLeaders()).then(()=>{
       if(!location.hash.startsWith('#/records/qual/'+kind))return;
-      if(!LEADERS){$view.innerHTML='<p class="muted">명단을 불러오지 못함</p>';return}
-      const cols=QCOLS[kind], sk=cols.find(c=>c[0]===qSort[kind])||cols[0], pool=LEADERS[kind]||{};
+      const L=prev?PREV:LEADERS;
+      if(!L){$view.innerHTML='<p class="muted">명단을 불러오지 못함</p>';return}
+      const cols=QCOLS[kind], sk=cols.find(c=>c[0]===qSort[kind])||cols[0], pool=L[kind]||{};
       const rows=Object.entries(pool).map(([id,r])=>({id,...r})).sort((a,b)=>{const x=sk[2](a),y=sk[2](b);return x==null?1:y==null?-1:(y-x)*sk[3]});
       const me=hl&&pool[hl], pl=hl&&(findPlayer(hl)||INDEX?.players?.[hl]);
       const th=cols.map(c=>`<th class="${c[0]===sk[0]?'on':''}" onclick="qualSort('${kind}','${c[0]}',${hl?`'${esc(hl)}'`:'null'})">${c[1]}${c[0]===sk[0]?' ▾':''}</th>`).join('');
       const tr=rows.map((r,i)=>`<tr class="${r.id===hl?'me':''}"><td class="n">${i+1}</td><td class="qn">${INDEX?.players?.[r.id]?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name)}<small>${esc(r.team||'')}</small></td>${cols.map(c=>`<td class="${c[0]===sk[0]?'on':''}">${fmt(c[2](r),c[4],r)}</td>`).join('')}</tr>`).join('');
       page(name,`
         ${pl?`<a class="from" href="#/records/player/${esc(hl)}">‹ ${esc(pl.name)} 선수 기록으로</a>`:''}
-        <p class="rk-desc">${LEADERS.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없음`:''}</p>
-        <div class="card scroll qual"><table><tr><th>#</th><th>선수</th>${th}</tr>${tr}</table></div>
+        ${PREV_TOP?`<div class="rk-top" style="justify-content:flex-end">${seasonSw(prev,v=>`QUAL_PREV=${v}?'${kind}':null;qualPage('${kind}',${hl?`'${esc(hl)}'`:'null'})`)}</div>`:''}
+        <p class="rk-desc">${L.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없음`:''}</p>
+        <div class="card scroll qual"><table><tr><th>#</th><th>선수</th>${th}</tr>${tr||`<tr><td class="muted" colspan="${cols.length+2}">아직 규정을 채운 선수 없음</td></tr>`}</table></div>
         <div class="note">머리글을 누르면 그 기록 순으로 정렬. KBO 공식 기록실 규정 충족 목록 · 매일 새벽 갱신.</div>`,{tab:'records',back:true});
       document.querySelector('.qual tr.me')?.scrollIntoView({block:'center'});
     });

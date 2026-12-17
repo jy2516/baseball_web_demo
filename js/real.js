@@ -14,8 +14,9 @@ const stubPlayer=(id,x)=>({id,team:x.team,club:x.club,until:x.until,done:x.done,
   seasons:x.last?[{y:x.last.y,era:x.last.ERA,avg:x.last.AVG}]:[]});
 
 async function loadBase(){
-  const [index,league,schedule,meta,top,fa,contracts,cap,off,fnames]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({})),getJSON('top.json').catch(()=>null),getJSON('fa_market.json').catch(()=>null),getJSON('contracts.json').catch(()=>null),getJSON('salary_cap.json').catch(()=>null),getJSON('offseason.json').catch(()=>null),getJSON('foreign_names.json').catch(()=>null)]);
+  const [index,league,schedule,meta,top,fa,contracts,cap,off,fnames,ptop]=await Promise.all([getJSON('index.json'),getJSON('league.json'),getJSON('schedule.json'),getJSON('meta.json').catch(()=>({})),getJSON('top.json').catch(()=>null),getJSON('fa_market.json').catch(()=>null),getJSON('contracts.json').catch(()=>null),getJSON('salary_cap.json').catch(()=>null),getJSON('offseason.json').catch(()=>null),getJSON('foreign_names.json').catch(()=>null),getJSON('prev/top.json').catch(()=>null)]);
   INDEX=index; REAL={league,schedule,meta}; TOP=top; // 홈 선수 순위 (없으면 숨김)
+  PREV_TOP=top&&ptop&&ptop.season<top.season?ptop:null; // 직전 시즌 순위 (시즌 스위치. 새 시즌 첫 수집 때 data/prev/ 에 보관)
   H2H=league.h2h||null; // 경기 탭 상대전적 (KBO 공식 팀간 승패표)
   FA_MKT=fa; // 홈 FA 시장 카드 (없으면 숨김)
   CONTRACTS=contracts?.contracts||[]; // 선수 화면 연봉 줄의 FA·다년계약 (직접 적는 파일)

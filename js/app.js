@@ -8,6 +8,9 @@ const FA_TEAM={code:'fa',name:'FA',full:'FA 미계약',color:'#ececec',fa:true};
 const SANGMU_TEAM={code:'sangmu',name:'상무',full:'상무(국군체육부대)',color:'#0b5a36',sangmu:true};
 // 실제 데이터(real.js가 채움). app.js가 첫 화면을 그릴 때는 real.js가 아직 안 읽혀서, 여기서 먼저 선언해 둬요
 let REAL=null, INDEX=null;
+/* 순위 시즌 스위치: 직전 시즌(PREV_TOP.season)이 보관돼 있을 때만 보임. 기본은 올해, 누른 화면만 직전 시즌으로 (화면을 옮기면 다시 올해) */
+let PREV_TOP=null; const RK_PREV={}; let RANK_PREV=null; const PRANKS={};
+const seasonSw=(isPrev,go)=>PREV_TOP?`<span class="ssw" role="group" aria-label="시즌 고르기"><button class="${isPrev?'':'on'}" aria-pressed="${!isPrev}" onclick="${go(false)}">${TOP.season}</button><button class="${isPrev?'on':''}" aria-pressed="${isPrev}" onclick="${go(true)}">${PREV_TOP.season}</button></span>`:'';
 const team=c=>TEAMS.find(t=>t.code===c)||(c==='fa'?FA_TEAM:c==='sangmu'?SANGMU_TEAM:undefined);
 // 상무 전역 예정 달 '2028-06' → '2028.6' (KBO 군보류 공시 달 + 복무 18개월)
 const untilOf=p=>{const u=p&&(p.military?.until||p.until);return u?`${+u.slice(0,4)}.${+u.slice(5,7)}`:''};
@@ -122,7 +125,7 @@ function home(){ // [HOME-01]
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>`}
     ${faMarketHtml()}
-    ${TOP?`<h2 id="sec-top">선수 순위 <span class="muted">${TOP.season} 정규시즌</span></h2>
+    ${TOP?`<h2 id="sec-top">선수 순위 ${PREV_TOP?'':`<span class="muted">${TOP.season} 정규시즌</span>`}</h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
     <h2>야구 뉴스·커뮤니티</h2> <!-- [HOME-05] -->
@@ -329,8 +332,8 @@ const RK_NOTE={K9:'규정이닝 충족 투수',ERA:'규정이닝 충족 투수',
 const rkSel={pitcher:'W',hitter:'OPS'};
 const rkFmt=(k,v)=>v==null?'-':k==='ERA'||k==='K9'?Number(v).toFixed(2):k==='OPS'?Number(v).toFixed(3):v;
 function rankHtml(kind){
-  const k=rkSel[kind], rows=(TOP[kind]||{})[k]||[];
-  return `<div class="rk-head"><b>${kind==='pitcher'?'투수':'타자'}</b></div>
+  const T=RK_PREV[kind]&&PREV_TOP?PREV_TOP:TOP, k=rkSel[kind], rows=(T[kind]||{})[k]||[];
+  return `<div class="rk-head"><b>${kind==='pitcher'?'투수':'타자'}</b>${seasonSw(!!RK_PREV[kind],v=>`RK_PREV['${kind}']=${v};document.getElementById('rk-${kind}').innerHTML=rankHtml('${kind}')`)}</div>
     <div class="rk-tabs" role="tablist">${RK_ITEMS[kind].map(([key,lab])=>`<button role="tab" class="${key===k?'on':''}" aria-selected="${key===k}" onclick="rkSel['${kind}']='${key}';document.getElementById('rk-${kind}').innerHTML=rankHtml('${kind}')">${lab}</button>`).join('')}</div>
     <table class="rk-table">${rows.map(r=>{const go=INDEX?.players[r.id];const nm=go?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name);
       return `<tr><td class="rk-n">${r.rank}</td><td class="rk-p">${nm}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="rk-v">${rkFmt(k,r.value)}</td></tr>`}).join('')||'<tr><td class="muted">아직 기록 없음</td></tr>'}</table>
@@ -717,8 +720,9 @@ const RANKS={};
 async function rankPage(key,hl,mode){
   const m=rmeta(key); if(!m){recordsHome();return}
   page(m[1]+' 순위','<p class="muted">순위 불러오는 중…</p>',{tab:'records',back:true});
-  let d=RANKS[key];
-  if(!d){try{d=RANKS[key]=await getJSON('ranks/'+key+'.json')}catch(e){$view.innerHTML='<p class="muted">순위 파일이 아직 없음. 다음 수집 때 생성</p>';return}}
+  const prev=RANK_PREV===key&&!!PREV_TOP, C=prev?PRANKS:RANKS;
+  let d=C[key];
+  if(!d){try{d=C[key]=await getJSON((prev?'prev/':'')+'ranks/'+key+'.json')}catch(e){$view.innerHTML=prev?'<p class="muted">지난 시즌 순위 파일 없음</p>':'<p class="muted">순위 파일이 아직 없음. 다음 수집 때 생성</p>';return}}
   if(!location.hash.startsWith('#/records/rank/'+key))return; // 불러오는 사이 다른 화면으로 갔으면 그만
   const inQ=d.rate&&hl&&d.qualified.some(r=>r.id===hl);
   if(!mode) mode=d.rate&&(!hl||inQ)?'q':'a';
@@ -726,14 +730,14 @@ async function rankPage(key,hl,mode){
   const p=hl&&(findPlayer(hl)||INDEX?.players?.[hl]);
   const row=r=>`<tr class="${r.id===hl?'me':''}"><td class="n">${r.r}</td><td>${INDEX?.players?.[r.id]?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name)}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="v">${fx(r.v,m[4])}</td></tr>`;
   const top=me>=10?5:20; // 강조할 선수가 아래쪽이면 위 5명만 보이고 ⋯ 다음에 그 선수 줄
-  let body=rows.slice(0,top).map(row).join('');
+  let body=rows.slice(0,top).map(row).join('')||`<tr><td class="muted" colspan="4">아직 기록 없음</td></tr>`;
   if(me>=top) body+=`<tr class="gap"><td colspan="4">⋯</td></tr>`+rows.slice(me-1,me+2).map(row).join('');
-  RANKS[key].__all=rows.map(row).join('');
-  const more=rows.length>top?`<button class="chip more-rk" onclick="document.getElementById('rkb').innerHTML=RANKS['${key}'].__all;this.remove();document.querySelector('.rl tr.me')?.scrollIntoView({block:'center'})">전체 ${rows.length}명 보기</button>`:'';
+  C[key].__all=rows.map(row).join('');
+  const more=rows.length>top?`<button class="chip more-rk" onclick="document.getElementById('rkb').innerHTML=${prev?'PRANKS':'RANKS'}['${key}'].__all;this.remove();document.querySelector('.rl tr.me')?.scrollIntoView({block:'center'})">전체 ${rows.length}명 보기</button>`:'';
   const href=md=>`#/records/rank/${key}/${hl||'-'}/${md}`;
   page(m[1]+' 순위',`
     ${p?`<a class="from" href="#/records/player/${esc(hl)}">‹ ${esc(p.name)} 선수 기록으로 ${me>=0?' · '+rows[me].r+'위':''}</a>`:''}
-    <div class="rk-top">${recIc(m)}<b>${m[1]}</b><span class="muted">${d.career?'1군 통산 · 현역':d.season+' 정규시즌'} · ${m[2]==='h'?'타자':'투수'}</span></div>
+    <div class="rk-top">${recIc(m)}<b>${m[1]}</b><span class="muted">${d.career?'1군 통산 · 현역':d.season+' 정규시즌'} · ${m[2]==='h'?'타자':'투수'}</span>${d.career?'':seasonSw(prev,v=>`RANK_PREV=${v}?'${key}':null;rankPage('${key}',${hl?`'${esc(hl)}'`:'null'},'${mode}')`)}</div>
     ${m[5]?`<p class="rk-desc">${m[5]}</p>`:''}
     ${d.rate?`<div class="seg2"><a class="${mode==='q'?'on':''}" href="${href('q')}" onclick="event.preventDefault();location.replace(this.href)">${m[2]==='h'?'규정타석':'규정이닝'} 충족 ${d.qualified.length}명</a><a class="${mode==='a'?'on':''}" href="${href('a')}" onclick="event.preventDefault();location.replace(this.href)">전체 (${d.min}${m[2]==='h'?'타석':'이닝'} 이상) ${d.all.length}명</a></div>`
       :`<div class="rk-desc">${d.career?`지금 등록된 현역 ${m[2]==='h'?'타자':'투수'} ${d.all.length}명 · KBO 1군 통산 기록. 은퇴한 선수는 제외`:`${m[2]==='h'?'타자':'투수'} ${d.all.length}명 · 누적 기록이라 규정과 상관없이 모두 줄 세움`}</div>`}
@@ -1496,6 +1500,9 @@ function keepSubY(){const t=subTopY();subY=t==null?null:window.scrollY>=t?'tab':
 // [UX-10] 탭·페이지를 옮기면 항상 맨 위부터. 브라우저가 예전 스크롤을 되살리거나, 휴대폰 관성 스크롤이 남는 경우까지 그린 뒤 한 번 더 맨 위로
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;
+  for(const k in RK_PREV)delete RK_PREV[k]; // 시즌 스위치는 그 화면에서만: 다른 화면으로 가면 다시 올해
+  if(RANK_PREV&&!location.hash.startsWith('#/records/rank/'+RANK_PREV+'/')&&location.hash!=='#/records/rank/'+RANK_PREV)RANK_PREV=null;
+  if(window.QUAL_PREV&&!location.hash.startsWith('#/records/qual/'+window.QUAL_PREV))window.QUAL_PREV=null;
   const keep=subY!=null||!!JUMP;route();if(!keep) requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}))});
 route();
 countView();
