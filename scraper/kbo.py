@@ -574,7 +574,7 @@ def collect_players(k, team_code, kbo_code, this_year, old, season_over, now, re
 
 # ---------- 구단 명단 밖 선수 (FA 미계약 등) ----------
 FA_CODE = "fa"  # data/teams/fa 에 따로 둬요. 구단 목록·순위표에는 나오지 않고, 검색·기록 순위·선수 화면에만 나와요
-FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴 등, 직접 적어요). 구단 명단·FA 모두에서 빼요
+FA_EXCLUDE = Path(__file__).with_name("fa_exclude.txt")  # 아예 보여주지 않을 선수 id (은퇴·방출 등, 직접 적어요). 구단 명단·FA 모두에서 빼요
 FA_MARKET = "fa_market.json"  # data/ 안에 직접 적는 FA 명단 (홈 FA 카드와 같은 파일). 승인 공시 선수 + 계약 내용
 
 
@@ -608,6 +608,25 @@ def _id_file(path):
 
 def fa_excluded():
     return _id_file(FA_EXCLUDE)
+
+
+RELEASED = "released.json"  # 방출(fa_exclude.txt)로 선수 화면에서 뺀 선수의 올해 1군 기록. 기록별 순위에만 써요
+
+
+def keep_released(out, team, old_players, this_year):
+    """fa_exclude.txt 선수를 구단 명단에서 빼기 전에, 올해 1군 기록을 data/released.json 에 남겨요.
+    선수 화면은 없어져도 올해 기록별 순위(ranks)에는 그대로 들어가요 (순위가 실제와 달라지지 않게)."""
+    skip = fa_excluded()
+    data = load(out / RELEASED) or {}
+    keep = {pid: r for pid, r in (data.get("players") or {}).items() if r.get("y") == this_year}
+    for p in old_players:
+        s = next((x for x in p.get("seasons") or [] if x.get("y") == this_year and x.get("level") == "1군"), None)
+        if p["id"] in skip and s:
+            keep[p["id"]] = {"team": p.get("club", team) or team, "name": p["name"], "pos": p["pos"], "y": this_year, "season": s}
+    if keep == (data.get("players") or {}):
+        return False
+    return save(out / RELEASED, {"_note": "방출 선수(scraper/fa_exclude.txt)의 올해 1군 기록. 선수 화면은 없고 기록별 순위에만 써요.",
+                                 "players": keep})
 
 
 def _profile_fields(pid):
@@ -1245,6 +1264,9 @@ def build_ranks(out, leaders, this_year):
             s = next((x for x in p["seasons"] if x.get("y") == this_year and x.get("level") == "1군"), None)
             if s:
                 season[p["id"]] = (p.get("club", d.name) or d.name, p["name"], p["pos"] == "투수", s)
+    for pid, r in (load(out / RELEASED).get("players") or {}).items():  # 방출 선수도 올해 순위에는 그대로 (선수 화면 링크는 없음)
+        if r.get("y") == this_year and pid not in season:
+            season[pid] = (r["team"], r["name"], r["pos"] == "투수", r["season"])
     changed = []
     for key, kind, skey, lkey, high, rate in RANK_STATS:
         qual = leaders.get("hitter" if kind == "h" else "pitcher", {})
@@ -1408,6 +1430,8 @@ def main():
         extra = {pid: _roster_entry(prev[pid]) for pid, s in fa_moved.items() if s["to"] == t and pid in prev}
         print(f"{t} 선수 수집")
         old_players = load(out / "teams" / t / "players.json").get("players", [])
+        if keep_released(out, t, old_players, this_year):
+            changed.append(RELEASED)
         # 매달 전체 새로고침 날짜를 구단마다 다르게 (1일 LG, 2일 두산 …) 해서 하루에 몰리지 않게 해요
         refresh_day = list(TEAMS).index(t) + 1
         # 그 구단이 경기를 치른 날(취소 제외), 최근 순. 1군 명단이 비어 나올 때 이 날짜로 다시 찾아요

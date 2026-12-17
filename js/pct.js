@@ -61,7 +61,7 @@
       const rows=Object.entries(pool).map(([id,r])=>({id,...r})).sort((a,b)=>{const x=sk[2](a),y=sk[2](b);return x==null?1:y==null?-1:(y-x)*sk[3]});
       const me=hl&&pool[hl], pl=hl&&(findPlayer(hl)||INDEX?.players?.[hl]);
       const th=cols.map(c=>`<th class="${c[0]===sk[0]?'on':''}" onclick="qualSort('${kind}','${c[0]}',${hl?`'${esc(hl)}'`:'null'})">${c[1]}${c[0]===sk[0]?' ▾':''}</th>`).join('');
-      const tr=rows.map((r,i)=>`<tr class="${r.id===hl?'me':''}"><td class="n">${i+1}</td><td class="qn"><a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a><small>${esc(r.team||'')}</small></td>${cols.map(c=>`<td class="${c[0]===sk[0]?'on':''}">${fmt(c[2](r),c[4],r)}</td>`).join('')}</tr>`).join('');
+      const tr=rows.map((r,i)=>`<tr class="${r.id===hl?'me':''}"><td class="n">${i+1}</td><td class="qn">${INDEX?.players?.[r.id]?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name)}<small>${esc(r.team||'')}</small></td>${cols.map(c=>`<td class="${c[0]===sk[0]?'on':''}">${fmt(c[2](r),c[4],r)}</td>`).join('')}</tr>`).join('');
       page(name,`
         ${pl?`<a class="from" href="#/records/player/${esc(hl)}">‹ ${esc(pl.name)} 선수 기록으로</a>`:''}
         <p class="rk-desc">${LEADERS.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없음`:''}</p>
