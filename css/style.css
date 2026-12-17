@@ -240,9 +240,13 @@ a.tn{color:inherit}
 .fo-box .vs img{width:18px;height:18px;object-fit:contain}
 .fo-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;margin:10px 0 2px}
 .fo-h span{font-size:11px;font-weight:400;color:var(--sub)}
-.fo-cnt{display:flex;gap:6px;margin:4px 0}
-.fo-cnt i{font-style:normal;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--sub)}
-.fo-cnt i b{color:#111}
+.fo-tabs{display:flex;margin:4px 0 2px;border-bottom:1px solid var(--line)}
+.fo-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:7px 0;font:inherit;font-size:12.5px;color:var(--sub);cursor:pointer}
+.fo-tabs button b{margin-left:3px;color:inherit}
+.fo-tabs button.on{color:#111;font-weight:700;border-bottom-color:var(--tc,#111)}
+.fo-tabs button:disabled{opacity:.45;cursor:default}
+.fo-r[hidden]{display:none}
+.fo-list{clip-path:inset(0 0 1px 0)} /* 보이는 마지막 줄의 밑줄 숨김 */
 .fo-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .fo-r:last-child{border-bottom:0}.fo-r:active{background:#f3f3f3}
 .fo-r .ps-face{width:30px;height:30px}.fo-r .ps-face img{width:100%;height:100%;object-fit:cover;display:block}
