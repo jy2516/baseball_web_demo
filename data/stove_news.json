@@ -1,7 +1,385 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-17T11:00+09:00",
+ "updated": "2026-12-17T14:00+09:00",
  "items": [
+  {
+   "time": "2026-12-17T13:58+09:00",
+   "press": "etoday.co.kr",
+   "title": "‘이정후 전 동료’ 비벤스 KBO행 가시화…도미니카 구단 “한국팀과 계...",
+   "desc": "도미니카공화국 프로야구 구단 에스트레야스 오리엔탈레스는 15일(현지시간) 공식 SNS를 통해 \"비벤스가 한국 구단과 계약을 체결해 더 이상 우리 팀에서 뛰지 않는다\"고 밝혔다. 이어 구단은 비벤스가 팀을 위해...",
+   "url": "https://www.etoday.co.kr/news/view/2662210",
+   "naver": "https://www.etoday.co.kr/news/view/2662210",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:54+09:00",
+   "press": "jemin.com",
+   "title": "삼성 라이온즈, 후라도·디아즈 모두 잡았다…310만 달러에 우승 주역 잔...",
+   "desc": "사진=삼성 라이온즈 SNS 프로야구 삼성 라이온즈가 한국시리즈 우승을 이끈 외국인 선수 아리엘 후라도와... 디아즈와는 140만 달러 전액을 보장하는 조건으로 재계약을 마쳤다. 두 선수에게 책정된 계약 규모는 최대...",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=852487",
+   "naver": "https://www.jemin.com/news/articleView.html?idxno=852487",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:54+09:00",
+   "press": "slist.kr",
+   "title": "무라카미 하루키 '가호', 교보문고 베스트셀러 8주 연속 1위",
+   "desc": "연말 서점가에서 문학 작품의 인기가 이어지는 가운데 프로야구 삼성 라이온즈 원태인을 다룬 에세이가... 원태인의 FA 계약 소식과 맞물려 SNS에서 화제를 모은 이 책은 한때 품귀 현상을 빚을 정도로 높은 관심을...",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=790562",
+   "naver": "https://www.slist.kr/news/articleView.html?idxno=790562",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:46+09:00",
+   "press": "etoday.co.kr",
+   "title": "후라도 170만달러ㆍ디아즈 140만달러⋯삼성, 우승 주역과 재계약",
+   "desc": "삼성은 한국시리즈 우승에 기여한 외국인 투수 크리스 페덱이 일본프로야구 지바 롯데 마린스로 떠난 가운데 투타의 핵심 자원인 후라도와 디아즈를 잔류시키는 데 성공했다. 이번 재계약으로 후라도는 3년째...",
+   "url": "https://www.etoday.co.kr/news/view/2662198",
+   "naver": "https://www.etoday.co.kr/news/view/2662198",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:42+09:00",
+   "press": "한국일보",
+   "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
+   "desc": "프로야구 삼성이 한국시리즈 우승 주역 외국인 투수 아리엘 후라도, 외국인 타자 르윈 디아즈를 붙잡았다. 삼성 구단은 후라도와 보장액 160만 달러, 인센티브 10만 달러 등 최대 총액 170만 달러에 재계약했다고...",
+   "url": "https://www.hankookilbo.com/news/article/A2026121713390004700?did=NA",
+   "naver": "https://m.sports.naver.com/kbaseball/article/469/0000972013",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:10+09:00",
+   "press": "OSEN",
+   "title": "받은 만큼 돌려줘야 하지 않나\".. 방송 향하는 스타 출신 향한 김상진의...",
+   "desc": "이번 겨울 자유계약선수(FA) 시장에서는 구자욱(SSG 랜더스)이 8년 총액 308억 원, 원태인(삼성 라이온즈)이 4년... 프로야구의 외형적인 성장에 걸맞은 육성 시스템이 갖춰지지 않고 있다는 점이었다. 김 전 코치는 \"일본은...",
+   "url": "http://www.osen.co.kr/article/G1112924444",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654578",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T13:02+09:00",
+   "press": "일간스포츠",
+   "title": "코너·맥키넌·매닝 줄줄이 실패, 삼성이 ‘164㎞’ 마타 앞에 신중한 이...",
+   "desc": "구단과 계약을 마무리할 전망이라고 전했다. 이후 마타가 삼성에서 메디컬 테스트를 받고 있다는 소식이 들려왔다. 삼성이 마타의 공에 주목할 이유는 충분하다. 베네수엘라 출신 우완인 그는 올해 일본프로야구...",
+   "url": "https://isplus.com/article/view/isp202612170061",
+   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003547192",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:49+09:00",
+   "press": "뉴스핌",
+   "title": "[프로야구] 삼성, 후라도와 연봉 동결 재계약...디아즈는 삭감해 도장",
+   "desc": "로야구 삼성 라이온즈가 한국시리즈 우승 주역인 외국인 투수 아리엘 후라도, 외국인 타자 르윈... 삼성은 17일 후라도와 보장액 160만달러, 인센티브 10만달러 등 최대 총액 170만달러에 재계약했다고 밝혔다....",
+   "url": "https://www.newspim.com/news/view/20261217000770",
+   "naver": "https://www.newspim.com/news/view/20261217000770",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:44+09:00",
+   "press": "mediafine.co.kr",
+   "title": "삼성, 후라도·디아즈와 재계약…2027시즌도 동행",
+   "desc": "프로야구 삼성 라이온즈가 한국시리즈 우승을 이끈 외국인 투수 아리엘 후라도와 외국인 타자 르윈... 삼성은 17일 후라도와 보장액 160만달러, 인센티브 10만달러를 포함한 최대 170만달러에 재계약했다고 밝혔다....",
+   "url": "https://www.mediafine.co.kr/news/articleView.html?idxno=97070",
+   "naver": "https://www.mediafine.co.kr/news/articleView.html?idxno=97070",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:44+09:00",
+   "press": "KBS",
+   "title": "프로야구 삼성, 외국인 듀오 후라도·디아즈와 재계약",
+   "desc": "프로야구 삼성 라이온즈가 한국시리즈 우승의 주역인 외국인 투수 아리엘 후라도, 외국인 타자 르윈... 재계약했다고 밝혔습니다. 후라도는 2026시즌에도 계약금 30만 달러, 연봉 130만 달러, 인센티브 10만 달러 등...",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741505&ref=A",
+   "naver": "https://m.sports.naver.com/kbaseball/article/056/0012315213",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:40+09:00",
+   "press": "ftimes.kr",
+   "title": "홍창기 100억 FA, LG 보상선수 지명 임박",
+   "desc": "LG가 보상선수를 선택하면 KIA는 보호선수 20명 이외의 선수 1명과 홍창기 연봉의 200%인 10억4000만원을 내줘야 한다. 현금 보상만 선택할 경우에는 연봉의 300%인 15억6000만원을 지급해야 한다. 홍창기가 계약에 포함된...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41710",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41710",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T12:35+09:00",
+   "press": "mhnse.com",
+   "title": "[오피셜] '와! 이런 건 배워야 해'...삼성 후라도 디아즈 동결과 삭감? ...",
+   "desc": "계약 규모만 놓고 보면 대단히 인상적인 결과라 할 수 있다. 특히 삼성이 외국인 투수 페덱을 일본 프로야구 지바 롯데에 빼앗기며 외국인 선수 구성에 어려움을 겪고 있었다는 점에서 더욱 그렇다. 페덱의 이탈은...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1739845",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499051",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:33+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "합계 310만 달러에 잡았다… 삼성, 후라도 동결·디아즈 삭감 '초대박 실...",
+   "desc": "재계약을 체결했다고 공식 발표했다. 무엇보다 눈에 띄는 대목은 삼성 프런트의 영리한 협상력이다. 당초 크리스 페덱의 일본프로야구(NPB) 이적과 '우승 프리미엄'이 맞물리며 두 선수의 몸값이 천정부지로 치솟을...",
+   "url": "https://www.fnnews.com/news/202612171231088254",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005620783",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:30+09:00",
+   "press": "스포츠동아",
+   "title": "대체불가 외인 지켰다!…삼성, ‘동결’ 후라도 170만 달러·‘삭감’ 디...",
+   "desc": "삼성은 후라도와 재계약하며 일본프로야구(NPB) 지바 롯데 마린스와 계약한 크리스 페덱(30)의 이탈 충격을 최소화했다. 후라도는 올해 정규시즌 24경기에 선발등판해 9승3패, 평균자책점(ERA) 3.24, 이닝당 출루허용...",
+   "url": "https://sports.donga.com/sports/article/all/20261217/135217577/1",
+   "naver": "https://m.sports.naver.com/kbaseball/article/382/0001311026",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:27+09:00",
+   "press": "연합뉴스TV",
+   "title": "후라도 동결·디아즈 삭감…내년에도 프로야구 삼성과 동행",
+   "desc": "프로야구 삼성의 외국인 선수 아리엘 후라도와 르윈 디아즈가 2027시즌에도 소속팀과 함께합니다. 삼성 구단은 후라도와 보장액 160만 달러, 인센티브 10만 달러 등 최대 총액 170만 달러에 재계약을 맺었다고...",
+   "url": "http://www.yonhapnewstv.co.kr/news/AKR20261217122646fOG",
+   "naver": "https://m.sports.naver.com/kbaseball/article/422/0000937207",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:16+09:00",
+   "press": "mhnse.com",
+   "title": "우승 안겨준 ‘ERA 2.95’ 투수 日에 뺏긴 삼성, 195억짜리 국내 투수는...",
+   "desc": "16일에는 메이저리그 출신 외야수 넬슨 벨라스케스가 일본프로야구 요코하마와 1년 계약에 합의했다는 소식도 전해졌다. KBO리그는 언제까지 일본프로야구가 먼저 선수를 고른 뒤 남은 시장에서 경쟁해야 하는 처지에...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1739757",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499041",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:16+09:00",
+   "press": "매일신문",
+   "title": "삼성 라이온즈, 후라도·디아즈 재계약…12년 전 우승 뒤에도 주역들 떠...",
+   "desc": "KBO리그 역대 최고액 계약으로, 삼성에서 오랫동안 활약했던 간판타자는 새로운 구단에서 선수 생활을 이어가게 됐다. 한국시리즈 우승에 힘을 보탠 외국인 투수 크리스 페덱도 지난 5일 일본프로야구 지바 롯데...",
+   "url": "https://www.imaeil.com/page/view/2026121712142969626",
+   "naver": "https://m.sports.naver.com/kbaseball/article/088/0001046403",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:10+09:00",
+   "press": "매일신문",
+   "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
+   "desc": "프로야구 삼성 라이온즈가 큰 숙제 중 하나였던 아리엘 후라도와 르윈 디아즈의 계약 문제를 풀었다. 삼성 구단은 후라도와 보장액 160만달러, 인센티브 10만달러 등 최대 총액 170만달러(약 23억원)에 재계약했다고...",
+   "url": "https://www.imaeil.com/page/view/2026121712091935730",
+   "naver": "https://m.sports.naver.com/kbaseball/article/088/0001046402",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:05+09:00",
+   "press": "spochoo.com",
+   "title": "해냈다, 후라도·디아즈 재계약! 브라이언 마타도 계약 임박…삼성 외국...",
+   "desc": "삼성은 당초 한국시리즈 우승을 합작한 외국인 선수 3명과 모두 재계약하는 방안을 추진했지만, 크리스 페덱이 일본프로야구 지바롯데 마린스로 떠나면서 새 외국인 투수를 물색해 왔다. 페덱의 대체자는 베네수엘라...",
+   "url": "http://www.spochoo.com/news/articleView.html?idxno=133065",
+   "naver": "https://m.sports.naver.com/kbaseball/article/529/0000079571",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T12:01+09:00",
+   "press": "스포탈코리아",
+   "title": "깜짝 근황! \"보류권 풀어달라\" 항의했던 前 KIA 우완, 'LG 출신' 강속구...",
+   "desc": "계약하며 멩덴은 KIA를 떠났다. 이후 미국으로 돌아간 멩덴은 2022년 캔자스시티 로열스 소속으로 MLB 무대를 밟았으나 5경기만 등판하는 데 그쳤고, 2023년에는 트리플A에서만 뛰다가 2024시즌을 앞두고 대만프로야구리...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553791232",
+   "naver": "https://m.sports.naver.com/wbaseball/article/139/0002257543",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:55+09:00",
+   "press": "노컷뉴스",
+   "title": "삼성 후라도는 160만 달러 동결, 디아즈는 20만 달러 삭감된 140만 달러 ...",
+   "desc": "프로야구 삼성이 외국인 투수, 타자와 재계약했다. 삼성은 17일 \"우완 아리엘 후라도와 보장액 160만 달러, 인센티브 10만 달러 등 최대 총액 170만 달러에 재계약했다\"고 밝혔다. 올해 후라도의 몸값은 계약금 30만...",
+   "url": "https://www.nocutnews.co.kr/news/6623308?utm_source=naver&utm_medium=article&utm_campaign=20261217115436",
+   "naver": "https://m.sports.naver.com/kbaseball/article/079/0004221295",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:52+09:00",
+   "press": "hidomin.com",
+   "title": "후라도 동결·디아즈 삭감…삼성라이온즈, 외국인 선수와 재계약",
+   "desc": "프로야구 삼성 라이온즈가 한국시리즈 우승 주역인 외국인 투수 아리엘 후라도, 외국인 타자 르윈... 삼성라이온즈는 17일 후라도와 보장액 160만달러, 인센티브 10만달러 등 최대 총액 170만달러에 재계약했다고...",
+   "url": "https://www.hidomin.com/news/articleView.html?idxno=734261",
+   "naver": "https://www.hidomin.com/news/articleView.html?idxno=734261",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:50+09:00",
+   "press": "wikitree.co.kr",
+   "title": "삼성 라이온즈 팬들 기다리던 소식 떴다…후라도·디아즈 재계약 확정",
+   "desc": "외국인 투수 크리스 페덱이 일본프로야구 지바 롯데 마린스와 계약하면서 삼성과 작별했다.후라도와 디아즈의 재계약을 마무리한 삼성은 이제 페덱의 빈자리를 채울 외국인 투수 한 명의 영입을 남겨두고 있다....",
+   "url": "https://www.wikitree.co.kr/articles/1184052",
+   "naver": "https://www.wikitree.co.kr/articles/1184052",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:50+09:00",
+   "press": "스포츠조선",
+   "title": "'의외로 야수?' KIA 괜찮은 1군 백업들 풀렸다…LG '투수 선호' 보상선수...",
+   "desc": "KIA는 FA A등급인 홍창기를 영입하는 대가로 LG에 보호선수 20인 외 보상선수 1명과 보상금 10억4000만원(홍창기 올해 연봉의 200%) 또는 보상금 15억6000만원(홍창기 올해 연봉의 300%)을 내줘야 한다. KIA는 최선을 다해...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-17/202612170100101750007821",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475953",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T11:46+09:00",
+   "press": "뉴스1",
+   "title": "페덱 놓친 삼성, '우승 공신' 외인 후라도·디아즈와 재계약",
+   "desc": "프로야구 '한국시리즈 우승팀' 삼성 라이온즈가 '310만 달러'(약 42억 원)에 외국인 선수 아리엘 후라도, 르윈 디아즈와 재계약을 체결했다. 크리스 페덱이 일본프로야구 지바 롯데 마린스로 떠났으나 삼성은 핵심...",
+   "url": "https://www.news1.kr/sports/baseball/6390057",
+   "naver": "https://m.sports.naver.com/kbaseball/article/421/0009350671",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:41+09:00",
+   "press": "뉴시스",
+   "title": "페덱 놓친 삼성, 후라도와 170만 달러·디아즈와 140만 달러 재계약",
+   "desc": "프로야구 삼성 라이온즈가 한국시리즈 우승 주역인 외국인 투수 아리엘 후라도, 외국인 타자 르윈... 달러에 계약했다고 밝혔다. 후라도는 2026시즌과 같은 금액에 계약했고, 디아즈는 삭감안을 받아들였다....",
+   "url": "https://www.newsis.com/view/NISX20261217_0003912994",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014389570",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:38+09:00",
+   "press": "topstarnews.net",
+   "title": "'KS MVP' 후라도 동결·디아즈 연봉 삭감…프로야구 삼성, 외국인 듀오 ...",
+   "desc": "프로야구 삼성 라이온즈가 한국시리즈 우승을 함께한 외국인 투수 아리엘 후라도와 타자 르윈 디아즈를... 후라도는 기존 조건을 유지했고, 디아즈는 보장 금액이 줄어든 조건으로 재계약했다. 삼성 구단은 17일...",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16302973",
+   "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16302973",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:36+09:00",
+   "press": "slist.kr",
+   "title": "삼성, 후라도 170만 달러·디아즈 140만 달러 재계약…우승 주역 잡았다",
+   "desc": "이번 재계약으로 후라도는 삼성에서 세 번째 시즌을, 디아즈는 네 번째 시즌을 맞이하게 됐다. 한편 크리스 페덱이 일본프로야구 지바 롯데 마린스로 이적한 가운데 기존 외국인 선수 두 명의 잔류를 확정한...",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=790536",
+   "naver": "https://www.slist.kr/news/articleView.html?idxno=790536",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:35+09:00",
+   "press": "스포츠서울",
+   "title": "[공식] 후라도 170만 ‘동결’-디아즈 140만 ‘삭감’…삼성, 핵심 외인...",
+   "desc": "삼성이 외국인 투수 아리엘 후라도(30), 외국인 타자 르윈 디아즈(30)와 재계약을 마쳤다. 크리스 페덱(30)... 일본프로야구(NPB) 요미우리에서 뛴 '파이어볼러' 브라이언 마타가 유력한 상태다.",
+   "url": "https://www.sportsseoul.com/news/read/1657195?ref=naver",
+   "naver": "https://m.sports.naver.com/kbaseball/article/468/0001288357",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:34+09:00",
+   "press": "스포티비뉴스",
+   "title": "[오피셜] 삼성 해냈다! 후라도 '동결'+디아즈 '삭감' 재계약 완료…\"또 ...",
+   "desc": "4이닝 무실점으로 세이브를 수확한 뒤 우승을 확정 지었다. 삼성은 페덱과 재계약을 추진했으나 페덱은 최근 일본프로야구(NPB) 지바롯데 마린스로 이적을 결정했다. 새 외국인 투수를 낙점해야 하는 삼성이다.",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025604",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000644192",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:32+09:00",
+   "press": "dailysportshankook.co.kr",
+   "title": "가을야구 에이스 후라도·중심타자 디아즈 잔류…삼성, 외인 핵심 지켰...",
+   "desc": "특히 페덱이 일본프로야구 지바 롯데 마린스로 이적한 만큼 후라도의 역할은 더욱 중요해졌다. 디아즈 역시 삼성 타선의 핵심으로 남는다. 보장액 140만 달러에 재계약한 그는 2027시즌 삼성에서 네 번째 시즌을...",
+   "url": "https://www.dailysportshankook.co.kr/news/articleView.html?idxno=436829",
+   "naver": "https://www.dailysportshankook.co.kr/news/articleView.html?idxno=436829",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:32+09:00",
+   "press": "스포탈코리아",
+   "title": "\"구자욱, 삼성 영구결번 누구도 의심치 않았는데…\" 日도 충격! 308억 SS...",
+   "desc": "한국 야구계에 충격이 일었다. 삼성의 외야수 구자욱이 자유계약선수(FA) 권리를 행사해 SSG로 이적했다.... 야마다 역시 2015년과 2016년, 2018년까지 일본 프로야구 역사상 최초로 세 번이나 3할·30홈런·30도루를 달성한...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553792304",
+   "naver": "https://m.sports.naver.com/kbaseball/article/139/0002257541",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:29+09:00",
+   "press": "이데일리",
+   "title": "구자욱·페덱 떠난 삼성, 후라도·디아즈는 잡았다",
+   "desc": "한국시리즈 최우수선수(MVP) 구자욱이 자유계약선수(FA) 자격을 얻어 8년 최대 308억 원에 SSG랜더스로 이적한 데 이어 외국인 투수 크리스 페덱마저 지난 5일 일본 프로야구 지바 롯데 마린스로 옮겼다. 삼성으로선...",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02722406645679504&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "naver": "https://m.sports.naver.com/kbaseball/article/018/0006426926",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:28+09:00",
+   "press": "연합뉴스",
+   "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
+   "desc": "후라도는 최대 총액 170만달러, 디아즈는 140만달러 보장 프로야구 삼성 라이온즈가 한국시리즈 우승... 삼성 구단은 후라도와 보장액 160만달러, 인센티브 10만달러 등 최대 총액 170만달러에 재계약했다고 17일...",
+   "url": "https://www.yna.co.kr/view/AKR20261217090400007?input=1195m",
+   "naver": "https://m.sports.naver.com/kbaseball/article/001/0016504986",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:22+09:00",
+   "press": "스포츠월드",
+   "title": "마침내 합의…후라도&디아즈, 2027년에도 삼성 유니폼 입는다",
+   "desc": "프로야구 삼성이 외국인 투수 아리엘 후라도, 타자 르윈 디아즈와 재계약했다. 후라도는 한국시리즈(KS) 우승에 기여했다. 보장액 160만 달러, 인센티브 10만 달러 등 최대 총액 170만달러의 조건에 사인했다....",
+   "url": "https://www.sportsworldi.com/newsView/20261217508045",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000763977",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:20+09:00",
+   "press": "kukinews.com",
+   "title": "‘우승 주역’ 후라도·디아즈, 삼성 잔류…“2연패 위해 노력할 것”",
+   "desc": "오른 프로야구 삼성 라이온즈가 우승 주역인 아리엘 후라도와 르윈 디아즈를 모두 붙잡았다. 삼성은 17일 외국인 투수 후라도와 보장액 160만 달러, 인센티브 10만 달러 등 최대 총액 170만 달러에 재계약했다고...",
+   "url": "https://www.kukinews.com/article/view/kuk202612170079?mtm_campaign=naver",
+   "naver": "https://www.kukinews.com/article/view/kuk202612170079?mtm_campaign=naver",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:19+09:00",
+   "press": "OSEN",
+   "title": "페덱 놓친 삼성, 후라도 170만 달러·디아즈 140만 달러에 잡았다 “또 ...",
+   "desc": "페덱은 일본프로야구 지바롯데 마린스와 계약하며 삼성을 떠났다. 하지만 후라도와 디아즈는 내년에도 삼성에서 활약한다. 2026 한국시리즈 우승에 기여한 후라도는 보장액 160만달러, 인센티브 10만달러 등 최대...",
+   "url": "http://www.osen.co.kr/article/G1112924505",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654540",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:16+09:00",
+   "press": "스포츠조선",
+   "title": "[공식발표] '이게 되네' 삼성, 후라도 '동결'-디아즈 '삭감' 모두 잡았다...",
+   "desc": "한편, 삼성은 또다른 외국인선수 크리스 페덱이 일본 프로야구(NPB) 지바롯데 마린스로 떠난 가운데 브라이언 마타와 계약을 추진하고 있다. 마타는 시속 160㎞를 넘나드는 강력한 패스트볼이 주무기인 우완...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-17/202612170100101570007811",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475939",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:04+09:00",
+   "press": "newsq.co.kr",
+   "title": "1순위 하현승과 50순위 김건, 20년 뒤엔? [프로야구]",
+   "desc": "KBO(프로야구) 최초로 신인 계약금 10억원 시대를 연 한기주와 이영민 타격상을 받고도 신인드래프트에서 외면받은 김현수(KT 위즈)다. 2026년 겨울, 이들의 발자취를 떠올리게 하는 유망주들이 등장했다. 하현승...",
+   "url": "https://www.newsq.co.kr/news/articleView.html?idxno=501375",
+   "naver": "https://www.newsq.co.kr/news/articleView.html?idxno=501375",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T11:04+09:00",
+   "press": "세계일보",
+   "title": "돈 드는 2군 리그는 하세월인데, 샐캡 감축-맥스 연봉 줄이기는 ‘전광...",
+   "desc": "해외 임대 선수에게도 국내 선수와 동일한 기준을 적용한다. FA 연한 및 보상 기준은 현행 규정을 유지한다. 최초 FA 계약 이후 3시즌이 경과하면 FA 자격을 재취득하는 기준과 남자부 A그룹 2억 5000만원 초과, 여자부...",
+   "url": "https://www.segye.com/newsView/20261217507152?OutUrl=naver",
+   "naver": "https://m.sports.naver.com/volleyball/article/022/0004183785",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T11:02+09:00",
+   "press": "마이데일리",
+   "title": "'아찔' LG의 보상선수 '흑역사'...좌완→우완→좌완 모두 실패, '100억 KI...",
+   "desc": "LG트윈스가 보상선수 악몽을 끊어낼 수 있을까. KIA는 비시즌 테이블 세터 보강을 노렸고 지난 10일 홍창기와 4년 총액 100억으로 FA 계약을 체결했다. 홍창기는 2016년 신인 드래프트에서 2차 3라운드 27순위로 LG에...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121710123187470",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004133931",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T11:01+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "페덱 뺏긴 삼성, '악마의 에이전트' 보라스까지 만났다… 후라도 200만 ...",
+   "desc": "내부 자유계약선수(FA) 단속을 마친 프로야구 삼성 라이온즈가 이번에는 외국인 선수 구성이라는 만만치 않은 난관에 부딪혔다. 우승 주역 크리스 페덱을 일본프로야구(NPB)에 내준 가운데, 남은 샐러리캡 한도 안에서...",
+   "url": "https://www.fnnews.com/news/202612170945239285",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005620721",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-17T10:42+09:00",
    "press": "뉴시스",
@@ -4734,78 +5112,6 @@
    "desc": "프로야구 키움 히어로즈가 잔류군 야수코치로 이해창 코치를 영입했다. 키움은 10일 “잔류군 야수코치로... 은퇴했다”고 발표했다. 2023년 KIA타이거즈 퓨처스팀 배터리코치로 지도자 생활을 시작한 이해창 코치는...",
    "url": "http://www.osen.co.kr/article/G1112921751",
    "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651848",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T12:48+09:00",
-   "press": "mhnse.com",
-   "title": "‘음주운전’ 이용규, 현장 복귀 가능할까…물론이지, 추신수도 있고 조...",
-   "desc": "그리고 불과 지난 11월 25일, 두산은 조성환을 퓨처스팀 감독으로 선임했다고 공식 발표했다. 이제는 한국 프로야구의 미래를 짊어질 어린 선수들을 육성하는 책임자가 된 것. 법적 처벌을 받고 병역 의무까지 마친...",
-   "url": "https://mhnse.com/news/articleView.html?idxno=1732062",
-   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000497611",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T12:45+09:00",
-   "press": "OSEN",
-   "title": "구자욱에 홍창기마저 놓쳤다! ‘타선 강화’ 외친 두산 이제 어쩌나 “...",
-   "desc": "프로야구 KIA 타이거즈 구단은 10일 오전 “광주-기아 챔피언스 필드에서 홍창기와 계약 기간 4년에... 아직 미계약자들이 남아있고, 트레이드라는 방법도 있다. 다양한 루트로 타선 보강에 도움이 될만한 자원을...",
-   "url": "http://www.osen.co.kr/article/G1112921694",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651795",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-10T12:12+09:00",
-   "press": "OSEN",
-   "title": "LG 초비상, ‘100억’ 홍창기는 KIA행, 박동원은 남을까…LG “이틀 전에...",
-   "desc": "프로야구 LG 트윈스는 내년 시즌 톱타자 얼굴이 달라지게 됐다. 주전 포수도 바뀌게 될까. 홍창기가 LG를... 체결했다고 공식발표했다. FA 시장에서 뜨거웠던 톱2 구자욱(8년 308억 원)과 원태인(4년 195억 원)의 계약이...",
-   "url": "http://www.osen.co.kr/article/G1112921678",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651791",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T11:54+09:00",
-   "press": "OSEN",
-   "title": "“홍창기 형과 야구하고 싶어” 김도영 꿈이 이뤄졌다! 화끈하게 100억 ...",
-   "desc": "프로야구 KIA 타이거즈 구단은 10일 오전 “광주-기아 챔피언스 필드에서 홍창기와 계약 기간 4년에 계약금 40억 원, 연봉 40억 원, 인센티브 20억 원 등 총액 100억 원 FA 계약을 체결했다”라고 공식 발표했다. FA 외야수...",
-   "url": "http://www.osen.co.kr/article/G1112921681",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651788",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T11:52+09:00",
-   "press": "gukjenews.com",
-   "title": "FA 외야수 홍창기, 4년 총액 100억 원에 KIA 이적",
-   "desc": "기아 홍창기 (사진=KIA 타이거즈) 프로야구 자유계약선수(FA) 시장의 핵심 외야수 홍창기가 10년간... 맺었다고 공식 발표했다. 2016년 LG에 입단해 올해까지 원클럽맨으로 활약한 홍창기는 프로 통산 타율 0.301...",
-   "url": "https://www.gukjenews.com/news/articleView.html?idxno=3777907",
-   "naver": "https://www.gukjenews.com/news/articleView.html?idxno=3777907",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T11:48+09:00",
-   "press": "wikitree.co.kr",
-   "title": "김도영의 바람이 현실로…KIA, 오늘 100억 규모 대형 FA 계약 공식 발표",
-   "desc": "프로야구 LG 트윈스에서 세 차례 출루왕에 오른 외야수 홍창기(33)가 KIA 타이거즈로 이적한다. 2016년 LG에 입단한 뒤 줄곧 한 팀에서 뛰었던 홍창기는 최대 100억원에 달하는 대형 계약을 맺고 새로운 도전에 나선다....",
-   "url": "https://www.wikitree.co.kr/articles/1182060",
-   "naver": "https://www.wikitree.co.kr/articles/1182060",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T11:46+09:00",
-   "press": "OSEN",
-   "title": "구자욱은 FA 308억 시대 열었는데…12년 만의 우승 이끈 페덱도 못 잡는...",
-   "desc": "하지만 페덱의 선택은 일본 프로야구 지바 롯데 마린스였다. 지난 5일 페덱과의 계약 합의를 공식 발표한 지바 롯데는 1년 총액 250만 달러를 투자한 것으로 알려졌다. 일본 현지에서도 KBO리그의 외국인 선수 샐러리캡...",
-   "url": "http://www.osen.co.kr/article/G1112921660",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651778",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T11:36+09:00",
-   "press": "slist.kr",
-   "title": "홍창기, LG 떠나 KIA 간다…4년 100억원 FA 계약 체결",
-   "desc": "프로야구 LG 트윈스의 간판 외야수 홍창기가 KIA 타이거즈 유니폼을 입는다. 자유계약선수(FA) 시장에서... 체결했다고 공식 발표했다. 세부 조건은 계약금 40억원, 연봉 총액 40억원, 인센티브 20억원이다. 이로써...",
-   "url": "https://www.slist.kr/news/articleView.html?idxno=788762",
-   "naver": "https://www.slist.kr/news/articleView.html?idxno=788762",
    "query": "프로야구 공식발표"
   }
  ]
