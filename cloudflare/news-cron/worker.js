@@ -5,6 +5,7 @@
 //
 // 필요한 비밀값(Cloudflare › 이 Worker › Settings › Variables and Secrets):
 //   GITHUB_TOKEN : GitHub 세분화 토큰(fine-grained). 저장소 jy2516/baseball_web_demo 하나만, 권한은 Actions: Read and write 하나만.
+//   ⚠ 토큰 만료일: 2027-11-08. 만료되면 뉴스·날씨·수집 실행 요청이 모두 실패하고 GitHub 실패 메일도 오지 않음 → 2027년 10월 중에 새 토큰으로 교체하기
 // 예약 시간(Settings › Triggers › Cron Triggers, UTC 기준) — wrangler.toml에도 같은 값. 무료 요금제는 계정 전체 5개까지라 2개만 써요:
 //   0 * * * *    매시 정각 → 뉴스(한국 8~23시), KBO 기록 수집(한국 4시)
 //   50 * * * *   매시 50분 → 구장 날씨 (아래 wxHour 시각에만)
