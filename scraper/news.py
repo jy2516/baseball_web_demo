@@ -6,7 +6,7 @@ GitHub Actions(.github/workflows/news.yml)가 한국 시간 낮(8시~23시)에 �
 고르는 규칙 (정연과 정한 것, 2026-12-10)
   - 검색어: 프로야구, KBO (최신순) + 메이저리그 한국 선수 주요 소식용 2개
   - 네이버 뉴스 제휴 언론사 기사만 (응답의 link가 네이버 뉴스 주소인 것)
-  - 제목에 news_exclude.txt의 말이 있으면 뺌 (사진·영상 기사, 도박·광고, 일본 야구, 아마추어 야구, 치어리더)
+  - 제목에 news_exclude.txt의 말이 있으면 뺌 (사진·영상 기사, 도박·광고, 일본 야구, 아마추어 야구, 치어리더, 기부·봉사)
   - KBO 기사만 (2026-12-12): 네이버는 본문까지 찾아서 '일본 프로야구', '미국 프로야구 메이저리그' 기사도 걸리고,
     제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
       · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
@@ -139,12 +139,21 @@ def kbo_players():
     return sorted(n for n in names if len(n) >= 3)
 
 
+EXCLUDE_OK = ['동기부여']  # 제외 키워드('기부')가 안에 들어 있지만 빼면 안 되는 말
+
+
+def no_exclude_ok(text):
+    for w in EXCLUDE_OK:
+        text = text.replace(w, '')
+    return text
+
+
 def keep(item, exclude, players, mlb=False, kbo=()):
     """이 기사를 남길지, 뺀다면 왜 빼는지."""
     t, d = item['title'], item.get('desc', '')
     if not (urlparse(item['link']).hostname or '') in NAVER_HOSTS:
         return '제휴 언론사 아님'
-    if has(t, exclude):
+    if has(no_exclude_ok(t), exclude):
         return '제외 키워드'
     if mlb or is_mlb(t, players):
         if not has(t, players):
