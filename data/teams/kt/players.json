@@ -7894,7 +7894,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=56002",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 탈삼진 4위",
+     "value": "69",
+     "scope": "팀"
+    },
     "recent": {
      "games": 10,
      "level": "1군",
@@ -9039,7 +9043,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65516",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 탈삼진 5위",
+     "value": "67",
+     "scope": "팀"
+    },
     "recent": {
      "games": 10,
      "level": "1군",
@@ -9580,7 +9588,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69041",
    "features": {
     "top": {
-     "text": "팀 내 홀드 2위",
+     "text": "팀 내 홀드 1위",
      "value": "14",
      "scope": "팀"
     },
@@ -10574,7 +10582,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=73117",
    "features": {
     "top": {
-     "text": "팀 내 홀드 5위",
+     "text": "팀 내 홀드 4위",
      "value": "5",
      "scope": "팀"
     },
@@ -11083,7 +11091,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69054",
    "features": {
     "top": {
-     "text": "팀 내 홀드 4위",
+     "text": "팀 내 홀드 3위",
      "value": "8",
      "scope": "팀"
     },
@@ -12544,7 +12552,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69047",
    "features": {
     "top": {
-     "text": "팀 내 홀드 3위",
+     "text": "팀 내 홀드 2위",
      "value": "10",
      "scope": "팀"
     },

@@ -344,8 +344,8 @@
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=63123",
    "features": {
     "top": {
-     "text": "팀 내 홈런 4위",
-     "value": "9",
+     "text": "팀 내 도루 3위",
+     "value": "8",
      "scope": "팀"
     },
     "recent": {
@@ -1447,7 +1447,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50204",
    "features": {
     "top": {
-     "text": "팀 내 도루 5위",
+     "text": "팀 내 도루 4위",
      "value": "5",
      "scope": "팀"
     },
@@ -2586,7 +2586,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64153",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 홈런 5위",
+     "value": "6",
+     "scope": "팀"
+    },
     "recent": {
      "games": 10,
      "level": "1군",
@@ -12422,7 +12426,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=51264",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 탈삼진 4위",
+     "value": "82",
+     "scope": "팀"
+    },
     "recent": {
      "games": 10,
      "level": "1군",
@@ -13290,7 +13298,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=53259",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 승 4위",
+     "value": "4",
+     "scope": "팀"
+    },
     "recent": {
      "games": 3,
      "level": "퓨처스",

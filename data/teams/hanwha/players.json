@@ -8361,7 +8361,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=53754",
    "features": {
     "top": {
-     "text": "팀 내 세이브 3위",
+     "text": "팀 내 세이브 2위",
      "value": "2",
      "scope": "팀"
     },
@@ -10141,7 +10141,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=52731",
    "features": {
     "top": {
-     "text": "팀 내 탈삼진 5위",
+     "text": "팀 내 탈삼진 4위",
      "value": "63",
      "scope": "팀"
     },
@@ -12887,8 +12887,8 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=65117",
    "features": {
     "top": {
-     "text": "팀 내 홀드 3위",
-     "value": "9",
+     "text": "팀 내 승 3위",
+     "value": "3",
      "scope": "팀"
     },
     "recent": {
@@ -13547,7 +13547,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=69645",
    "features": {
     "top": {
-     "text": "팀 내 승 4위",
+     "text": "팀 내 승 3위",
      "value": "3",
      "scope": "팀"
     },
@@ -14544,7 +14544,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=54729",
    "features": {
     "top": {
-     "text": "팀 내 탈삼진 4위",
+     "text": "팀 내 탈삼진 3위",
      "value": "66",
      "scope": "팀"
     },

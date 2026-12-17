@@ -6216,7 +6216,7 @@
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67905",
    "features": {
     "top": {
-     "text": "팀 내 도루 5위",
+     "text": "팀 내 홈런 5위",
      "value": "8",
      "scope": "팀"
     },
@@ -10969,8 +10969,8 @@
    "source": "https://www.koreabaseball.com/Record/Player/PitcherDetail/Basic.aspx?playerId=53919",
    "features": {
     "top": {
-     "text": "팀 내 세이브 5위",
-     "value": "1",
+     "text": "팀 내 탈삼진 5위",
+     "value": "54",
      "scope": "팀"
     },
     "recent": {

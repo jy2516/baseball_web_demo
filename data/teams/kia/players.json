@@ -17682,7 +17682,11 @@
    },
    "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68646",
    "features": {
-    "top": null,
+    "top": {
+     "text": "팀 내 홈런 5위",
+     "value": "7",
+     "scope": "팀"
+    },
     "recent": {
      "games": 10,
      "level": "1군",
