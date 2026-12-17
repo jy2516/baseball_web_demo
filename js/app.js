@@ -162,7 +162,7 @@ function newsSlider(){
 
 /* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 KBO 일정에서 자동). data/fa_market.json은 직접 적는 파일이에요.
    미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기'
-   [HOME-11] FA 등급: 이름 옆 A·B·C 배지(KBO 공시 grade), 등급별 보상 규정은 카드 아래 범례로 한 번만.
+   [HOME-11] FA 등급: 이름 옆 A·B·C 배지(KBO 공시 grade, 잔류 줄은 보상이 없어 뺌), 등급별 보상 규정은 카드 아래 범례로 한 번만.
    다른 구단으로 옮긴 줄에만 실제 보상 한 줄(signed.comp: 구단 공식 발표 기준). 발표 전이면 '보상 발표 전' */
 let FA_MKT=null;
 function faMarketHtml(){
@@ -180,7 +180,7 @@ function faMarketHtml(){
   const comp=p=>{const c=p.signed.comp;if(!c)return'보상 발표 전';
     return [c.name?`${esc(c.name)}${c.pos?`(${esc(c.pos)})`:''}`:'',c.money?`보상금 ${esc(c.money)}`:''].filter(Boolean).join(' + ')};
   const row=(p,i)=>{const s=p.signed,mv=s.to!==p.from;
-    return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b>${gr(p)}<span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
+    return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b>${mv?gr(p):''}<span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
       <small>${lg(s.to)}${mv?nm(p.from)+' → '+nm(s.to):nm(s.to)} · ${esc(s.term)}</small>${mv&&p.grade?`<span class="fa-cp"><i>${nm(p.from)} 보상</i> ${comp(p)}</span>`:''}</span><span class="dt">${md(s.date)}</span></a>`};
   const RULE={A:'보호 20명 외 1명 + 연봉 200%<br>또는 연봉 300%',B:'보호 25명 외 1명 + 연봉 100%<br>또는 연봉 200%',C:'연봉 150% (선수 보상 없음)'};
   const legend=m.players.some(p=>p.grade)?`<div class="fa-lgd"><div class="h"><b>FA 등급별 보상</b><span>다른 구단으로 옮기면 원소속 구단이 받음</span></div>
