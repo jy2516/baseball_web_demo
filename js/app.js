@@ -155,7 +155,9 @@ function newsSlider(){
 }
 
 /* [HOME-06] FA 시장: FA 시즌에만 (KBO FA 승인 공시일 ~ 다음 시즌 정규시즌 개막 전날, 개막일은 KBO 일정에서 자동). data/fa_market.json은 직접 적는 파일이에요.
-   미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기' */
+   미계약자는 2열로 위에, 계약자는 최근 계약 순으로 아래에 한 줄 요약(잔류/이적 · 기간 · 금액)과 함께. 계약자는 3명까지 보이고 나머지는 '더 보기'
+   [HOME-11] FA 등급: 이름 옆 A·B·C 배지(KBO 공시 grade), 등급별 보상 규정은 카드 아래 범례로 한 번만.
+   다른 구단으로 옮긴 줄에만 실제 보상 한 줄(signed.comp: 구단 공식 발표 기준). 발표 전이면 '보상 발표 전' */
 let FA_MKT=null;
 function faMarketHtml(){
   const m=FA_MKT;if(!m||!m.players?.length)return'';
@@ -168,17 +170,24 @@ function faMarketHtml(){
   const nm=c=>team(c)?.name||c;
   const un=m.players.filter(p=>!p.signed),done=m.players.filter(p=>p.signed).sort((a,b)=>b.signed.date.localeCompare(a.signed.date));
   const md=d=>d.slice(5).split('-').map(Number).join('.');
+  const gr=p=>/^[ABC]$/.test(p.grade||'')?`<span class="fa-gr ${p.grade}" title="FA ${p.grade}등급">${p.grade}</span>`:'';
+  const comp=p=>{const c=p.signed.comp;if(!c)return'보상 발표 전';
+    return [c.name?`${esc(c.name)}${c.pos?`(${esc(c.pos)})`:''}`:'',c.money?`보상금 ${esc(c.money)}`:''].filter(Boolean).join(' + ')};
   const row=(p,i)=>{const s=p.signed,mv=s.to!==p.from;
-    return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
-      <small>${lg(s.to)}${mv?nm(p.from)+' → '+nm(s.to):nm(s.to)} · ${esc(s.term)}</small></span><span class="dt">${md(s.date)}</span></a>`};
+    return`<a class="fa-r${i>=3?' fa-x':''}" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b>${gr(p)}<span class="fa-tag${mv?' mv':''}">${mv?'이적':'잔류'}</span>
+      <small>${lg(s.to)}${mv?nm(p.from)+' → '+nm(s.to):nm(s.to)} · ${esc(s.term)}</small>${mv&&p.grade?`<span class="fa-cp"><i>${nm(p.from)} 보상</i> ${comp(p)}</span>`:''}</span><span class="dt">${md(s.date)}</span></a>`};
+  const RULE={A:'보호 20명 외 1명 + 연봉 200%<br>또는 연봉 300%',B:'보호 25명 외 1명 + 연봉 100%<br>또는 연봉 200%',C:'연봉 150% (선수 보상 없음)'};
+  const legend=m.players.some(p=>p.grade)?`<div class="fa-lgd"><div class="h"><b>FA 등급별 보상</b><span>다른 구단으로 옮기면 원소속 구단이 받음</span></div>
+    ${['A','B','C'].map(g=>`<div class="r"><span class="fa-gr ${g}">${g}</span><span>${RULE[g]}</span></div>`).join('')}</div>`:'';
   return`<h2 class="fa-h" id="sec-fa">FA 시장 <span class="muted">${m.season} FA 승인 ${m.players.length}명 · 계약 ${done.length}명</span></h2>
   <div class="card fa-card" id="fa-card">
     ${un.length?`<div class="fa-sec"><b>미계약 ${un.length}명</b><span>원소속 · 포지션</span></div>
-    <div class="fa-grid">${un.map(p=>`<a class="fa-r" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b><small>${lg(p.from)}${nm(p.from)} · ${esc(p.pos)}</small></span></a>`).join('')}</div>`:''}
+    <div class="fa-grid">${un.map(p=>`<a class="fa-r" href="#/records/player/${p.id}">${face(p)}<span class="tx"><b>${esc(p.name)}</b>${gr(p)}<small>${lg(p.from)}${nm(p.from)} · ${esc(p.pos)}</small></span></a>`).join('')}</div>`:''}
     ${done.length?`${un.length?'<div class="fa-gap"></div>':''}<div class="fa-sec"><b>계약 완료 ${done.length}명</b><span>최근 계약 순</span></div>
     ${done.map(row).join('')}
     ${done.length>3?`<button class="fa-more" onclick="this.closest('.fa-card').classList.toggle('open')"><span class="o">계약 ${done.length-3}명 더 보기 ⌄</span><span class="c">접기 ⌃</span></button>`:''}`:''}
-    <div class="note" style="margin-bottom:0">FA 승인 명단은 KBO 공시(${md(m.announced)}) 기준 · 계약 내용은 구단 공식 발표 기준</div>
+    ${legend}
+    <div class="note" style="margin-bottom:0">FA 승인 명단·등급은 KBO 공시(${md(m.announced)}) 기준 · 계약·보상 내용은 구단 공식 발표 기준</div>
   </div>`;
 }
 

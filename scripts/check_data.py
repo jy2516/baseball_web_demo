@@ -105,6 +105,22 @@ def main():
             if b.get(key) and not n.get(key):
                 problems.append(f"{rel}: {what}({key})가 비어 있음")
 
+    # 7. FA 시장 (직접 적는 파일): 등급은 A/B/C, 보상(comp)은 다른 구단으로 옮긴 선수에만, 선수나 보상금 중 하나는 있어야 함
+    fa = new(out, f"{a.out}/fa_market.json") or {}
+    for p in fa.get("players", []):
+        g, sg = p.get("grade"), p.get("signed") or {}
+        if g is not None and g not in ("A", "B", "C"):
+            problems.append(f"fa_market.json: {p.get('id')} 등급 값이 이상함 ({g})")
+        c = sg.get("comp")
+        if c is None:
+            continue
+        if sg.get("to") == p.get("from"):
+            problems.append(f"fa_market.json: {p.get('id')} 잔류인데 보상(comp)이 있음")
+        if not (c.get("name") or c.get("money")) or not c.get("source"):
+            problems.append(f"fa_market.json: {p.get('id')} 보상(comp)에 선수·보상금 또는 출처가 없음")
+        if g == "C" and c.get("name"):
+            problems.append(f"fa_market.json: {p.get('id')} C등급인데 보상선수가 있음")
+
     report = ["## 데이터 검사", ""]
     report += [f"- ❌ {p}" for p in problems] or ["- ✅ 이상 없음"]
     report += [f"- ℹ️ {n}" for n in notes]
