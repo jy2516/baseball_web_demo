@@ -1,7 +1,13 @@
 {
- "updated": "2026-12-17T15:00+09:00",
+ "updated": "2026-12-17T16:01+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
+  {
+   "title": "업계 예상 틀렸다? 주전 포수 중견수가 아직 계약 못 했다니…FA 개장 한...",
+   "press": "스포티비뉴스",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025627",
+   "time": "2026-12-17T15:26+09:00"
+  },
   {
    "title": "삼성, 외국인 선수 후라도·디아즈 재계약",
    "press": "SBS",
@@ -25,12 +31,6 @@
    "press": "YTN",
    "url": "https://www.ytn.co.kr/_ln/0107_202612171359413676",
    "time": "2026-12-17T13:59+09:00"
-  },
-  {
-   "title": "후라도 동결·디아즈 삭감… 프로야구 삼성, 외국인 선수 재계약",
-   "press": "한국일보",
-   "url": "https://www.hankookilbo.com/news/article/A2026121713390004700?did=NA",
-   "time": "2026-12-17T13:42+09:00"
   }
  ]
 }
