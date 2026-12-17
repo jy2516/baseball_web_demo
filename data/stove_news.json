@@ -1,7 +1,97 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-17T17:01+09:00",
+ "updated": "2026-12-17T20:00+09:00",
  "items": [
+  {
+   "time": "2026-12-17T18:46+09:00",
+   "press": "KBS",
+   "title": "[시사플랫폼] 광주FC, ‘극장골‘ 선보이며 K리그1 잔류…“수퍼스 공격...",
+   "desc": "현재 보상선수 문제는 어떻게 진행되고 있으며, KIA가 선수단을 구성할 때 고려해야 할 부분은 무엇일까요? ◆ 김민철 : 네, 홍창기 선수는 FA A등급에 해당하기 때문에 KIA는 원소속팀인 LG 트윈스에 보상을 해야 합니다....",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741705&ref=A",
+   "naver": "https://m.sports.naver.com/general/article/056/0012315426",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T18:40+09:00",
+   "press": "OSEN",
+   "title": "'좀비 담배 의혹→결백 항변' 롯데가 품은 日 국가대표 악마의 재능...\"...",
+   "desc": "“계약에 걸림돌 없었다” 일본프로야구를 떠들썩하게 만들었던 ‘좀비 담배’ 논란의 중심에 섰던 일본국가대표 출신 내야수 고조노 가이토가 결국 지바롯데 마린스에서 새출발을 한다. 고조노는 17일 일본 지바현...",
+   "url": "http://www.osen.co.kr/article/G1112924643",
+   "naver": "https://m.sports.naver.com/wbaseball/article/109/0005654720",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T18:02+09:00",
+   "press": "오마이뉴스",
+   "title": "'134억 쓰고 9위 추락' 한화, 류지현 감독의 반등 해법은?",
+   "desc": "시즌 개막 전 총액 307억 계약을 맺었던 노시환도 29홈런 96타점 WAR 4.78을 기록했다. 신인왕과 포수... 참조: 야구기록실 케이비리포트(KBREPORT), KBO기록실] 덧붙이는 글 | (글: 민상현 / ) 프로야구/MLB 객원기자 지원하기[ ]",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003295215&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://m.sports.naver.com/kbaseball/article/047/0002539921",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T18:00+09:00",
+   "press": "wikileaks-kr.org",
+   "title": "[게임 NOW] 엔씨·네오위즈·넥슨·카카오게임즈·블리자드·컴투스·스...",
+   "desc": "각 학교를 대표하는 4인 팀, 총 48명의 선수가 최종 우승을 놓고 경쟁을 펼칠 예정이다. 스쿨 챔피언십 우승팀에는 장학금 500만 원과 한국 지역 한정 교복 아이템 등 다양한 인게임 보상이 수여되며, 결선에 진출한...",
+   "url": "https://www.wikileaks-kr.org/news/articleView.html?idxno=196465",
+   "naver": "https://www.wikileaks-kr.org/news/articleView.html?idxno=196465",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T17:30+09:00",
+   "press": "tenasia.co.kr",
+   "title": "곽시양♥유지애, 이미 여름에 신혼집 입성…프러포즈는 입주 이후에 진...",
+   "desc": "같은 헤어숍을 다니면서 자연스럽게 알게 됐고 프로야구 두산 베어스의 열성 팬이라는 공통 관심사로 더욱... 유지애는 2013년 러블리즈 멤버로 데뷔했으나 2021년 계약이 종료된 후 배우로 전향했다.",
+   "url": "https://www.tenasia.co.kr/article/2026121770314",
+   "naver": "https://m.entertain.naver.com/article/312/0000789423",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T17:30+09:00",
+   "press": "newscj.com",
+   "title": "[스포츠 속으로] '스포츠영웅' 최동원, 아버지의 사랑으로 쌓은 전설",
+   "desc": "1988년 프로야구선수협회 결성을 추진하면서 구단과 갈등을 겪었고, 결국 삼성 라이온즈로 트레이드되는 아픔을 겪었다. 선수들의 권익과 자율적인 목소리를 내기 위한 움직임이었지만, 당시 프로야구 환경에서 그가...",
+   "url": "https://www.newscj.com/news/articleView.html?idxno=3458491",
+   "naver": "https://www.newscj.com/news/articleView.html?idxno=3458491",
+   "query": "프로야구 트레이드"
+  },
+  {
+   "time": "2026-12-17T17:17+09:00",
+   "press": "mhnse.com",
+   "title": "후라도·디아즈 재계약에서 풍기는 '원태인 효과'…상처 입었던 삼성, 다...",
+   "desc": "원태인의 잔류는 삼성이 전자의 길을 택할 수 있도록 만들어 준 계약이었다. 그러나 삼성의 시련은 거기서 끝나지 않았다. 지난 8월 이후 에이스 역할을 해냈던 외국인 투수 크리스 페덱마저 일본 프로야구 지바 롯데...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1740444",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499159",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T17:17+09:00",
+   "press": "일간스포츠",
+   "title": "홍창기 떠나보낸 LG, 이번에도 투수? 보상선수 선택의 시간 다가왔다",
+   "desc": "앞선 세 차례 자유계약선수(FA) 이적에 따른 보상선수로 모두 투수를 지명했던 LG는 이번에도 마운드 보강에 나설까. KIA 타이거즈는 지난 10일 홍창기와 계약 기간 4년, 총액 100억원(계약금 40억원·연봉 40억원...",
+   "url": "https://isplus.com/article/view/isp202612170168",
+   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003547287",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T17:11+09:00",
+   "press": "OSEN",
+   "title": "10승에도 꼴찌팀 방출 충격→삼성행 신의 한 수였다…‘13억→23억→23억...",
+   "desc": "10승을 거두고도 꼴찌팀과 재계약에 실패한 투수가 삼성 라이온즈로 이적해 대반전 스토리를 썼다. 프로야구 삼성 라이온즈 구단은 17일 오전 “외국인투수 아리엘 후라도와 2027년에도 함께 한다”라며 재계약을...",
+   "url": "http://www.osen.co.kr/article/G1112924509",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654660",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T17:10+09:00",
+   "press": "namdonews.com",
+   "title": "홍창기 품은 KIA, 누구를 내줄까...LG, 내일 선택 시한",
+   "desc": "홍창기를 내준 LG 트윈스가 어떤 선수를 보상선수로 선택하느냐에 따라 KIA의 추가 전력 손실 여부가 결정되기 때문이다. KIA는 지난 10일 홍창기와 계약 기간 4년, 총액 100억원에 FA 계약을 맺었다. A등급 선수인 홍창기의...",
+   "url": "https://www.namdonews.com/news/articleView.html?idxno=932666",
+   "naver": "https://www.namdonews.com/news/articleView.html?idxno=932666",
+   "query": "보상선수"
+  },
   {
    "time": "2026-12-17T16:40+09:00",
    "press": "노컷뉴스",
@@ -5256,33 +5346,6 @@
    "desc": "한화 이글스와 삼성 라이온즈를 거쳐 LG 트윈스에서 활약했던 베테랑 포수 김민수(35)가 13년간의 프로야구 선수 생활에 마침표를 찍는다. 특히 김민수는 현역 생활의 마지막 해였던 올해 공황장애를 겪는 등...",
    "url": "https://www.xportsnews.com/article/2227919",
    "naver": "https://m.sports.naver.com/kbaseball/article/311/0002088872",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T19:42+09:00",
-   "press": "OSEN",
-   "title": "[공식발표] ‘초대박’ LG 이런 신인을 5R에 뽑았다니, 고교 무대 타율 ...",
-   "desc": "프로야구 LG 트윈스가 2027 신인드래프트에서 5라운드로 뽑은 신인 선수가 이영민 타격상을 받는다. 대한야구소프트볼협회(KBSA)는 “오는 15일 오후 5시 30분 서울올림픽파크텔 1층 올림피아 홀에서 올 한해 아마추어...",
-   "url": "http://www.osen.co.kr/article/G1112921784",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651949",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T18:43+09:00",
-   "press": "OSEN",
-   "title": "\"함께 우승할 수 있어서 행복했어\" 우승 복덩이 오스틴, '100억 KIA행' 홍...",
-   "desc": "\"진심으로 축하애, 항상 응원할게\" 프로야구 LG 트윈스의 외국인 타자 오스틴 딘이 KIA 타이거즈와 100억... 체결했다고 공식발표했다. LG에서 홍창기와 함께 뛴 오스틴은 홍창기의 FA 계약 소식을 듣고서는...",
-   "url": "http://www.osen.co.kr/article/G1112921811",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005651936",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-10T18:01+09:00",
-   "press": "스타뉴스",
-   "title": "[공식발표] '1277만 관중 시대' 이끈 KBO 박근찬 사무총장 연임 확정, 20...",
-   "desc": "프로야구의 3년 연속 1000만 관중 시대를 함께한 박근찬(53) 한국야구위원회(KBO) 사무총장이 연임에 성공했다. KBO는 10일 \"지난 8일 2026년 제5차 이사회를 열고 박근찬 사무총장의 연임을 의결했다\"고 공식 발표했...",
-   "url": "https://www.starnewskorea.com/sports/2026/12/10/2026121017542555938",
-   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003494568",
    "query": "프로야구 공식발표"
   }
  ]
