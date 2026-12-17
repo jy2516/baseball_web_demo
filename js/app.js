@@ -255,7 +255,7 @@ function raceHtml(){
   const gap=me.gb?`1위와 ${me.gb}경기 차`:top.length>1?'공동 1위':second?`2위와 ${second.gb}경기 차`:'';
   const mg=me.w-me.l;
   return `<div class="rc-chips">${codes.map(t=>`<button class="${t===sel?'on':''}" style="--c:${team(t).color}" onclick="raceDraw('${t}')">${team(t).name}${favs.includes(t)?' ★':''}</button>`).join('')}</div>
-    <div class="rc-sum"><b style="color:${c}">${team(sel).name} ${ended?'정규시즌 ':''}${me.rank}위</b><span>승패 ${mg>0?'+':''}${mg}${gap?' · '+gap:''}</span></div>
+    <div class="rc-sum"><b style="color:${c}">${team(sel).name} ${ended?'정규시즌 ':''}${me.rank}위</b><span>승패마진 ${mg>0?'+':''}${mg}${gap?' · '+gap:''}</span></div>
     ${raceChart(R,sel)}
     <div class="rc-ft"><span><u style="border-color:${c}"></u>${team(sel).name}</span><span><i></i>5위 팀</span><span>0 = 승률 5할</span></div>`;
 }

@@ -43,7 +43,7 @@ function chartTip(el){
 }
 
 /* 홈 순위 레이스: 승패 마진(승−패) 선. R.pts=[{x, rows:[{team,rank,w,l,...}]}] (그날 KBO 공식 순위표)
-   고른 구단(sel)만 구단색 + 0선 쪽으로 옅은 면, 나머지는 연한 회색, 5위 팀은 검은 점선. 오른쪽 끝에 고른 구단·5위 값 */
+   고른 구단(sel)만 구단색 + 0선 쪽으로 옅은 면, 나머지는 연한 회색, 5위 팀은 검은 점선. 오른쪽 끝에 고른 구단 값만 */
 function raceChart(R,sel){
   const W=420,H=170,P={l:28,r:74,t:10,b:22},n=R.pts.length;
   const xs=i=>P.l+i*(W-P.l-P.r)/Math.max(1,n-1);
@@ -61,10 +61,8 @@ function raceChart(R,sel){
   const c=team(sel).color,v=R.pts.map(p=>mg(p.rows,sel)),xl=xs(n-1),yl=ys(v.at(-1)??0);
   s+=`<path d="${line(v)}L${xl.toFixed(1)},${ys(0).toFixed(1)}L${xs(0).toFixed(1)},${ys(0).toFixed(1)}Z" fill="${c}" opacity=".08"/>`;
   s+=`<path d="${line(v)}" fill="none" stroke="${c}" stroke-width="${n>40?2.4:3}" stroke-linejoin="round"/><circle cx="${xl}" cy="${yl}" r="4" fill="${c}"/>`;
-  let yf=ys(fifth.at(-1));if(Math.abs(yf-yl)<14)yf=yf>=yl?yl+14:yl-14;
   const sg=x=>(x>0?'+':'')+x;
   s+=`<text x="${xl+8}" y="${yl+4}" class="lb" fill="${c}" font-weight="700">${team(sel).name} ${sg(v.at(-1))}</text>`;
-  s+=`<text x="${xl+8}" y="${yf+4}" class="lb" fill="#111">5위 ${sg(fifth.at(-1))}</text>`;
   // 아래 눈금: 월말 순위면 달마다, 날짜별이면 각 달 첫 기록 날에 'N월'
   R.pts.forEach((p,i)=>{const m=R.daily?(i===0||p.x.slice(5,7)!==R.pts[i-1].x.slice(5,7))&&`${+p.x.slice(5,7)}월`:p.x;
     if(m)s+=`<text x="${xs(i)}" y="${H-4}" class="ax" text-anchor="middle">${m}</text>`});
