@@ -277,7 +277,7 @@ function favSlotHtml(c){
     ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(O?.updated||today)} 기준</span></div>
     <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i><i>미계약 <b>${rows.filter(r=>r.tag==='미계약').length}</b></i></div>
     ${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.full||fullName(r.p.id,r.p.name))}</b><small>${r.sub}</small></span>`;
-      return r.p.id?`<a class="fo-r" href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r">${inner}</div>`}).join('')}`:''}
+      return r.p.id&&INDEX?.players?.[r.p.id]?`<a class="fo-r" href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r">${inner}</div>`}).join('')}`:''}
   </div>`;
 }
 
@@ -715,7 +715,7 @@ async function rankPage(key,hl,mode){
   if(!mode) mode=d.rate&&(!hl||inQ)?'q':'a';
   const rows=mode==='q'&&d.rate?d.qualified:d.all, me=hl?rows.findIndex(r=>r.id===hl):-1;
   const p=hl&&(findPlayer(hl)||INDEX?.players?.[hl]);
-  const row=r=>`<tr class="${r.id===hl?'me':''}"><td class="n">${r.r}</td><td><a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a></td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="v">${fx(r.v,m[4])}</td></tr>`;
+  const row=r=>`<tr class="${r.id===hl?'me':''}"><td class="n">${r.r}</td><td>${INDEX?.players?.[r.id]?`<a class="to-p" href="#/records/player/${esc(r.id)}">${esc(r.name)}<i>›</i></a>`:esc(r.name)}</td><td class="muted"><span class="tn">${tlogo(r.team)}${esc(team(r.team)?.name||r.team)}</span></td><td class="v">${fx(r.v,m[4])}</td></tr>`;
   const top=me>=10?5:20; // 강조할 선수가 아래쪽이면 위 5명만 보이고 ⋯ 다음에 그 선수 줄
   let body=rows.slice(0,top).map(row).join('');
   if(me>=top) body+=`<tr class="gap"><td colspan="4">⋯</td></tr>`+rows.slice(me-1,me+2).map(row).join('');
