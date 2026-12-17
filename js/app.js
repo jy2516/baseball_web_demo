@@ -271,6 +271,10 @@ function raceDraw(t){
 }
 const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const mdDot=d=>d.slice(5).split('-').map(Number).join('.');
+const FO_TABS=[['in','들어옴'],['out','나감'],['st','잔류·미계약']];
+function foTab(b,g){const box=b.closest('.fb-off');
+  box.querySelectorAll('.fo-tabs button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+  box.querySelectorAll('.fo-r').forEach(r=>r.hidden=r.dataset.g!==g);}
 function favSlotHtml(c){
   const g=REAL?.schedule?.games;if(!g)return'';
   const today=kstToday(),days=Object.keys(g).sort(),O=OFFSEASON;
@@ -331,13 +335,16 @@ function favSlotHtml(c){
     else if(f.status==='결별')rows.push({p:f,t:'out',tag:'결별',sub:esc(f.type)+(f.note?' · '+esc(f.note):''),d:f.date||''});
     else if(f.status==='미계약')rows.push({p:f,t:'st',tag:'미계약',sub:esc(f.type),d:''});}
   const ord=r=>r.tag==='미계약'?3:{in:0,out:1,st:2}[r.t];rows.sort((a,b)=>ord(a)-ord(b)||(b.d||'').localeCompare(a.d||'')); // 들어옴 → 나감 → 잔류 → 미계약, 같은 칸은 최근 순
-  const cnt=t=>rows.filter(r=>r.t===t).length;
+  // 스토브리그는 들어옴 / 나감 / 잔류·미계약 탭으로 나눠 한 번에 한 칸만 보여 줌. 처음엔 선수가 있는 첫 탭을 열어 둠(고른 탭은 기억하지 않음)
+  const grp=r=>r.t==='in'||r.t==='out'?r.t:'st';
+  const tab=FO_TABS.map(x=>x[0]).find(g=>rows.some(r=>grp(r)===g))||'in';
   const face=p=>{const x=findPlayer(String(p.id));return`<i class="ps-face">${x?.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
   return`<div class="fb-off"><span class="fo-lbl">비시즌</span><div class="fo-top">${open}${camp}</div>
     ${rows.length?`<div class="fo-h">스토브리그 <span>${mdDot(O?.updated||today)} 기준</span></div>
-    <div class="fo-cnt"><i>들어옴 <b>${cnt('in')}</b></i><i>나감 <b>${cnt('out')}</b></i><i>잔류 <b>${rows.filter(r=>r.tag==='잔류').length}</b></i><i>미계약 <b>${rows.filter(r=>r.tag==='미계약').length}</b></i></div>
-    ${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.full||fullName(r.p.id,r.p.name))}</b><small>${r.sub}</small></span>`;
-      return r.p.id&&INDEX?.players?.[r.p.id]?`<a class="fo-r" href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r">${inner}</div>`}).join('')}`:''}
+    <div class="fo-tabs" role="tablist">${FO_TABS.map(([g,l])=>{const n=rows.filter(r=>grp(r)===g).length;return`<button type="button" role="tab" class="${g===tab?'on':''}" aria-selected="${g===tab}"${n?'':' disabled'} onclick="foTab(this,'${g}')">${l}<b>${n}</b></button>`}).join('')}</div>
+    <div class="fo-list">${rows.map(r=>{const inner=`<span class="fo-t ${r.t}">${esc(r.tag)}</span>${face(r.p)}<span class="tx"><b>${esc(r.p.full||fullName(r.p.id,r.p.name))}</b><small>${r.sub}</small></span>`;
+      const at=` data-g="${grp(r)}"${grp(r)===tab?'':' hidden'}`;
+      return r.p.id&&INDEX?.players?.[r.p.id]?`<a class="fo-r"${at} href="#/records/player/${r.p.id}">${inner}</a>`:`<div class="fo-r"${at}>${inner}</div>`}).join('')}</div>`:''}
   </div>`;
 }
 
