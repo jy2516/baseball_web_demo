@@ -1,7 +1,13 @@
 {
- "updated": "2026-12-17T22:00+09:00",
+ "updated": "2026-12-17T23:00+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
+  {
+   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
+   "press": "KBS",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8742058&ref=A",
+   "time": "2026-12-17T21:59+09:00"
+  },
   {
    "title": "트레이드 2회→6년 만의 친정팀 복귀→커리어하이에 결혼까지! 키움 추...",
    "press": "스타뉴스",
@@ -25,12 +31,6 @@
    "press": "OSEN",
    "url": "http://www.osen.co.kr/article/G1112924509",
    "time": "2026-12-17T17:11+09:00"
-  },
-  {
-   "title": "'휴 다행' WAR 1·2위 타자·다승 1위 투수 다 놓칠 뻔, 삼성 우승 듀오 ...",
-   "press": "일간스포츠",
-   "url": "https://isplus.com/article/view/isp202612170162",
-   "time": "2026-12-17T17:10+09:00"
   }
  ]
 }

@@ -1,7 +1,34 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-17T20:00+09:00",
+ "updated": "2026-12-17T23:00+09:00",
  "items": [
+  {
+   "time": "2026-12-17T22:18+09:00",
+   "press": "ftimes.kr",
+   "title": "새끼손가락 장애 위험까지 감수한 정수빈, KBO 두산과 FA 협상 지연 장기...",
+   "desc": "FA 보상 장벽까지 있어 타 구단 이적이 쉽지 않은 상황이다. 양측의 협상 지연 배경으로는 계약 기간과 금액을 둘러싼 이견이 꼽힌다. 올시즌 KBO FA 시장이 과열되며 선수들의 몸값이 치솟은 환경에서 선수는 합당한...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41725",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41725",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T21:59+09:00",
+   "press": "KBS",
+   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
+   "desc": "프로야구 삼성 라이온즈가 외국인 투수 아리엘 후라도, 외국인 타자 르윈 디아즈와 내년 시즌에도... 재계약했다고 밝혔습니다. 후라도의 계약 금액은 올 시즌과 같고 디아즈는 올 시즌 최대 총액보다 20만 달러...",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8742058&ref=A",
+   "naver": "https://m.sports.naver.com/kbaseball/article/056/0012315667",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T21:14+09:00",
+   "press": "뉴스핌",
+   "title": "[프로야구] FA 보상선수 선택 D-DAY...홍창기 잃은 LG의 선택은",
+   "desc": "프로야구 LG 트윈스가 리그 정상급 출루 능력을 갖춘 외야수 홍창기를 KIA 타이거즈로 떠나보낸 가운데... [사진=KIA 타이거즈] 2026.12.10 football1229@newspim.com 앞서 KIA는 지난 10일 홍창기와 계약 기간 4년, 계약금 40억...",
+   "url": "https://www.newspim.com/news/view/20261217001342",
+   "naver": "https://www.newspim.com/news/view/20261217001342",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-17T18:46+09:00",
    "press": "KBS",
@@ -5338,15 +5365,6 @@
    "url": "http://www.osen.co.kr/article/G1112921812",
    "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652164",
    "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-10T22:10+09:00",
-   "press": "엑스포츠뉴스",
-   "title": "[공식발표] 전격 은퇴 선언! '한화→삼성→LG' 거친 베테랑 포수, 가슴 ...",
-   "desc": "한화 이글스와 삼성 라이온즈를 거쳐 LG 트윈스에서 활약했던 베테랑 포수 김민수(35)가 13년간의 프로야구 선수 생활에 마침표를 찍는다. 특히 김민수는 현역 생활의 마지막 해였던 올해 공황장애를 겪는 등...",
-   "url": "https://www.xportsnews.com/article/2227919",
-   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002088872",
-   "query": "프로야구 공식발표"
   }
  ]
 }
