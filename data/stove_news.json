@@ -1,7 +1,133 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-17T08:01+09:00",
+ "updated": "2026-12-17T11:00+09:00",
  "items": [
+  {
+   "time": "2026-12-17T10:42+09:00",
+   "press": "뉴시스",
+   "title": "류현진, LA 다저스 계약 비화…\"마감 20초 전 600만 달러 더 올렸다\"",
+   "desc": "프로야구 한화 이글스의 류현진이 미국 메이저리그(MLB) 진출 당시 LA 다저스와의 극적인 계약 협상 비화를 공개했다. 16일 방송된 MBC 예능 프로그램 '라디오 스타'에는 류현진, 윤석민, 황재균, 양현종이 게스트로...",
+   "url": "https://www.newsis.com/view/NISX20261217_0003912721",
+   "naver": "https://m.entertain.naver.com/article/003/0014389216",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T10:35+09:00",
+   "press": "스포츠조선",
+   "title": "'어디서 뭘하나 했더니'…'류현진 통역사' 마틴김, 美독립구단 사장 선...",
+   "desc": "보이며, 공식 팀명은 추후 발표될 예정이다. 마틴 김 신임 사장은 LA 다저스와 메이저리그(MLB) 사무국에서... 일본프로야구(NPB), 한국프로야구(KBO)를 잇는 가교 역할을 하며 쌓은 모든 경험을 독립야구에 접목하겠다...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-17/202612170100101180007792",
+   "naver": "https://m.sports.naver.com/wbaseball/article/076/0004475927",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-17T10:10+09:00",
+   "press": "wikitree.co.kr",
+   "title": "비벤스, 올해 MLB 평균자책점 14.40에도 한국행…두산 유력 행선지로 거...",
+   "desc": "이 가운데 삼성은 올해 일본프로야구 요미우리 자이언츠에서 뛴 ‘파이어볼러’ 브라이언 마타 영입을 추진 중이다. 비벤스와 계약한 구단은 아직 공식 확인되지 않았다.",
+   "url": "https://www.wikitree.co.kr/articles/1184009",
+   "naver": "https://www.wikitree.co.kr/articles/1184009",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T10:04+09:00",
+   "press": "mediafine.co.kr",
+   "title": "'라디오스타' 양현종 \"김구라에 상처\"-무조건 돈 많이 주는 데 가라고",
+   "desc": "프로야구 KIA 타이거즈의 간판 투수 양현종이 방송인 김구라와의 4년 전 만남을 떠올리며 뜻밖의 '상처 고백... 내내 야구 훈계를 듣고 돌아왔다는 것이다. 특히 자유계약선수(FA) 계약을 앞둔 선수에게는 무조건 돈을 많이...",
+   "url": "https://www.mediafine.co.kr/news/articleView.html?idxno=97054",
+   "naver": "https://www.mediafine.co.kr/news/articleView.html?idxno=97054",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T09:42+09:00",
+   "press": "dgmbc.com",
+   "title": "[심층] 복합 돔구장 도전, 1차 평가 통과한 대구시 ① 돔구장 추진 역사...",
+   "desc": "야구장을 위한 돔구장 논의 지난 2002년 대구 연고의 프로야구단 삼성라이온즈가 우승을 차지하며... 추경호 대구시장의 공식 발표와 함께 이번 프로젝트는 대구의 최대 과제로 떠올랐고, 정부 공모에 대구시의 역량이...",
+   "url": "https://dgmbc.com/NewsArticle/879289",
+   "naver": "https://n.news.naver.com/mnews/article/657/0000058605?sid=103",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-17T09:40+09:00",
+   "press": "OSEN",
+   "title": "'첫 규정이닝→예비 FA' 트랜스포머 선발, 벌써 관심 폭발…FA 대폭등 시...",
+   "desc": "베테랑 선수들이 두 번째 FA 자격을 얻을 가능성이 높다. 롯데 자이언츠에서도 큰 변수가 없다면 FA 자격을... 롯데는 예비 FA 프리미엄을 적용해 나균안의 연봉을 대폭 상승시켜 이적시 보상금 규모를 높이는 방법을...",
+   "url": "http://www.osen.co.kr/article/G1112924451",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654514",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T09:31+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "\"액수는 KIA가 많았지만, 조금 서운했다\" 최형우, 더 큰 금액 뿌리치고...",
+   "desc": "프로야구 삼성 라이온즈의 베테랑 타자 최형우(43)가 지난겨울 KIA 타이거즈의 더 높은 금액 제안에도 친정팀 복귀를 결심했던 진짜 이유를 털어놨다. 당장의 액수보다 구단이 자신을 대우하는 방식, 즉 '계약 기간 보장...",
+   "url": "https://www.fnnews.com/news/202612170825201605",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005620611",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T09:30+09:00",
+   "press": "스포츠조선",
+   "title": "충격의 손가락 장애 감수한 프랜차이즈 스타, 왜 FA 타결 감감무소식인...",
+   "desc": "30대 후반에, 타율과 안타수가 점점 떨어지고 있고 보상 장벽까지 있다. 두산 잔류가 현실적 선택지다. 정확한 협상 내용까지 알 수는 없겠지만, 조건에서 이견이 있는 걸로 해석할 수밖에 없다. 선수는 당연히 긴 계약...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-17/202612170100100670007763",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004475909",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T09:11+09:00",
+   "press": "OSEN",
+   "title": "ML 직장폐쇄에 오히려 외인 씨가 말랐다…'2년 42억' 에이스, 알고 보니...",
+   "desc": "프로야구 SSG 랜더스가 2년 재계약을 안긴 외국인투수 페드로 아빌라(29)의 활약을 기대하고 있다. 아빌라는 지난 7월 앤서니 베니지아노를 대신할 외국인투수로 SSG에 입단했다. 후반기 첫 경기에서 KBO리그에 데뷔한...",
+   "url": "http://www.osen.co.kr/article/G1112924449",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654498",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T09:07+09:00",
+   "press": "OSEN",
+   "title": "손나은이 시집 가는 줄..임찬규♥손새은 웨딩화보, 얼굴 똑같은 손자매",
+   "desc": "정체는 다름아닌 프로야구 LG 트윈스 소속 투수 임찬규다. 임찬규는 17일 자신의 SNS에 “늘 저를... 지난 2023년 계약기간 4년 총액 50억 원(계약금 6억원, 연봉 20억 원, 인센티브 24억 원)에 LG와 FA 계약을 체결하며 팀에...",
+   "url": "http://www.osen.co.kr/article/G1112924455",
+   "naver": "https://m.entertain.naver.com/article/109/0005654497",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T09:00+09:00",
+   "press": "rcast.co.kr",
+   "title": "'푸르지오 스타셀라49', 계약금 부담 낮춰… 중도금 60% 무이자 적용",
+   "desc": "1차 계약금 500만원 납부 후 2차 계약금 일부에 대한 무이자 신용대출과 계약축하금 혜택을 제공하는... 완공 후에는 SSG랜더스의 홈구장으로 활용되며 프로야구 경기뿐 아니라 문화·예술 전시, 국내외 아티스트의 공연...",
+   "url": "https://www.rcast.co.kr/news/articleView.html?idxno=32350",
+   "naver": "https://www.rcast.co.kr/news/articleView.html?idxno=32350",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-17T08:50+09:00",
+   "press": "mhnse.com",
+   "title": "'마타 삼성행' 아직 확정 아니다?...감독 보고도 올라가지 않았다, 신중...",
+   "desc": "외국인 선수 시장이 술렁이고 있다. 마타가 어느 구단과 손을 잡으려는 것인지 공식적으로 확인된 바는... 위험과 보상이 모두 큰 선택지인 셈이다. 결국 관건은 삼성이 그 위험의 크기를 얼마나 정확하게 가늠해...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1739603",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000498976",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T08:14+09:00",
+   "press": "스포츠경향",
+   "title": "NC 투수 출신 서의태의 도전…월급보다 그리웠던 승부, 공대신 주먹을 ...",
+   "desc": "그러면서도 “여기저기 다쳐가면서 힘들게 준비했던 걸 한 번에 다 보상받는 느낌이었다”고 했다. 오늘 못해도 내일 만회할 기회가 있는 야구와 달랐다. 몇 달간 쏟은 노력의 희비가 한 경기에서 갈렸다. 야구 선수...",
+   "url": "https://sports.khan.co.kr/article/202612170813006?pt=nv",
+   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001155420",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-17T08:02+09:00",
+   "press": "maniareport.com",
+   "title": "KIA가 1위…4인 구성 끝낸 5개 구단 외인 전력 순위는?",
+   "desc": "외국인 투수 최초 다년 계약(최대 2년 310만 달러)으로 에이스 페드로 아빌라를 붙잡았지만, 나머지 3자리를 모두 새 얼굴로 채웠다. 아시아쿼터로 일본 프로야구 경험이 풍부한 이와시타 다이키를 데려왔고, 새 투수...",
+   "url": "https://www.maniareport.com/view.php?ud=2026121706270520991b55a0d56_19",
+   "naver": "https://m.sports.naver.com/kbaseball/article/425/0000216172",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-17T07:30+09:00",
    "press": "스포츠경향",

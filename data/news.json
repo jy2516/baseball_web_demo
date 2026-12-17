@@ -1,12 +1,24 @@
 {
- "updated": "2026-12-17T10:00+09:00",
+ "updated": "2026-12-17T11:00+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
+  {
+   "title": "17버나디나→24테스형 우승 외인 계보 이을까? 4할 친다는 최강 외인, 풀...",
+   "press": "OSEN",
+   "url": "http://www.osen.co.kr/article/G1112924456",
+   "time": "2026-12-17T10:41+09:00"
+  },
   {
    "title": "키움 상위 40명 연봉 합쳐도, 구자욱 8년 연봉 절반도 안돼…짠물 경영...",
    "press": "스포츠경향",
    "url": "https://sports.khan.co.kr/article/202612170730006?pt=nv",
    "time": "2026-12-17T07:30+09:00"
+  },
+  {
+   "title": "‘신인왕은 못 받아도’…8번 수술 이겨낸 최지만의 도전",
+   "press": "KBS",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741053&ref=A",
+   "time": "2026-12-17T07:06+09:00"
   },
   {
    "title": "김호령은 KIA로 돌아올 운명인가…키움은 제안 없고 관망, KIA 외부 FA 추...",
@@ -19,18 +31,6 @@
    "press": "마이데일리",
    "url": "https://www.mydaily.co.kr/page/view/2026121622545129331",
    "time": "2026-12-17T05:42+09:00"
-  },
-  {
-   "title": "연속 꼴찌에도 몸값 줄이던 키움... 연봉 하한선 걱정까지",
-   "press": "한국일보",
-   "url": "https://www.hankookilbo.com/news/article/A2026121613380002168?did=NA",
-   "time": "2026-12-17T04:31+09:00"
-  },
-  {
-   "title": "한화 복귀 왜 거절했나? '최대 121억 계약' 대전 예수, 충격 혹평 듣다…...",
-   "press": "엑스포츠뉴스",
-   "url": "https://www.xportsnews.com/article/2229673",
-   "time": "2026-12-17T01:30+09:00"
   }
  ]
 }
