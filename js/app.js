@@ -7,7 +7,7 @@ const FA_TEAM={code:'fa',name:'FA',full:'FA 미계약',color:'#ececec',fa:true};
 // 상무(국군체육부대) 복무 선수는 데이터에서 'sangmu'로 따로 모아요. 선수 화면만 상무 초록색, 소속(club)은 원소속 구단
 const SANGMU_TEAM={code:'sangmu',name:'상무',full:'상무(국군체육부대)',color:'#0b5a36',sangmu:true};
 // 실제 데이터(real.js가 채움). app.js가 첫 화면을 그릴 때는 real.js가 아직 안 읽혀서, 여기서 먼저 선언해 둬요
-let REAL=null, INDEX=null;
+let REAL=null, INDEX=null, RACE; // RACE: data/race.json 날짜별 순위 (undefined 받는 중 · null 없음)
 /* 순위 시즌 스위치: 직전 시즌(PREV_TOP.season)이 보관돼 있을 때만 보임. 기본은 올해, 누른 화면만 직전 시즌으로 (화면을 옮기면 다시 올해) */
 let PREV_TOP=null; const RK_PREV={}; let RANK_PREV=null; const PRANKS={};
 const seasonSw=(isPrev,go)=>PREV_TOP?`<span class="ssw" role="group" aria-label="시즌 고르기"><button class="${isPrev?'':'on'}" aria-pressed="${!isPrev}" onclick="${go(false)}">${TOP.season}</button><button class="${isPrev?'on':''}" aria-pressed="${isPrev}" onclick="${go(true)}">${PREV_TOP.season}</button></span>`:'';
@@ -124,6 +124,8 @@ function home(){ // [HOME-01]
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>`}
+    <h2 id="sec-race">순위 레이스 <span class="rc-yr" id="race-yr">${raceData()?.season||''}</span></h2>
+    <div class="card" id="race-box">${raceHtml()}</div>
     ${faMarketHtml()}
     ${TOP?`<h2 id="sec-top">선수 순위 ${PREV_TOP?'':`<span class="muted">${TOP.season} 정규시즌</span>`}</h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
@@ -132,6 +134,7 @@ function home(){ // [HOME-01]
     <div class="card list">${HOME_LINKS.map(l=>`<a class="row" href="${(IS_PHONE&&l.murl)||l.url}" target="_blank" rel="noopener"><span><b>${l.name}</b><br><span class="muted">${l.desc}</span></span></a>`).join('')}</div>
   `,{tab:'home'});
   newsSlider();
+  raceDraw(); // 고른 구단 버튼이 가려져 있으면 보이게 옆으로 넘김
 }
 /* [HOME-08] 주요 뉴스: GitHub Actions(scraper/news.py)가 한국 시간 낮에 한 시간마다 네이버 뉴스 검색으로 받아 둔 data/news.json.
    제목·언론사·시간·원문 링크만 보여 줌. 받기 전·실패하면 회색 자리만 */
@@ -220,6 +223,51 @@ function exhStandings(){
   rows.sort((a,b)=>b.pct-a.pct||b.w-a.w);
   rows.forEach(r=>r.rank=1+rows.filter(x=>x.pct>r.pct).length);
   return {season:p.season,rows};
+}
+// [HOME-RACE] 순위 레이스: 승패 마진(승−패) 선 그래프. 고른 구단만 색, 나머지 9팀은 연한 바탕, 5위 팀은 점선
+// 데이터: 그 시즌 날짜별 순위(race.json daily, 2027~) → 없으면 그 시즌 월말 순위(league.json monthly) → 새 시즌 시범경기 전이면 지난 시즌 월말(race.json prev)
+// 새 시즌 시범경기 첫날부터는 새 시즌 화면 (정규시즌 개막 뒤 이틀치가 쌓이기 전까지는 빈 칸)
+let RACE_SEL=null;
+function raceData(){
+  const L=REAL?.league;if(!L)return null;
+  const ex=REAL.schedule?.exhibition,exDays=Object.keys(ex?.games||{}).sort(),today=kstToday();
+  const exStarted=s=>ex?.season===s&&exDays.length&&today>=exDays[0];
+  const season=ex&&ex.season>L.season&&exStarted(ex.season)?ex.season:L.season;
+  const rowsOf=a=>a.map(r=>Array.isArray(r)?{team:r[0],rank:r[1],w:r[2],l:r[3],d:r[4],gb:r[5]}:r);
+  const months=m=>Object.entries(m||{}).filter(([k])=>!k.startsWith('_'));
+  const daily=RACE?.season===season?Object.entries(RACE.daily||{}):[];
+  if(daily.length>=2)return{season,daily:true,pts:daily.map(([d,a])=>({x:d,rows:rowsOf(a)}))};
+  const mon=season===L.season?months(L.monthly):[];
+  if(mon.length>=2)return{season,pts:mon.map(([m,a])=>({x:m,rows:rowsOf(a)}))};
+  const pv=RACE?.prev;
+  if(pv&&pv.season<season&&!exStarted(season)&&months(pv.monthly).length>=2)return{season:pv.season,pts:months(pv.monthly).map(([m,a])=>({x:m,rows:rowsOf(a)}))};
+  return{season,pts:[]};
+}
+function raceHtml(){
+  const R=raceData();
+  if(!R||RACE===undefined)return dataMsg('순위');
+  if(!R.pts.length)return `<p class="muted rc-empty">개막일부터 출발!</p>`;
+  const last=R.pts.at(-1).rows,codes=TEAMS.filter(t=>!t.fa&&last.some(r=>r.team===t.code)).map(t=>t.code);
+  const favs=fav.get().teams.filter(c=>codes.includes(c));
+  const sel=codes.includes(RACE_SEL)?RACE_SEL:favs[0]||[...last].sort((a,b)=>a.rank-b.rank)[0].team;
+  const me=last.find(r=>r.team===sel),c=team(sel).color,ended=me.w+me.l+me.d>=144;
+  const top=last.filter(r=>r.rank===1),second=[...last].sort((a,b)=>a.rank-b.rank).find(r=>r.rank>1);
+  const gap=me.gb?`1위와 ${me.gb}경기 차`:top.length>1?'공동 1위':second?`2위와 ${second.gb}경기 차`:'';
+  const mg=me.w-me.l;
+  return `<div class="rc-chips">${codes.map(t=>`<button class="${t===sel?'on':''}" style="--c:${team(t).color}" onclick="raceDraw('${t}')">${team(t).name}${favs.includes(t)?' ★':''}</button>`).join('')}</div>
+    <div class="rc-sum"><b style="color:${c}">${team(sel).name} ${ended?'정규시즌 ':''}${me.rank}위</b><span>승패 ${mg>0?'+':''}${mg}${gap?' · '+gap:''}</span></div>
+    ${raceChart(R,sel)}
+    <div class="rc-ft"><span><u style="border-color:${c}"></u>${team(sel).name}</span><span><i></i>5위 팀</span><span>0 = 승률 5할</span></div>`;
+}
+function raceDraw(t){
+  if(t)RACE_SEL=t;
+  const box=document.getElementById('race-box');if(!box)return;
+  const x=box.querySelector('.rc-chips')?.scrollLeft||0;
+  box.innerHTML=raceHtml();
+  const yr=document.getElementById('race-yr');if(yr)yr.textContent=raceData()?.season||'';
+  const ch=box.querySelector('.rc-chips');if(!ch)return;
+  ch.scrollLeft=x;const on=ch.querySelector('.on');
+  if(on&&(on.offsetLeft<ch.scrollLeft||on.offsetLeft+on.offsetWidth>ch.scrollLeft+ch.clientWidth))ch.scrollLeft=on.offsetLeft-(ch.clientWidth-on.offsetWidth)/2;
 }
 const kstToday=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const mdDot=d=>d.slice(5).split('-').map(Number).join('.');
@@ -689,6 +737,7 @@ function payTeam(){ // 10개 구단 총연봉 표가 있는 화면: 관심 구�
 function screenList(){
   const L=[],add=(t,s,h,k,j)=>L.push({t,s,h,k:nrm(t)+' '+t+' '+k,j});
   add('KBO 순위','홈 · 팀 승·패·승률·게임차','#/home','팀순위 구단순위 승률 승패 게임차 등수 정규시즌 리그','sec-standings');
+  add('순위 레이스','홈 · 구단별 승패 마진 흐름 그래프','#/home','순위변화 순위추이 순위그래프 승패마진 5할 레이스 그래프','sec-race');
   if(TOP) add('선수 순위',`홈 · ${TOP.season} 타자·투수 TOP`,'#/home','개인순위 리더 타이틀','sec-top');
   if(faMarketHtml()) add('FA 시장',`홈 · ${FA_MKT.season} FA 승인·계약 현황`,'#/home','fa 에프에이 자유계약 이적 잔류 계약 스토브리그 미계약','sec-fa');
   if(payTeam()) add('10개 구단 총연봉 순위',`${capYear()} KBO 발표 · 샐러리캡 · 선수 연봉 순위`,`#/records/team/${payTeam()}/pay`,PAY_KW,'pay-teams');
