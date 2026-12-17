@@ -224,7 +224,7 @@ function exhStandings(){
   rows.forEach(r=>r.rank=1+rows.filter(x=>x.pct>r.pct).length);
   return {season:p.season,rows};
 }
-// [HOME-RACE] 순위 레이스: 승패 마진(승−패) 선 그래프. 고른 구단만 색, 나머지 9팀은 연한 바탕, 5위 팀은 점선
+// [HOME-RACE] 순위 레이스: 승패 마진(승−패) 선 그래프. 고른 구단만 색, 나머지 9팀은 연한 바탕
 // 데이터: 그 시즌 날짜별 순위(race.json daily, 2027~) → 없으면 그 시즌 월말 순위(league.json monthly) → 새 시즌 시범경기 전이면 지난 시즌 월말(race.json prev)
 // 새 시즌 시범경기 첫날부터는 새 시즌 화면 (정규시즌 개막 뒤 이틀치가 쌓이기 전까지는 빈 칸)
 let RACE_SEL=null;
@@ -255,9 +255,9 @@ function raceHtml(){
   const gap=me.gb?`1위와 ${me.gb}경기 차`:top.length>1?'공동 1위':second?`2위와 ${second.gb}경기 차`:'';
   const mg=me.w-me.l;
   return `<div class="rc-chips">${codes.map(t=>`<button class="${t===sel?'on':''}" style="--c:${team(t).color}" onclick="raceDraw('${t}')">${team(t).name}${favs.includes(t)?' ★':''}</button>`).join('')}</div>
-    <div class="rc-sum"><b style="color:${c}">${team(sel).name} ${ended?'정규시즌 ':''}${me.rank}위</b><span>승패 ${mg>0?'+':''}${mg}${gap?' · '+gap:''}</span></div>
+    <div class="rc-sum"><b style="color:${c}">${team(sel).name} ${ended?'정규시즌 ':''}${me.rank}위</b><span>승패마진 ${mg>0?'+':''}${mg}${gap?' · '+gap:''}</span></div>
     ${raceChart(R,sel)}
-    <div class="rc-ft"><span><u style="border-color:${c}"></u>${team(sel).name}</span><span><i></i>5위 팀</span><span>0 = 승률 5할</span></div>`;
+    <div class="rc-ft"><span><u style="border-color:${c}"></u>${team(sel).name}</span><span>0 = 승률 5할</span></div>`;
 }
 function raceDraw(t){
   if(t)RACE_SEL=t;
