@@ -6,6 +6,7 @@
 모으는 것
   data/league.json          10개 구단 연도별 최종 순위(최근 10년)  ← 팀 순위(연도별)
                             + 올해 팀간 승패표(h2h)                ← 경기 탭 상대전적
+  data/race.json            올해 날짜별 순위 (하루 1번 쌓음)       ← 홈 순위 레이스 그래프
   data/schedule.json        올해 경기 일정·결과·구장 (+ 3월 시범경기) ← 경기 일정
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
@@ -1345,6 +1346,38 @@ def build_career_ranks(out, this_year):
     return changed
 
 
+# ---------- 순위 레이스 (홈 그래프) ----------
+
+def update_race(out, this_year, rows, games, today, old_league):
+    """홈 '순위 레이스' 그래프용 날짜별 순위. 요청을 늘리지 않고, 하루 1번 받는 공식 순위표를 그날 날짜로 쌓아요.
+    날짜는 일정에서 결과가 나온 마지막 경기일(새벽에 모으면 전날). 경기 수가 그대로면(쉬는 날·시즌 뒤) 더하지 않아요.
+    한 줄 = [구단, 순위, 승, 패, 무, 게임차] (KBO 공식 값 그대로).
+    시즌이 바뀌면 지난 시즌 월말 순위(league.json monthly)를 prev에 옮겨 두어, 새 시즌 시범경기 전까지 그래프에 써요."""
+    path = out / "race.json"
+    old = load(path)
+    if old.get("season") == this_year:
+        daily, prev = dict(old.get("daily", {})), old.get("prev")
+    else:
+        daily = {}
+        prev = old.get("prev")
+        ls = old_league.get("season")
+        if ls and ls != this_year and old_league.get("monthly"):
+            prev = {"season": ls, "monthly": {m: v for m, v in old_league["monthly"].items() if not m.startswith("_")}}
+    played = [d for d, day in games.items()
+              if d.startswith(str(this_year)) and d <= today and any(g.get("score") for g in day)]
+    total = sum(r["g"] or 0 for r in rows or [])
+    # 이미 끝난 시즌(팀당 144경기 모두 끝남)은 새로 쌓기 시작하지 않아요 (끝난 뒤 순위표는 포스트시즌 결과 반영이라 순서가 달라요)
+    if played and len(rows or []) == 10 and total and (daily or total < 1440):
+        day = max(played)
+        last = daily[max(daily)] if daily else None
+        if (last is None or sum(r[2] + r[3] + r[4] for r in last) != total) and (not daily or day >= max(daily)):
+            daily[day] = [[r["team"], r["rank"], r["w"], r["l"], r["d"], r["gb"]] for r in rows]
+    race = {"season": this_year, "daily": dict(sorted(daily.items()))}
+    if prev:
+        race["prev"] = prev
+    return save(path, race)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", action="append", default=[], help="구단 코드 (여러 번 가능). 예: --team lg")
@@ -1422,6 +1455,8 @@ def main():
     season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
                           for d, day in games.items() if d.startswith(str(this_year)))
     print("  비시즌(남은 경기 없음)" if season_over else "  시즌 중")
+    if update_race(out, this_year, standings.get(str(this_year)), games, today, old_league):
+        changed.append("race.json")
 
     print("기록순위 수집")
     changed += archive_prev_season(out, this_year)  # 새 시즌 첫 수집이면 직전 시즌 순위를 먼저 보관해요

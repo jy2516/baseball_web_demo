@@ -785,3 +785,21 @@ body.fa .ldr-g small{color:#111}
 .ssw button{background:none;border:0;padding:4px 11px;font-size:12px;color:var(--sub2);cursor:pointer;min-height:28px}
 .ssw button.on{background:#1c2541;color:#fff;font-weight:700}
 .rk-head{display:flex;align-items:center}
+
+/* [HOME-RACE] 홈 순위 레이스 (승패 마진 그래프). 높이를 늘리지 않게 구단 버튼은 옆으로 넘기는 한 줄 */
+.rc-yr{font-size:11px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 6px;vertical-align:middle}
+.rc-yr:empty{display:none}
+.rc-chips{position:relative;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 8px;padding:0 2px}
+.rc-chips::-webkit-scrollbar{display:none}
+.rc-chips button{flex:none;border:1px solid #ddd;border-radius:14px;padding:2px 9px;font-size:12px;color:#555;background:#fff;cursor:pointer}
+.rc-chips button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.rc-sum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.rc-sum b{font-size:16px}
+.rc-sum span{font-size:12px;color:#555}
+.rc-chart{width:100%;height:auto;display:block}
+.rc-chart .ax{font-size:11px;fill:#888}
+.rc-chart .lb{font-size:11px}
+.rc-ft{font-size:11px;color:#888;margin-top:2px;display:flex;gap:10px}
+.rc-ft i{display:inline-block;width:14px;border-top:1.5px dashed #111;vertical-align:middle;margin-right:3px}
+.rc-ft u{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:3px}
+.rc-empty{text-align:center;margin:14px 0}
