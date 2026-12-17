@@ -804,6 +804,5 @@ body.fa .ldr-g small{color:#111}
 .rc-chart .ax{font-size:11px;fill:#888}
 .rc-chart .lb{font-size:11px}
 .rc-ft{font-size:11px;color:#888;margin-top:2px;display:flex;gap:10px}
-.rc-ft i{display:inline-block;width:14px;border-top:1.5px dashed #111;vertical-align:middle;margin-right:3px}
 .rc-ft u{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:3px}
 .rc-empty{text-align:center;margin:14px 0}
