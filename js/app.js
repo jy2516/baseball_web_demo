@@ -1164,8 +1164,9 @@ function playerDetail(id,sub='basic'){
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+      ${careerRow(p,cols)}
       ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${cols.map(c=>{const v=c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-');return `<td>${rkLink(s,c[0],v,id)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록 없음</td></tr>`}
-      ${careerRow(p,cols)}</table></div>`;
+</table></div>`;
     // [MET-01] 계산 값은 수집 때 scraper/calc.py가 저장해요. 화면은 js/metrics.js 목록대로 보여 주기만 해요
     const kind=isP?'pitcher':'hitter', M=METRICS[kind], L=METRICS.layout[kind];
     const tabs=L.tabs, ti=Math.min(detTab[kind]||0,tabs.length-1), keys=tabs[ti].keys;
@@ -1292,7 +1293,7 @@ function playerMeta(p){ // 수상·이력·신체 (라벨과 값은 같은 글�
   const row=(k,v)=>v?`<div class="r"><span class="k">${k}</span><div class="v">${v}</div></div>`:'';
   return `<div class="hx-meta">${row('수상',hb)}${row('이력',[path,pay].filter(Boolean).join(' · '))}${row('신체',body?esc(body):'')}</div>`;
 }
-function careerRow(p,cols){ // [REC-06] 기본 기록 표 맨 아래 통산 (KBO 공식 통산 기록, 1군)
+function careerRow(p,cols){ // [REC-06] 기본 기록 표 맨 위(머리글 바로 아래) 통산 (KBO 공식 통산 기록, 1군)
   const c=p.career; if(!c||c.G==null) return '';
   const val={g:c.G,w:c.W,era:fx(c.ERA,2),ip:c.IP,so:c.SO,avg:fx(c.AVG,3),h:c.H,hr:c.HR,rbi:c.RBI};
   return `<tr class="tot"><td>통산</td>${cols.map(([k])=>`<td>${val[k]??'-'}</td>`).join('')}</tr>`;

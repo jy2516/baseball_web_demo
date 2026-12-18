@@ -879,8 +879,8 @@ body.fa .say-t.s{background:#111;color:#fff}
 .pct-g{padding:8px 0}.pct-g+.pct-g{border-top:1px solid #eee}
 .pct-gh{font-size:11.5px;font-weight:800;color:var(--sub2);line-height:18px}
 .pct-card .pct-row{padding:5px 0;grid-template-columns:100px 1fr 50px}.pct-card .pct-l{white-space:nowrap}
-/* [REC-06] 기본 기록 표 맨 아래 통산 줄 */
-tr.tot td{font-weight:800;border-top:2px solid #111;background:color-mix(in srgb,var(--team) 7%,#fff)}
+/* [REC-06] 기본 기록 표 맨 위 통산 줄 */
+tr.tot td{font-weight:800;border-bottom:2px solid #111;background:color-mix(in srgb,var(--team) 7%,#fff)}
 /* [REC-21] 맨 위 표: 순위가 높은 기록 칸은 구단 색, 규정 미달은 흐리게 */
 .hx-tbl .h .c{color:var(--team);font-weight:800}
 .hx-tbl .d .c b{color:var(--team)}
