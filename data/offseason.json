@@ -114,6 +114,16 @@
  "foreign": {
   "samsung": [
    {
+    "name": "마타",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 90만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218133800007",
+    "full": "브라이언 마타",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218133800007"
+   },
+   {
     "name": "오러클린",
     "id": "56464",
     "type": "아시아쿼터",
@@ -443,6 +453,26 @@
    }
   ],
   "nc": [
+   {
+    "name": "알렉산더",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 90만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218063551007",
+    "full": "제이슨 알렉산더",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218063551007"
+   },
+   {
+    "name": "줄리엔",
+    "type": "외국인",
+    "status": "신규",
+    "term": "총액 100만 달러",
+    "date": "2026-12-18",
+    "source": "https://www.yna.co.kr/view/AKR20261218063551007",
+    "full": "에드워드 줄리엔",
+    "full_source": "https://www.yna.co.kr/view/AKR20261218063551007"
+   },
    {
     "name": "토다",
     "id": "56911",
