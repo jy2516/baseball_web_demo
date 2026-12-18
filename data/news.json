@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:01+09:00",
+ "updated": "2026-12-18T22:01+09:00",
  "source": "네이버 뉴스 검색",
  "items": [
   {
@@ -7,6 +7,18 @@
    "press": "엑스포츠뉴스",
    "url": "https://www.xportsnews.com/article/2230129",
    "time": "2026-12-18T17:14+09:00"
+  },
+  {
+   "title": "삼성, 오른손 파이어볼러 마타 영입…외국인 선수 구성 완료",
+   "press": "중앙일보",
+   "url": "https://www.joongang.co.kr/article/25488900",
+   "time": "2026-12-18T21:37+09:00"
+  },
+  {
+   "title": "‘1300만 관중을 향해’ 2027년 KBO리그 일정 확정→‘3월 20일 개막’",
+   "press": "스포츠동아",
+   "url": "https://sports.donga.com/sports/article/all/20261218/135228895/1",
+   "time": "2026-12-18T21:22+09:00"
   },
   {
    "title": "'한화 이글스 떠나 404억 대박' 韓 MVP 다시 시동 걸었다!…단 1경기 만...",
@@ -19,18 +31,6 @@
    "press": "스포츠서울",
    "url": "https://www.sportsseoul.com/news/read/1657581?ref=naver",
    "time": "2026-12-18T20:52+09:00"
-  },
-  {
-   "title": "두산 \"정수빈과 4년 더\" 44억 계약…홍창기 내준 LG, 박민 지명",
-   "press": "JTBC",
-   "url": "https://news.jtbc.co.kr/article/NB12333735?influxDiv=NAVER",
-   "time": "2026-12-18T20:44+09:00"
-  },
-  {
-   "title": "\"제 첫 가을야구, KIA에서 해서 좋았습니다\" 떠나는 100억 FA 보상선수의...",
-   "press": "스타뉴스",
-   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121818223087194",
-   "time": "2026-12-18T19:41+09:00"
   }
  ]
 }
