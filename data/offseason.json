@@ -1,7 +1,7 @@
 {
  "_note": "홈 관심 구단 카드의 비시즌 칸에 쓰는 파일. 직접 적는 파일이에요(자동 수집이 덮어쓰지 않아요). FA 이적·잔류는 fa_market.json에서 저절로 가져오니 여기엔 FA 말고 다른 이동만 적어요: 보상선수·트레이드·방출·외국인·입대·전역. moves의 from/to는 구단 코드(입대는 from만, 전역은 to만), date는 발표일, source는 기사. 한 줄을 적으면 from 구단엔 '나감', to 구단엔 '들어옴'으로 보여요. from과 to가 같으면(재계약) '잔류'. camps는 구단별 스프링캠프(1년에 한 번): first/second는 장소, depart/return은 출국·귀국일(발표 전이면 null, 그동안 note를 보여 줌). 개막일·개막전 상대는 schedule.json(KBO 일정)에서 저절로 계산하고, 개막일부터는 이 칸이 오늘 경기로 바뀌어요.",
  "season": 2027,
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "camps_source": "https://www.koreajoongangdaily.com/sports/only-two-kbo-teams-to-hold-2027-spring-training-in-the-us/13019278",
  "camps": {
   "samsung": {
@@ -76,6 +76,17 @@
   }
  },
  "moves": [
+  {
+   "id": "50657",
+   "name": "박민",
+   "pos": "내야수",
+   "kind": "보상선수",
+   "from": "kia",
+   "to": "lg",
+   "detail": "홍창기 FA 보상선수",
+   "date": "2026-12-18",
+   "source": "https://www.starnewskorea.com/sports/2026/12/18/2026121813503029285"
+  },
   {
    "id": "50812",
    "name": "박시후",
