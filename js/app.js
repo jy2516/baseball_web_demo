@@ -1443,7 +1443,7 @@ function tsDraw(){
   const cell=n=>{const d=`${TS.m}-${String(n).padStart(2,'0')}`,os=on(d),o=os.find(o=>!o.cx)||os[0];
     const cls=['ts-c',o?(o.h?'h':'a'):'',o?.cx?'cx':'',d===today?'td':'',d===TS.sel?'sel':'',nx&&nx.d===d?'nx':''].filter(Boolean).join(' ');
     if(!o)return`<div class="${cls}"><i>${n}</i></div>`;
-    const bot=o.cx?'<small>취소</small>':o.r?`<small class="r ${o.r==='승'?'w':o.r==='패'?'l':'d'}">${o.r} ${o.me}:${o.ot}</small>`:`<small>${esc(o.x.time||'')}</small>`;
+    const bot=o.cx?'<small>취소</small>':o.r?`<small class="r ${o.r==='승'?'w':o.r==='패'?'l':'d'}"><u>${o.r}</u>${o.me}:${o.ot}</small>`:`<small>${esc(o.x.time||'')}</small>`;
     return`<button type="button" class="${cls}" onclick="tsPick('${d}')"><i>${n}</i>${o.ps?'<em class="ps">PS</em>':''}${tlogo(o.op)}${bot}</button>`};
   const gs=list.filter(o=>o.d.startsWith(TS.m)&&!o.cx),hm=gs.filter(o=>o.h).length;
   const sel=on(TS.sel),wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];

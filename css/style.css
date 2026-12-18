@@ -834,6 +834,9 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-c .tlogo{width:24px;height:24px;margin:1px 0}
 .ts-c small{font-size:10px;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
 .ts-c small.r{font-weight:800}.ts-c small.w{color:#111}.ts-c small.l,.ts-c small.d{color:#8c8c8c}
+.ts-c small.r u{text-decoration:none;display:inline-block;font-size:9px;line-height:13px;padding:0 3px;border-radius:3px;margin-right:2px;vertical-align:1px}
+.ts-c small.w u{background:var(--team,#111);color:#fff}
+.ts-c small.l u,.ts-c small.d u{background:#ececec;color:#8c8c8c}
 .ts-c.cx{background:#fff;border:1px dashed #d6d6d6}
 .ts-c.cx>*{opacity:.45}
 .ts-c .ps{position:absolute;top:2px;right:3px;font-style:normal;font-size:8px;font-weight:800;color:var(--team,#111)}
@@ -852,4 +855,4 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-ha{font-style:normal;font-size:10px;border-radius:4px;padding:1px 5px;border:1px solid var(--line);color:var(--sub)}
 .ts-ha.h{background:var(--team,#111);color:var(--team-fg,#fff);border-color:transparent}
 .ts-w{font-style:normal;font-weight:800;font-size:12px;border-radius:4px;padding:1px 5px;color:#fff}
-.ts-w.w{background:#111}.ts-w.l,.ts-w.d{background:#9a9a9a}
+.ts-w.w{background:var(--team,#111)}.ts-w.l,.ts-w.d{background:#9a9a9a}
