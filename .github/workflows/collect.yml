@@ -14,6 +14,10 @@ on:
         description: "오늘 이미 모았어도 다시 모으기 (꼭 필요할 때만)"
         type: boolean
         default: false
+      extra_only:
+        description: "세부기록(XR·GPA·선발 등)과 수비 기록만 받기 (선수 기록은 다시 받지 않음, 하루 1번 제한과 따로)"
+        type: boolean
+        default: false
       parks_only:
         description: "구장별 기록만 모으기 (지난 시즌까지 처음 한꺼번에 받을 때)"
         type: boolean
@@ -38,7 +42,7 @@ jobs:
         run: |
           last=$(python3 -c "import json;print((json.load(open('data/meta.json')).get('checked_at') or '')[:10])")
           today=$(TZ=Asia/Seoul date +%F)
-          if [ "$last" = "$today" ] && [ "${{ inputs.force }}" != "true" ]; then
+          if [ "$last" = "$today" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.extra_only }}" != "true" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "오늘($today) 이미 모아서 건너뜀 (다시 모으려면 force를 켜고 실행)" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
@@ -50,7 +54,7 @@ jobs:
         run: pip install -r scraper/requirements.txt
       # 구단을 늘리려면 --team doosan 처럼 덧붙이면 돼요.
       - if: steps.once.outputs.skip != 'true'
-        run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 5000 --park-minutes 70' || '' }}
+        run: python scraper/kbo.py --team lg --team doosan --team kia --team samsung --team lotte --team hanwha --team ssg --team nc --team kt --team kiwoom --max-new 2 ${{ inputs.parks_only && '--parks-only --park-budget 5000 --park-minutes 70' || '' }} ${{ inputs.extra_only && '--extra-only' || '' }}
       # 수집한 데이터가 이상하면(구단이 빠짐, 순위표가 빔, 선수·경기 수 급감 등) 여기서 실패로 끝내요.
       # 그러면 아래 커밋을 하지 않아서 사이트에는 지난번 데이터가 그대로 남아요. 이유는 실행 기록 요약(Summary)에 나와요.
       - name: 데이터 검사
