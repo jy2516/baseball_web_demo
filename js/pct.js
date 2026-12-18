@@ -2,23 +2,23 @@
  * 비교 대상: 그 시즌 규정타석·규정이닝 선수 (KBO 공식 기록실 규정 충족 목록, data/leaders.json)
  * 백분위 = (나보다 못한 선수 + 같은 값 선수의 절반) ÷ (비교 선수 − 1) × 100, 1~100
  * 투수 HR(KBO 표 'HR')은 맞은 홈런이라 '피홈런'으로 표기.
- * 낮을수록 좋은 항목은 뒤집어서 언제나 오른쪽이 좋음. 규정 미달이면 막대 대신 진행도만. */
+ * 낮을수록 좋은 항목은 뒤집어서 언제나 오른쪽이 좋음. 규정 미달이면 막대 대신 진행도만.
+ * [MET-01] 볼넷·삼진 비율, 9이닝당 기록은 여기서 계산하지 않고 수집 때 calc.py가 leaders.json에 저장한 값(bbpct·kpct·k9…)을 써요 */
 (function(){
   let LEADERS=null, loading=null;
   const loadLeaders=()=>loading||(loading=getJSON('leaders.json').then(d=>LEADERS=d).catch(()=>null));
   let PREV=null, ploading=null; // 직전 시즌 규정 충족 목록 (data/prev/leaders.json, 규정 목록 화면의 시즌 스위치)
   const loadPrev=()=>ploading||(ploading=getJSON('prev/leaders.json').then(d=>PREV=d).catch(()=>null));
-  const div=(a,b)=>a!=null&&b?a/b:null;
   const ipOf=r=>{const m=String(r.IP??'').match(/^\s*(\d+)?\s*(?:(\d)\/3)?\s*$/);return m&&(m[1]||m[2])?(+(m[1]||0))+(+(m[2]||0))/3:null};
   const ITEMS={
     hitter:[['종합','OPS',r=>r.OPS??r.ops,1,3],['정확성','타율',r=>r.AVG,1,3],['선구안','출루율',r=>r.OBP,1,3],
-            ['선구안','볼넷 비율',r=>div(r.BB,r.PA),1,'%'],['선구안','삼진 비율',r=>div(r.SO,r.PA),-1,'%'],
+            ['선구안','볼넷 비율',r=>r.bbpct,1,'%'],['선구안','삼진 비율',r=>r.kpct,-1,'%'],
             ['파워','장타율',r=>r.SLG,1,3],['파워','홈런',r=>r.HR,1,0]],
     pitcher:[['실점 억제','평균자책점',r=>r.ERA,-1,2],['실점 억제','WHIP',r=>r.WHIP??r.whip,-1,2],
-             ['탈삼진·제구','9이닝당 탈삼진',r=>div(r.SO*9,ipOf(r)),1,2],['탈삼진·제구','9이닝당 볼넷',r=>div(r.BB*9,ipOf(r)),-1,2],
-             ['탈삼진·제구','9이닝당 피홈런',r=>div(r.HR*9,ipOf(r)),-1,2],['이닝 소화','이닝',r=>ipOf(r),1,'ip']],
+             ['탈삼진·제구','9이닝당 탈삼진',r=>r.k9,1,2],['탈삼진·제구','9이닝당 볼넷',r=>r.bb9,-1,2],
+             ['탈삼진·제구','9이닝당 피홈런',r=>r.hr9,-1,2],['이닝 소화','이닝',r=>ipOf(r),1,'ip']],
   };
-  const fmt=(v,d,r)=>v==null?'-':d==='%'?(v*100).toFixed(1)+'%':d==='ip'?String(r.IP):d===3?v.toFixed(3):d===0?v:v.toFixed(d);
+  const fmt=(v,d,r)=>v==null?'-':d==='%'?v.toFixed(1)+'%':d==='ip'?String(r.IP):d===3?v.toFixed(3):d===0?v:v.toFixed(d);
   function pctile(v,all,dir){
     const n=all.length; if(v==null||n<2) return null;
     let worse=0,same=-1; for(const x of all){if(x===v)same++;else if((x-v)*dir<0)worse++}

@@ -28,7 +28,16 @@
    "OPS": 1.039,
    "MH": 46,
    "RISP": 0.414,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 1.039,
+   "iso": 0.21,
+   "isod": 0.087,
+   "bbk": 0.93,
+   "kpct": 14.3,
+   "bbpct": 13.3,
+   "tto": 30.6,
+   "sbpct": null,
+   "babip": 0.416
   },
   "54529": {
    "AVG": 0.363,
@@ -56,7 +65,16 @@
    "OPS": 0.937,
    "MH": 62,
    "RISP": 0.43,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.937,
+   "iso": 0.164,
+   "isod": 0.047,
+   "bbk": 0.74,
+   "kpct": 10.2,
+   "bbpct": 7.5,
+   "tto": 20.6,
+   "sbpct": null,
+   "babip": 0.384
   },
   "66606": {
    "AVG": 0.356,
@@ -84,7 +102,16 @@
    "OPS": 0.919,
    "MH": 61,
    "RISP": 0.356,
-   "PH-BA": 1.0
+   "PH-BA": 1.0,
+   "ops": 0.919,
+   "iso": 0.129,
+   "isod": 0.078,
+   "bbk": 0.88,
+   "kpct": 12.7,
+   "bbpct": 11.2,
+   "tto": 25.3,
+   "sbpct": null,
+   "babip": 0.403
   },
   "53123": {
    "AVG": 0.331,
@@ -112,7 +139,16 @@
    "OPS": 1.062,
    "MH": 45,
    "RISP": 0.385,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 1.062,
+   "iso": 0.304,
+   "isod": 0.096,
+   "bbk": 0.85,
+   "kpct": 14.8,
+   "bbpct": 12.7,
+   "tto": 33.9,
+   "sbpct": null,
+   "babip": 0.338
   },
   "67893": {
    "AVG": 0.33,
@@ -140,7 +176,16 @@
    "OPS": 0.854,
    "MH": 47,
    "RISP": 0.395,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.854,
+   "iso": 0.095,
+   "isod": 0.099,
+   "bbk": 1.08,
+   "kpct": 13.4,
+   "bbpct": 14.5,
+   "tto": 28.7,
+   "sbpct": null,
+   "babip": 0.383
   },
   "62907": {
    "AVG": 0.32,
@@ -168,7 +213,16 @@
    "OPS": 0.839,
    "MH": 42,
    "RISP": 0.388,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.839,
+   "iso": 0.114,
+   "isod": 0.085,
+   "bbk": 0.89,
+   "kpct": 12.8,
+   "bbpct": 11.4,
+   "tto": 25.5,
+   "sbpct": null,
+   "babip": 0.362
   },
   "50458": {
    "AVG": 0.315,
@@ -196,7 +250,16 @@
    "OPS": 0.756,
    "MH": 39,
    "RISP": 0.353,
-   "PH-BA": 0.357
+   "PH-BA": 0.357,
+   "ops": 0.756,
+   "iso": 0.044,
+   "isod": 0.082,
+   "bbk": 1.34,
+   "kpct": 8.3,
+   "bbpct": 11.1,
+   "tto": 19.4,
+   "sbpct": null,
+   "babip": 0.346
   },
   "53554": {
    "AVG": 0.31,
@@ -224,7 +287,16 @@
    "OPS": 0.795,
    "MH": 38,
    "RISP": 0.369,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.795,
+   "iso": 0.094,
+   "isod": 0.081,
+   "bbk": 0.65,
+   "kpct": 16.4,
+   "bbpct": 10.6,
+   "tto": 27.9,
+   "sbpct": null,
+   "babip": 0.372
   },
   "52605": {
    "AVG": 0.308,
@@ -252,7 +324,16 @@
    "OPS": 1.06,
    "MH": 39,
    "RISP": 0.377,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 1.06,
+   "iso": 0.339,
+   "isod": 0.105,
+   "bbk": 0.83,
+   "kpct": 17.4,
+   "bbpct": 14.3,
+   "tto": 39.3,
+   "sbpct": null,
+   "babip": 0.306
   },
   "78168": {
    "AVG": 0.308,
@@ -280,7 +361,16 @@
    "OPS": 0.786,
    "MH": 31,
    "RISP": 0.346,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.786,
+   "iso": 0.083,
+   "isod": 0.087,
+   "bbk": 0.96,
+   "kpct": 10.9,
+   "bbpct": 10.4,
+   "tto": 22.0,
+   "sbpct": null,
+   "babip": 0.346
   },
   "68525": {
    "AVG": 0.306,
@@ -308,7 +398,16 @@
    "OPS": 0.915,
    "MH": 35,
    "RISP": 0.298,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.915,
+   "iso": 0.238,
+   "isod": 0.065,
+   "bbk": 0.45,
+   "kpct": 17.8,
+   "bbpct": 8.0,
+   "tto": 31.2,
+   "sbpct": null,
+   "babip": 0.327
   },
   "54400": {
    "AVG": 0.305,
@@ -336,7 +435,16 @@
    "OPS": 0.894,
    "MH": 44,
    "RISP": 0.357,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.894,
+   "iso": 0.205,
+   "isod": 0.079,
+   "bbk": 0.74,
+   "kpct": 15.7,
+   "bbpct": 11.7,
+   "tto": 31.5,
+   "sbpct": null,
+   "babip": 0.326
   },
   "56034": {
    "AVG": 0.304,
@@ -364,7 +472,16 @@
    "OPS": 0.967,
    "MH": 51,
    "RISP": 0.308,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.967,
+   "iso": 0.289,
+   "isod": 0.07,
+   "bbk": 0.37,
+   "kpct": 27.4,
+   "bbpct": 10.2,
+   "tto": 44.4,
+   "sbpct": null,
+   "babip": 0.361
   },
   "62947": {
    "AVG": 0.303,
@@ -392,7 +509,16 @@
    "OPS": 0.92,
    "MH": 45,
    "RISP": 0.353,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.92,
+   "iso": 0.238,
+   "isod": 0.076,
+   "bbk": 0.37,
+   "kpct": 27.2,
+   "bbpct": 10.0,
+   "tto": 42.5,
+   "sbpct": null,
+   "babip": 0.377
   },
   "72443": {
    "AVG": 0.301,
@@ -420,7 +546,16 @@
    "OPS": 0.849,
    "MH": 35,
    "RISP": 0.333,
-   "PH-BA": 0.286
+   "PH-BA": 0.286,
+   "ops": 0.849,
+   "iso": 0.161,
+   "isod": 0.086,
+   "bbk": 0.64,
+   "kpct": 18.8,
+   "bbpct": 12.0,
+   "tto": 34.0,
+   "sbpct": null,
+   "babip": 0.348
   },
   "79215": {
    "AVG": 0.301,
@@ -448,7 +583,16 @@
    "OPS": 0.863,
    "MH": 36,
    "RISP": 0.274,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.863,
+   "iso": 0.187,
+   "isod": 0.074,
+   "bbk": 0.69,
+   "kpct": 16.0,
+   "bbpct": 11.0,
+   "tto": 31.0,
+   "sbpct": null,
+   "babip": 0.322
   },
   "67449": {
    "AVG": 0.3,
@@ -476,7 +620,16 @@
    "OPS": 0.774,
    "MH": 39,
    "RISP": 0.357,
-   "PH-BA": 0.533
+   "PH-BA": 0.533,
+   "ops": 0.774,
+   "iso": 0.099,
+   "isod": 0.075,
+   "bbk": 1.04,
+   "kpct": 9.9,
+   "bbpct": 10.3,
+   "tto": 21.5,
+   "sbpct": null,
+   "babip": 0.325
   },
   "54944": {
    "AVG": 0.297,
@@ -504,7 +657,16 @@
    "OPS": 0.908,
    "MH": 38,
    "RISP": 0.313,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.908,
+   "iso": 0.242,
+   "isod": 0.072,
+   "bbk": 0.23,
+   "kpct": 24.5,
+   "bbpct": 5.7,
+   "tto": 35.6,
+   "sbpct": null,
+   "babip": 0.353
   },
   "53764": {
    "AVG": 0.297,
@@ -532,7 +694,16 @@
    "OPS": 0.832,
    "MH": 43,
    "RISP": 0.229,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.832,
+   "iso": 0.16,
+   "isod": 0.078,
+   "bbk": 0.8,
+   "kpct": 12.7,
+   "bbpct": 10.2,
+   "tto": 25.5,
+   "sbpct": null,
+   "babip": 0.321
   },
   "63260": {
    "AVG": 0.294,
@@ -560,7 +731,16 @@
    "OPS": 0.732,
    "MH": 35,
    "RISP": 0.271,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.732,
+   "iso": 0.101,
+   "isod": 0.043,
+   "bbk": 0.37,
+   "kpct": 15.0,
+   "bbpct": 5.6,
+   "tto": 22.2,
+   "sbpct": null,
+   "babip": 0.335
   },
   "55636": {
    "AVG": 0.293,
@@ -588,7 +768,16 @@
    "OPS": 0.802,
    "MH": 45,
    "RISP": 0.342,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.802,
+   "iso": 0.177,
+   "isod": 0.039,
+   "bbk": 0.27,
+   "kpct": 19.4,
+   "bbpct": 5.2,
+   "tto": 28.1,
+   "sbpct": null,
+   "babip": 0.339
   },
   "54730": {
    "AVG": 0.289,
@@ -616,7 +805,16 @@
    "OPS": 0.901,
    "MH": 34,
    "RISP": 0.258,
-   "PH-BA": 0.125
+   "PH-BA": 0.125,
+   "ops": 0.901,
+   "iso": 0.204,
+   "isod": 0.119,
+   "bbk": 0.88,
+   "kpct": 18.6,
+   "bbpct": 16.3,
+   "tto": 38.5,
+   "sbpct": null,
+   "babip": 0.332
   },
   "50500": {
    "AVG": 0.289,
@@ -644,7 +842,16 @@
    "OPS": 0.702,
    "MH": 42,
    "RISP": 0.341,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.702,
+   "iso": 0.073,
+   "isod": 0.051,
+   "bbk": 0.44,
+   "kpct": 13.8,
+   "bbpct": 6.1,
+   "tto": 20.0,
+   "sbpct": null,
+   "babip": 0.338
   },
   "62415": {
    "AVG": 0.288,
@@ -672,7 +879,16 @@
    "OPS": 0.735,
    "MH": 35,
    "RISP": 0.285,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.735,
+   "iso": 0.079,
+   "isod": 0.08,
+   "bbk": 0.78,
+   "kpct": 11.5,
+   "bbpct": 9.0,
+   "tto": 21.3,
+   "sbpct": null,
+   "babip": 0.319
   },
   "69517": {
    "AVG": 0.288,
@@ -700,7 +916,16 @@
    "OPS": 0.814,
    "MH": 41,
    "RISP": 0.322,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.814,
+   "iso": 0.182,
+   "isod": 0.056,
+   "bbk": 0.41,
+   "kpct": 19.3,
+   "bbpct": 7.9,
+   "tto": 30.4,
+   "sbpct": null,
+   "babip": 0.33
   },
   "76290": {
    "AVG": 0.286,
@@ -728,7 +953,16 @@
    "OPS": 0.777,
    "MH": 47,
    "RISP": 0.338,
-   "PH-BA": 1.0
+   "PH-BA": 1.0,
+   "ops": 0.777,
+   "iso": 0.134,
+   "isod": 0.071,
+   "bbk": 0.83,
+   "kpct": 11.3,
+   "bbpct": 9.3,
+   "tto": 22.8,
+   "sbpct": null,
+   "babip": 0.305
   },
   "68050": {
    "AVG": 0.285,
@@ -756,7 +990,16 @@
    "OPS": 0.883,
    "MH": 40,
    "RISP": 0.365,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.883,
+   "iso": 0.245,
+   "isod": 0.068,
+   "bbk": 0.44,
+   "kpct": 21.2,
+   "bbpct": 9.3,
+   "tto": 36.5,
+   "sbpct": null,
+   "babip": 0.309
   },
   "78603": {
    "AVG": 0.285,
@@ -784,7 +1027,16 @@
    "OPS": 0.732,
    "MH": 37,
    "RISP": 0.294,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.732,
+   "iso": 0.061,
+   "isod": 0.101,
+   "bbk": 1.38,
+   "kpct": 9.3,
+   "bbpct": 12.8,
+   "tto": 22.3,
+   "sbpct": null,
+   "babip": 0.318
   },
   "69737": {
    "AVG": 0.283,
@@ -812,7 +1064,16 @@
    "OPS": 0.865,
    "MH": 45,
    "RISP": 0.264,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.865,
+   "iso": 0.222,
+   "isod": 0.077,
+   "bbk": 0.35,
+   "kpct": 25.7,
+   "bbpct": 8.9,
+   "tto": 39.8,
+   "sbpct": null,
+   "babip": 0.343
   },
   "64646": {
    "AVG": 0.283,
@@ -840,7 +1101,16 @@
    "OPS": 0.716,
    "MH": 42,
    "RISP": 0.289,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.716,
+   "iso": 0.084,
+   "isod": 0.066,
+   "bbk": 0.71,
+   "kpct": 12.9,
+   "bbpct": 9.1,
+   "tto": 22.7,
+   "sbpct": null,
+   "babip": 0.32
   },
   "53827": {
    "AVG": 0.283,
@@ -868,7 +1138,16 @@
    "OPS": 0.806,
    "MH": 36,
    "RISP": 0.329,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.806,
+   "iso": 0.185,
+   "isod": 0.055,
+   "bbk": 0.37,
+   "kpct": 15.7,
+   "bbpct": 5.8,
+   "tto": 25.2,
+   "sbpct": null,
+   "babip": 0.303
   },
   "52764": {
    "AVG": 0.283,
@@ -896,7 +1175,16 @@
    "OPS": 0.821,
    "MH": 24,
    "RISP": 0.343,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.821,
+   "iso": 0.189,
+   "isod": 0.066,
+   "bbk": 0.28,
+   "kpct": 28.0,
+   "bbpct": 7.8,
+   "tto": 40.2,
+   "sbpct": null,
+   "babip": 0.361
   },
   "79402": {
    "AVG": 0.282,
@@ -924,7 +1212,16 @@
    "OPS": 0.704,
    "MH": 30,
    "RISP": 0.276,
-   "PH-BA": 0.375
+   "PH-BA": 0.375,
+   "ops": 0.704,
+   "iso": 0.044,
+   "isod": 0.096,
+   "bbk": 0.92,
+   "kpct": 12.3,
+   "bbpct": 11.2,
+   "tto": 23.7,
+   "sbpct": null,
+   "babip": 0.327
   },
   "51907": {
    "AVG": 0.28,
@@ -952,7 +1249,16 @@
    "OPS": 0.788,
    "MH": 41,
    "RISP": 0.303,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.788,
+   "iso": 0.147,
+   "isod": 0.081,
+   "bbk": 0.63,
+   "kpct": 13.4,
+   "bbpct": 8.5,
+   "tto": 24.9,
+   "sbpct": null,
+   "babip": 0.3
   },
   "62234": {
    "AVG": 0.28,
@@ -980,7 +1286,16 @@
    "OPS": 0.747,
    "MH": 37,
    "RISP": 0.336,
-   "PH-BA": 0.286
+   "PH-BA": 0.286,
+   "ops": 0.747,
+   "iso": 0.101,
+   "isod": 0.086,
+   "bbk": 0.69,
+   "kpct": 14.7,
+   "bbpct": 10.2,
+   "tto": 25.8,
+   "sbpct": null,
+   "babip": 0.326
   },
   "51203": {
    "AVG": 0.278,
@@ -1008,7 +1323,16 @@
    "OPS": 0.762,
    "MH": 33,
    "RISP": 0.315,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.762,
+   "iso": 0.16,
+   "isod": 0.046,
+   "bbk": 0.37,
+   "kpct": 15.5,
+   "bbpct": 5.8,
+   "tto": 23.7,
+   "sbpct": null,
+   "babip": 0.31
   },
   "68205": {
    "AVG": 0.278,
@@ -1036,7 +1360,16 @@
    "OPS": 0.707,
    "MH": 37,
    "RISP": 0.286,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.707,
+   "iso": 0.101,
+   "isod": 0.05,
+   "bbk": 0.32,
+   "kpct": 20.2,
+   "bbpct": 6.5,
+   "tto": 28.5,
+   "sbpct": null,
+   "babip": 0.336
   },
   "54812": {
    "AVG": 0.274,
@@ -1064,7 +1397,16 @@
    "OPS": 0.691,
    "MH": 34,
    "RISP": 0.33,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.691,
+   "iso": 0.066,
+   "isod": 0.077,
+   "bbk": 0.67,
+   "kpct": 14.8,
+   "bbpct": 9.8,
+   "tto": 24.8,
+   "sbpct": null,
+   "babip": 0.324
   },
   "66704": {
    "AVG": 0.269,
@@ -1092,7 +1434,16 @@
    "OPS": 0.774,
    "MH": 23,
    "RISP": 0.264,
-   "PH-BA": 1.0
+   "PH-BA": 1.0,
+   "ops": 0.774,
+   "iso": 0.157,
+   "isod": 0.079,
+   "bbk": 0.49,
+   "kpct": 18.1,
+   "bbpct": 8.8,
+   "tto": 29.9,
+   "sbpct": null,
+   "babip": 0.31
   },
   "65653": {
    "AVG": 0.267,
@@ -1120,7 +1471,16 @@
    "OPS": 0.712,
    "MH": 47,
    "RISP": 0.224,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.712,
+   "iso": 0.133,
+   "isod": 0.045,
+   "bbk": 0.22,
+   "kpct": 26.9,
+   "bbpct": 6.0,
+   "tto": 35.1,
+   "sbpct": null,
+   "babip": 0.348
   },
   "64006": {
    "AVG": 0.264,
@@ -1148,7 +1508,16 @@
    "OPS": 0.679,
    "MH": 23,
    "RISP": 0.272,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.679,
+   "iso": 0.081,
+   "isod": 0.07,
+   "bbk": 0.52,
+   "kpct": 16.3,
+   "bbpct": 8.5,
+   "tto": 26.4,
+   "sbpct": null,
+   "babip": 0.308
   },
   "79608": {
    "AVG": 0.259,
@@ -1176,7 +1545,16 @@
    "OPS": 0.707,
    "MH": 23,
    "RISP": 0.283,
-   "PH-BA": 0.154
+   "PH-BA": 0.154,
+   "ops": 0.707,
+   "iso": 0.104,
+   "isod": 0.085,
+   "bbk": 0.75,
+   "kpct": 14.3,
+   "bbpct": 10.8,
+   "tto": 27.1,
+   "sbpct": null,
+   "babip": 0.287
   },
   "79231": {
    "AVG": 0.253,
@@ -1204,7 +1582,16 @@
    "OPS": 0.681,
    "MH": 28,
    "RISP": 0.308,
-   "PH-BA": 0.5
+   "PH-BA": 0.5,
+   "ops": 0.681,
+   "iso": 0.094,
+   "isod": 0.081,
+   "bbk": 0.67,
+   "kpct": 14.7,
+   "bbpct": 9.9,
+   "tto": 25.9,
+   "sbpct": null,
+   "babip": 0.29
   },
   "65207": {
    "AVG": 0.251,
@@ -1232,7 +1619,16 @@
    "OPS": 0.606,
    "MH": 24,
    "RISP": 0.261,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.606,
+   "iso": 0.025,
+   "isod": 0.079,
+   "bbk": 0.74,
+   "kpct": 13.3,
+   "bbpct": 9.8,
+   "tto": 23.1,
+   "sbpct": null,
+   "babip": 0.294
   },
   "50854": {
    "AVG": 0.25,
@@ -1260,7 +1656,16 @@
    "OPS": 0.716,
    "MH": 32,
    "RISP": 0.252,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.716,
+   "iso": 0.153,
+   "isod": 0.063,
+   "bbk": 0.51,
+   "kpct": 15.6,
+   "bbpct": 8.0,
+   "tto": 25.8,
+   "sbpct": null,
+   "babip": 0.277
   },
   "76232": {
    "AVG": 0.249,
@@ -1288,7 +1693,16 @@
    "OPS": 0.797,
    "MH": 26,
    "RISP": 0.232,
-   "PH-BA": 0.333
+   "PH-BA": 0.333,
+   "ops": 0.797,
+   "iso": 0.194,
+   "isod": 0.105,
+   "bbk": 0.93,
+   "kpct": 11.4,
+   "bbpct": 10.6,
+   "tto": 26.3,
+   "sbpct": null,
+   "babip": 0.237
   },
   "79109": {
    "AVG": 0.242,
@@ -1316,7 +1730,16 @@
    "OPS": 0.717,
    "MH": 21,
    "RISP": 0.265,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.717,
+   "iso": 0.153,
+   "isod": 0.08,
+   "bbk": 0.45,
+   "kpct": 20.6,
+   "bbpct": 9.3,
+   "tto": 33.0,
+   "sbpct": null,
+   "babip": 0.28
   },
   "66108": {
    "AVG": 0.239,
@@ -1344,7 +1767,16 @@
    "OPS": 0.659,
    "MH": 23,
    "RISP": 0.294,
-   "PH-BA": 0.0
+   "PH-BA": 0.0,
+   "ops": 0.659,
+   "iso": 0.045,
+   "isod": 0.136,
+   "bbk": 0.72,
+   "kpct": 20.8,
+   "bbpct": 15.1,
+   "tto": 35.9,
+   "sbpct": null,
+   "babip": 0.317
   },
   "78224": {
    "AVG": 0.217,
@@ -1372,7 +1804,16 @@
    "OPS": 0.738,
    "MH": 21,
    "RISP": 0.244,
-   "PH-BA": 0.167
+   "PH-BA": 0.167,
+   "ops": 0.738,
+   "iso": 0.187,
+   "isod": 0.117,
+   "bbk": 0.48,
+   "kpct": 29.4,
+   "bbpct": 14.2,
+   "tto": 48.2,
+   "sbpct": null,
+   "babip": 0.271
   }
  },
  "pitcher": {
@@ -1394,7 +1835,23 @@
    "ER": 40,
    "WHIP": 1.04,
    "name": "곽빈",
-   "team": "두산"
+   "team": "두산",
+   "ip": 161.0,
+   "k9": 11.01,
+   "bb9": 2.18,
+   "h9": 7.21,
+   "hr9": 0.61,
+   "whip": 1.04,
+   "kbb": 5.05,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 81.2,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "55633": {
    "ERA": 3.13,
@@ -1414,7 +1871,23 @@
    "ER": 62,
    "WHIP": 1.08,
    "name": "올러",
-   "team": "KIA"
+   "team": "KIA",
+   "ip": 178.0,
+   "k9": 9.1,
+   "bb9": 3.13,
+   "h9": 6.57,
+   "hr9": 0.71,
+   "whip": 1.08,
+   "kbb": 2.9,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 74.3,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "55268": {
    "ERA": 3.2,
@@ -1434,7 +1907,23 @@
    "ER": 52,
    "WHIP": 1.35,
    "name": "최민석",
-   "team": "두산"
+   "team": "두산",
+   "ip": 146.333,
+   "k9": 7.93,
+   "bb9": 3.32,
+   "h9": 8.79,
+   "hr9": 0.49,
+   "whip": 1.35,
+   "kbb": 2.39,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 72.1,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "64001": {
    "ERA": 3.28,
@@ -1454,7 +1943,23 @@
    "ER": 63,
    "WHIP": 1.08,
    "name": "고영표",
-   "team": "KT"
+   "team": "KT",
+   "ip": 172.667,
+   "k9": 9.54,
+   "bb9": 1.15,
+   "h9": 8.55,
+   "hr9": 0.83,
+   "whip": 1.08,
+   "kbb": 8.32,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 75.6,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "54640": {
    "ERA": 3.49,
@@ -1474,7 +1979,23 @@
    "ER": 71,
    "WHIP": 1.16,
    "name": "네일",
-   "team": "KIA"
+   "team": "KIA",
+   "ip": 183.0,
+   "k9": 7.67,
+   "bb9": 1.87,
+   "h9": 8.61,
+   "hr9": 0.64,
+   "whip": 1.16,
+   "kbb": 4.11,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 74.1,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "53375": {
    "ERA": 3.54,
@@ -1494,7 +2015,23 @@
    "ER": 59,
    "WHIP": 1.25,
    "name": "후라도",
-   "team": "삼성"
+   "team": "삼성",
+   "ip": 150.0,
+   "k9": 5.88,
+   "bb9": 1.86,
+   "h9": 9.42,
+   "hr9": 0.96,
+   "whip": 1.25,
+   "kbb": 3.16,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 71.9,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "69045": {
    "ERA": 3.87,
@@ -1514,7 +2051,23 @@
    "ER": 67,
    "WHIP": 1.11,
    "name": "알칸타라",
-   "team": "키움"
+   "team": "키움",
+   "ip": 155.667,
+   "k9": 7.92,
+   "bb9": 1.1,
+   "h9": 8.9,
+   "hr9": 1.1,
+   "whip": 1.11,
+   "kbb": 7.21,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 72.8,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "65933": {
    "ERA": 4.03,
@@ -1534,7 +2087,23 @@
    "ER": 73,
    "WHIP": 1.33,
    "name": "구창모",
-   "team": "NC"
+   "team": "NC",
+   "ip": 163.0,
+   "k9": 7.34,
+   "bb9": 2.65,
+   "h9": 9.28,
+   "hr9": 1.1,
+   "whip": 1.33,
+   "kbb": 2.77,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 70.1,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "51516": {
    "ERA": 4.12,
@@ -1554,7 +2123,23 @@
    "ER": 66,
    "WHIP": 1.33,
    "name": "김진욱",
-   "team": "롯데"
+   "team": "롯데",
+   "ip": 144.333,
+   "k9": 7.67,
+   "bb9": 3.18,
+   "h9": 8.79,
+   "hr9": 1.12,
+   "whip": 1.33,
+   "kbb": 2.41,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 70.4,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "55130": {
    "ERA": 4.24,
@@ -1574,7 +2159,23 @@
    "ER": 77,
    "WHIP": 1.26,
    "name": "톨허스트",
-   "team": "LG"
+   "team": "LG",
+   "ip": 163.333,
+   "k9": 6.94,
+   "bb9": 1.98,
+   "h9": 9.31,
+   "hr9": 0.88,
+   "whip": 1.26,
+   "kbb": 3.5,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 70.6,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "55239": {
    "ERA": 4.25,
@@ -1594,7 +2195,23 @@
    "ER": 78,
    "WHIP": 1.29,
    "name": "잭로그",
-   "team": "두산"
+   "team": "두산",
+   "ip": 165.333,
+   "k9": 7.57,
+   "bb9": 1.63,
+   "h9": 9.96,
+   "hr9": 1.14,
+   "whip": 1.29,
+   "kbb": 4.63,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 70.2,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "67539": {
    "ERA": 4.27,
@@ -1614,7 +2231,23 @@
    "ER": 71,
    "WHIP": 1.44,
    "name": "나균안",
-   "team": "롯데"
+   "team": "롯데",
+   "ip": 149.667,
+   "k9": 7.7,
+   "bb9": 2.59,
+   "h9": 10.34,
+   "hr9": 1.14,
+   "whip": 1.44,
+   "kbb": 2.98,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 74.2,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "56531": {
    "ERA": 4.28,
@@ -1634,7 +2267,23 @@
    "ER": 76,
    "WHIP": 1.33,
    "name": "로드리게스",
-   "team": "롯데"
+   "team": "롯데",
+   "ip": 159.667,
+   "k9": 10.48,
+   "bb9": 3.16,
+   "h9": 8.85,
+   "hr9": 1.3,
+   "whip": 1.33,
+   "kbb": 3.32,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 74.4,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "61101": {
    "ERA": 4.46,
@@ -1654,7 +2303,23 @@
    "ER": 84,
    "WHIP": 1.34,
    "name": "임찬규",
-   "team": "LG"
+   "team": "LG",
+   "ip": 169.667,
+   "k9": 5.41,
+   "bb9": 2.17,
+   "h9": 9.92,
+   "hr9": 0.69,
+   "whip": 1.34,
+   "kbb": 2.49,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 69.3,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "69446": {
    "ERA": 4.52,
@@ -1674,7 +2339,23 @@
    "ER": 73,
    "WHIP": 1.39,
    "name": "원태인",
-   "team": "삼성"
+   "team": "삼성",
+   "ip": 145.333,
+   "k9": 7.25,
+   "bb9": 2.11,
+   "h9": 10.4,
+   "hr9": 0.37,
+   "whip": 1.39,
+   "kbb": 3.44,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 67.0,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "64021": {
    "ERA": 4.64,
@@ -1694,7 +2375,23 @@
    "ER": 76,
    "WHIP": 1.51,
    "name": "박세웅",
-   "team": "롯데"
+   "team": "롯데",
+   "ip": 147.333,
+   "k9": 7.76,
+   "bb9": 3.24,
+   "h9": 10.38,
+   "hr9": 0.73,
+   "whip": 1.51,
+   "kbb": 2.4,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 68.1,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "56523": {
    "ERA": 4.96,
@@ -1714,7 +2411,23 @@
    "ER": 81,
    "WHIP": 1.41,
    "name": "비슬리",
-   "team": "롯데"
+   "team": "롯데",
+   "ip": 147.0,
+   "k9": 9.73,
+   "bb9": 2.69,
+   "h9": 10.04,
+   "hr9": 0.8,
+   "whip": 1.41,
+   "kbb": 3.61,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 67.2,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   },
   "56911": {
    "ERA": 5.03,
@@ -1734,7 +2447,23 @@
    "ER": 81,
    "WHIP": 1.52,
    "name": "토다",
-   "team": "NC"
+   "team": "NC",
+   "ip": 145.0,
+   "k9": 6.64,
+   "bb9": 3.23,
+   "h9": 10.49,
+   "hr9": 1.3,
+   "whip": 1.52,
+   "kbb": 2.06,
+   "kpct": null,
+   "bbpct": null,
+   "kbbpct": null,
+   "lob": 67.7,
+   "obabip": null,
+   "pip": null,
+   "ppb": null,
+   "qspct": null,
+   "fip": null
   }
  },
  "top": {

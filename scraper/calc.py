@@ -3,28 +3,44 @@
 예외: FIP는 정연 결정(2026-12-08)으로 올해 것만 넣어요. 상수는 KBO 팀 투수 기록 '합계'(리그 전체)로 계산해서,
 스탯티즈·네이버 값과 조금 다를 수 있어요.
 
-계산하는 값 (정연 확인한 목록 A + B)
-  타자  OPS   = 출루율 + 장타율
-        ISO   = 장타율 − 타율
-        BB/K  = 볼넷 ÷ 삼진
-        BABIP = (안타 − 홈런) ÷ (타수 − 삼진 − 홈런 + 희생플라이)
-                ※ 희생플라이는 공식 '기본기록'에 올해 것만 있어서 올해만 계산
-  투수  K/9   = 탈삼진 × 9 ÷ 이닝     (이닝 '123 2/3' → 123.667)
-        BB/9, H/9, HR/9 = 볼넷·피안타·피홈런 × 9 ÷ 이닝
-        WHIP  = (볼넷 + 피안타) ÷ 이닝
-        K/BB  = 탈삼진 ÷ 볼넷
-        FIP   = (13×홈런 + 3×(볼넷+사구) − 2×삼진) ÷ 이닝 + 상수   (올해만, 화면에서 계산)
-                상수 = 리그 평균자책점 − (13×리그 홈런 + 3×(리그 볼넷+리그 사구) − 2×리그 삼진) ÷ 리그 이닝
-        K%·BB% = 탈삼진·볼넷 ÷ 상대 타자 수 × 100   (화면에서 계산)
+[MET-01] 지표 이름·식·소수점 자리·정상 범위는 js/metrics.js 한 곳에 적어요 (이 파일과 화면이 같이 읽어요).
+계산은 이 파일에서만 해요. 화면(js)에서는 계산하지 않고 저장된 값을 보여 주기만 해요.
+
+계산하는 값 (식은 js/metrics.js의 formula)
+  타자  OPS·ISO·순출루율(isod)·BB/K·K%·BB%·TTO%·도루 성공률(sbpct)  ← 모든 시즌
+        BABIP  ← 희생플라이 공식 기록이 올해 것만 있어서 올해만
+  투수  WHIP·K/9·BB/9·H/9·HR/9·K/BB·K%·BB%·K-BB%·LOB%  ← 모든 시즌 (K%·BB%는 상대 타자 수가 있는 1군만)
+        FIP·피BABIP(obabip)·이닝당/타자당 투구수(pip·ppb)·QS 비율(qspct)  ← 올해 1군만
+  KBO 공식 세부기록 값(XR·GPA·땅볼/뜬공 등, metrics.js의 src "kbo")은 계산하지 않고 그대로 옮겨 와요 (merge_detail)
   다가오는 기록 남은 수 = 목표 − 공식 통산 기록
+
+데이터를 다시 계산만 하려면 (수집 없이): python scraper/calc.py --recalc data
 """
+import json
 import re
+import sys
+from pathlib import Path
+
+METRICS_FILE = Path(__file__).resolve().parent.parent / "js" / "metrics.js"
+
+
+def load_metrics(path=METRICS_FILE):
+    """js/metrics.js 의 window.METRICS = { … } 부분을 JSON으로 읽어요."""
+    text = Path(path).read_text(encoding="utf-8")
+    start = text.index("window.METRICS")
+    body = text[text.index("{", start):text.rindex("}") + 1]
+    return json.loads(body)
+
+
+METRICS = load_metrics()
 
 
 def innings(text):
     """공식 이닝 표기 '123 2/3' → 123.667 (계산용). 원래 글자는 그대로 따로 둬요."""
     if text in (None, "", "-"):
         return None
+    if isinstance(text, (int, float)) and not isinstance(text, bool):
+        return float(text)
     m = re.match(r"^\s*(\d+)?\s*(?:(\d)/3)?\s*$", str(text))
     if not m or (m.group(1) is None and m.group(2) is None):
         return None
@@ -39,23 +55,156 @@ def _div(a, b, digits):
     return round(a / b, digits) if _n(a) and _n(b) and b else None
 
 
+def _all(s, *keys):
+    return all(_n(s.get(k)) for k in keys)
+
+
+def _put(s, kind, key, value):
+    """값을 metrics.js 의 소수점 자리로 맞춰 저장해요. 목록에 없는 키면 바로 멈춰요 (이름이 꼬이지 않게)."""
+    m = METRICS[kind].get(key)
+    if m is None or m["src"] != "calc":
+        raise KeyError(f"js/metrics.js에 없는 계산 지표: {kind}.{key}")
+    s[key] = None if value is None else round(value, m["digits"])
+
+
+def _ratio(a, b, pct=False):
+    if not (_n(a) and _n(b)) or not b:
+        return None
+    return a / b * (100 if pct else 1)
+
+
 def add_season_values(s, is_pitcher):
+    """한 시즌 기록(공식 값)에 계산 값을 더해요. 몇 번 불러도 결과가 같아요."""
     if is_pitcher:
+        k = "pitcher"
         ip = innings(s.get("IP"))
         s["ip"] = round(ip, 3) if ip is not None else None
-        per9 = lambda k: _div(s[k] * 9, ip, 2) if _n(s.get(k)) else None
-        s["k9"], s["bb9"], s["h9"], s["hr9"] = per9("SO"), per9("BB"), per9("H"), per9("HR")
-        s["whip"] = _div(s["BB"] + s["H"], ip, 2) if _n(s.get("BB")) and _n(s.get("H")) else None
-        s["kbb"] = _div(s.get("SO"), s.get("BB"), 2)
+        per9 = lambda key: s[key] * 9 / ip if _n(s.get(key)) and ip else None
+        _put(s, k, "k9", per9("SO"))
+        _put(s, k, "bb9", per9("BB"))
+        _put(s, k, "h9", per9("H"))
+        _put(s, k, "hr9", per9("HR"))
+        _put(s, k, "whip", (s["BB"] + s["H"]) / ip if _all(s, "BB", "H") and ip else None)
+        _put(s, k, "kbb", _ratio(s.get("SO"), s.get("BB")))
+        tbf = s.get("TBF")
+        kp, bp = _ratio(s.get("SO"), tbf, True), _ratio(s.get("BB"), tbf, True)
+        _put(s, k, "kpct", kp)
+        _put(s, k, "bbpct", bp)
+        _put(s, k, "kbbpct", kp - bp if kp is not None and bp is not None else None)
+        lob = None
+        if _all(s, "H", "BB", "HBP", "R", "HR"):
+            on = s["H"] + s["BB"] + s["HBP"]
+            den = on - 1.4 * s["HR"]
+            lob = (on - s["R"]) / den * 100 if den > 0 else None
+        _put(s, k, "lob", lob)
+        # 올해 기본기록에서 더해 넣은 항목(희생번트·투구수·QS)과 세부기록(GS)이 있을 때만
+        bip = s["TBF"] - s["BB"] - s["HBP"] - s["SO"] - s["HR"] - s["SAC"] if _all(s, "TBF", "BB", "HBP", "SO", "HR", "SAC") else None
+        _put(s, k, "obabip", (s["H"] - s["HR"]) / bip if bip and _all(s, "H", "HR") else None)
+        _put(s, k, "pip", _ratio(s.get("NP"), ip))
+        _put(s, k, "ppb", _ratio(s.get("NP"), tbf))
+        _put(s, k, "qspct", _ratio(s.get("QS"), s.get("GS"), True))
+        s.setdefault("fip", None)  # FIP는 리그 상수가 필요해서 add_fip에서 (올해 1군만)
     else:
-        obp, slg, avg = s.get("OBP"), s.get("SLG"), s.get("AVG")
-        s["ops"] = round(obp + slg, 3) if _n(obp) and _n(slg) else None
-        s["iso"] = round(slg - avg, 3) if _n(slg) and _n(avg) else None
-        s["bbk"] = _div(s.get("BB"), s.get("SO"), 2)
-        if all(_n(s.get(k)) for k in ("H", "HR", "AB", "SO", "SF")):
-            s["babip"] = _div(s["H"] - s["HR"], s["AB"] - s["SO"] - s["HR"] + s["SF"], 3)
-        else:
-            s["babip"] = None
+        k = "hitter"
+        obp, slg, avg, pa = s.get("OBP"), s.get("SLG"), s.get("AVG"), s.get("PA")
+        _put(s, k, "ops", obp + slg if _n(obp) and _n(slg) else None)
+        _put(s, k, "iso", slg - avg if _n(slg) and _n(avg) else None)
+        _put(s, k, "isod", obp - avg if _n(obp) and _n(avg) else None)
+        _put(s, k, "bbk", _ratio(s.get("BB"), s.get("SO")))
+        _put(s, k, "kpct", _ratio(s.get("SO"), pa, True))
+        _put(s, k, "bbpct", _ratio(s.get("BB"), pa, True))
+        _put(s, k, "tto", (s["HR"] + s["BB"] + s["SO"]) / pa * 100 if _all(s, "HR", "BB", "SO") and _n(pa) and pa else None)
+        _put(s, k, "sbpct", _ratio(s.get("SB"), (s.get("SB") or 0) + (s.get("CS") or 0), True) if _all(s, "SB", "CS") else None)
+        babip = None
+        if _all(s, "H", "HR", "AB", "SO", "SF"):
+            den = s["AB"] - s["SO"] - s["HR"] + s["SF"]
+            babip = (s["H"] - s["HR"]) / den if den else None
+        _put(s, k, "babip", babip)
+
+
+def add_fip(s, fip):
+    """올해 1군 투수 기록에 FIP를 더해요. fip = league.json 의 fip (상수·시즌)."""
+    ok = fip and fip.get("season") == s.get("y") and s.get("level") == "1군" and _all(s, "HR", "BB", "HBP", "SO")
+    ip = s.get("ip")
+    _put(s, "pitcher", "fip", (13 * s["HR"] + 3 * (s["BB"] + s["HBP"]) - 2 * s["SO"]) / ip + fip["const"] if ok and ip else None)
+
+
+# ---------- KBO 공식 세부기록 (data/detail.json) ----------
+#   세부기록 표의 '같은 시즌' 줄을 선수 올해 1군 기록에 옮겨 와요. 옮기는 항목은 metrics.js 에서 src "kbo" 인 것.
+#   기본 기록과 수집 시점이 어긋나 섞이지 않게, 타자는 타율·투수는 평균자책점이 같을 때만 옮겨요.
+SYNC_KEY = {"hitter": "AVG", "pitcher": "ERA"}
+
+
+def kbo_keys(kind):
+    return [key for key, m in METRICS[kind].items() if m["src"] == "kbo"]
+
+
+def merge_detail(s, rec, kind):
+    """rec = detail.json 의 한 선수 줄. 맞춰 넣었으면 True."""
+    if not rec or rec.get("dup"):
+        return False
+    sync = SYNC_KEY[kind]
+    if rec.get(sync) != s.get(sync):
+        return False
+    for key in kbo_keys(kind):
+        s[key] = rec.get(key)
+    return True
+
+
+def finish_players(players, season, fip, detail):
+    """선수 목록 전체의 계산 값을 다시 맞춰요 (수집 때마다, 받아 둔 선수 기록까지 모두)."""
+    for p in players:
+        kind = "pitcher" if p.get("pos") == "투수" else "hitter"
+        rows = p.get("seasons") or []
+        cur = [s for s in rows if s.get("y") == season and s.get("level") == "1군"]
+        for s in rows:
+            if len(cur) == 1 and s is cur[0] and detail and detail.get("season") == season:
+                merge_detail(s, (detail.get(kind) or {}).get(p["id"]), kind)
+            add_season_values(s, kind == "pitcher")
+            if kind == "pitcher":
+                add_fip(s, fip)
+
+
+def finish_leaders(leaders):
+    """규정 충족 목록(leaders.json) 줄에도 같은 계산 값을 더해요 (리그 백분위 막대가 이 값을 써요)."""
+    for kind in ("hitter", "pitcher"):
+        for rec in (leaders.get(kind) or {}).values():
+            add_season_values(rec, kind == "pitcher")
+
+
+def _load(path):
+    path = Path(path)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _save(path, data):
+    text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def recalc(out):
+    """data/ 폴더의 선수·규정 목록 파일에 계산 값을 다시 맞춰요 (수집 없이). 바뀐 파일 목록."""
+    out = Path(out)
+    league, detail = _load(out / "league.json"), _load(out / "detail.json")
+    season, fip = league.get("season"), league.get("fip")
+    changed = []
+    for d in sorted((out / "teams").iterdir()):
+        path = d / "players.json"
+        data = _load(path)
+        if not data.get("players"):
+            continue
+        finish_players(data["players"], season, fip, detail)
+        if _save(path, data):
+            changed.append(f"teams/{d.name}/players.json")
+    leaders = _load(out / "leaders.json")
+    if leaders:
+        finish_leaders(leaders)
+        if _save(out / "leaders.json", leaders):
+            changed.append("leaders.json")
+    return changed
 
 
 # 목표 기록: (공식 항목, 이름, 단위, 목표 목록, 얼마나 남았을 때 보여줄지)
@@ -198,3 +347,10 @@ def fip_constant(lg, season):
     era = lg["ER"] * 9 / ip
     core = (13 * lg["HR"] + 3 * (lg["BB"] + lg["HBP"]) - 2 * lg["SO"]) / ip
     return {"season": season, "const": round(era - core, 3), "lgERA": round(era, 2)}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--recalc":
+        print("바뀐 파일:", ", ".join(recalc(sys.argv[2])) or "없음")
+    else:
+        sys.exit("사용: python scraper/calc.py --recalc data")

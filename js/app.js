@@ -949,6 +949,10 @@ function rkLink(s,col,v,id){
   if(!k||v==='-'||s.level!=='1군'||s.y!==(TOP?.season||new Date().getFullYear())) return v;
   return `<a class="rk-num" href="#/records/rank/${k}/${id}">${v}<i>›</i></a>`;
 }
+/* [MET-01] 지표 표시: 이름·소수점·용어 설명은 js/metrics.js 에서만 가져와요 (여기서 계산하지 않음) */
+const detTab={hitter:0,pitcher:0}; // 세부 지표 표에서 고른 탭
+function mFmt(kind,key,v,unit){const m=METRICS[kind][key];if(typeof v!=='number'||!m)return '-';return v.toFixed(m.digits)+(unit&&m.unit?m.unit:'')}
+function mLabel(kind,key){const m=METRICS[kind][key];if(!m)return key;if(!m.term)return m.name;const [sec,tid]=m.term.split(':');return sec==='saber'?sterm(tid,m.name):term(tid,m.name)}
 let trendAll=false; // 연도별 추세: 최근 5년 / 전체
 /* [REC-12] 수상·달성 기록. 수상은 data/awards.json(KBO 공식 수상 페이지), 달성은 1군 통산 기록으로 계산 (다가오는 기록과 같은 기준) */
 const GOALS={h:[['H','안타','개',[500,1000,1500,2000,2500,3000]],['HR','홈런','개',[100,150,200,250,300,350,400,450,500]],['RBI','타점','개',[500,1000,1500]],['SB','도루','개',[100,200,300,400,500]],['G','경기 출장','경기',[500,1000,1500,2000,2500]]],
@@ -1161,24 +1165,44 @@ function playerDetail(id,sub='basic'){
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<p class="rk-hint">올해 1군 기록의 › 숫자를 누르면 리그 순위 확인</p><div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
       ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${cols.map(c=>{const v=c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-');return `<td>${rkLink(s,c[0],v,id)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록 없음</td></tr>`}</table></div>`;
-    // [REC-10] 투수 K%·BB%·K-BB%: 상대한 타자(TBF) 중 삼진·볼넷 비율. 공식 기록으로 식이 하나로 정해진 값만 화면에서 계산해요
-    if(isP) p.seasons.forEach(s=>{if(s.TBF>0&&s.SO!=null&&s.BB!=null){s.kpct=s.SO/s.TBF*100;s.bbpct=s.BB/s.TBF*100;s.kbbpct=s.kpct-s.bbpct}});
-    const calcCols=isP?[['whip',term('whip','WHIP'),2],['k9',term('k9','K/9'),2],['bb9',term('per9','BB/9'),2],['h9',term('per9','H/9'),2],['hr9',term('per9','HR/9'),2],['kbb',term('kbb','K/BB'),2],['kpct',sterm('kpct','K%'),1],['bbpct',sterm('bbpct','BB%'),1],['kbbpct',sterm('kbbpct','K-BB%'),1]]:[['ops',term('ops','OPS'),3],['iso',term('iso','ISO'),3],['bbk',term('bbk','BB/K'),2],['babip',term('babip','BABIP'),3]];
+    // [MET-01] 계산 값은 수집 때 scraper/calc.py가 저장해요. 화면은 js/metrics.js 목록대로 보여 주기만 해요
+    const kind=isP?'pitcher':'hitter', M=METRICS[kind], L=METRICS.layout[kind];
+    const tabs=L.tabs, ti=Math.min(detTab[kind]||0,tabs.length-1), keys=tabs[ti].keys;
     let detail=''; // 세부 지표는 올해 추가 기록 아래에 붙여요
-    if(p.seasons.some(s=>calcCols.some(c=>c[0] in s))) detail=`<h2>세부 지표</h2><div class="card scroll"><table><tr><th>연도</th>${calcCols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
-      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${calcCols.map(c=>`<td>${rkLink(s,c[0],fx(s[c[0]],c[2]),id)}</td>`).join('')}</tr>`).join('')}</table></div>
-      <div class="note">KBO 공식 기록으로 계산한 값.${isP?' K%·BB%는 상대한 타자 중 삼진·볼넷 비율(%). 퓨처스는 상대 타자 수 공식 기록이 없어서 비어 있음':' BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 표시'}</div>`;
-    // [REC-11] 투수 올해 추가 기록: KBO 기본기록 페이지의 공식 값 (피안타율·QS·블론세이브·투구수). 올해 것만 공식 페이지에 있어서
-    // 이번 시즌 1군 기록이 있는 투수만 보여줘요 (지난해 기록만 있으면 칸이 전부 '-'라 숨김)
+    if(p.seasons.some(s=>tabs.some(t=>t.keys.some(k=>k in s)))){
+      const seg=`<div class="seg2 trend-seg">${tabs.map((t,i)=>`<a class="${i===ti?'on':''}" href="javascript:void 0" onclick="detTab.${kind}=${i};const y=window.scrollY;route();window.scrollTo(0,y)">${t.name}</a>`).join('')}</div>`;
+      const note=isP?(ti===0?'9이닝 기준으로 맞춘 값':'K%·BB%는 상대한 타자 중 삼진·볼넷 비율(%), LOB%는 내보낸 주자를 홈에 들이지 않은 비율(%). 퓨처스는 상대 타자 수 공식 기록이 없어서 K%·BB% 비어 있음')
+                    :(ti===0?'순출루율 = 출루율 − 타율. BABIP는 희생플라이 공식 기록이 올해 것만 있어서 올해만 표시':'K%·BB%는 타석 중 삼진·볼넷 비율(%), TTO%는 홈런·볼넷·삼진으로 끝난 타석 비율(%)');
+      detail=`<h2>세부 지표</h2>${seg}<div class="card"><table><tr><th>연도</th>${keys.map(k=>`<th>${mLabel(kind,k)}</th>`).join('')}</tr>
+      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${keys.map(k=>`<td>${rkLink(s,k,mFmt(kind,k,s[k]),id)}</td>`).join('')}</tr>`).join('')}</table></div>
+      <div class="note">KBO 공식 기록으로 계산한 값. ${note}</div>`}
+    // [REC-11] 올해 추가 기록: 올해 1군 기록이 있는 선수만 (지난해 기록만 있으면 칸이 전부 '-'라 숨김)
+    //   투수: KBO 기본기록(피안타율·QS·블론세이브·투구수) + 세부기록(선발·세이브 기회·땅볼/뜬공) + 계산 값(FIP 등)
+    //   타자: KBO 세부기록(XR·GPA·결승타·타석당 투구수·땅볼/뜬공) + 도루 성공률
     const nowY=REAL?.league?.season;
-    const cur=isP&&nowY&&p.seasons.filter(s=>s.level==='1군'&&s.y===nowY).at(-1);
-    if(cur){const has='QS' in cur, pip=cur.NP!=null&&cur.ip?cur.NP/cur.ip:null;
-      // FIP: 올해만. 상수는 KBO 팀 투수 기록 합계(리그 전체)로 구한 값(league.json의 fip)
-      const F=REAL?.league?.fip, fipOk=F&&F.season===cur.y&&cur.ip>0&&[cur.HR,cur.BB,cur.HBP,cur.SO].every(v=>typeof v==='number');
-      const fip=fipOk?(13*cur.HR+3*(cur.BB+cur.HBP)-2*cur.SO)/cur.ip+F.const:null;
-      const items=[[sterm('fip','FIP'),fip!=null?fip.toFixed(2):'-',fip!=null?`평균자책점 ${fx(cur.ERA,2)} · 리그 평균 ${F.lgERA.toFixed(2)}`:'올해 기록이 있을 때만 계산'],[term('oavg','피안타율'),fx(cur.AVG,3)],[term('qs','퀄리티스타트'),cur.QS??'-'],[term('save','블론세이브'),cur.BSV??'-'],['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-'],['이닝당 투구수',pip!=null?pip.toFixed(1):'-']];
-      body+=`<h2>${cur.y} 추가 기록 <small class="muted" style="font-weight:400;font-size:.6em">1군 기록</small></h2><div class="card p-extra">${items.map(([n,v,d])=>`<div class="pe"><small>${n}</small><b>${v}</b>${d?`<i>${d}</i>`:''}</div>`).join('')}</div>
-      <div class="note">${has?'피안타율부터는 KBO 공식 기본기록 값.':'피안타율부터는 다음 데이터 갱신(매일 새벽) 때 채워짐.'} FIP는 KBO 공식 기록으로 계산했고, 상수(${F?F.const.toFixed(2):'-'})는 올해 리그 전체 합계로 구해서 다른 사이트와 조금 다를 수 있음</div>`}
+    const cur=nowY&&p.seasons.filter(s=>s.level==='1군'&&s.y===nowY).at(-1);
+    if(cur){
+      const v=k=>mFmt(kind,k,cur[k],true), has=k=>cur[k]!=null;
+      const kboDone=kbo=>kbo.some(has); // 세부기록을 옮겨 왔는지
+      let items, src;
+      if(isP){
+        const F=REAL?.league?.fip, gap=has('fip')&&typeof cur.ERA==='number'?cur.ERA-cur.fip:null;
+        items=[[mLabel(kind,'fip'),v('fip'),has('fip')?(Math.abs(gap)<0.005?'평균자책점과 같음':`평균자책점이 ${Math.abs(gap).toFixed(2)} ${gap<0?'낮음':'높음'}`)+(F?` · 리그 평균 ${F.lgERA.toFixed(2)}`:''):'올해 기록이 있을 때만 계산'],
+          [term('oavg','피안타율'),fx(cur.AVG,3)],[mLabel(kind,'obabip'),v('obabip'),has('obabip')?'인플레이 타구 피안타율':''],
+          [term('qs','퀄리티스타트'),cur.QS??'-',has('qspct')&&cur.GS?`선발 ${cur.GS}경기 중 ${v('qspct')}`:''],
+          [term('save','블론세이브'),cur.BSV??'-',cur.SVO?`세이브 기회 ${cur.SVO}번 중 ${cur.SV??0}세이브`:''],
+          [mLabel(kind,'GO/AO'),v('GO/AO'),has('GO')&&has('AO')?`땅볼 ${cur.GO} · 뜬공 ${cur.AO}`:''],
+          ['투구수',cur.NP!=null?cur.NP.toLocaleString('ko-KR'):'-'],[mLabel(kind,'pip'),v('pip')],[mLabel(kind,'ppb'),v('ppb')]];
+        src=('QS' in cur?'피안타율·퀄리티스타트·블론세이브·투구수는 KBO 공식 기본기록 값':'피안타율부터는 다음 데이터 갱신(매일 새벽) 때 채워짐')+
+          (kboDone(['GS','SVO','GO/AO'])?', 선발·세이브 기회·땅볼/뜬공은 KBO 공식 세부기록 값.':'. 땅볼/뜬공·선발 경기는 KBO 세부기록을 받는 대로 채워짐.')+
+          ` FIP·피BABIP·투구수 비율은 공식 기록으로 계산. FIP 상수(${F?F.const.toFixed(2):'-'})는 올해 리그 전체 합계로 구해서 다른 사이트와 조금 다를 수 있음`;
+      }else{
+        const sub={XR:'추정 득점',GPA:'출루·장타 종합','GO/AO':has('GO')&&has('AO')?`땅볼 ${cur.GO} · 뜬공 ${cur.AO}`:'',sbpct:has('sbpct')?`도루 ${cur.SB} · 실패 ${cur.CS}`:''};
+        items=L.cards.map(k=>[mLabel(kind,k),v(k),sub[k]||'']);
+        src=kboDone(['XR','GPA','P/PA'])?'도루 성공률만 공식 기록으로 계산, 나머지는 KBO 공식 세부기록 값':'XR·GPA·결승타·타석당 투구수·땅볼/뜬공은 KBO 세부기록을 받는 대로 채워짐. 도루 성공률은 공식 기록으로 계산';
+      }
+      body+=`<h2>${cur.y} 추가 기록 <small class="muted" style="font-weight:400;font-size:.6em">1군 기록</small></h2><div class="card p-extra">${items.map(([n,val,d])=>`<div class="pe"><small>${n}</small><b>${val}</b>${d?`<i>${d}</i>`:''}</div>`).join('')}</div>
+      <div class="note">${src}</div>`}
     body+=detail;
     if(isP&&p.pitchMix) body+=`<h2>구종 비율</h2><div class="card">${p.pitchMix.map(([n,v])=>{const pid={직구:'fastball',슬라이더:'slider',체인지업:'changeup',커브:'curve'}[n];
       return `<div style="margin:6px 0">${pitchTerm(pid,n)} <span class="muted">${v}%</span><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')}</div>`;
