@@ -456,6 +456,19 @@
     "AVG": 1.0
    }
   },
+  "79231": {
+   "team": "doosan",
+   "name": "정수빈",
+   "pos": "외야수",
+   "squad": "1군",
+   "no": "31",
+   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79231.jpg",
+   "last": {
+    "y": 2026,
+    "ERA": null,
+    "AVG": 0.253
+   }
+  },
   "66209": {
    "team": "doosan",
    "name": "조수행",
@@ -1212,20 +1225,6 @@
     "y": 2026,
     "ERA": null,
     "AVG": 0.214
-   }
-  },
-  "79231": {
-   "team": "fa",
-   "club": null,
-   "name": "정수빈",
-   "pos": "외야수",
-   "squad": "FA",
-   "no": null,
-   "photo": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79231.jpg",
-   "last": {
-    "y": 2026,
-    "ERA": null,
-    "AVG": 0.253
    }
   },
   "50500": {
