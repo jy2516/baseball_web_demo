@@ -74,7 +74,7 @@
     const n=cnt, rows=ITEMS[kind].filter(([,lab])=>!(grp==='불펜'&&lab==='이닝')).map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
       return {grp,lab,dir,n,pc,v:fmt(v,d,me),rk:v==null?null:1+all.filter(x=>(x-v)*dir>0).length}});
-    const groups=[...new Set(rows.map(r=>r.grp))].map(g=>`<div class="pct-g"><div class="pct-gh">${g}</div>${rows.filter(r=>r.grp===g).map(r=>`<div class="pct-row"><span class="pct-l">${r.lab}</span>
+    const groups=[...new Set(rows.map(r=>r.grp))].map(g=>`<div class="pct-g">${rows.filter(r=>r.grp===g).map(r=>`<div class="pct-row"><span class="pct-l">${r.lab}</span>
         <span class="pct-bar"><i class="${r.pc==null?'':tone(r.pc)}" style="width:${r.pc??0}%"></i><b class="${r.pc==null?'':tone(r.pc)}" style="left:${r.pc??0}%">${r.pc??'-'}</b></span>
         <span class="pct-v">${r.v}</span></div>`).join('')}</div>`).join('');
     return sayHtml(p,kind,yr,rows)+head+`<div class="card pct-card">${qual}${groups}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
