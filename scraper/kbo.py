@@ -11,6 +11,7 @@
   data/teams/<팀>/team.json  올해 성적, 월별 순위, 10년 순위, 다가오는 기록
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
   data/teams/sangmu/players.json 상무 복무 선수 (원소속 구단·전역 예정 달)
+  data/detail.json          올해 KBO 공식 세부기록 (XR·GPA·땅볼/뜬공 등, 선수 화면 '추가 기록')
   data/meta.json            마지막 확인 시각, 마지막 변경 시각
 
 사용법:
@@ -986,6 +987,60 @@ def collect_leaders(k):
     return out
 
 
+# ---------- KBO 공식 세부기록 (구단별 전체 선수, 올해) ----------
+#   타자: 장타·땅볼/뜬공 아웃·결승타·BB/K·타석당 투구수·ISOP·XR·GPA
+#   투수: 선발·선발승·구원승·경기 마무리·세이브 기회·병살 유도·땅볼/뜬공 아웃
+#   기록순위 페이지는 구단을 고르면 규정 미달 선수까지 모두 나와요. 구단 10개 × 1~2쪽, 투수·타자 합쳐 하루 30번 안팎 요청.
+#   끝난 시즌은 다시 받지 않아요 (data/detail.json 을 그대로 써요).
+DETAIL = "detail.json"
+DETAIL_PAGES = {"hitter": "/Record/Player/HitterBasic/Detail1.aspx", "pitcher": "/Record/Player/PitcherBasic/Detail1.aspx"}
+
+
+def parse_detail(html):
+    """세부기록 표 한 쪽 → [(선수 id, {머리글: 값})], 다음 쪽 번호가 있으면 그 번호."""
+    doc = soup(html)
+    table = doc.find("table")
+    rows = []
+    if table and table.find("thead"):
+        head = [th.get_text(strip=True) for th in table.find("thead").find_all("th")]
+        for tr in table.select("tbody tr"):
+            a = tr.find("a")
+            m = re.search(r"playerId=(\d+)", a.get("href", "")) if a else None
+            row = cells(tr)
+            if m and len(row) == len(head):
+                rec = {h: num(v) for h, v in zip(head, row) if h not in ("순위", "선수명", "팀명")}
+                rec["name"], rec["team"] = row[1], row[2]
+                rows.append((m.group(1), rec))
+    cur = doc.select_one("a[id$='ucPager_btnNo1'].on, a.on[id*='ucPager_btnNo']")
+    now = int(cur.get_text(strip=True)) if cur and cur.get_text(strip=True).isdigit() else 1
+    nxt = doc.find("a", href=re.compile(rf"ucPager\$btnNo{now + 1}'"))
+    return rows, (now + 1 if nxt else None)
+
+
+def collect_detail(k, this_year):
+    """구단마다 세부기록 표를 모든 쪽 넘기며 모아요. 같은 선수가 두 구단에 나오면(시즌 중 이적) dup 표시만 하고 쓰지 않아요."""
+    out = {"hitter": {}, "pitcher": {}}
+    for kind, path in DETAIL_PAGES.items():
+        first = k.get(path)
+        season = soup(first).select_one("select[name$='ddlSeason'] option[selected]")
+        if season and num(season.get("value")) != this_year:
+            raise RuntimeError(f"세부기록 시즌이 {season.get('value')}년이에요 (올해 {this_year}년)")
+        for code, (kbo_code, _) in TEAMS.items():
+            html = k.postback(path, first, {"__EVENTTARGET": P + "ddlTeam$ddlTeam", P + "ddlTeam$ddlTeam": kbo_code})
+            while True:
+                rows, nxt = parse_detail(html)
+                for pid, rec in rows:
+                    if pid in out[kind]:
+                        out[kind][pid] = {"dup": True, "name": rec["name"]}
+                    else:
+                        out[kind][pid] = rec
+                if not nxt:
+                    break
+                html = k.postback(path, html, {"__EVENTTARGET": P + f"ucPager$btnNo{nxt}"})
+    print(f"  세부기록 타자 {len(out['hitter'])}명, 투수 {len(out['pitcher'])}명")
+    return out
+
+
 # 홈 화면 순위표. 누적 기록(승·홈런·도루)은 KBO가 전체 선수로 매긴 순위를 그대로,
 # 비율 기록(평균자책·OPS·9이닝당 탈삼진)은 규정 충족 선수만으로 순위를 매겨요 (KBO 방식과 같아요).
 TOP_N = 10
@@ -1470,9 +1525,24 @@ def main():
             base = collect_leaders(k)
         leaders = {"season": this_year, "final": season_over, **base}
         leaders["top"] = collect_top(k, leaders)
+    calc.finish_leaders(leaders)
     if save(out / "leaders.json", leaders):
         changed.append("leaders.json")
     # 홈 화면 순위표(top.json)는 선수 기록을 모은 뒤 기록별 순위와 함께 만들어요 (아래 top_with_ranks)
+
+    print("세부기록 수집")
+    old_detail = load(out / DETAIL)
+    detail = old_detail if old_detail.get("season") == this_year else {}
+    if not (season_over and detail.get("final")):  # 끝난 시즌 세부기록은 다시 받지 않아요
+        try:
+            got = collect_detail(k, this_year)
+            if got["hitter"] or got["pitcher"]:
+                detail = {"season": this_year, "final": season_over, **got,
+                          "source": {kind: BASE + path for kind, path in DETAIL_PAGES.items()}}
+        except Exception as e:  # 실패하면 지난번 값을 그대로 둬요 (선수 화면에는 맞는 시즌 값만 나와요)
+            print(f"  ! 세부기록 수집 실패: {e}")
+    if detail and save(out / DETAIL, detail):
+        changed.append(DETAIL)
 
     # 처음 받는 구단은 한 번에 max_new개까지만 (KBO 서버 부담을 나누려고요). 나머지는 다음 실행 때.
     new = [t for t in teams if not (out / "teams" / t / "players.json").exists()]
@@ -1509,6 +1579,7 @@ def main():
                 p["fa"] = {"from": s["from"], "term": s.get("term"), "date": s.get("date")}
                 if p["no"] is None and p["id"] in prev:
                     p["squad"] = prev[p["id"]].get("squad", p["squad"])
+        calc.finish_players(players, this_year, league.get("fip"), detail)
         calc.add_features(players, leaders, this_year, calc.upcoming(players))
         if save(out / "teams" / t / "players.json", {"team": t, "first_squad_as_of": as_of, "players": players}):
             changed.append(f"teams/{t}/players.json")
@@ -1535,6 +1606,7 @@ def main():
         print(f"  ! 상무 수집 실패: {e}")
         sangmu = load(out / "teams" / SANGMU_CODE / "players.json").get("players", [])
     sangmu_ids = {p["id"] for p in sangmu}
+    calc.finish_players(sangmu, this_year, league.get("fip"), detail)
     calc.add_features(sangmu, leaders, this_year, calc.upcoming(sangmu))
     for p in sangmu:  # '상무 묶음' 안 팀 내 순위는 뜻이 없어요
         if (p["features"].get("top") or {}).get("scope") == "팀":
@@ -1554,6 +1626,7 @@ def main():
 
     print("구단 명단 밖 선수 수집")
     fa_players = collect_free_agents(k, out, leaders, this_year, season_over, now, fa_unsigned, prev)
+    calc.finish_players(fa_players, this_year, league.get("fip"), detail)
     calc.add_features(fa_players, leaders, this_year, calc.upcoming(fa_players))
     for p in fa_players:  # 'FA 선수끼리' 순위는 뜻이 없어서 팀 내 순위는 빼요 (리그 순위만)
         if (p["features"].get("top") or {}).get("scope") == "팀":  # 'FA 묶음' 안 순위라 뜻이 없어요
@@ -1571,6 +1644,8 @@ def main():
     except Exception as e:  # 구장별 기록이 실패해도 나머지 저장은 계속
         print(f"  ! 구장별 기록 수집 실패: {e}")
 
+    # [MET-01] 이번에 받지 않은 구단 파일까지 계산 값을 같은 식(calc.py)·같은 자리수(js/metrics.js)로 맞춰요 (보통은 바뀌는 것 없음)
+    changed += [c for c in calc.recalc(out) if c not in changed]
     changed += build_ranks(out, leaders, this_year)
     if save(out / "top.json", top_with_ranks(out, this_year, leaders)):
         changed.append("top.json")

@@ -41,7 +41,12 @@
      "ops": 0.657,
      "iso": 0.12,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.031,
+     "kpct": 18.0,
+     "bbpct": 4.5,
+     "tto": 22.5,
+     "sbpct": null
     },
     {
      "y": 2022,
@@ -70,7 +75,12 @@
      "ops": 0.834,
      "iso": 0.137,
      "bbk": 0.53,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 17.9,
+     "bbpct": 9.5,
+     "tto": 29.4,
+     "sbpct": 20.0
     },
     {
      "y": 2023,
@@ -99,7 +109,12 @@
      "ops": 0.649,
      "iso": 0.094,
      "bbk": 0.66,
-     "babip": null
+     "babip": null,
+     "isod": 0.107,
+     "kpct": 20.8,
+     "bbpct": 13.6,
+     "tto": 35.1,
+     "sbpct": 72.7
     },
     {
      "y": 2024,
@@ -128,7 +143,12 @@
      "ops": 0.834,
      "iso": 0.168,
      "bbk": 0.53,
-     "babip": null
+     "babip": null,
+     "isod": 0.05,
+     "kpct": 14.7,
+     "bbpct": 7.7,
+     "tto": 25.0,
+     "sbpct": 55.6
     },
     {
      "y": 2025,
@@ -157,7 +177,12 @@
      "ops": 0.7,
      "iso": 0.079,
      "bbk": 0.67,
-     "babip": null
+     "babip": null,
+     "isod": 0.079,
+     "kpct": 15.4,
+     "bbpct": 10.4,
+     "tto": 26.6,
+     "sbpct": 83.3
     },
     {
      "y": 2026,
@@ -189,7 +214,12 @@
      "ops": 0.814,
      "iso": 0.182,
      "bbk": 0.41,
-     "babip": 0.33
+     "babip": 0.33,
+     "isod": 0.056,
+     "kpct": 19.3,
+     "bbpct": 7.9,
+     "tto": 30.4,
+     "sbpct": 0.0
     }
    ],
    "career": {
@@ -312,7 +342,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "tto": 100.0,
+     "sbpct": null
     },
     {
      "y": 2008,
@@ -341,7 +376,12 @@
      "ops": 0.499,
      "iso": 0.04,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 17.9,
+     "bbpct": 0.0,
+     "tto": 17.9,
+     "sbpct": null
     },
     {
      "y": 2009,
@@ -370,7 +410,12 @@
      "ops": 0.685,
      "iso": 0.088,
      "bbk": 0.67,
-     "babip": null
+     "babip": null,
+     "isod": 0.101,
+     "kpct": 18.5,
+     "bbpct": 12.3,
+     "tto": 31.9,
+     "sbpct": 50.0
     },
     {
      "y": 2010,
@@ -399,7 +444,12 @@
      "ops": 0.566,
      "iso": 0.056,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.11,
+     "kpct": 18.4,
+     "bbpct": 8.1,
+     "tto": 27.4,
+     "sbpct": 100.0
     },
     {
      "y": 2011,
@@ -428,7 +478,12 @@
      "ops": 0.623,
      "iso": 0.076,
      "bbk": 0.51,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 13.7,
+     "bbpct": 7.0,
+     "tto": 21.7,
+     "sbpct": 80.0
     },
     {
      "y": 2012,
@@ -457,7 +512,12 @@
      "ops": 0.725,
      "iso": 0.096,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 22.8,
+     "bbpct": 6.7,
+     "tto": 31.1,
+     "sbpct": 77.8
     },
     {
      "y": 2013,
@@ -486,7 +546,12 @@
      "ops": 0.801,
      "iso": 0.159,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 16.1,
+     "bbpct": 8.0,
+     "tto": 27.0,
+     "sbpct": 50.0
     },
     {
      "y": 2014,
@@ -515,7 +580,12 @@
      "ops": 0.799,
      "iso": 0.158,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 16.5,
+     "bbpct": 6.2,
+     "tto": 25.1,
+     "sbpct": 75.0
     },
     {
      "y": 2015,
@@ -544,7 +614,12 @@
      "ops": 0.822,
      "iso": 0.162,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.054,
+     "kpct": 12.7,
+     "bbpct": 6.3,
+     "tto": 22.3,
+     "sbpct": 50.0
     },
     {
      "y": 2016,
@@ -573,7 +648,12 @@
      "ops": 0.869,
      "iso": 0.196,
      "bbk": 0.6,
-     "babip": null
+     "babip": null,
+     "isod": 0.061,
+     "kpct": 15.4,
+     "bbpct": 9.2,
+     "tto": 27.5,
+     "sbpct": 66.7
     },
     {
      "y": 2017,
@@ -602,7 +682,12 @@
      "ops": 0.781,
      "iso": 0.154,
      "bbk": 0.46,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 17.5,
+     "bbpct": 8.1,
+     "tto": 28.5,
+     "sbpct": 0.0
     },
     {
      "y": 2018,
@@ -631,7 +716,12 @@
      "ops": 0.765,
      "iso": 0.131,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.068,
+     "kpct": 17.2,
+     "bbpct": 8.6,
+     "tto": 28.0,
+     "sbpct": 100.0
     },
     {
      "y": 2019,
@@ -660,7 +750,12 @@
      "ops": 0.694,
      "iso": 0.111,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 18.7,
+     "bbpct": 7.5,
+     "tto": 28.2,
+     "sbpct": 66.7
     },
     {
      "y": 2020,
@@ -689,7 +784,12 @@
      "ops": 0.709,
      "iso": 0.118,
      "bbk": 0.36,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 19.8,
+     "bbpct": 7.2,
+     "tto": 28.5,
+     "sbpct": 66.7
     },
     {
      "y": 2021,
@@ -718,7 +818,12 @@
      "ops": 0.663,
      "iso": 0.128,
      "bbk": 0.58,
-     "babip": null
+     "babip": null,
+     "isod": 0.091,
+     "kpct": 17.1,
+     "bbpct": 9.9,
+     "tto": 28.9,
+     "sbpct": 50.0
     },
     {
      "y": 2022,
@@ -747,7 +852,12 @@
      "ops": 0.573,
      "iso": 0.093,
      "bbk": 0.37,
-     "babip": null
+     "babip": null,
+     "isod": 0.066,
+     "kpct": 17.2,
+     "bbpct": 6.4,
+     "tto": 25.5,
+     "sbpct": 0.0
     },
     {
      "y": 2023,
@@ -776,7 +886,12 @@
      "ops": 0.703,
      "iso": 0.128,
      "bbk": 0.43,
-     "babip": null
+     "babip": null,
+     "isod": 0.077,
+     "kpct": 18.4,
+     "bbpct": 7.9,
+     "tto": 28.8,
+     "sbpct": 66.7
     },
     {
      "y": 2024,
@@ -805,7 +920,12 @@
      "ops": 0.678,
      "iso": 0.157,
      "bbk": 0.56,
-     "babip": null
+     "babip": null,
+     "isod": 0.121,
+     "kpct": 21.4,
+     "bbpct": 11.9,
+     "tto": 35.7,
+     "sbpct": 0.0
     },
     {
      "y": 2025,
@@ -834,7 +954,12 @@
      "ops": 0.699,
      "iso": 0.103,
      "bbk": 0.69,
-     "babip": null
+     "babip": null,
+     "isod": 0.11,
+     "kpct": 18.9,
+     "bbpct": 13.0,
+     "tto": 33.1,
+     "sbpct": 0.0
     },
     {
      "y": 2026,
@@ -866,7 +991,12 @@
      "ops": 0.541,
      "iso": 0.138,
      "bbk": 0.71,
-     "babip": 0.143
+     "babip": 0.143,
+     "isod": 0.127,
+     "kpct": 20.6,
+     "bbpct": 14.7,
+     "tto": 38.2,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -890,7 +1020,12 @@
      "ops": 0.798,
      "iso": 0.062,
      "bbk": 1.18,
-     "babip": null
+     "babip": null,
+     "isod": 0.11,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -985,7 +1120,12 @@
      "ops": 0.5,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.5,
+     "kpct": 0.0,
+     "bbpct": 25.0,
+     "tto": 25.0,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -1017,7 +1157,12 @@
      "ops": 0.577,
      "iso": 0.125,
      "bbk": 0.33,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.076,
+     "kpct": 27.3,
+     "bbpct": 9.1,
+     "tto": 38.2,
+     "sbpct": null
     }
    ],
    "career": {
@@ -1107,7 +1252,12 @@
      "ops": 0.504,
      "iso": 0.044,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.09,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -1181,7 +1331,12 @@
      "ops": 0.563,
      "iso": 0.07,
      "bbk": 0.42,
-     "babip": null
+     "babip": null,
+     "isod": 0.085,
+     "kpct": 25.8,
+     "bbpct": 10.9,
+     "tto": 38.3,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -1210,7 +1365,12 @@
      "ops": 0.88,
      "iso": 0.157,
      "bbk": 0.83,
-     "babip": null
+     "babip": null,
+     "isod": 0.099,
+     "kpct": 17.0,
+     "bbpct": 14.1,
+     "tto": 32.5,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -1239,7 +1399,12 @@
      "ops": 0.707,
      "iso": 0.131,
      "bbk": 0.85,
-     "babip": null
+     "babip": null,
+     "isod": 0.118,
+     "kpct": 16.6,
+     "bbpct": 14.0,
+     "tto": 32.9,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -1271,7 +1436,12 @@
      "ops": 0.786,
      "iso": 0.131,
      "bbk": 0.83,
-     "babip": 0.322
+     "babip": 0.322,
+     "isod": 0.081,
+     "kpct": 14.4,
+     "bbpct": 11.9,
+     "tto": 28.1,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -1370,7 +1540,12 @@
      "ops": 0.603,
      "iso": 0.098,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 23.0,
+     "bbpct": 7.2,
+     "tto": 31.0,
+     "sbpct": 25.0
     },
     {
      "y": 2014,
@@ -1399,7 +1574,12 @@
      "ops": 0.563,
      "iso": 0.187,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 43.8,
+     "bbpct": 0.0,
+     "tto": 50.0,
+     "sbpct": 0.0
     },
     {
      "y": 2015,
@@ -1428,7 +1608,12 @@
      "ops": 0.254,
      "iso": 0.053,
      "bbk": 0.18,
-     "babip": null
+     "babip": null,
+     "isod": 0.043,
+     "kpct": 26.2,
+     "bbpct": 4.8,
+     "tto": 31.0,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -1457,7 +1642,12 @@
      "ops": 0.715,
      "iso": 0.143,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 14.3,
+     "bbpct": 0.0,
+     "tto": 14.3,
+     "sbpct": null
     },
     {
      "y": 2018,
@@ -1486,7 +1676,12 @@
      "ops": 0.768,
      "iso": 0.148,
      "bbk": 0.36,
-     "babip": null
+     "babip": null,
+     "isod": 0.054,
+     "kpct": 20.1,
+     "bbpct": 7.2,
+     "tto": 29.7,
+     "sbpct": 57.1
     },
     {
      "y": 2019,
@@ -1515,7 +1710,12 @@
      "ops": 0.78,
      "iso": 0.19,
      "bbk": 0.39,
-     "babip": null
+     "babip": null,
+     "isod": 0.062,
+     "kpct": 20.5,
+     "bbpct": 7.9,
+     "tto": 31.8,
+     "sbpct": 0.0
     },
     {
      "y": 2020,
@@ -1544,7 +1744,12 @@
      "ops": 0.836,
      "iso": 0.206,
      "bbk": 0.46,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 21.9,
+     "bbpct": 10.1,
+     "tto": 36.2,
+     "sbpct": 0.0
     },
     {
      "y": 2021,
@@ -1573,7 +1778,12 @@
      "ops": 0.801,
      "iso": 0.139,
      "bbk": 0.47,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 23.4,
+     "bbpct": 10.9,
+     "tto": 36.5,
+     "sbpct": 50.0
     },
     {
      "y": 2022,
@@ -1602,7 +1812,12 @@
      "ops": 0.808,
      "iso": 0.175,
      "bbk": 0.43,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 23.3,
+     "bbpct": 10.0,
+     "tto": 36.6,
+     "sbpct": 100.0
     },
     {
      "y": 2023,
@@ -1631,7 +1846,12 @@
      "ops": 0.724,
      "iso": 0.12,
      "bbk": 0.54,
-     "babip": null
+     "babip": null,
+     "isod": 0.09,
+     "kpct": 21.5,
+     "bbpct": 11.5,
+     "tto": 34.1,
+     "sbpct": 77.8
     },
     {
      "y": 2024,
@@ -1660,7 +1880,12 @@
      "ops": 0.604,
      "iso": 0.088,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 24.8,
+     "bbpct": 9.6,
+     "tto": 35.7,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -1689,7 +1914,12 @@
      "ops": 0.73,
      "iso": 0.127,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 29.0,
+     "bbpct": 7.2,
+     "tto": 37.7,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -1721,7 +1951,12 @@
      "ops": 0.634,
      "iso": 0.132,
      "bbk": 0.43,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.076,
+     "kpct": 21.7,
+     "bbpct": 9.3,
+     "tto": 33.2,
+     "sbpct": null
     }
    ],
    "career": {
@@ -1816,7 +2051,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 50.0,
+     "bbpct": 0.0,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "y": 2013,
@@ -1845,7 +2085,12 @@
      "ops": 0.486,
      "iso": 0.0,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 32.1,
+     "bbpct": 10.7,
+     "tto": 42.9,
+     "sbpct": 100.0
     },
     {
      "y": 2016,
@@ -1874,7 +2119,12 @@
      "ops": 0.802,
      "iso": 0.172,
      "bbk": 0.32,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 27.2,
+     "bbpct": 8.7,
+     "tto": 38.8,
+     "sbpct": 66.7
     },
     {
      "y": 2017,
@@ -1903,7 +2153,12 @@
      "ops": 0.595,
      "iso": 0.101,
      "bbk": 0.28,
-     "babip": null
+     "babip": null,
+     "isod": 0.088,
+     "kpct": 31.0,
+     "bbpct": 8.7,
+     "tto": 41.3,
+     "sbpct": 0.0
     },
     {
      "y": 2018,
@@ -1932,7 +2187,12 @@
      "ops": 0.77,
      "iso": 0.046,
      "bbk": 0.62,
-     "babip": null
+     "babip": null,
+     "isod": 0.108,
+     "kpct": 20.3,
+     "bbpct": 12.7,
+     "tto": 32.9,
+     "sbpct": 80.0
     },
     {
      "y": 2019,
@@ -1961,7 +2221,12 @@
      "ops": 0.608,
      "iso": 0.09,
      "bbk": 0.28,
-     "babip": null
+     "babip": null,
+     "isod": 0.052,
+     "kpct": 20.4,
+     "bbpct": 5.7,
+     "tto": 27.3,
+     "sbpct": 80.0
     },
     {
      "y": 2020,
@@ -1990,7 +2255,12 @@
      "ops": 0.704,
      "iso": 0.091,
      "bbk": 0.3,
-     "babip": null
+     "babip": null,
+     "isod": 0.085,
+     "kpct": 28.9,
+     "bbpct": 8.6,
+     "tto": 38.3,
+     "sbpct": 83.3
     },
     {
      "y": 2021,
@@ -2019,7 +2289,12 @@
      "ops": 0.833,
      "iso": 0.167,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 16.7,
+     "bbpct": 0.0,
+     "tto": 16.7,
+     "sbpct": 100.0
     },
     {
      "y": 2022,
@@ -2048,7 +2323,12 @@
      "ops": 0.59,
      "iso": 0.071,
      "bbk": 0.23,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 30.3,
+     "bbpct": 7.0,
+     "tto": 37.7,
+     "sbpct": 80.0
     },
     {
      "y": 2023,
@@ -2077,7 +2357,12 @@
      "ops": 0.733,
      "iso": 0.083,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 25.7,
+     "bbpct": 10.4,
+     "tto": 36.1,
+     "sbpct": 78.9
     },
     {
      "y": 2024,
@@ -2106,7 +2391,12 @@
      "ops": 0.716,
      "iso": 0.103,
      "bbk": 0.39,
-     "babip": null
+     "babip": null,
+     "isod": 0.089,
+     "kpct": 25.6,
+     "bbpct": 10.0,
+     "tto": 37.2,
+     "sbpct": 44.4
     },
     {
      "y": 2025,
@@ -2135,7 +2425,12 @@
      "ops": 0.47,
      "iso": 0.036,
      "bbk": 0.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.054,
+     "kpct": 32.6,
+     "bbpct": 5.4,
+     "tto": 38.0,
+     "sbpct": 50.0
     },
     {
      "y": 2026,
@@ -2167,7 +2462,12 @@
      "ops": 0.589,
      "iso": 0.072,
      "bbk": 0.23,
-     "babip": 0.33
+     "babip": 0.33,
+     "isod": 0.057,
+     "kpct": 28.8,
+     "bbpct": 6.5,
+     "tto": 35.9,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -2261,7 +2561,12 @@
      "ops": 0.657,
      "iso": 0.039,
      "bbk": 0.73,
-     "babip": null
+     "babip": null,
+     "isod": 0.124,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2335,7 +2640,12 @@
      "ops": 0.923,
      "iso": 0.163,
      "bbk": 0.42,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 17.6,
+     "bbpct": 7.4,
+     "tto": 27.0,
+     "sbpct": 50.0
     },
     {
      "y": 2026,
@@ -2367,7 +2677,12 @@
      "ops": 0.74,
      "iso": 0.097,
      "bbk": 0.15,
-     "babip": 0.471
+     "babip": 0.471,
+     "isod": 0.063,
+     "kpct": 38.2,
+     "bbpct": 5.9,
+     "tto": 47.1,
+     "sbpct": null
     }
    ],
    "career": {
@@ -2457,7 +2772,12 @@
      "ops": 0.396,
      "iso": 0.0,
      "bbk": 2.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.08,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2526,7 +2846,12 @@
      "ops": 0.733,
      "iso": 0.0,
      "bbk": 1.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2627,7 +2952,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.0
+     "babip": 0.0,
+     "isod": 0.0,
+     "kpct": 33.3,
+     "bbpct": 0.0,
+     "tto": 33.3,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -2651,7 +2981,12 @@
      "ops": 0.859,
      "iso": 0.169,
      "bbk": 0.88,
-     "babip": null
+     "babip": null,
+     "isod": 0.106,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -2741,7 +3076,12 @@
      "ops": 0.824,
      "iso": 0.091,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.115,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2810,7 +3150,12 @@
      "ops": 0.636,
      "iso": 0.061,
      "bbk": 1.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.115,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2884,7 +3229,12 @@
      "ops": 0.875,
      "iso": 0.125,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 25.0,
+     "bbpct": 0.0,
+     "tto": 25.0,
+     "sbpct": null
     },
     {
      "y": 2019,
@@ -2913,7 +3263,12 @@
      "ops": null,
      "iso": null,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": null,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -2942,7 +3297,12 @@
      "ops": 0.45,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": -0.05,
+     "kpct": 40.0,
+     "bbpct": 0.0,
+     "tto": 40.0,
+     "sbpct": null
     },
     {
      "y": 2022,
@@ -2971,7 +3331,12 @@
      "ops": 0.6,
      "iso": 0.022,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 26.1,
+     "bbpct": 0.0,
+     "tto": 26.1,
+     "sbpct": 100.0
     },
     {
      "y": 2023,
@@ -3000,7 +3365,12 @@
      "ops": 0.588,
      "iso": 0.118,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 16.7,
+     "bbpct": 0.0,
+     "tto": 16.7,
+     "sbpct": 0.0
     },
     {
      "y": 2024,
@@ -3029,7 +3399,12 @@
      "ops": 0.599,
      "iso": 0.052,
      "bbk": 0.32,
-     "babip": null
+     "babip": null,
+     "isod": 0.055,
+     "kpct": 19.2,
+     "bbpct": 6.2,
+     "tto": 26.1,
+     "sbpct": 70.0
     },
     {
      "y": 2025,
@@ -3058,7 +3433,12 @@
      "ops": 0.715,
      "iso": 0.091,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.05,
+     "kpct": 17.1,
+     "bbpct": 6.0,
+     "tto": 24.4,
+     "sbpct": 50.0
     },
     {
      "y": 2026,
@@ -3090,7 +3470,12 @@
      "ops": 0.707,
      "iso": 0.101,
      "bbk": 0.32,
-     "babip": 0.336
+     "babip": 0.336,
+     "isod": 0.05,
+     "kpct": 20.2,
+     "bbpct": 6.5,
+     "tto": 28.5,
+     "sbpct": 76.5
     }
    ],
    "career": {
@@ -3189,7 +3574,12 @@
      "ops": 0.392,
      "iso": 0.025,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": 17.0,
+     "bbpct": 4.3,
+     "tto": 21.3,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -3218,7 +3608,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "tto": 100.0,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -3250,7 +3645,12 @@
      "ops": 0.666,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.429
+     "babip": 0.429,
+     "isod": 0.0,
+     "kpct": 22.2,
+     "bbpct": 0.0,
+     "tto": 22.2,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -3274,7 +3674,12 @@
      "ops": 0.791,
      "iso": 0.097,
      "bbk": 2.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.114,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -3369,7 +3774,12 @@
      "ops": 0.776,
      "iso": 0.104,
      "bbk": 0.1,
-     "babip": null
+     "babip": null,
+     "isod": 0.03,
+     "kpct": 25.0,
+     "bbpct": 2.6,
+     "tto": 28.4,
+     "sbpct": 0.0
     },
     {
      "y": 2018,
@@ -3398,7 +3808,12 @@
      "ops": 0.834,
      "iso": 0.157,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.091,
+     "kpct": 22.2,
+     "bbpct": 9.7,
+     "tto": 34.6,
+     "sbpct": 50.0
     },
     {
      "y": 2019,
@@ -3427,7 +3842,12 @@
      "ops": 0.59,
      "iso": 0.04,
      "bbk": 0.67,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": 16.3,
+     "bbpct": 10.9,
+     "tto": 27.2,
+     "sbpct": 100.0
     },
     {
      "y": 2020,
@@ -3456,7 +3876,12 @@
      "ops": 0.701,
      "iso": 0.068,
      "bbk": 0.78,
-     "babip": null
+     "babip": null,
+     "isod": 0.103,
+     "kpct": 17.4,
+     "bbpct": 13.5,
+     "tto": 32.3,
+     "sbpct": 100.0
     },
     {
      "y": 2021,
@@ -3485,7 +3910,12 @@
      "ops": 0.679,
      "iso": 0.058,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 20.3,
+     "bbpct": 7.6,
+     "tto": 27.8,
+     "sbpct": 100.0
     },
     {
      "y": 2022,
@@ -3514,7 +3944,12 @@
      "ops": 0.308,
      "iso": 0.0,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.108,
+     "kpct": 29.2,
+     "bbpct": 8.3,
+     "tto": 37.5,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -3543,7 +3978,12 @@
      "ops": 0.811,
      "iso": 0.143,
      "bbk": 0.42,
-     "babip": null
+     "babip": null,
+     "isod": 0.096,
+     "kpct": 34.3,
+     "bbpct": 14.3,
+     "tto": 51.4,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -3572,7 +4012,12 @@
      "ops": 0.596,
      "iso": 0.038,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 22.4,
+     "bbpct": 7.0,
+     "tto": 29.4,
+     "sbpct": 0.0
     },
     {
      "y": 2025,
@@ -3601,7 +4046,12 @@
      "ops": 0.453,
      "iso": 0.0,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.119,
+     "kpct": 57.1,
+     "bbpct": 14.3,
+     "tto": 71.4,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -3633,7 +4083,12 @@
      "ops": 0.49,
      "iso": 0.0,
      "bbk": 0.25,
-     "babip": 0.286
+     "babip": 0.286,
+     "isod": 0.126,
+     "kpct": 30.8,
+     "bbpct": 7.7,
+     "tto": 38.5,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -3657,7 +4112,12 @@
      "ops": 0.912,
      "iso": 0.107,
      "bbk": 0.92,
-     "babip": null
+     "babip": null,
+     "isod": 0.109,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -3747,7 +4207,12 @@
      "ops": 0.52,
      "iso": 0.109,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.107,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -3821,7 +4286,12 @@
      "ops": 0.222,
      "iso": 0.0,
      "bbk": 0.67,
-     "babip": null
+     "babip": null,
+     "isod": 0.222,
+     "kpct": 33.3,
+     "bbpct": 22.2,
+     "tto": 55.6,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -3850,7 +4320,12 @@
      "ops": 0.627,
      "iso": 0.133,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": 29.4,
+     "bbpct": 11.8,
+     "tto": 41.2,
+     "sbpct": 75.0
     },
     {
      "y": 2025,
@@ -3879,7 +4354,12 @@
      "ops": 0.665,
      "iso": 0.067,
      "bbk": 0.69,
-     "babip": null
+     "babip": null,
+     "isod": 0.148,
+     "kpct": 22.8,
+     "bbpct": 15.8,
+     "tto": 38.6,
+     "sbpct": 76.5
     },
     {
      "y": 2026,
@@ -3911,7 +4391,12 @@
      "ops": 0.52,
      "iso": 0.0,
      "bbk": 0.6,
-     "babip": 0.269
+     "babip": 0.269,
+     "isod": 0.132,
+     "kpct": 22.7,
+     "bbpct": 13.6,
+     "tto": 36.4,
+     "sbpct": 50.0
     }
    ],
    "career": {
@@ -4013,7 +4498,12 @@
      "ops": 0.698,
      "iso": 0.22,
      "bbk": 0.4,
-     "babip": 0.207
+     "babip": 0.207,
+     "isod": 0.088,
+     "kpct": 21.7,
+     "bbpct": 8.7,
+     "tto": 34.8,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -4037,7 +4527,12 @@
      "ops": 0.979,
      "iso": 0.203,
      "bbk": 1.02,
-     "babip": null
+     "babip": null,
+     "isod": 0.132,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4135,7 +4630,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "tto": 100.0,
+     "sbpct": 100.0
     },
     {
      "team": "롯데",
@@ -4159,7 +4659,12 @@
      "ops": 0.606,
      "iso": 0.078,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.026,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4258,7 +4763,12 @@
      "ops": 0.904,
      "iso": 0.158,
      "bbk": 0.56,
-     "babip": null
+     "babip": null,
+     "isod": 0.042,
+     "kpct": 13.0,
+     "bbpct": 7.3,
+     "tto": 22.6,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -4287,7 +4797,12 @@
      "ops": 0.861,
      "iso": 0.149,
      "bbk": 0.88,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": 10.3,
+     "bbpct": 9.0,
+     "tto": 21.3,
+     "sbpct": 87.5
     },
     {
      "y": 2026,
@@ -4319,7 +4834,12 @@
      "ops": 0.937,
      "iso": 0.164,
      "bbk": 0.74,
-     "babip": 0.384
+     "babip": 0.384,
+     "isod": 0.047,
+     "kpct": 10.2,
+     "bbpct": 7.5,
+     "tto": 20.6,
+     "sbpct": 33.3
     }
    ],
    "career": {
@@ -4413,7 +4933,12 @@
      "ops": 0.53,
      "iso": 0.0,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.054,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -4482,7 +5007,12 @@
      "ops": 0.237,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -4556,7 +5086,12 @@
      "ops": 0.82,
      "iso": 0.066,
      "bbk": 0.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.02,
+     "kpct": 19.4,
+     "bbpct": 3.2,
+     "tto": 22.6,
+     "sbpct": 100.0
     },
     {
      "y": 2021,
@@ -4585,7 +5120,12 @@
      "ops": 0.35,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.15,
+     "kpct": 16.7,
+     "bbpct": 8.3,
+     "tto": 25.0,
+     "sbpct": null
     },
     {
      "y": 2022,
@@ -4614,7 +5154,12 @@
      "ops": 0.741,
      "iso": 0.175,
      "bbk": 0.43,
-     "babip": null
+     "babip": null,
+     "isod": 0.052,
+     "kpct": 17.1,
+     "bbpct": 7.3,
+     "tto": 28.0,
+     "sbpct": 0.0
     },
     {
      "y": 2023,
@@ -4643,7 +5188,12 @@
      "ops": 0.495,
      "iso": 0.068,
      "bbk": 0.08,
-     "babip": null
+     "babip": null,
+     "isod": 0.017,
+     "kpct": 26.7,
+     "bbpct": 2.2,
+     "tto": 31.1,
+     "sbpct": 66.7
     },
     {
      "y": 2024,
@@ -4672,7 +5222,12 @@
      "ops": 0.892,
      "iso": 0.221,
      "bbk": 0.26,
-     "babip": null
+     "babip": null,
+     "isod": 0.037,
+     "kpct": 15.1,
+     "bbpct": 4.0,
+     "tto": 23.3,
+     "sbpct": 63.6
     },
     {
      "y": 2025,
@@ -4701,7 +5256,12 @@
      "ops": 0.636,
      "iso": 0.073,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 17.6,
+     "bbpct": 5.9,
+     "tto": 24.5,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -4733,7 +5293,12 @@
      "ops": 0.624,
      "iso": 0.133,
      "bbk": 0.33,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.067,
+     "kpct": 21.3,
+     "bbpct": 7.1,
+     "tto": 30.6,
+     "sbpct": 50.0
     },
     {
      "team": "롯데",
@@ -4757,7 +5322,12 @@
      "ops": 0.713,
      "iso": 0.133,
      "bbk": 0.57,
-     "babip": null
+     "babip": null,
+     "isod": 0.046,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4856,7 +5426,12 @@
      "ops": 0.35,
      "iso": 0.15,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 20.0,
+     "bbpct": 0.0,
+     "tto": 25.0,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -4885,7 +5460,12 @@
      "ops": 0.929,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 0.0,
+     "bbpct": 12.5,
+     "tto": 12.5,
+     "sbpct": 50.0
     },
     {
      "y": 2021,
@@ -4914,7 +5494,12 @@
      "ops": 0.697,
      "iso": 0.1,
      "bbk": 0.55,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 14.7,
+     "bbpct": 8.1,
+     "tto": 23.5,
+     "sbpct": 75.0
     },
     {
      "y": 2022,
@@ -4943,7 +5528,12 @@
      "ops": 0.729,
      "iso": 0.206,
      "bbk": 0.27,
-     "babip": null
+     "babip": null,
+     "isod": 0.053,
+     "kpct": 20.5,
+     "bbpct": 5.5,
+     "tto": 28.8,
+     "sbpct": 75.0
     },
     {
      "y": 2023,
@@ -4972,7 +5562,12 @@
      "ops": 0.151,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 29.6,
+     "bbpct": 0.0,
+     "tto": 29.6,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -5001,7 +5596,12 @@
      "ops": 0.396,
      "iso": 0.0,
      "bbk": 0.12,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 22.9,
+     "bbpct": 2.9,
+     "tto": 25.7,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -5030,7 +5630,12 @@
      "ops": 0.334,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 23.1,
+     "bbpct": 0.0,
+     "tto": 23.1,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -5062,7 +5667,12 @@
      "ops": 0.566,
      "iso": 0.105,
      "bbk": 0.12,
-     "babip": 0.364
+     "babip": 0.364,
+     "isod": 0.039,
+     "kpct": 40.0,
+     "bbpct": 5.0,
+     "tto": 45.0,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -5086,7 +5696,12 @@
      "ops": 0.868,
      "iso": 0.135,
      "bbk": 0.54,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -5176,7 +5791,12 @@
      "ops": 0.9,
      "iso": 0.167,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -5245,7 +5865,12 @@
      "ops": 0.781,
      "iso": 0.145,
      "bbk": 0.86,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -5319,7 +5944,12 @@
      "ops": 0.385,
      "iso": 0.077,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 15.4,
+     "bbpct": 0.0,
+     "tto": 15.4,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -5348,7 +5978,12 @@
      "ops": 0.687,
      "iso": 0.067,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.046,
+     "kpct": 16.3,
+     "bbpct": 6.6,
+     "tto": 23.4,
+     "sbpct": 33.3
     },
     {
      "y": 2024,
@@ -5377,7 +6012,12 @@
      "ops": 0.829,
      "iso": 0.16,
      "bbk": 0.59,
-     "babip": null
+     "babip": null,
+     "isod": 0.083,
+     "kpct": 18.6,
+     "bbpct": 10.9,
+     "tto": 31.8,
+     "sbpct": 46.7
     },
     {
      "y": 2025,
@@ -5406,7 +6046,12 @@
      "ops": 0.819,
      "iso": 0.151,
      "bbk": 0.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.104,
+     "kpct": 16.3,
+     "bbpct": 12.3,
+     "tto": 30.8,
+     "sbpct": 66.7
     },
     {
      "y": 2026,
@@ -5438,7 +6083,12 @@
      "ops": 0.651,
      "iso": 0.102,
      "bbk": 0.37,
-     "babip": 0.314
+     "babip": 0.314,
+     "isod": 0.087,
+     "kpct": 26.9,
+     "bbpct": 10.1,
+     "tto": 38.6,
+     "sbpct": 0.0
     }
    ],
    "career": {
@@ -5528,7 +6178,12 @@
      "ops": 0.608,
      "iso": 0.038,
      "bbk": 0.82,
-     "babip": null
+     "babip": null,
+     "isod": 0.118,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -5597,7 +6252,12 @@
      "ops": 0.912,
      "iso": 0.15,
      "bbk": 2.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.162,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -5666,7 +6326,12 @@
      "ops": 0.65,
      "iso": 0.131,
      "bbk": 0.73,
-     "babip": null
+     "babip": null,
+     "isod": 0.127,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -5740,7 +6405,12 @@
      "ops": 0.65,
      "iso": 0.111,
      "bbk": 0.42,
-     "babip": null
+     "babip": null,
+     "isod": 0.095,
+     "kpct": 29.3,
+     "bbpct": 12.2,
+     "tto": 41.5,
+     "sbpct": 66.7
     },
     {
      "y": 2022,
@@ -5769,7 +6439,12 @@
      "ops": 0.495,
      "iso": 0.0,
      "bbk": 0.45,
-     "babip": null
+     "babip": null,
+     "isod": 0.147,
+     "kpct": 39.3,
+     "bbpct": 17.9,
+     "tto": 57.1,
+     "sbpct": 80.0
     },
     {
      "y": 2023,
@@ -5798,7 +6473,12 @@
      "ops": 0.368,
      "iso": 0.0,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": 20.0,
+     "bbpct": 6.7,
+     "tto": 26.7,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -5827,7 +6507,12 @@
      "ops": 0.426,
      "iso": 0.0,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.114,
+     "kpct": 24.3,
+     "bbpct": 8.1,
+     "tto": 32.4,
+     "sbpct": 82.4
     },
     {
      "y": 2025,
@@ -5856,7 +6541,12 @@
      "ops": 0.63,
      "iso": 0.036,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.07,
+     "kpct": 22.5,
+     "bbpct": 8.5,
+     "tto": 31.0,
+     "sbpct": 77.3
     },
     {
      "y": 2026,
@@ -5888,7 +6578,12 @@
      "ops": 0.666,
      "iso": 0.05,
      "bbk": 0.28,
-     "babip": 0.358
+     "babip": 0.358,
+     "isod": 0.046,
+     "kpct": 19.1,
+     "bbpct": 5.3,
+     "tto": 24.4,
+     "sbpct": 85.7
     }
    ],
    "career": {
@@ -5987,7 +6682,12 @@
      "ops": 0.429,
      "iso": 0.1,
      "bbk": 0.56,
-     "babip": null
+     "babip": null,
+     "isod": 0.129,
+     "kpct": 25.7,
+     "bbpct": 14.3,
+     "tto": 40.0,
+     "sbpct": null
     },
     {
      "y": 2009,
@@ -6016,7 +6716,12 @@
      "ops": 0.661,
      "iso": 0.153,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.068,
+     "kpct": 24.2,
+     "bbpct": 7.6,
+     "tto": 34.8,
+     "sbpct": 100.0
     },
     {
      "y": 2010,
@@ -6045,7 +6750,12 @@
      "ops": 0.85,
      "iso": 0.214,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 22.6,
+     "bbpct": 6.6,
+     "tto": 34.0,
+     "sbpct": 69.6
     },
     {
      "y": 2011,
@@ -6074,7 +6784,12 @@
      "ops": 0.817,
      "iso": 0.15,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 16.8,
+     "bbpct": 8.3,
+     "tto": 27.0,
+     "sbpct": 71.9
     },
     {
      "y": 2012,
@@ -6103,7 +6818,12 @@
      "ops": 0.691,
      "iso": 0.111,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 19.8,
+     "bbpct": 8.7,
+     "tto": 29.8,
+     "sbpct": 72.4
     },
     {
      "y": 2013,
@@ -6132,7 +6852,12 @@
      "ops": 0.747,
      "iso": 0.105,
      "bbk": 0.84,
-     "babip": null
+     "babip": null,
+     "isod": 0.092,
+     "kpct": 14.3,
+     "bbpct": 12.1,
+     "tto": 27.7,
+     "sbpct": 70.4
     },
     {
      "y": 2014,
@@ -6161,7 +6886,12 @@
      "ops": 0.814,
      "iso": 0.166,
      "bbk": 0.48,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 15.1,
+     "bbpct": 7.2,
+     "tto": 25.3,
+     "sbpct": 63.6
     },
     {
      "y": 2016,
@@ -6190,7 +6920,12 @@
      "ops": 0.723,
      "iso": 0.131,
      "bbk": 0.28,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 22.1,
+     "bbpct": 6.2,
+     "tto": 30.1,
+     "sbpct": 50.0
     },
     {
      "y": 2017,
@@ -6219,7 +6954,12 @@
      "ops": 0.873,
      "iso": 0.182,
      "bbk": 0.43,
-     "babip": null
+     "babip": null,
+     "isod": 0.049,
+     "kpct": 14.1,
+     "bbpct": 6.0,
+     "tto": 23.8,
+     "sbpct": 33.3
     },
     {
      "y": 2018,
@@ -6248,7 +6988,12 @@
      "ops": 0.992,
      "iso": 0.25,
      "bbk": 0.59,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 13.4,
+     "bbpct": 7.8,
+     "tto": 26.5,
+     "sbpct": 50.0
     },
     {
      "y": 2019,
@@ -6277,7 +7022,12 @@
      "ops": 0.84,
      "iso": 0.18,
      "bbk": 0.65,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 11.7,
+     "bbpct": 7.6,
+     "tto": 22.9,
+     "sbpct": 80.0
     },
     {
      "y": 2020,
@@ -6306,7 +7056,12 @@
      "ops": 0.829,
      "iso": 0.203,
      "bbk": 0.66,
-     "babip": null
+     "babip": null,
+     "isod": 0.068,
+     "kpct": 12.6,
+     "bbpct": 8.3,
+     "tto": 25.0,
+     "sbpct": 50.0
     },
     {
      "y": 2021,
@@ -6335,7 +7090,12 @@
      "ops": 0.874,
      "iso": 0.121,
      "bbk": 0.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 11.5,
+     "bbpct": 8.6,
+     "tto": 21.2,
+     "sbpct": 66.7
     },
     {
      "y": 2022,
@@ -6364,7 +7124,12 @@
      "ops": 0.795,
      "iso": 0.141,
      "bbk": 0.48,
-     "babip": null
+     "babip": null,
+     "isod": 0.046,
+     "kpct": 14.1,
+     "bbpct": 6.8,
+     "tto": 23.0,
+     "sbpct": 66.7
     },
     {
      "y": 2023,
@@ -6393,7 +7158,12 @@
      "ops": 0.852,
      "iso": 0.159,
      "bbk": 0.8,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 11.6,
+     "bbpct": 9.3,
+     "tto": 24.0,
+     "sbpct": 81.8
     },
     {
      "y": 2024,
@@ -6422,7 +7192,12 @@
      "ops": 0.854,
      "iso": 0.192,
      "bbk": 0.58,
-     "babip": null
+     "babip": null,
+     "isod": 0.076,
+     "kpct": 17.4,
+     "bbpct": 10.1,
+     "tto": 31.1,
+     "sbpct": 75.0
     },
     {
      "y": 2025,
@@ -6451,7 +7226,12 @@
      "ops": 0.789,
      "iso": 0.127,
      "bbk": 0.62,
-     "babip": null
+     "babip": null,
+     "isod": 0.076,
+     "kpct": 15.0,
+     "bbpct": 9.3,
+     "tto": 26.1,
+     "sbpct": 66.7
     },
     {
      "y": 2026,
@@ -6483,7 +7263,12 @@
      "ops": 0.559,
      "iso": 0.071,
      "bbk": 0.44,
-     "babip": 0.246
+     "babip": 0.246,
+     "isod": 0.046,
+     "kpct": 13.9,
+     "bbpct": 6.2,
+     "tto": 21.2,
+     "sbpct": 0.0
     }
    ],
    "career": {
@@ -6581,7 +7366,12 @@
      "ops": 0.25,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.2
+     "babip": 0.2,
+     "isod": 0.0,
+     "kpct": 37.5,
+     "bbpct": 0.0,
+     "tto": 37.5,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -6605,7 +7395,12 @@
      "ops": 0.925,
      "iso": 0.197,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -6700,7 +7495,12 @@
      "ops": 0.416,
      "iso": 0.035,
      "bbk": 0.04,
-     "babip": null
+     "babip": null,
+     "isod": 0.009,
+     "kpct": 28.4,
+     "bbpct": 1.1,
+     "tto": 29.5,
+     "sbpct": 0.0
     },
     {
      "y": 2025,
@@ -6729,7 +7529,12 @@
      "ops": 0.476,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.19,
+     "kpct": 44.4,
+     "bbpct": 22.2,
+     "tto": 66.7,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -6761,7 +7566,12 @@
      "ops": 0.66,
      "iso": 0.17,
      "bbk": 0.15,
-     "babip": 0.297
+     "babip": 0.297,
+     "isod": 0.05,
+     "kpct": 31.7,
+     "bbpct": 4.8,
+     "tto": 39.7,
+     "sbpct": null
     }
    ],
    "career": {
@@ -6857,7 +7667,16 @@
      "h9": 0.0,
      "hr9": 0.0,
      "whip": 0.0,
-     "kbb": null
+     "kbb": null,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "kbbpct": 100.0,
+     "lob": null,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2015,
@@ -6887,7 +7706,16 @@
      "h9": 14.28,
      "hr9": 2.79,
      "whip": 1.9,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 14.3,
+     "bbpct": 6.4,
+     "kbbpct": 7.9,
+     "lob": 54.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -6917,7 +7745,16 @@
      "h9": 7.57,
      "hr9": 1.47,
      "whip": 1.26,
-     "kbb": 2.42
+     "kbb": 2.42,
+     "kpct": 24.4,
+     "bbpct": 10.1,
+     "kbbpct": 14.3,
+     "lob": 79.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -6947,7 +7784,16 @@
      "h9": 11.25,
      "hr9": 1.25,
      "whip": 1.83,
-     "kbb": 2.05
+     "kbb": 2.05,
+     "kpct": 23.9,
+     "bbpct": 11.7,
+     "kbbpct": 12.2,
+     "lob": 64.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -6977,7 +7823,16 @@
      "h9": 5.97,
      "hr9": 1.19,
      "whip": 1.09,
-     "kbb": 2.23
+     "kbb": 2.23,
+     "kpct": 24.4,
+     "bbpct": 10.9,
+     "kbbpct": 13.4,
+     "lob": 74.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -7007,7 +7862,16 @@
      "h9": 6.79,
      "hr9": 0.72,
      "whip": 1.25,
-     "kbb": 2.1
+     "kbb": 2.1,
+     "kpct": 24.8,
+     "bbpct": 11.8,
+     "kbbpct": 13.0,
+     "lob": 69.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -7037,7 +7901,16 @@
      "h9": 6.68,
      "hr9": 0.44,
      "whip": 1.31,
-     "kbb": 2.2
+     "kbb": 2.2,
+     "kpct": 29.3,
+     "bbpct": 13.3,
+     "kbbpct": 16.0,
+     "lob": 79.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -7067,7 +7940,16 @@
      "h9": 9.19,
      "hr9": 0.57,
      "whip": 1.48,
-     "kbb": 2.28
+     "kbb": 2.28,
+     "kpct": 22.8,
+     "bbpct": 10.0,
+     "kbbpct": 12.8,
+     "lob": 71.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -7097,7 +7979,16 @@
      "h9": 10.61,
      "hr9": 0.94,
      "whip": 1.79,
-     "kbb": 1.77
+     "kbb": 1.77,
+     "kpct": 22.2,
+     "bbpct": 12.5,
+     "kbbpct": 9.7,
+     "lob": 71.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -7127,7 +8018,16 @@
      "h9": 9.0,
      "hr9": 1.0,
      "whip": 1.78,
-     "kbb": 1.43
+     "kbb": 1.43,
+     "kpct": 22.2,
+     "bbpct": 15.6,
+     "kbbpct": 6.7,
+     "lob": 44.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -7168,7 +8068,16 @@
      "h9": 9.0,
      "hr9": 1.0,
      "whip": 1.56,
-     "kbb": 1.4
+     "kbb": 1.4,
+     "kpct": 16.7,
+     "bbpct": 11.9,
+     "kbbpct": 4.8,
+     "lob": 73.5,
+     "obabip": 0.286,
+     "pip": 17.6,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 5.44
     }
    ],
    "career": {
@@ -7260,7 +8169,16 @@
      "h9": 3.0,
      "hr9": 0.0,
      "whip": 1.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 15.4,
+     "kbbpct": -15.4,
+     "lob": 75.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -7290,7 +8208,16 @@
      "h9": 9.95,
      "hr9": 0.71,
      "whip": 1.82,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 19.5,
+     "bbpct": 14.6,
+     "kbbpct": 4.9,
+     "lob": 77.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -7320,7 +8247,16 @@
      "h9": 8.62,
      "hr9": 1.12,
      "whip": 1.25,
-     "kbb": 1.71
+     "kbb": 1.71,
+     "kpct": 11.8,
+     "bbpct": 6.9,
+     "kbbpct": 4.9,
+     "lob": 71.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -7361,7 +8297,16 @@
      "h9": 11.05,
      "hr9": 0.41,
      "whip": 1.77,
-     "kbb": 0.83
+     "kbb": 0.83,
+     "kpct": 9.7,
+     "bbpct": 11.7,
+     "kbbpct": -1.9,
+     "lob": 71.8,
+     "obabip": 0.329,
+     "pip": 17.3,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 4.87
     },
     {
      "team": "롯데",
@@ -7389,7 +8334,16 @@
      "h9": 13.28,
      "hr9": 1.77,
      "whip": 1.97,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 57.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -7496,7 +8450,16 @@
      "h9": 11.74,
      "hr9": 0.0,
      "whip": 1.43,
-     "kbb": 7.0
+     "kbb": 7.0,
+     "kpct": 21.9,
+     "bbpct": 3.1,
+     "kbbpct": 18.8,
+     "lob": 90.9,
+     "obabip": 0.417,
+     "pip": 15.5,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 2.12
     }
    ],
    "career": {
@@ -7588,7 +8551,16 @@
      "h9": 8.27,
      "hr9": 1.31,
      "whip": 1.65,
-     "kbb": 1.07
+     "kbb": 1.07,
+     "kpct": 16.0,
+     "bbpct": 15.0,
+     "kbbpct": 1.0,
+     "lob": 76.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -7618,7 +8590,16 @@
      "h9": 7.45,
      "hr9": 0.93,
      "whip": 1.24,
-     "kbb": 1.75
+     "kbb": 1.75,
+     "kpct": 16.3,
+     "bbpct": 9.3,
+     "kbbpct": 7.0,
+     "lob": 95.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -7648,7 +8629,16 @@
      "h9": 27.0,
      "hr9": 0.0,
      "whip": 6.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 33.3,
+     "kbbpct": -33.3,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -7678,7 +8668,16 @@
      "h9": 12.33,
      "hr9": 1.17,
      "whip": 1.96,
-     "kbb": 1.22
+     "kbb": 1.22,
+     "kpct": 14.5,
+     "bbpct": 11.8,
+     "kbbpct": 2.6,
+     "lob": 47.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "team": "롯데",
@@ -7706,7 +8705,16 @@
      "h9": 12.79,
      "hr9": 2.13,
      "whip": 2.05,
-     "kbb": 0.75
+     "kbb": 0.75,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 41.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -7798,7 +8806,16 @@
      "h9": 9.3,
      "hr9": 0.44,
      "whip": 1.77,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 20.2,
+     "bbpct": 15.2,
+     "kbbpct": 5.1,
+     "lob": 63.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -7828,7 +8845,16 @@
      "h9": 8.22,
      "hr9": 2.35,
      "whip": 1.96,
-     "kbb": 0.62
+     "kbb": 0.62,
+     "kpct": 13.5,
+     "bbpct": 21.6,
+     "kbbpct": -8.1,
+     "lob": 57.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -7858,7 +8884,16 @@
      "h9": 10.9,
      "hr9": 1.09,
      "whip": 1.73,
-     "kbb": 1.55
+     "kbb": 1.55,
+     "kpct": 17.2,
+     "bbpct": 11.0,
+     "kbbpct": 6.1,
+     "lob": 70.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -7888,7 +8923,16 @@
      "h9": 10.71,
      "hr9": 1.73,
      "whip": 1.72,
-     "kbb": 1.78
+     "kbb": 1.78,
+     "kpct": 20.1,
+     "bbpct": 11.3,
+     "kbbpct": 8.8,
+     "lob": 65.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -7918,7 +8962,16 @@
      "h9": 11.17,
      "hr9": 1.14,
      "whip": 1.7,
-     "kbb": 1.98
+     "kbb": 1.98,
+     "kpct": 19.2,
+     "bbpct": 9.7,
+     "kbbpct": 9.5,
+     "lob": 64.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -7948,7 +9001,16 @@
      "h9": 7.89,
      "hr9": 1.21,
      "whip": 1.26,
-     "kbb": 2.48
+     "kbb": 2.48,
+     "kpct": 22.9,
+     "bbpct": 9.2,
+     "kbbpct": 13.7,
+     "lob": 72.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -7978,7 +9040,16 @@
      "h9": 7.18,
      "hr9": 0.86,
      "whip": 1.24,
-     "kbb": 2.29
+     "kbb": 2.29,
+     "kpct": 23.9,
+     "bbpct": 10.4,
+     "kbbpct": 13.4,
+     "lob": 75.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -8008,7 +9079,16 @@
      "h9": 8.37,
      "hr9": 0.84,
      "whip": 1.3,
-     "kbb": 3.75
+     "kbb": 3.75,
+     "kpct": 32.1,
+     "bbpct": 8.6,
+     "kbbpct": 23.5,
+     "lob": 69.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -8038,7 +9118,16 @@
      "h9": 7.21,
      "hr9": 0.28,
      "whip": 1.19,
-     "kbb": 3.28
+     "kbb": 3.28,
+     "kpct": 30.9,
+     "bbpct": 9.4,
+     "kbbpct": 21.5,
+     "lob": 72.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -8068,7 +9157,16 @@
      "h9": 8.38,
      "hr9": 0.57,
      "whip": 1.42,
-     "kbb": 2.19
+     "kbb": 2.19,
+     "kpct": 24.5,
+     "bbpct": 11.2,
+     "kbbpct": 13.4,
+     "lob": 74.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -8098,7 +9196,16 @@
      "h9": 8.6,
      "hr9": 0.59,
      "whip": 1.5,
-     "kbb": 2.09
+     "kbb": 2.09,
+     "kpct": 25.4,
+     "bbpct": 12.1,
+     "kbbpct": 13.2,
+     "lob": 82.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -8139,7 +9246,16 @@
      "h9": 8.9,
      "hr9": 0.61,
      "whip": 1.4,
-     "kbb": 1.92
+     "kbb": 1.92,
+     "kpct": 17.4,
+     "bbpct": 9.1,
+     "kbbpct": 8.3,
+     "lob": 61.9,
+     "obabip": 0.303,
+     "pip": 17.1,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 4.41
     }
    ],
    "career": {
@@ -8259,7 +9375,16 @@
      "h9": 8.28,
      "hr9": 0.59,
      "whip": 1.99,
-     "kbb": 0.92
+     "kbb": 0.92,
+     "kpct": 19.8,
+     "bbpct": 21.6,
+     "kbbpct": -1.8,
+     "lob": 69.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -8289,7 +9414,16 @@
      "h9": 8.29,
      "hr9": 0.58,
      "whip": 1.67,
-     "kbb": 1.49
+     "kbb": 1.49,
+     "kpct": 22.9,
+     "bbpct": 15.4,
+     "kbbpct": 7.5,
+     "lob": 61.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -8319,7 +9453,16 @@
      "h9": 9.17,
      "hr9": 0.99,
      "whip": 1.82,
-     "kbb": 1.21
+     "kbb": 1.21,
+     "kpct": 19.8,
+     "bbpct": 16.4,
+     "kbbpct": 3.4,
+     "lob": 65.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -8349,7 +9492,16 @@
      "h9": 9.46,
      "hr9": 1.38,
      "whip": 1.57,
-     "kbb": 1.98
+     "kbb": 1.98,
+     "kpct": 22.4,
+     "bbpct": 11.3,
+     "kbbpct": 11.1,
+     "lob": 69.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -8379,7 +9531,16 @@
      "h9": 14.0,
      "hr9": 3.33,
      "whip": 2.15,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 17.6,
+     "bbpct": 11.8,
+     "kbbpct": 5.9,
+     "lob": 60.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -8420,7 +9581,16 @@
      "h9": 8.79,
      "hr9": 1.12,
      "whip": 1.33,
-     "kbb": 2.41
+     "kbb": 2.41,
+     "kpct": 19.6,
+     "bbpct": 8.1,
+     "kbbpct": 11.5,
+     "lob": 70.4,
+     "obabip": 0.294,
+     "pip": 16.8,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.7
     },
     {
      "team": "롯데",
@@ -8448,7 +9618,16 @@
      "h9": 9.0,
      "hr9": 1.5,
      "whip": 1.17,
-     "kbb": 3.0
+     "kbb": 3.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 89.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -8544,7 +9723,16 @@
      "h9": 14.62,
      "hr9": 1.12,
      "whip": 2.38,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 14.6,
+     "bbpct": 14.6,
+     "kbbpct": 0.0,
+     "lob": 51.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -8574,7 +9762,16 @@
      "h9": 16.2,
      "hr9": 0.0,
      "whip": 1.8,
-     "kbb": null
+     "kbb": null,
+     "kpct": 25.0,
+     "bbpct": 0.0,
+     "kbbpct": 25.0,
+     "lob": 66.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -8604,7 +9801,16 @@
      "h9": 10.38,
      "hr9": 0.0,
      "whip": 1.38,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 5.9,
+     "bbpct": 5.9,
+     "kbbpct": 0.0,
+     "lob": 83.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -8645,7 +9851,16 @@
      "h9": 16.88,
      "hr9": 0.0,
      "whip": 1.88,
-     "kbb": null
+     "kbb": null,
+     "kpct": 16.7,
+     "bbpct": 0.0,
+     "kbbpct": 16.7,
+     "lob": 60.0,
+     "obabip": 0.5,
+     "pip": 16.9,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 2.05
     },
     {
      "team": "롯데",
@@ -8673,7 +9888,16 @@
      "h9": 9.78,
      "hr9": 0.47,
      "whip": 1.62,
-     "kbb": 1.42
+     "kbb": 1.42,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 62.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -8776,7 +10000,16 @@
      "h9": 18.56,
      "hr9": 0.84,
      "whip": 2.44,
-     "kbb": 3.0
+     "kbb": 3.0,
+     "kpct": 20.7,
+     "bbpct": 6.9,
+     "kbbpct": 13.8,
+     "lob": 52.8,
+     "obabip": 0.512,
+     "pip": 21.8,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 3.65
     },
     {
      "team": "롯데",
@@ -8804,7 +10037,16 @@
      "h9": 11.07,
      "hr9": 0.0,
      "whip": 1.47,
-     "kbb": 2.38
+     "kbb": 2.38,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 51.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -8896,7 +10138,16 @@
      "h9": 14.49,
      "hr9": 1.98,
      "whip": 2.27,
-     "kbb": 1.22
+     "kbb": 1.22,
+     "kpct": 15.5,
+     "bbpct": 12.7,
+     "kbbpct": 2.8,
+     "lob": 44.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2009,
@@ -8926,7 +10177,16 @@
      "h9": 10.95,
      "hr9": 1.05,
      "whip": 1.9,
-     "kbb": 1.1
+     "kbb": 1.1,
+     "kpct": 16.0,
+     "bbpct": 14.6,
+     "kbbpct": 1.4,
+     "lob": 69.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2010,
@@ -8956,7 +10216,16 @@
      "h9": 10.4,
      "hr9": 1.0,
      "whip": 1.73,
-     "kbb": 1.35
+     "kbb": 1.35,
+     "kpct": 16.7,
+     "bbpct": 12.4,
+     "kbbpct": 4.3,
+     "lob": 64.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2011,
@@ -8986,7 +10255,16 @@
      "h9": 10.26,
      "hr9": 0.45,
      "whip": 1.74,
-     "kbb": 2.06
+     "kbb": 2.06,
+     "kpct": 25.7,
+     "bbpct": 12.5,
+     "kbbpct": 13.2,
+     "lob": 63.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2012,
@@ -9016,7 +10294,16 @@
      "h9": 8.28,
      "hr9": 0.79,
      "whip": 1.77,
-     "kbb": 0.92
+     "kbb": 0.92,
+     "kpct": 17.1,
+     "bbpct": 18.6,
+     "kbbpct": -1.4,
+     "lob": 76.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2013,
@@ -9046,7 +10333,16 @@
      "h9": 8.58,
      "hr9": 0.32,
      "whip": 1.41,
-     "kbb": 1.54
+     "kbb": 1.54,
+     "kpct": 16.0,
+     "bbpct": 10.4,
+     "kbbpct": 5.6,
+     "lob": 64.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2015,
@@ -9076,7 +10372,16 @@
      "h9": 18.0,
      "hr9": 1.8,
      "whip": 3.0,
-     "kbb": 0.4
+     "kbb": 0.4,
+     "kpct": 6.7,
+     "bbpct": 16.7,
+     "kbbpct": -10.0,
+     "lob": 51.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -9106,7 +10411,16 @@
      "h9": 9.36,
      "hr9": 0.73,
      "whip": 1.5,
-     "kbb": 2.24
+     "kbb": 2.24,
+     "kpct": 23.0,
+     "bbpct": 10.3,
+     "kbbpct": 12.7,
+     "lob": 69.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -9136,7 +10450,16 @@
      "h9": 8.66,
      "hr9": 1.17,
      "whip": 1.32,
-     "kbb": 2.82
+     "kbb": 2.82,
+     "kpct": 23.7,
+     "bbpct": 8.4,
+     "kbbpct": 15.3,
+     "lob": 75.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -9166,7 +10489,16 @@
      "h9": 8.57,
      "hr9": 1.46,
      "whip": 1.37,
-     "kbb": 2.96
+     "kbb": 2.96,
+     "kpct": 28.5,
+     "bbpct": 9.6,
+     "kbbpct": 18.8,
+     "lob": 69.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -9196,7 +10528,16 @@
      "h9": 7.94,
      "hr9": 0.48,
      "whip": 1.38,
-     "kbb": 2.14
+     "kbb": 2.14,
+     "kpct": 25.2,
+     "bbpct": 11.8,
+     "kbbpct": 13.4,
+     "lob": 80.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -9226,7 +10567,16 @@
      "h9": 9.12,
      "hr9": 0.53,
      "whip": 1.42,
-     "kbb": 2.29
+     "kbb": 2.29,
+     "kpct": 21.2,
+     "bbpct": 9.3,
+     "kbbpct": 11.9,
+     "lob": 59.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -9256,7 +10606,16 @@
      "h9": 10.95,
      "hr9": 1.54,
      "whip": 1.73,
-     "kbb": 1.47
+     "kbb": 1.47,
+     "kpct": 16.1,
+     "bbpct": 11.0,
+     "kbbpct": 5.1,
+     "lob": 78.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -9286,7 +10645,16 @@
      "h9": 10.12,
      "hr9": 2.25,
      "whip": 1.62,
-     "kbb": 0.75
+     "kbb": 0.75,
+     "kpct": 8.1,
+     "bbpct": 10.8,
+     "kbbpct": -2.7,
+     "lob": 53.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -9316,7 +10684,16 @@
      "h9": 7.79,
      "hr9": 0.17,
      "whip": 1.27,
-     "kbb": 1.71
+     "kbb": 1.71,
+     "kpct": 16.5,
+     "bbpct": 9.6,
+     "kbbpct": 6.9,
+     "lob": 69.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -9346,7 +10723,16 @@
      "h9": 8.67,
      "hr9": 0.61,
      "whip": 1.32,
-     "kbb": 2.15
+     "kbb": 2.15,
+     "kpct": 17.4,
+     "bbpct": 8.1,
+     "kbbpct": 9.3,
+     "lob": 65.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -9376,7 +10762,16 @@
      "h9": 11.78,
      "hr9": 0.98,
      "whip": 1.8,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 15.0,
+     "bbpct": 10.0,
+     "kbbpct": 5.0,
+     "lob": 67.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "team": "롯데",
@@ -9404,7 +10799,16 @@
      "h9": 13.71,
      "hr9": 1.29,
      "whip": 2.0,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 56.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -9507,7 +10911,16 @@
      "h9": 5.14,
      "hr9": 1.93,
      "whip": 1.29,
-     "kbb": 1.4
+     "kbb": 1.4,
+     "kpct": 22.6,
+     "bbpct": 16.1,
+     "kbbpct": 6.5,
+     "lob": 54.1,
+     "obabip": 0.147,
+     "pip": 17.1,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 6.7
     },
     {
      "team": "롯데",
@@ -9535,7 +10948,16 @@
      "h9": 11.65,
      "hr9": 0.28,
      "whip": 1.89,
-     "kbb": 1.79
+     "kbb": 1.79,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -9625,7 +11047,16 @@
      "h9": 6.75,
      "hr9": 0.0,
      "whip": 1.25,
-     "kbb": 2.0
+     "kbb": 2.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -9696,7 +11127,16 @@
      "h9": 6.0,
      "hr9": 1.0,
      "whip": 1.56,
-     "kbb": 0.62
+     "kbb": 0.62,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 87.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -9769,7 +11209,16 @@
      "h9": 12.04,
      "hr9": 0.78,
      "whip": 1.86,
-     "kbb": 1.12
+     "kbb": 1.12,
+     "kpct": 12.1,
+     "bbpct": 10.8,
+     "kbbpct": 1.3,
+     "lob": 62.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -9799,7 +11248,16 @@
      "h9": 9.56,
      "hr9": 0.38,
      "whip": 1.38,
-     "kbb": 3.32
+     "kbb": 3.32,
+     "kpct": 24.3,
+     "bbpct": 7.3,
+     "kbbpct": 17.0,
+     "lob": 69.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -9829,7 +11287,16 @@
      "h9": 9.67,
      "hr9": 0.55,
      "whip": 1.4,
-     "kbb": 2.71
+     "kbb": 2.71,
+     "kpct": 20.0,
+     "bbpct": 7.4,
+     "kbbpct": 12.7,
+     "lob": 71.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -9859,7 +11326,16 @@
      "h9": 14.05,
      "hr9": 1.85,
      "whip": 2.21,
-     "kbb": 1.57
+     "kbb": 1.57,
+     "kpct": 19.5,
+     "bbpct": 12.4,
+     "kbbpct": 7.1,
+     "lob": 64.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -9889,7 +11365,16 @@
      "h9": 9.37,
      "hr9": 0.85,
      "whip": 1.41,
-     "kbb": 2.32
+     "kbb": 2.32,
+     "kpct": 19.3,
+     "bbpct": 8.3,
+     "kbbpct": 11.0,
+     "lob": 72.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -9930,7 +11415,16 @@
      "h9": 10.34,
      "hr9": 1.14,
      "whip": 1.44,
-     "kbb": 2.98
+     "kbb": 2.98,
+     "kpct": 19.7,
+     "bbpct": 6.6,
+     "kbbpct": 13.1,
+     "lob": 74.2,
+     "obabip": 0.34,
+     "pip": 16.8,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.41
     }
    ],
    "career": {
@@ -10061,7 +11555,16 @@
      "h9": 8.85,
      "hr9": 1.3,
      "whip": 1.33,
-     "kbb": 3.32
+     "kbb": 3.32,
+     "kpct": 26.8,
+     "bbpct": 8.1,
+     "kbbpct": 18.7,
+     "lob": 74.4,
+     "obabip": 0.324,
+     "pip": 17.4,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 4.34
     }
    ],
    "career": {
@@ -10155,7 +11658,16 @@
      "h9": 11.57,
      "hr9": 0.96,
      "whip": 2.04,
-     "kbb": 1.29
+     "kbb": 1.29,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -10252,7 +11764,16 @@
      "h9": 10.18,
      "hr9": 1.26,
      "whip": 1.61,
-     "kbb": 1.52
+     "kbb": 1.52,
+     "kpct": 15.6,
+     "bbpct": 10.3,
+     "kbbpct": 5.3,
+     "lob": 66.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -10282,7 +11803,16 @@
      "h9": 10.36,
      "hr9": 1.1,
      "whip": 1.6,
-     "kbb": 2.15
+     "kbb": 2.15,
+     "kpct": 21.2,
+     "bbpct": 9.9,
+     "kbbpct": 11.3,
+     "lob": 64.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -10312,7 +11842,16 @@
      "h9": 8.93,
      "hr9": 1.1,
      "whip": 1.32,
-     "kbb": 2.09
+     "kbb": 2.09,
+     "kpct": 16.1,
+     "bbpct": 7.7,
+     "kbbpct": 8.4,
+     "lob": 78.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -10342,7 +11881,16 @@
      "h9": 15.24,
      "hr9": 1.84,
      "whip": 2.29,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": 15.5,
+     "bbpct": 11.2,
+     "kbbpct": 4.3,
+     "lob": 60.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -10372,7 +11920,16 @@
      "h9": 9.9,
      "hr9": 0.45,
      "whip": 1.48,
-     "kbb": 1.91
+     "kbb": 1.91,
+     "kpct": 16.7,
+     "bbpct": 8.7,
+     "kbbpct": 8.0,
+     "lob": 66.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -10402,7 +11959,16 @@
      "h9": 10.81,
      "hr9": 1.22,
      "whip": 1.52,
-     "kbb": 2.3
+     "kbb": 2.3,
+     "kpct": 16.4,
+     "bbpct": 7.1,
+     "kbbpct": 9.3,
+     "lob": 72.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -10432,7 +11998,16 @@
      "h9": 7.79,
      "hr9": 1.1,
      "whip": 1.19,
-     "kbb": 2.36
+     "kbb": 2.36,
+     "kpct": 18.2,
+     "bbpct": 7.7,
+     "kbbpct": 10.5,
+     "lob": 73.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -10462,7 +12037,16 @@
      "h9": 10.24,
      "hr9": 0.46,
      "whip": 1.34,
-     "kbb": 4.56
+     "kbb": 4.56,
+     "kpct": 21.5,
+     "bbpct": 4.7,
+     "kbbpct": 16.8,
+     "lob": 66.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -10492,7 +12076,16 @@
      "h9": 8.47,
      "hr9": 0.47,
      "whip": 1.32,
-     "kbb": 2.19
+     "kbb": 2.19,
+     "kpct": 19.6,
+     "bbpct": 9.0,
+     "kbbpct": 10.7,
+     "lob": 70.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -10522,7 +12115,16 @@
      "h9": 9.76,
      "hr9": 0.67,
      "whip": 1.41,
-     "kbb": 2.21
+     "kbb": 2.21,
+     "kpct": 16.3,
+     "bbpct": 7.4,
+     "kbbpct": 9.0,
+     "lob": 64.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -10552,7 +12154,16 @@
      "h9": 10.25,
      "hr9": 0.84,
      "whip": 1.48,
-     "kbb": 2.89
+     "kbb": 2.89,
+     "kpct": 21.6,
+     "bbpct": 7.5,
+     "kbbpct": 14.1,
+     "lob": 65.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -10593,7 +12204,16 @@
      "h9": 10.38,
      "hr9": 0.73,
      "whip": 1.51,
-     "kbb": 2.4
+     "kbb": 2.4,
+     "kpct": 19.1,
+     "bbpct": 8.0,
+     "kbbpct": 11.1,
+     "lob": 68.1,
+     "obabip": 0.352,
+     "pip": 17.2,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 4.25
     }
    ],
    "career": {
@@ -10689,7 +12309,16 @@
      "h9": 10.29,
      "hr9": 2.14,
      "whip": 1.76,
-     "kbb": 0.62
+     "kbb": 0.62,
+     "kpct": 8.5,
+     "bbpct": 13.8,
+     "kbbpct": -5.3,
+     "lob": 80.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -10719,7 +12348,16 @@
      "h9": 12.71,
      "hr9": 0.0,
      "whip": 1.94,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 14.3,
+     "bbpct": 10.7,
+     "kbbpct": 3.6,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -10749,7 +12387,16 @@
      "h9": 13.95,
      "hr9": 2.97,
      "whip": 2.18,
-     "kbb": 1.26
+     "kbb": 1.26,
+     "kpct": 15.4,
+     "bbpct": 12.2,
+     "kbbpct": 3.2,
+     "lob": 57.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -10779,7 +12426,16 @@
      "h9": 54.0,
      "hr9": 0.0,
      "whip": 9.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 20.0,
+     "kbbpct": -20.0,
+     "lob": 0.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -10809,7 +12465,16 @@
      "h9": 11.57,
      "hr9": 0.77,
      "whip": 2.49,
-     "kbb": 0.71
+     "kbb": 0.71,
+     "kpct": 15.2,
+     "bbpct": 21.2,
+     "kbbpct": -6.1,
+     "lob": 76.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -10839,7 +12504,16 @@
      "h9": 11.81,
      "hr9": 0.0,
      "whip": 2.06,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 8.0,
+     "bbpct": 16.0,
+     "kbbpct": -8.0,
+     "lob": 63.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -10880,7 +12554,16 @@
      "h9": 22.85,
      "hr9": 4.15,
      "whip": 3.23,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 14.8,
+     "bbpct": 11.1,
+     "kbbpct": 3.7,
+     "lob": 62.5,
+     "obabip": 0.5,
+     "pip": 20.5,
+     "ppb": 3.3,
+     "qspct": null,
+     "fip": 9.78
     }
    ],
    "career": {
@@ -10996,7 +12679,16 @@
      "h9": 22.5,
      "hr9": 9.0,
      "whip": 4.0,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 21.4,
+     "bbpct": 21.4,
+     "kbbpct": 0.0,
+     "lob": 64.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -11026,7 +12718,16 @@
      "h9": 9.34,
      "hr9": 0.88,
      "whip": 1.51,
-     "kbb": 1.97
+     "kbb": 1.97,
+     "kpct": 20.6,
+     "bbpct": 10.5,
+     "kbbpct": 10.1,
+     "lob": 65.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -11056,7 +12757,16 @@
      "h9": 9.47,
      "hr9": 2.21,
      "whip": 1.61,
-     "kbb": 1.62
+     "kbb": 1.62,
+     "kpct": 19.9,
+     "bbpct": 12.3,
+     "kbbpct": 7.7,
+     "lob": 65.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -11086,7 +12796,16 @@
      "h9": 11.96,
      "hr9": 2.05,
      "whip": 1.86,
-     "kbb": 1.36
+     "kbb": 1.36,
+     "kpct": 14.7,
+     "bbpct": 10.9,
+     "kbbpct": 3.9,
+     "lob": 55.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -11116,7 +12835,16 @@
      "h9": 7.44,
      "hr9": 0.73,
      "whip": 1.26,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 22.9,
+     "bbpct": 10.3,
+     "kbbpct": 12.6,
+     "lob": 69.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -11146,7 +12874,16 @@
      "h9": 9.49,
      "hr9": 1.48,
      "whip": 1.81,
-     "kbb": 0.91
+     "kbb": 0.91,
+     "kpct": 14.5,
+     "bbpct": 15.9,
+     "kbbpct": -1.4,
+     "lob": 59.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -11176,7 +12913,16 @@
      "h9": 6.0,
      "hr9": 0.8,
      "whip": 1.0,
-     "kbb": 3.4
+     "kbb": 3.4,
+     "kpct": 28.3,
+     "bbpct": 8.3,
+     "kbbpct": 20.0,
+     "lob": 74.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -11206,7 +12952,16 @@
      "h9": 10.91,
      "hr9": 1.15,
      "whip": 1.47,
-     "kbb": 2.75
+     "kbb": 2.75,
+     "kpct": 16.2,
+     "bbpct": 5.9,
+     "kbbpct": 10.3,
+     "lob": 74.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -11236,7 +12991,16 @@
      "h9": 9.59,
      "hr9": 1.42,
      "whip": 1.34,
-     "kbb": 3.29
+     "kbb": 3.29,
+     "kpct": 20.9,
+     "bbpct": 6.4,
+     "kbbpct": 14.5,
+     "lob": 74.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -11266,7 +13030,16 @@
      "h9": 11.05,
      "hr9": 0.0,
      "whip": 2.45,
-     "kbb": 1.11
+     "kbb": 1.11,
+     "kpct": 23.8,
+     "bbpct": 21.4,
+     "kbbpct": 2.4,
+     "lob": 55.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "team": "롯데",
@@ -11294,7 +13067,16 @@
      "h9": 15.22,
      "hr9": 1.47,
      "whip": 1.96,
-     "kbb": 3.6
+     "kbb": 3.6,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -11397,7 +13179,16 @@
      "h9": 5.49,
      "hr9": 0.76,
      "whip": 1.27,
-     "kbb": 1.69
+     "kbb": 1.69,
+     "kpct": 26.7,
+     "bbpct": 15.8,
+     "kbbpct": 10.9,
+     "lob": 76.1,
+     "obabip": 0.233,
+     "pip": 18.5,
+     "ppb": 4.4,
+     "qspct": null,
+     "fip": 4.55
     }
    ],
    "career": {
@@ -11493,7 +13284,16 @@
      "h9": 13.5,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 10.0,
+     "bbpct": 10.0,
+     "kbbpct": 0.0,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -11523,7 +13323,16 @@
      "h9": 15.32,
      "hr9": 0.0,
      "whip": 2.19,
-     "kbb": 1.83
+     "kbb": 1.83,
+     "kpct": 17.2,
+     "bbpct": 9.4,
+     "kbbpct": 7.8,
+     "lob": 60.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -11564,7 +13373,16 @@
      "h9": 12.38,
      "hr9": 1.12,
      "whip": 1.75,
-     "kbb": 1.67
+     "kbb": 1.67,
+     "kpct": 13.3,
+     "bbpct": 8.0,
+     "kbbpct": 5.3,
+     "lob": 62.5,
+     "obabip": 0.377,
+     "pip": 18.8,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 5.43
     }
    ],
    "career": {
@@ -11656,7 +13474,16 @@
      "h9": 18.0,
      "hr9": 0.0,
      "whip": 3.0,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 16.7,
+     "bbpct": 16.7,
+     "kbbpct": 0.0,
+     "lob": 66.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -11686,7 +13513,16 @@
      "h9": 12.6,
      "hr9": 1.8,
      "whip": 2.8,
-     "kbb": 0.29
+     "kbb": 0.29,
+     "kpct": 6.9,
+     "bbpct": 24.1,
+     "kbbpct": -17.2,
+     "lob": 71.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -11716,7 +13552,16 @@
      "h9": 10.95,
      "hr9": 0.73,
      "whip": 1.44,
-     "kbb": 3.18
+     "kbb": 3.18,
+     "kpct": 16.4,
+     "bbpct": 5.1,
+     "kbbpct": 11.2,
+     "lob": 66.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -11746,7 +13591,16 @@
      "h9": 9.87,
      "hr9": 1.3,
      "whip": 1.41,
-     "kbb": 2.27
+     "kbb": 2.27,
+     "kpct": 16.6,
+     "bbpct": 7.3,
+     "kbbpct": 9.3,
+     "lob": 67.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -11831,7 +13685,16 @@
      "h9": 10.04,
      "hr9": 0.8,
      "whip": 1.41,
-     "kbb": 3.61
+     "kbb": 3.61,
+     "kpct": 24.1,
+     "bbpct": 6.7,
+     "kbbpct": 17.4,
+     "lob": 67.2,
+     "obabip": 0.36,
+     "pip": 16.7,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 3.72
     }
    ],
    "career": {
@@ -11925,7 +13788,16 @@
      "h9": 8.06,
      "hr9": 0.4,
      "whip": 1.48,
-     "kbb": 1.31
+     "kbb": 1.31,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 92.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -11996,7 +13868,16 @@
      "h9": 29.7,
      "hr9": 2.7,
      "whip": 5.1,
-     "kbb": 0.33
+     "kbb": 0.33,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 32.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -12069,7 +13950,16 @@
      "h9": 14.73,
      "hr9": 1.84,
      "whip": 2.45,
-     "kbb": 1.08
+     "kbb": 1.08,
+     "kpct": 16.5,
+     "bbpct": 15.2,
+     "kbbpct": 1.3,
+     "lob": 42.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -12099,7 +13989,16 @@
      "h9": 9.72,
      "hr9": 2.16,
      "whip": 1.68,
-     "kbb": 1.8
+     "kbb": 1.8,
+     "kpct": 22.5,
+     "bbpct": 12.5,
+     "kbbpct": 10.0,
+     "lob": 41.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -12129,7 +14028,16 @@
      "h9": 6.33,
      "hr9": 1.0,
      "whip": 1.59,
-     "kbb": 1.17
+     "kbb": 1.17,
+     "kpct": 23.1,
+     "bbpct": 19.8,
+     "kbbpct": 3.3,
+     "lob": 77.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12170,7 +14078,16 @@
      "h9": 13.5,
      "hr9": 0.0,
      "whip": 1.5,
-     "kbb": null
+     "kbb": null,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "kbbpct": 0.0,
+     "lob": 100.0,
+     "obabip": 0.333,
+     "pip": 16.5,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 3.55
     }
    ],
    "career": {
@@ -12273,7 +14190,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 5.0,
-     "kbb": 0.25
+     "kbb": 0.25,
+     "kpct": 12.5,
+     "bbpct": 50.0,
+     "kbbpct": -37.5,
+     "lob": 60.0,
+     "obabip": 0.333,
+     "pip": 33.0,
+     "ppb": 4.1,
+     "qspct": null,
+     "fip": 13.55
     },
     {
      "team": "롯데",
@@ -12301,7 +14227,16 @@
      "h9": 9.28,
      "hr9": 0.28,
      "whip": 1.44,
-     "kbb": 2.31
+     "kbb": 2.31,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 57.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -12393,7 +14328,16 @@
      "h9": 9.06,
      "hr9": 0.89,
      "whip": 1.72,
-     "kbb": 1.81
+     "kbb": 1.81,
+     "kpct": 27.7,
+     "bbpct": 15.3,
+     "kbbpct": 12.3,
+     "lob": 65.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -12423,7 +14367,16 @@
      "h9": 0.0,
      "hr9": 0.0,
      "whip": 9.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 75.0,
+     "kbbpct": -75.0,
+     "lob": 0.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -12453,7 +14406,16 @@
      "h9": 0.0,
      "hr9": 0.0,
      "whip": 1.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 20.0,
+     "kbbpct": -20.0,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -12483,7 +14445,16 @@
      "h9": 36.0,
      "hr9": 9.0,
      "whip": 6.0,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 11.1,
+     "bbpct": 22.2,
+     "kbbpct": -11.1,
+     "lob": 21.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -12513,7 +14484,16 @@
      "h9": 8.67,
      "hr9": 1.0,
      "whip": 1.7,
-     "kbb": 2.2
+     "kbb": 2.2,
+     "kpct": 33.8,
+     "bbpct": 15.4,
+     "kbbpct": 18.5,
+     "lob": 59.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12554,7 +14534,16 @@
      "h9": 9.64,
      "hr9": 0.0,
      "whip": 2.57,
-     "kbb": 0.43
+     "kbb": 0.43,
+     "kpct": 11.5,
+     "bbpct": 26.9,
+     "kbbpct": -15.4,
+     "lob": 58.3,
+     "obabip": 0.312,
+     "pip": 21.6,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 6.77
     },
     {
      "team": "롯데",
@@ -12582,7 +14571,16 @@
      "h9": 6.94,
      "hr9": 0.0,
      "whip": 1.37,
-     "kbb": 1.57
+     "kbb": 1.57,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 35.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -12698,7 +14696,16 @@
      "h9": 31.5,
      "hr9": 0.0,
      "whip": 5.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 18.8,
+     "kbbpct": -18.8,
+     "lob": 36.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -12728,7 +14735,16 @@
      "h9": 8.35,
      "hr9": 0.25,
      "whip": 1.23,
-     "kbb": 3.09
+     "kbb": 3.09,
+     "kpct": 21.7,
+     "bbpct": 7.0,
+     "kbbpct": 14.6,
+     "lob": 48.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -12758,7 +14774,16 @@
      "h9": 10.14,
      "hr9": 0.31,
      "whip": 1.87,
-     "kbb": 0.72
+     "kbb": 0.72,
+     "kpct": 11.2,
+     "bbpct": 15.5,
+     "kbbpct": -4.3,
+     "lob": 67.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -12788,7 +14813,16 @@
      "h9": 40.5,
      "hr9": 0.0,
      "whip": 9.0,
-     "kbb": 0.33
+     "kbb": 0.33,
+     "kpct": 12.5,
+     "bbpct": 37.5,
+     "kbbpct": -25.0,
+     "lob": 33.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12829,7 +14863,16 @@
      "h9": 10.5,
      "hr9": 0.0,
      "whip": 1.83,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 13.8,
+     "bbpct": 13.8,
+     "kbbpct": 0.0,
+     "lob": 54.5,
+     "obabip": 0.333,
+     "pip": 20.0,
+     "ppb": 4.1,
+     "qspct": null,
+     "fip": 4.22
     },
     {
      "team": "롯데",
@@ -12857,7 +14900,16 @@
      "h9": 9.97,
      "hr9": 0.83,
      "whip": 1.66,
-     "kbb": 2.08
+     "kbb": 2.08,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 74.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -12949,7 +15001,16 @@
      "h9": 22.5,
      "hr9": 4.5,
      "whip": 2.5,
-     "kbb": null
+     "kbb": null,
+     "kpct": 18.2,
+     "bbpct": 0.0,
+     "kbbpct": 18.2,
+     "lob": 87.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12990,7 +15051,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 1.54,
-     "kbb": 2.43
+     "kbb": 2.43,
+     "kpct": 28.3,
+     "bbpct": 11.7,
+     "kbbpct": 16.7,
+     "lob": 66.7,
+     "obabip": 0.382,
+     "pip": 19.6,
+     "ppb": 4.2,
+     "qspct": null,
+     "fip": 2.78
     }
    ],
    "career": {
@@ -13093,7 +15163,16 @@
      "h9": 11.97,
      "hr9": 0.76,
      "whip": 1.5,
-     "kbb": 4.83
+     "kbb": 4.83,
+     "kpct": 18.5,
+     "bbpct": 3.8,
+     "kbbpct": 14.6,
+     "lob": 54.2,
+     "obabip": 0.376,
+     "pip": 15.4,
+     "ppb": 3.5,
+     "qspct": null,
+     "fip": 3.61
     }
    ],
    "career": {
@@ -13200,7 +15279,16 @@
      "h9": 6.55,
      "hr9": 0.82,
      "whip": 0.91,
-     "kbb": 2.5
+     "kbb": 2.5,
+     "kpct": 11.6,
+     "bbpct": 4.7,
+     "kbbpct": 7.0,
+     "lob": 81.4,
+     "obabip": 0.212,
+     "pip": 14.4,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 4.37
     }
    ],
    "career": {
@@ -13292,7 +15380,16 @@
      "h9": 4.5,
      "hr9": 0.0,
      "whip": 0.88,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": 6.5,
+     "bbpct": 9.7,
+     "kbbpct": -3.2,
+     "lob": 62.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -13333,7 +15430,16 @@
      "h9": 10.57,
      "hr9": 0.39,
      "whip": 1.43,
-     "kbb": 2.33
+     "kbb": 2.33,
+     "kpct": 14.1,
+     "bbpct": 6.1,
+     "kbbpct": 8.1,
+     "lob": 79.8,
+     "obabip": 0.338,
+     "pip": 15.8,
+     "ppb": 3.7,
+     "qspct": null,
+     "fip": 3.81
     },
     {
      "team": "롯데",
@@ -13361,7 +15467,16 @@
      "h9": 10.12,
      "hr9": 0.67,
      "whip": 1.57,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 53.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -13451,7 +15566,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 62.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -13522,7 +15646,16 @@
      "h9": 10.12,
      "hr9": 0.67,
      "whip": 1.5,
-     "kbb": 3.0
+     "kbb": 3.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 74.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -13617,7 +15750,16 @@
      "h9": 9.28,
      "hr9": 1.69,
      "whip": 1.5,
-     "kbb": 0.8
+     "kbb": 0.8,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 53.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -13690,7 +15832,16 @@
      "h9": 9.0,
      "hr9": 0.95,
      "whip": 1.42,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 14.1,
+     "bbpct": 9.4,
+     "kbbpct": 4.7,
+     "lob": 59.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -13720,7 +15871,16 @@
      "h9": 11.6,
      "hr9": 1.09,
      "whip": 1.77,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 10.4,
+     "bbpct": 10.4,
+     "kbbpct": 0.0,
+     "lob": 70.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -13750,7 +15910,16 @@
      "h9": 14.25,
      "hr9": 1.5,
      "whip": 2.25,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 6.2,
+     "bbpct": 12.3,
+     "kbbpct": -6.2,
+     "lob": 63.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -13780,7 +15949,16 @@
      "h9": 8.31,
      "hr9": 0.0,
      "whip": 1.85,
-     "kbb": 1.25
+     "kbb": 1.25,
+     "kpct": 23.8,
+     "bbpct": 19.0,
+     "kbbpct": 4.8,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -13810,7 +15988,16 @@
      "h9": 8.59,
      "hr9": 0.41,
      "whip": 1.64,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": 10.2,
+     "bbpct": 15.3,
+     "kbbpct": -5.1,
+     "lob": 64.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -13840,7 +16027,16 @@
      "h9": 11.57,
      "hr9": 3.86,
      "whip": 1.29,
-     "kbb": null
+     "kbb": null,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "kbbpct": 0.0,
+     "lob": 125.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "team": "롯데",
@@ -13868,7 +16064,16 @@
      "h9": 9.82,
      "hr9": 1.64,
      "whip": 2.09,
-     "kbb": 0.45
+     "kbb": 0.45,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 67.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -13958,7 +16163,16 @@
      "h9": 13.5,
      "hr9": 2.25,
      "whip": 2.5,
-     "kbb": 0.25
+     "kbb": 0.25,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 46.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14031,7 +16245,16 @@
      "h9": 7.43,
      "hr9": 0.5,
      "whip": 1.18,
-     "kbb": 1.81
+     "kbb": 1.81,
+     "kpct": 16.0,
+     "bbpct": 8.8,
+     "kbbpct": 7.1,
+     "lob": 75.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -14061,7 +16284,16 @@
      "h9": 8.17,
      "hr9": 0.99,
      "whip": 1.35,
-     "kbb": 1.72
+     "kbb": 1.72,
+     "kpct": 17.5,
+     "bbpct": 10.2,
+     "kbbpct": 7.3,
+     "lob": 72.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -14091,7 +16323,16 @@
      "h9": 10.86,
      "hr9": 1.39,
      "whip": 2.01,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 23.6,
+     "bbpct": 15.8,
+     "kbbpct": 7.9,
+     "lob": 73.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -14121,7 +16362,16 @@
      "h9": 9.26,
      "hr9": 0.51,
      "whip": 1.43,
-     "kbb": 1.96
+     "kbb": 1.96,
+     "kpct": 17.6,
+     "bbpct": 9.0,
+     "kbbpct": 8.7,
+     "lob": 72.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14162,7 +16412,16 @@
      "h9": 10.61,
      "hr9": 0.96,
      "whip": 1.68,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 16.4,
+     "bbpct": 10.9,
+     "kbbpct": 5.5,
+     "lob": 61.6,
+     "obabip": 0.357,
+     "pip": 18.1,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 5.05
     },
     {
      "team": "롯데",
@@ -14190,7 +16449,16 @@
      "h9": 7.59,
      "hr9": 1.69,
      "whip": 1.41,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 90.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14286,7 +16554,16 @@
      "h9": 7.61,
      "hr9": 0.0,
      "whip": 1.35,
-     "kbb": 2.08
+     "kbb": 2.08,
+     "kpct": 24.0,
+     "bbpct": 11.5,
+     "kbbpct": 12.5,
+     "lob": 64.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -14316,7 +16593,16 @@
      "h9": 6.42,
      "hr9": 0.76,
      "whip": 1.26,
-     "kbb": 1.81
+     "kbb": 1.81,
+     "kpct": 23.2,
+     "bbpct": 12.8,
+     "kbbpct": 10.3,
+     "lob": 69.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14357,7 +16643,16 @@
      "h9": 14.29,
      "hr9": 1.59,
      "whip": 2.29,
-     "kbb": 1.25
+     "kbb": 1.25,
+     "kpct": 16.7,
+     "bbpct": 13.3,
+     "kbbpct": 3.3,
+     "lob": 86.2,
+     "obabip": 0.4,
+     "pip": 23.5,
+     "ppb": 4.4,
+     "qspct": null,
+     "fip": 6.2
     },
     {
      "team": "롯데",
@@ -14385,7 +16680,16 @@
      "h9": 6.6,
      "hr9": 0.0,
      "whip": 1.1,
-     "kbb": 3.09
+     "kbb": 3.09,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14475,7 +16779,16 @@
      "h9": 13.5,
      "hr9": 1.69,
      "whip": 2.34,
-     "kbb": 0.56
+     "kbb": 0.56,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 49.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14548,7 +16861,16 @@
      "h9": 22.5,
      "hr9": 0.0,
      "whip": 3.5,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 15.4,
+     "bbpct": 15.4,
+     "kbbpct": 0.0,
+     "lob": 57.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -14578,7 +16900,16 @@
      "h9": 0.0,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 50.0,
+     "kbbpct": -50.0,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -14608,7 +16939,16 @@
      "h9": 27.0,
      "hr9": 0.0,
      "whip": 5.57,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 15.0,
+     "bbpct": 30.0,
+     "kbbpct": -15.0,
+     "lob": 38.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -14638,7 +16978,16 @@
      "h9": 11.48,
      "hr9": 0.31,
      "whip": 2.0,
-     "kbb": 0.95
+     "kbb": 0.95,
+     "kpct": 14.0,
+     "bbpct": 14.7,
+     "kbbpct": -0.7,
+     "lob": 63.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -14668,7 +17017,16 @@
      "h9": 14.59,
      "hr9": 1.09,
      "whip": 2.27,
-     "kbb": 1.06
+     "kbb": 1.06,
+     "kpct": 13.5,
+     "bbpct": 12.7,
+     "kbbpct": 0.8,
+     "lob": 66.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14709,7 +17067,16 @@
      "h9": 8.31,
      "hr9": 1.38,
      "whip": 1.77,
-     "kbb": 0.82
+     "kbb": 0.82,
+     "kpct": 15.0,
+     "bbpct": 18.3,
+     "kbbpct": -3.3,
+     "lob": 49.5,
+     "obabip": 0.263,
+     "pip": 18.6,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 6.71
     },
     {
      "team": "롯데",
@@ -14737,7 +17104,16 @@
      "h9": 6.17,
      "hr9": 0.77,
      "whip": 1.29,
-     "kbb": 1.86
+     "kbb": 1.86,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 88.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14829,7 +17205,16 @@
      "h9": 9.4,
      "hr9": 0.91,
      "whip": 1.42,
-     "kbb": 2.36
+     "kbb": 2.36,
+     "kpct": 20.0,
+     "bbpct": 8.5,
+     "kbbpct": 11.5,
+     "lob": 70.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -14859,7 +17244,16 @@
      "h9": 7.8,
      "hr9": 1.14,
      "whip": 1.2,
-     "kbb": 2.81
+     "kbb": 2.81,
+     "kpct": 23.1,
+     "bbpct": 8.2,
+     "kbbpct": 14.9,
+     "lob": 84.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -14889,7 +17283,16 @@
      "h9": 7.99,
      "hr9": 1.27,
      "whip": 1.17,
-     "kbb": 4.0
+     "kbb": 4.0,
+     "kpct": 26.4,
+     "bbpct": 6.6,
+     "kbbpct": 19.8,
+     "lob": 72.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -14919,7 +17322,16 @@
      "h9": 9.44,
      "hr9": 0.38,
      "whip": 1.43,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 19.0,
+     "bbpct": 8.6,
+     "kbbpct": 10.5,
+     "lob": 81.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -14949,7 +17361,16 @@
      "h9": 11.63,
      "hr9": 0.83,
      "whip": 1.94,
-     "kbb": 0.86
+     "kbb": 0.86,
+     "kpct": 11.4,
+     "bbpct": 13.3,
+     "kbbpct": -1.9,
+     "lob": 74.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -14979,7 +17400,16 @@
      "h9": 8.28,
      "hr9": 0.83,
      "whip": 1.21,
-     "kbb": 3.88
+     "kbb": 3.88,
+     "kpct": 26.5,
+     "bbpct": 6.8,
+     "kbbpct": 19.7,
+     "lob": 56.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15020,7 +17450,16 @@
      "h9": 8.75,
      "hr9": 0.74,
      "whip": 1.43,
-     "kbb": 2.21
+     "kbb": 2.21,
+     "kpct": 23.3,
+     "bbpct": 10.5,
+     "kbbpct": 12.8,
+     "lob": 72.0,
+     "obabip": 0.323,
+     "pip": 17.1,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.06
     }
    ],
    "career": {
@@ -15116,7 +17555,16 @@
      "h9": 12.91,
      "hr9": 2.35,
      "whip": 2.87,
-     "kbb": 0.55
+     "kbb": 0.55,
+     "kpct": 13.3,
+     "bbpct": 24.4,
+     "kbbpct": -11.1,
+     "lob": 57.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -15146,7 +17594,16 @@
      "h9": 11.79,
      "hr9": 1.29,
      "whip": 1.88,
-     "kbb": 1.54
+     "kbb": 1.54,
+     "kpct": 17.8,
+     "bbpct": 11.5,
+     "kbbpct": 6.3,
+     "lob": 63.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -15176,7 +17633,16 @@
      "h9": 7.73,
      "hr9": 0.64,
      "whip": 1.16,
-     "kbb": 3.88
+     "kbb": 3.88,
+     "kpct": 29.4,
+     "bbpct": 7.6,
+     "kbbpct": 21.8,
+     "lob": 72.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -15206,7 +17672,16 @@
      "h9": 10.8,
      "hr9": 0.49,
      "whip": 2.24,
-     "kbb": 1.08
+     "kbb": 1.08,
+     "kpct": 21.1,
+     "bbpct": 19.6,
+     "kbbpct": 1.5,
+     "lob": 59.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -15236,7 +17711,16 @@
      "h9": 9.16,
      "hr9": 0.7,
      "whip": 1.54,
-     "kbb": 1.45
+     "kbb": 1.45,
+     "kpct": 16.4,
+     "bbpct": 11.3,
+     "kbbpct": 5.1,
+     "lob": 66.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -15266,7 +17750,16 @@
      "h9": 9.64,
      "hr9": 2.89,
      "whip": 1.82,
-     "kbb": 1.14
+     "kbb": 1.14,
+     "kpct": 17.0,
+     "bbpct": 14.9,
+     "kbbpct": 2.1,
+     "lob": 75.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -15296,7 +17789,16 @@
      "h9": 37.8,
      "hr9": 5.4,
      "whip": 5.4,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 6.7,
+     "bbpct": 13.3,
+     "kbbpct": -6.7,
+     "lob": 23.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15337,7 +17839,16 @@
      "h9": 27.0,
      "hr9": 0.0,
      "whip": 4.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 14.3,
+     "kbbpct": -14.3,
+     "lob": 50.0,
+     "obabip": 0.5,
+     "pip": 28.0,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 6.55
     },
     {
      "team": "롯데",
@@ -15365,7 +17876,16 @@
      "h9": 10.29,
      "hr9": 0.0,
      "whip": 1.43,
-     "kbb": 3.5
+     "kbb": 3.5,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 90.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -15451,7 +17971,12 @@
      "ops": 0.602,
      "iso": 0.1,
      "bbk": 1.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.152,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -15520,7 +18045,12 @@
      "ops": 0.636,
      "iso": 0.082,
      "bbk": 0.07,
-     "babip": null
+     "babip": null,
+     "isod": 0.03,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {},
@@ -15594,7 +18124,12 @@
      "ops": 1.334,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 33.3,
+     "bbpct": 0.0,
+     "tto": 33.3,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -15626,7 +18161,12 @@
      "ops": 0.605,
      "iso": 0.048,
      "bbk": 0.05,
-     "babip": 0.524
+     "babip": 0.524,
+     "isod": 0.033,
+     "kpct": 47.7,
+     "bbpct": 2.3,
+     "tto": 50.0,
+     "sbpct": null
     }
    ],
    "career": {
@@ -15721,7 +18261,12 @@
      "ops": 0.946,
      "iso": 0.285,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.089,
+     "kpct": 31.2,
+     "bbpct": 12.5,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -15753,7 +18298,12 @@
      "ops": 0.962,
      "iso": 0.181,
      "bbk": 0.2,
-     "babip": 0.667
+     "babip": 0.667,
+     "isod": 0.053,
+     "kpct": 41.7,
+     "bbpct": 8.3,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -15777,7 +18327,12 @@
      "ops": 0.674,
      "iso": 0.088,
      "bbk": 0.55,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -15867,7 +18422,12 @@
      "ops": 1.15,
      "iso": 0.377,
      "bbk": 0.7,
-     "babip": null
+     "babip": null,
+     "isod": 0.107,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -15941,7 +18501,12 @@
      "ops": 0.725,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.093,
+     "kpct": 27.3,
+     "bbpct": 13.6,
+     "tto": 40.9,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -15970,7 +18535,12 @@
      "ops": 0.624,
      "iso": 0.079,
      "bbk": 0.2,
-     "babip": null
+     "babip": null,
+     "isod": 0.019,
+     "kpct": 12.5,
+     "bbpct": 2.5,
+     "tto": 16.2,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -15999,7 +18569,12 @@
      "ops": 0.653,
      "iso": 0.185,
      "bbk": 0.34,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 22.2,
+     "bbpct": 7.6,
+     "tto": 33.3,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -16028,7 +18603,12 @@
      "ops": 0.403,
      "iso": 0.049,
      "bbk": 0.2,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 29.0,
+     "bbpct": 5.8,
+     "tto": 36.2,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -16060,7 +18640,12 @@
      "ops": 0.735,
      "iso": 0.138,
      "bbk": 0.4,
-     "babip": 0.31
+     "babip": 0.31,
+     "isod": 0.063,
+     "kpct": 17.4,
+     "bbpct": 7.0,
+     "tto": 26.5,
+     "sbpct": null
     }
    ],
    "career": {
@@ -16159,7 +18744,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2012,
@@ -16188,7 +18778,12 @@
      "ops": 0.279,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.029,
+     "kpct": 17.9,
+     "bbpct": 0.0,
+     "tto": 17.9,
+     "sbpct": null
     },
     {
      "y": 2015,
@@ -16217,7 +18812,12 @@
      "ops": 0.738,
      "iso": 0.133,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.061,
+     "kpct": 17.6,
+     "bbpct": 6.1,
+     "tto": 26.2,
+     "sbpct": 66.7
     },
     {
      "y": 2016,
@@ -16246,7 +18846,12 @@
      "ops": 0.705,
      "iso": 0.118,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.055,
+     "kpct": 16.2,
+     "bbpct": 5.7,
+     "tto": 24.6,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -16275,7 +18880,12 @@
      "ops": 0.81,
      "iso": 0.197,
      "bbk": 0.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 19.8,
+     "bbpct": 3.8,
+     "tto": 28.3,
+     "sbpct": 100.0
     },
     {
      "y": 2018,
@@ -16304,7 +18914,12 @@
      "ops": 0.86,
      "iso": 0.212,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.056,
+     "kpct": 17.2,
+     "bbpct": 6.0,
+     "tto": 27.3,
+     "sbpct": null
     },
     {
      "y": 2019,
@@ -16333,7 +18948,12 @@
      "ops": 0.772,
      "iso": 0.168,
      "bbk": 0.37,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 17.5,
+     "bbpct": 6.4,
+     "tto": 27.4,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -16362,7 +18982,12 @@
      "ops": 0.745,
      "iso": 0.154,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 17.6,
+     "bbpct": 6.7,
+     "tto": 27.6,
+     "sbpct": 50.0
     },
     {
      "y": 2021,
@@ -16391,7 +19016,12 @@
      "ops": 0.692,
      "iso": 0.123,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 17.0,
+     "bbpct": 5.7,
+     "tto": 25.2,
+     "sbpct": 100.0
     },
     {
      "y": 2022,
@@ -16420,7 +19050,12 @@
      "ops": 0.677,
      "iso": 0.096,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 20.9,
+     "bbpct": 7.2,
+     "tto": 29.9,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -16449,7 +19084,12 @@
      "ops": 0.726,
      "iso": 0.123,
      "bbk": 0.58,
-     "babip": null
+     "babip": null,
+     "isod": 0.081,
+     "kpct": 15.9,
+     "bbpct": 9.2,
+     "tto": 27.5,
+     "sbpct": 50.0
     },
     {
      "y": 2024,
@@ -16478,7 +19118,12 @@
      "ops": 0.599,
      "iso": 0.133,
      "bbk": 0.36,
-     "babip": null
+     "babip": null,
+     "isod": 0.084,
+     "kpct": 16.1,
+     "bbpct": 5.8,
+     "tto": 25.2,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -16507,7 +19152,12 @@
      "ops": 0.735,
      "iso": 0.109,
      "bbk": 0.39,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 18.9,
+     "bbpct": 7.4,
+     "tto": 27.7,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -16539,7 +19189,12 @@
      "ops": 0.586,
      "iso": 0.115,
      "bbk": 0.13,
-     "babip": 0.27
+     "babip": 0.27,
+     "isod": 0.029,
+     "kpct": 24.2,
+     "bbpct": 3.1,
+     "tto": 29.7,
+     "sbpct": null
     }
    ],
    "career": {
@@ -16629,7 +19284,12 @@
      "ops": 0.13,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": -0.004,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -16698,7 +19358,12 @@
      "ops": 1.015,
      "iso": 0.333,
      "bbk": 0.3,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {},
@@ -16772,7 +19437,12 @@
      "ops": 0.325,
      "iso": 0.0,
      "bbk": 0.2,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 28.6,
+     "bbpct": 5.7,
+     "tto": 34.3,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -16801,7 +19471,12 @@
      "ops": 0.384,
      "iso": 0.015,
      "bbk": 0.34,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 21.1,
+     "bbpct": 7.2,
+     "tto": 28.3,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -16830,7 +19505,12 @@
      "ops": 0.628,
      "iso": 0.0,
      "bbk": 1.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": 10.0,
+     "bbpct": 10.0,
+     "tto": 20.0,
+     "sbpct": 0.0
     },
     {
      "y": 2022,
@@ -16859,7 +19539,12 @@
      "ops": 0.466,
      "iso": 0.025,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 24.3,
+     "bbpct": 6.2,
+     "tto": 31.0,
+     "sbpct": 100.0
     },
     {
      "y": 2023,
@@ -16888,7 +19573,12 @@
      "ops": 0.902,
      "iso": 0.136,
      "bbk": 1.08,
-     "babip": null
+     "babip": null,
+     "isod": 0.1,
+     "kpct": 12.9,
+     "bbpct": 13.9,
+     "tto": 27.7,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -16917,7 +19607,12 @@
      "ops": 0.529,
      "iso": 0.06,
      "bbk": 0.1,
-     "babip": null
+     "babip": null,
+     "isod": 0.017,
+     "kpct": 22.1,
+     "bbpct": 2.1,
+     "tto": 25.7,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -16946,7 +19641,12 @@
      "ops": 0.547,
      "iso": 0.07,
      "bbk": 0.46,
-     "babip": null
+     "babip": null,
+     "isod": 0.105,
+     "kpct": 25.7,
+     "bbpct": 11.8,
+     "tto": 38.2,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -16978,7 +19678,12 @@
      "ops": 0.4,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.5
+     "babip": 0.5,
+     "isod": 0.0,
+     "kpct": 60.0,
+     "bbpct": 0.0,
+     "tto": 60.0,
+     "sbpct": null
     },
     {
      "team": "롯데",
@@ -17002,7 +19707,12 @@
      "ops": 0.493,
      "iso": 0.026,
      "bbk": 0.22,
-     "babip": null
+     "babip": null,
+     "isod": 0.045,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {

@@ -11,6 +11,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scraper"))
+import calc  # noqa: E402  지표 목록(js/metrics.js)과 같은 식을 써요
+
 KBO_TEAMS = ["doosan", "hanwha", "kia", "kiwoom", "kt", "lg", "lotte", "nc", "samsung", "ssg"]
 DROP = 0.20          # 이만큼 넘게 줄면 막아요 (선수 수, 올해 경기 수)
 BLANK_MAX = 5        # 기록이 있던 선수가 한 구단에서 이만큼 넘게 갑자기 빈 기록이 되면 막아요
@@ -42,6 +45,98 @@ def new(out, rel):
 
 def dropped(before, after):
     return before and after < before * (1 - DROP)
+
+
+
+MISMATCH_MAX = 2   # KBO 공식 값과 계산 값이 다른 선수가 이만큼 넘으면 막아요 (그 이하는 알림만)
+
+
+def xr_formula(s):
+    """KBO 기록실 XR(추정득점)과 같은 식 (확인용). 필요한 올해 기록이 없으면 None"""
+    need = ("H", "2B", "3B", "HR", "HBP", "BB", "IBB", "SB", "CS", "AB", "SO", "GDP", "SF", "SAC")
+    if not all(isinstance(s.get(k), (int, float)) for k in need):
+        return None
+    single = s["H"] - s["2B"] - s["3B"] - s["HR"]
+    return (.50 * single + .72 * s["2B"] + 1.04 * s["3B"] + 1.44 * s["HR"] + .34 * (s["HBP"] + s["BB"] - s["IBB"])
+            + .25 * s["IBB"] + .18 * s["SB"] - .32 * s["CS"] - .090 * (s["AB"] - s["H"] - s["SO"]) - .098 * s["SO"]
+            - .37 * s["GDP"] + .37 * s["SF"] + .04 * s["SAC"])
+
+
+def check_metrics(out, rel_out):
+    """지표 검사. 이상하면 problems(커밋 막음), 몇 명뿐이면 notes(알림)"""
+    js = Path(__file__).resolve().parent.parent / "js"
+    try:
+        metrics = calc.load_metrics()
+    except Exception as e:
+        problems.append(f"js/metrics.js: 지표 목록을 읽지 못함 ({e})")
+        return
+    # 8-1. 용어 설명이 실제로 있는지
+    playbook = (js / "data.js").read_text(encoding="utf-8")
+    for kind in ("hitter", "pitcher"):
+        for key, m in metrics[kind].items():
+            tid = (m.get("term") or ":").split(":")[1]
+            if tid and f"{{id:'{tid}'" not in playbook:
+                problems.append(f"js/metrics.js: {kind}.{key}의 용어 설명({m['term']})이 js/data.js에 없음")
+        for tab in metrics["layout"][kind].get("tabs", []):
+            for key in tab["keys"]:
+                if key not in metrics[kind]:
+                    problems.append(f"js/metrics.js: 화면 배치(layout)의 {kind}.{key}가 지표 목록에 없음")
+        for key in metrics["layout"][kind].get("cards", []):
+            if key not in metrics[kind]:
+                problems.append(f"js/metrics.js: 화면 배치(layout)의 {kind}.{key}가 지표 목록에 없음")
+
+    league = new(out, f"{rel_out}/league.json") or {}
+    season = league.get("season")
+    detail = new(out, f"{rel_out}/detail.json") or {}
+    missing, outside, mismatch, shifted, synced = {}, [], [], [], 0
+    for d in sorted((out / "teams").iterdir()) if (out / "teams").exists() else []:
+        for p in (new(out, f"{rel_out}/teams/{d.name}/players.json") or {}).get("players", []):
+            kind = "pitcher" if p.get("pos") == "투수" else "hitter"
+            rows = p.get("seasons") or []
+            for s in rows:
+                for key, m in metrics[kind].items():
+                    if m["src"] != "calc":
+                        continue
+                    if key not in s:  # 계산을 빠뜨림 (calc.py와 목록이 어긋남)
+                        missing.setdefault(f"{kind}.{key}", 0)
+                        missing[f"{kind}.{key}"] += 1
+                        continue
+                    v, rg = s[key], m.get("range")
+                    if isinstance(v, (int, float)) and rg and not (rg[0] <= v <= rg[1]):
+                        outside.append(f"{p['name']}({p['id']}) {s.get('y')} {m['name']} {v}")
+            # 8-2. KBO 공식 세부기록과 대조 (같은 시점 기록일 때만: 타자 타율·투수 평균자책점이 같을 때)
+            cur = [s for s in rows if s.get("y") == season and s.get("level") == "1군"]
+            rec = (detail.get(kind) or {}).get(p["id"]) if detail.get("season") == season else None
+            if len(cur) != 1 or not rec or rec.get("dup"):
+                continue
+            s = cur[0]
+            go, ao, goao = rec.get("GO"), rec.get("AO"), rec.get("GO/AO")
+            if isinstance(go, int) and isinstance(ao, int) and ao and isinstance(goao, (int, float)) and abs(go / ao - goao) > 0.011:
+                shifted.append(f"{p['name']}({p['id']}) 땅볼 {go}·뜬공 {ao}인데 땅볼/뜬공 {goao}")
+            if rec.get(calc.SYNC_KEY[kind]) != s.get(calc.SYNC_KEY[kind]):
+                continue
+            synced += 1
+            if kind != "hitter":
+                continue
+            pairs = [("ISO", s.get("iso"), rec.get("ISOP"), 0.0015), ("BB/K", s.get("bbk"), rec.get("BB/K"), 0.011)]
+            if isinstance(s.get("OBP"), (int, float)) and isinstance(s.get("SLG"), (int, float)):
+                pairs.append(("GPA", (1.8 * s["OBP"] + s["SLG"]) / 4, rec.get("GPA"), 0.002))
+            pairs.append(("XR", xr_formula(s), rec.get("XR"), 0.1))
+            for name, mine, kbo, tol in pairs:
+                if isinstance(mine, (int, float)) and isinstance(kbo, (int, float)) and abs(mine - kbo) > tol:
+                    mismatch.append(f"{p['name']}({p['id']}) {name} 계산 {mine:.3f} · KBO {kbo}")
+    for key, n in missing.items():
+        problems.append(f"선수 기록: 계산 값 {key}가 {n}개 시즌 줄에 없음 (scraper/calc.py와 js/metrics.js가 어긋남)")
+    if outside:
+        problems.append(f"선수 기록: 정상 범위를 벗어난 값 {len(outside)}개 (예: {'; '.join(outside[:3])})")
+    if shifted:
+        problems.append(f"detail.json: 땅볼/뜬공 값이 서로 안 맞음 {len(shifted)}명, 표의 칸이 밀렸을 수 있음 (예: {'; '.join(shifted[:3])})")
+    if len(mismatch) > MISMATCH_MAX:
+        problems.append(f"KBO 공식 값과 계산 값이 다름 {len(mismatch)}건 (예: {'; '.join(mismatch[:3])})")
+    elif mismatch:
+        notes.append(f"KBO 공식 값과 계산 값이 다름 {len(mismatch)}건 (기준 {MISMATCH_MAX}건 이하라 통과): {'; '.join(mismatch)}")
+    if detail:
+        notes.append(f"KBO 세부기록 대조: 같은 시점 기록 {synced}명 확인")
 
 
 def main():
@@ -120,6 +215,9 @@ def main():
             problems.append(f"fa_market.json: {p.get('id')} 보상(comp)에 선수·보상금 또는 출처가 없음")
         if g == "C" and c.get("name"):
             problems.append(f"fa_market.json: {p.get('id')} C등급인데 보상선수가 있음")
+
+    # 8. [MET-01] 지표: 목록(js/metrics.js)·저장된 값·KBO 공식 값이 서로 맞는지
+    check_metrics(out, a.out)
 
     report = ["## 데이터 검사", ""]
     report += [f"- ❌ {p}" for p in problems] or ["- ✅ 이상 없음"]

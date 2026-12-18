@@ -41,7 +41,12 @@
      "ops": 0.282,
      "iso": 0.0,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 29.2,
+     "bbpct": 8.3,
+     "tto": 37.5,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -73,7 +78,12 @@
      "ops": 0.544,
      "iso": 0.038,
      "bbk": 0.22,
-     "babip": 0.304
+     "babip": 0.304,
+     "isod": 0.054,
+     "kpct": 23.9,
+     "bbpct": 5.2,
+     "tto": 29.1,
+     "sbpct": null
     }
    ],
    "career": {
@@ -168,7 +178,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "tto": 100.0,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -197,7 +212,12 @@
      "ops": 0.473,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 18.2,
+     "bbpct": 9.1,
+     "tto": 27.3,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -226,7 +246,12 @@
      "ops": 0.333,
      "iso": 0.047,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 38.1,
+     "bbpct": 0.0,
+     "tto": 38.1,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -255,7 +280,12 @@
      "ops": 0.571,
      "iso": 0.102,
      "bbk": 0.23,
-     "babip": null
+     "babip": null,
+     "isod": 0.131,
+     "kpct": 36.6,
+     "bbpct": 8.5,
+     "tto": 46.5,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -284,7 +314,12 @@
      "ops": 0.75,
      "iso": 0.0,
      "bbk": 2.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.25,
+     "kpct": 16.7,
+     "bbpct": 33.3,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -308,7 +343,12 @@
      "ops": 0.713,
      "iso": 0.209,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.088,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -403,7 +443,12 @@
      "ops": 1.043,
      "iso": 0.214,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": -0.029,
+     "kpct": 20.0,
+     "bbpct": 0.0,
+     "tto": 26.7,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -432,7 +477,12 @@
      "ops": 0.667,
      "iso": 0.126,
      "bbk": 0.18,
-     "babip": null
+     "babip": null,
+     "isod": 0.037,
+     "kpct": 23.2,
+     "bbpct": 4.2,
+     "tto": 29.6,
+     "sbpct": null
     },
     {
      "y": 2019,
@@ -461,7 +511,12 @@
      "ops": 0.637,
      "iso": 0.091,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 18.2,
+     "bbpct": 0.0,
+     "tto": 18.2,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -490,7 +545,12 @@
      "ops": 0.789,
      "iso": 0.179,
      "bbk": 0.26,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": 27.7,
+     "bbpct": 7.2,
+     "tto": 38.3,
+     "sbpct": 100.0
     },
     {
      "y": 2021,
@@ -519,7 +579,12 @@
      "ops": 0.741,
      "iso": 0.143,
      "bbk": 0.47,
-     "babip": null
+     "babip": null,
+     "isod": 0.116,
+     "kpct": 26.2,
+     "bbpct": 12.2,
+     "tto": 40.5,
+     "sbpct": 50.0
     },
     {
      "y": 2022,
@@ -548,7 +613,12 @@
      "ops": 0.639,
      "iso": 0.087,
      "bbk": 0.34,
-     "babip": null
+     "babip": null,
+     "isod": 0.1,
+     "kpct": 28.1,
+     "bbpct": 9.6,
+     "tto": 38.5,
+     "sbpct": 0.0
     },
     {
      "y": 2023,
@@ -577,7 +647,12 @@
      "ops": 0.504,
      "iso": 0.046,
      "bbk": 0.3,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 27.0,
+     "bbpct": 8.1,
+     "tto": 35.1,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -606,7 +681,12 @@
      "ops": 0.368,
      "iso": 0.0,
      "bbk": 0.27,
-     "babip": null
+     "babip": null,
+     "isod": 0.118,
+     "kpct": 39.5,
+     "bbpct": 10.5,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -635,7 +715,12 @@
      "ops": 0.35,
      "iso": 0.0,
      "bbk": 0.86,
-     "babip": null
+     "babip": null,
+     "isod": 0.184,
+     "kpct": 22.6,
+     "bbpct": 19.4,
+     "tto": 41.9,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -667,7 +752,12 @@
      "ops": 0.739,
      "iso": 0.138,
      "bbk": 0.42,
-     "babip": 0.32
+     "babip": 0.32,
+     "isod": 0.095,
+     "kpct": 24.1,
+     "bbpct": 10.2,
+     "tto": 37.2,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -769,7 +859,12 @@
      "ops": 0.57,
      "iso": 0.082,
      "bbk": 0.11,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.04,
+     "kpct": 16.1,
+     "bbpct": 1.8,
+     "tto": 19.6,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -793,7 +888,12 @@
      "ops": 0.568,
      "iso": 0.05,
      "bbk": 0.74,
-     "babip": null
+     "babip": null,
+     "isod": 0.114,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -888,7 +988,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2016,
@@ -917,7 +1022,12 @@
      "ops": 1.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2018,
@@ -946,7 +1056,12 @@
      "ops": 0.864,
      "iso": 0.097,
      "bbk": 0.6,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 14.3,
+     "bbpct": 8.6,
+     "tto": 25.7,
+     "sbpct": 33.3
     },
     {
      "y": 2019,
@@ -975,7 +1090,12 @@
      "ops": 0.685,
      "iso": 0.105,
      "bbk": 0.24,
-     "babip": null
+     "babip": null,
+     "isod": 0.03,
+     "kpct": 16.8,
+     "bbpct": 4.0,
+     "tto": 22.1,
+     "sbpct": 75.0
     },
     {
      "y": 2020,
@@ -1004,7 +1124,12 @@
      "ops": 0.547,
      "iso": 0.038,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.037,
+     "kpct": 16.1,
+     "bbpct": 4.6,
+     "tto": 21.1,
+     "sbpct": 63.6
     },
     {
      "y": 2021,
@@ -1033,7 +1158,12 @@
      "ops": 0.655,
      "iso": 0.065,
      "bbk": 0.36,
-     "babip": null
+     "babip": null,
+     "isod": 0.038,
+     "kpct": 15.5,
+     "bbpct": 5.6,
+     "tto": 21.3,
+     "sbpct": 61.5
     },
     {
      "y": 2022,
@@ -1062,7 +1192,12 @@
      "ops": 0.61,
      "iso": 0.027,
      "bbk": 0.57,
-     "babip": null
+     "babip": null,
+     "isod": 0.047,
+     "kpct": 10.9,
+     "bbpct": 6.2,
+     "tto": 17.0,
+     "sbpct": 33.3
     },
     {
      "y": 2023,
@@ -1091,7 +1226,12 @@
      "ops": 0.592,
      "iso": 0.025,
      "bbk": 0.22,
-     "babip": null
+     "babip": null,
+     "isod": 0.017,
+     "kpct": 10.8,
+     "bbpct": 2.4,
+     "tto": 13.2,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -1120,7 +1260,12 @@
      "ops": 0.535,
      "iso": 0.064,
      "bbk": 0.26,
-     "babip": null
+     "babip": null,
+     "isod": 0.027,
+     "kpct": 13.4,
+     "bbpct": 3.5,
+     "tto": 16.8,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -1149,7 +1294,12 @@
      "ops": 0.622,
      "iso": 0.108,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.048,
+     "kpct": 17.4,
+     "bbpct": 6.6,
+     "tto": 25.7,
+     "sbpct": 50.0
     },
     {
      "y": 2026,
@@ -1181,7 +1331,12 @@
      "ops": 0.311,
      "iso": 0.0,
      "bbk": 0.4,
-     "babip": 0.154
+     "babip": 0.154,
+     "isod": 0.089,
+     "kpct": 25.0,
+     "bbpct": 10.0,
+     "tto": 35.0,
+     "sbpct": null
     }
    ],
    "career": {
@@ -1276,7 +1431,12 @@
      "ops": 1.003,
      "iso": 0.327,
      "bbk": 0.27,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 25.0,
+     "bbpct": 6.9,
+     "tto": 40.0,
+     "sbpct": 0.0
     },
     {
      "y": 2025,
@@ -1305,7 +1465,12 @@
      "ops": 0.965,
      "iso": 0.326,
      "bbk": 0.26,
-     "babip": null
+     "babip": null,
+     "isod": 0.053,
+     "kpct": 26.9,
+     "bbpct": 7.1,
+     "tto": 42.1,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -1337,7 +1502,12 @@
      "ops": 0.908,
      "iso": 0.242,
      "bbk": 0.23,
-     "babip": 0.353
+     "babip": 0.353,
+     "isod": 0.072,
+     "kpct": 24.5,
+     "bbpct": 5.7,
+     "tto": 35.6,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -1439,7 +1609,12 @@
      "ops": 0.325,
      "iso": 0.026,
      "bbk": 0.17,
-     "babip": 0.185
+     "babip": 0.185,
+     "isod": 0.043,
+     "kpct": 29.3,
+     "bbpct": 4.9,
+     "tto": 34.1,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -1463,7 +1638,12 @@
      "ops": 0.698,
      "iso": 0.236,
      "bbk": 0.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.11,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -1558,7 +1738,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 100.0,
+     "bbpct": 0.0,
+     "tto": 100.0,
+     "sbpct": null
     },
     {
      "y": 2012,
@@ -1587,7 +1772,12 @@
      "ops": 0.709,
      "iso": 0.101,
      "bbk": 1.05,
-     "babip": null
+     "babip": null,
+     "isod": 0.076,
+     "kpct": 8.6,
+     "bbpct": 9.0,
+     "tto": 17.8,
+     "sbpct": 76.5
     },
     {
      "y": 2013,
@@ -1616,7 +1806,12 @@
      "ops": 0.672,
      "iso": 0.054,
      "bbk": 1.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 7.8,
+     "bbpct": 8.9,
+     "tto": 16.7,
+     "sbpct": 78.8
     },
     {
      "y": 2014,
@@ -1645,7 +1840,12 @@
      "ops": 0.985,
      "iso": 0.177,
      "bbk": 1.26,
-     "babip": null
+     "babip": null,
+     "isod": 0.068,
+     "kpct": 7.6,
+     "bbpct": 9.6,
+     "tto": 18.3,
+     "sbpct": 73.8
     },
     {
      "y": 2015,
@@ -1674,7 +1874,12 @@
      "ops": 0.81,
      "iso": 0.131,
      "bbk": 1.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.083,
+     "kpct": 6.5,
+     "bbpct": 11.4,
+     "tto": 18.8,
+     "sbpct": 81.8
     },
     {
      "y": 2016,
@@ -1703,7 +1908,12 @@
      "ops": 0.847,
      "iso": 0.116,
      "bbk": 1.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.081,
+     "kpct": 9.0,
+     "bbpct": 10.7,
+     "tto": 20.7,
+     "sbpct": 66.7
     },
     {
      "y": 2017,
@@ -1732,7 +1942,12 @@
      "ops": 0.832,
      "iso": 0.097,
      "bbk": 0.99,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 11.1,
+     "bbpct": 10.9,
+     "tto": 22.9,
+     "sbpct": 71.4
     },
     {
      "y": 2018,
@@ -1761,7 +1976,12 @@
      "ops": 0.825,
      "iso": 0.086,
      "bbk": 0.63,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 11.9,
+     "bbpct": 7.5,
+     "tto": 19.4,
+     "sbpct": 100.0
     },
     {
      "y": 2019,
@@ -1790,7 +2010,12 @@
      "ops": 0.756,
      "iso": 0.083,
      "bbk": 0.98,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 10.3,
+     "bbpct": 10.1,
+     "tto": 20.8,
+     "sbpct": 85.0
     },
     {
      "y": 2020,
@@ -1819,7 +2044,12 @@
      "ops": 0.776,
      "iso": 0.109,
      "bbk": 1.57,
-     "babip": null
+     "babip": null,
+     "isod": 0.113,
+     "kpct": 9.7,
+     "bbpct": 15.3,
+     "tto": 25.9,
+     "sbpct": 70.6
     },
     {
      "y": 2021,
@@ -1848,7 +2078,12 @@
      "ops": 0.693,
      "iso": 0.09,
      "bbk": 0.88,
-     "babip": null
+     "babip": null,
+     "isod": 0.097,
+     "kpct": 13.0,
+     "bbpct": 11.5,
+     "tto": 25.5,
+     "sbpct": 75.0
     },
     {
      "y": 2022,
@@ -1877,7 +2112,12 @@
      "ops": 0.605,
      "iso": 0.082,
      "bbk": 0.45,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 17.8,
+     "bbpct": 8.1,
+     "tto": 26.7,
+     "sbpct": 72.7
     },
     {
      "y": 2023,
@@ -1906,7 +2146,12 @@
      "ops": 0.542,
      "iso": 0.082,
      "bbk": 0.71,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": 11.1,
+     "bbpct": 7.9,
+     "tto": 19.0,
+     "sbpct": 50.0
     },
     {
      "y": 2024,
@@ -1935,7 +2180,12 @@
      "ops": 0.82,
      "iso": 0.094,
      "bbk": 1.16,
-     "babip": null
+     "babip": null,
+     "isod": 0.106,
+     "kpct": 12.5,
+     "bbpct": 14.5,
+     "tto": 27.4,
+     "sbpct": 75.0
     },
     {
      "y": 2025,
@@ -1964,7 +2214,12 @@
      "ops": 0.526,
      "iso": 0.182,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": 19.2,
+     "bbpct": 7.7,
+     "tto": 30.8,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -1996,7 +2251,12 @@
      "ops": 0.786,
      "iso": 0.083,
      "bbk": 0.96,
-     "babip": 0.346
+     "babip": 0.346,
+     "isod": 0.087,
+     "kpct": 10.9,
+     "bbpct": 10.4,
+     "tto": 22.0,
+     "sbpct": 50.0
     },
     {
      "team": "고양",
@@ -2020,7 +2280,12 @@
      "ops": 0.453,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.119,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -2114,7 +2379,12 @@
      "ops": 0.855,
      "iso": 0.158,
      "bbk": 1.45,
-     "babip": null
+     "babip": null,
+     "isod": 0.131,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -2188,7 +2458,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -2217,7 +2492,12 @@
      "ops": 0.471,
      "iso": 0.075,
      "bbk": 0.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.046,
+     "kpct": 20.9,
+     "bbpct": 3.5,
+     "tto": 25.6,
+     "sbpct": 0.0
     },
     {
      "y": 2026,
@@ -2249,7 +2529,12 @@
      "ops": 0.591,
      "iso": 0.034,
      "bbk": 0.38,
-     "babip": 0.318
+     "babip": 0.318,
+     "isod": 0.091,
+     "kpct": 22.9,
+     "bbpct": 8.6,
+     "tto": 31.4,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -2273,7 +2558,12 @@
      "ops": 0.488,
      "iso": 0.037,
      "bbk": 1.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.155,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -2368,7 +2658,12 @@
      "ops": 0.701,
      "iso": 0.169,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.062,
+     "kpct": 24.8,
+     "bbpct": 7.7,
+     "tto": 35.9,
+     "sbpct": 61.5
     },
     {
      "y": 2010,
@@ -2397,7 +2692,12 @@
      "ops": 0.766,
      "iso": 0.11,
      "bbk": 0.51,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 17.9,
+     "bbpct": 9.1,
+     "tto": 28.5,
+     "sbpct": 78.3
     },
     {
      "y": 2011,
@@ -2426,7 +2726,12 @@
      "ops": 0.804,
      "iso": 0.116,
      "bbk": 0.6,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 12.7,
+     "bbpct": 7.6,
+     "tto": 21.5,
+     "sbpct": 69.2
     },
     {
      "y": 2012,
@@ -2455,7 +2760,12 @@
      "ops": 0.725,
      "iso": 0.09,
      "bbk": 0.57,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 13.3,
+     "bbpct": 7.5,
+     "tto": 21.3,
+     "sbpct": 87.0
     },
     {
      "y": 2013,
@@ -2484,7 +2794,12 @@
      "ops": 0.645,
      "iso": 0.058,
      "bbk": 0.7,
-     "babip": null
+     "babip": null,
+     "isod": 0.089,
+     "kpct": 15.3,
+     "bbpct": 10.7,
+     "tto": 26.7,
+     "sbpct": 94.1
     },
     {
      "y": 2014,
@@ -2513,7 +2828,12 @@
      "ops": 0.934,
      "iso": 0.205,
      "bbk": 0.51,
-     "babip": null
+     "babip": null,
+     "isod": 0.051,
+     "kpct": 13.6,
+     "bbpct": 6.9,
+     "tto": 24.2,
+     "sbpct": 76.0
     },
     {
      "y": 2016,
@@ -2542,7 +2862,12 @@
      "ops": 0.588,
      "iso": 0.056,
      "bbk": 0.62,
-     "babip": null
+     "babip": null,
+     "isod": 0.088,
+     "kpct": 18.6,
+     "bbpct": 11.6,
+     "tto": 30.2,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -2571,7 +2896,12 @@
      "ops": 0.886,
      "iso": 0.197,
      "bbk": 0.61,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 12.8,
+     "bbpct": 7.9,
+     "tto": 24.6,
+     "sbpct": 100.0
     },
     {
      "y": 2018,
@@ -2600,7 +2930,12 @@
      "ops": 0.955,
      "iso": 0.221,
      "bbk": 0.63,
-     "babip": null
+     "babip": null,
+     "isod": 0.05,
+     "kpct": 10.4,
+     "bbpct": 6.6,
+     "tto": 21.1,
+     "sbpct": 83.3
     },
     {
      "y": 2019,
@@ -2629,7 +2964,12 @@
      "ops": 0.792,
      "iso": 0.097,
      "bbk": 1.08,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 9.1,
+     "bbpct": 9.8,
+     "tto": 20.1,
+     "sbpct": 66.7
     },
     {
      "y": 2020,
@@ -2658,7 +2998,12 @@
      "ops": 0.764,
      "iso": 0.127,
      "bbk": 0.74,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 10.2,
+     "bbpct": 7.6,
+     "tto": 19.6,
+     "sbpct": 82.4
     },
     {
      "y": 2021,
@@ -2687,7 +3032,12 @@
      "ops": 0.837,
      "iso": 0.152,
      "bbk": 0.9,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 11.8,
+     "bbpct": 10.6,
+     "tto": 24.5,
+     "sbpct": 33.3
     },
     {
      "y": 2022,
@@ -2716,7 +3066,12 @@
      "ops": 0.79,
      "iso": 0.152,
      "bbk": 0.98,
-     "babip": null
+     "babip": null,
+     "isod": 0.07,
+     "kpct": 9.3,
+     "bbpct": 9.1,
+     "tto": 20.8,
+     "sbpct": 77.8
     },
     {
      "y": 2023,
@@ -2745,7 +3100,12 @@
      "ops": 0.774,
      "iso": 0.108,
      "bbk": 0.92,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 10.7,
+     "bbpct": 9.9,
+     "tto": 22.3,
+     "sbpct": 50.0
     },
     {
      "y": 2024,
@@ -2774,7 +3134,12 @@
      "ops": 0.797,
      "iso": 0.127,
      "bbk": 0.7,
-     "babip": null
+     "babip": null,
+     "isod": 0.07,
+     "kpct": 13.1,
+     "bbpct": 9.2,
+     "tto": 24.8,
+     "sbpct": 60.0
     },
     {
      "y": 2025,
@@ -2803,7 +3168,12 @@
      "ops": 0.475,
      "iso": 0.058,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 19.9,
+     "bbpct": 8.2,
+     "tto": 29.1,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -2835,7 +3205,12 @@
      "ops": 0.707,
      "iso": 0.104,
      "bbk": 0.75,
-     "babip": 0.287
+     "babip": 0.287,
+     "isod": 0.085,
+     "kpct": 14.3,
+     "bbpct": 10.8,
+     "tto": 27.1,
+     "sbpct": null
     }
    ],
    "career": {
@@ -2934,7 +3309,12 @@
      "ops": 0.297,
      "iso": 0.0,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.131,
+     "kpct": 35.7,
+     "bbpct": 14.3,
+     "tto": 50.0,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -2966,7 +3346,12 @@
      "ops": 0.636,
      "iso": 0.2,
      "bbk": 0.26,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.086,
+     "kpct": 41.3,
+     "bbpct": 10.9,
+     "tto": 56.5,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -2990,7 +3375,12 @@
      "ops": 0.542,
      "iso": 0.032,
      "bbk": 0.61,
-     "babip": null
+     "babip": null,
+     "isod": 0.098,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -3085,7 +3475,12 @@
      "ops": 0.632,
      "iso": 0.089,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": 20.8,
+     "bbpct": 8.3,
+     "tto": 30.8,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -3117,7 +3512,12 @@
      "ops": 0.552,
      "iso": 0.023,
      "bbk": 0.27,
-     "babip": 0.303
+     "babip": 0.303,
+     "isod": 0.069,
+     "kpct": 22.4,
+     "bbpct": 6.1,
+     "tto": 28.6,
+     "sbpct": null
     }
    ],
    "career": {
@@ -3212,7 +3612,12 @@
      "ops": 0.497,
      "iso": 0.132,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.101,
+     "kpct": 34.4,
+     "bbpct": 11.5,
+     "tto": 49.2,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -3244,7 +3649,12 @@
      "ops": 0.624,
      "iso": 0.138,
      "bbk": 0.37,
-     "babip": 0.262
+     "babip": 0.262,
+     "isod": 0.134,
+     "kpct": 34.8,
+     "bbpct": 12.8,
+     "tto": 50.3,
+     "sbpct": null
     }
    ],
    "career": {
@@ -3339,7 +3749,12 @@
      "ops": 0.449,
      "iso": 0.0,
      "bbk": 0.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.027,
+     "kpct": 28.6,
+     "bbpct": 4.8,
+     "tto": 33.3,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -3371,7 +3786,12 @@
      "ops": 0.66,
      "iso": 0.066,
      "bbk": 0.25,
-     "babip": 0.414
+     "babip": 0.414,
+     "isod": 0.06,
+     "kpct": 31.4,
+     "bbpct": 7.8,
+     "tto": 39.2,
+     "sbpct": 0.0
     }
    ],
    "career": {
@@ -3466,7 +3886,12 @@
      "ops": 0.328,
      "iso": 0.034,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.028,
+     "kpct": 22.6,
+     "bbpct": 3.2,
+     "tto": 25.8,
+     "sbpct": null
     },
     {
      "y": 2009,
@@ -3495,7 +3920,12 @@
      "ops": 0.659,
      "iso": 0.097,
      "bbk": 0.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.036,
+     "kpct": 22.5,
+     "bbpct": 4.2,
+     "tto": 27.7,
+     "sbpct": 60.0
     },
     {
      "y": 2010,
@@ -3524,7 +3954,12 @@
      "ops": 0.469,
      "iso": 0.023,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.048,
+     "kpct": 23.8,
+     "bbpct": 5.0,
+     "tto": 28.7,
+     "sbpct": 77.8
     },
     {
      "y": 2011,
@@ -3553,7 +3988,12 @@
      "ops": 0.499,
      "iso": 0.028,
      "bbk": 0.24,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 17.5,
+     "bbpct": 4.2,
+     "tto": 21.7,
+     "sbpct": 50.0
     },
     {
      "y": 2012,
@@ -3582,7 +4022,12 @@
      "ops": 0.662,
      "iso": 0.083,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.053,
+     "kpct": 14.6,
+     "bbpct": 5.6,
+     "tto": 20.9,
+     "sbpct": 60.9
     },
     {
      "y": 2013,
@@ -3611,7 +4056,12 @@
      "ops": 0.616,
      "iso": 0.071,
      "bbk": 0.47,
-     "babip": null
+     "babip": null,
+     "isod": 0.085,
+     "kpct": 16.6,
+     "bbpct": 7.8,
+     "tto": 25.0,
+     "sbpct": 71.4
     },
     {
      "y": 2016,
@@ -3640,7 +4090,12 @@
      "ops": 0.443,
      "iso": 0.0,
      "bbk": 0.62,
-     "babip": null
+     "babip": null,
+     "isod": 0.117,
+     "kpct": 15.1,
+     "bbpct": 9.4,
+     "tto": 24.5,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -3669,7 +4124,12 @@
      "ops": 0.773,
      "iso": 0.092,
      "bbk": 0.68,
-     "babip": null
+     "babip": null,
+     "isod": 0.061,
+     "kpct": 10.5,
+     "bbpct": 7.2,
+     "tto": 18.7,
+     "sbpct": 37.5
     },
     {
      "y": 2018,
@@ -3698,7 +4158,12 @@
      "ops": 0.568,
      "iso": 0.052,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 22.3,
+     "bbpct": 4.7,
+     "tto": 27.7,
+     "sbpct": 100.0
     },
     {
      "y": 2019,
@@ -3727,7 +4192,12 @@
      "ops": 0.595,
      "iso": 0.064,
      "bbk": 0.53,
-     "babip": null
+     "babip": null,
+     "isod": 0.083,
+     "kpct": 15.9,
+     "bbpct": 8.4,
+     "tto": 24.9,
+     "sbpct": 77.8
     },
     {
      "y": 2020,
@@ -3756,7 +4226,12 @@
      "ops": 0.585,
      "iso": 0.05,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": 17.6,
+     "bbpct": 7.2,
+     "tto": 25.7,
+     "sbpct": 0.0
     },
     {
      "y": 2021,
@@ -3785,7 +4260,12 @@
      "ops": 0.497,
      "iso": 0.0,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 17.4,
+     "bbpct": 6.5,
+     "tto": 23.9,
+     "sbpct": null
     },
     {
      "y": 2022,
@@ -3814,7 +4294,12 @@
      "ops": 0.668,
      "iso": 0.064,
      "bbk": 0.35,
-     "babip": null
+     "babip": null,
+     "isod": 0.052,
+     "kpct": 16.7,
+     "bbpct": 5.9,
+     "tto": 23.5,
+     "sbpct": 50.0
     },
     {
      "y": 2023,
@@ -3843,7 +4328,12 @@
      "ops": 0.609,
      "iso": 0.037,
      "bbk": 0.71,
-     "babip": null
+     "babip": null,
+     "isod": 0.112,
+     "kpct": 17.1,
+     "bbpct": 12.1,
+     "tto": 29.1,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -3872,7 +4362,12 @@
      "ops": 0.583,
      "iso": 0.05,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.133,
+     "kpct": 27.6,
+     "bbpct": 6.9,
+     "tto": 34.5,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -3901,7 +4396,12 @@
      "ops": 0.623,
      "iso": 0.077,
      "bbk": 0.27,
-     "babip": null
+     "babip": null,
+     "isod": 0.07,
+     "kpct": 27.6,
+     "bbpct": 7.4,
+     "tto": 35.6,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -3933,7 +4433,12 @@
      "ops": 0.468,
      "iso": 0.03,
      "bbk": 0.31,
-     "babip": 0.236
+     "babip": 0.236,
+     "isod": 0.056,
+     "kpct": 16.9,
+     "bbpct": 5.2,
+     "tto": 22.1,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -3957,7 +4462,12 @@
      "ops": 0.534,
      "iso": 0.111,
      "bbk": 0.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.067,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4047,7 +4557,12 @@
      "ops": 0.588,
      "iso": 0.034,
      "bbk": 0.59,
-     "babip": null
+     "babip": null,
+     "isod": 0.092,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -4116,7 +4631,12 @@
      "ops": 0.637,
      "iso": 0.108,
      "bbk": 0.88,
-     "babip": null
+     "babip": null,
+     "isod": 0.151,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -4190,7 +4710,12 @@
      "ops": 0.582,
      "iso": 0.3,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 63.6,
+     "bbpct": 9.1,
+     "tto": 81.8,
+     "sbpct": null
     },
     {
      "y": 2022,
@@ -4219,7 +4744,12 @@
      "ops": 0.505,
      "iso": 0.042,
      "bbk": 0.37,
-     "babip": null
+     "babip": null,
+     "isod": 0.125,
+     "kpct": 31.8,
+     "bbpct": 11.8,
+     "tto": 44.7,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -4248,7 +4778,12 @@
      "ops": 0.666,
      "iso": 0.0,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.04,
+     "kpct": 41.2,
+     "bbpct": 5.9,
+     "tto": 47.1,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -4280,7 +4815,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.0
+     "babip": 0.0,
+     "isod": 0.0,
+     "kpct": 40.0,
+     "bbpct": 0.0,
+     "tto": 40.0,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -4304,7 +4844,12 @@
      "ops": 0.794,
      "iso": 0.132,
      "bbk": 0.79,
-     "babip": null
+     "babip": null,
+     "isod": 0.136,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4399,7 +4944,12 @@
      "ops": 0.562,
      "iso": 0.027,
      "bbk": 0.34,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 28.5,
+     "bbpct": 9.7,
+     "tto": 38.2,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -4431,7 +4981,12 @@
      "ops": 0.333,
      "iso": 0.047,
      "bbk": 0.0,
-     "babip": 0.231
+     "babip": 0.231,
+     "isod": 0.0,
+     "kpct": 38.1,
+     "bbpct": 0.0,
+     "tto": 38.1,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -4455,7 +5010,12 @@
      "ops": 0.822,
      "iso": 0.063,
      "bbk": 1.05,
-     "babip": null
+     "babip": null,
+     "isod": 0.093,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -4553,7 +5113,12 @@
      "ops": 0.41,
      "iso": 0.106,
      "bbk": 0.11,
-     "babip": 0.179
+     "babip": 0.179,
+     "isod": 0.048,
+     "kpct": 36.5,
+     "bbpct": 3.8,
+     "tto": 42.3,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -4648,7 +5213,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 66.7,
+     "bbpct": 0.0,
+     "tto": 66.7,
+     "sbpct": null
     },
     {
      "y": 2007,
@@ -4677,7 +5247,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2008,
@@ -4706,7 +5281,12 @@
      "ops": 0.846,
      "iso": 0.266,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.046,
+     "kpct": 25.0,
+     "bbpct": 6.2,
+     "tto": 31.2,
+     "sbpct": null
     },
     {
      "y": 2009,
@@ -4735,7 +5315,12 @@
      "ops": 0.091,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.091,
+     "kpct": 18.2,
+     "bbpct": 0.0,
+     "tto": 18.2,
+     "sbpct": null
     },
     {
      "y": 2012,
@@ -4764,7 +5349,12 @@
      "ops": 0.707,
      "iso": 0.1,
      "bbk": 0.78,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 9.7,
+     "bbpct": 7.6,
+     "tto": 18.1,
+     "sbpct": 57.1
     },
     {
      "y": 2013,
@@ -4793,7 +5383,12 @@
      "ops": 0.79,
      "iso": 0.143,
      "bbk": 0.89,
-     "babip": null
+     "babip": null,
+     "isod": 0.053,
+     "kpct": 9.0,
+     "bbpct": 8.0,
+     "tto": 19.0,
+     "sbpct": 100.0
     },
     {
      "y": 2014,
@@ -4822,7 +5417,12 @@
      "ops": 0.751,
      "iso": 0.138,
      "bbk": 0.56,
-     "babip": null
+     "babip": null,
+     "isod": 0.053,
+     "kpct": 11.8,
+     "bbpct": 6.6,
+     "tto": 20.4,
+     "sbpct": 50.0
     },
     {
      "y": 2015,
@@ -4851,7 +5451,12 @@
      "ops": 0.785,
      "iso": 0.147,
      "bbk": 0.74,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 12.6,
+     "bbpct": 9.3,
+     "tto": 23.7,
+     "sbpct": 0.0
     },
     {
      "y": 2016,
@@ -4880,7 +5485,12 @@
      "ops": 0.727,
      "iso": 0.107,
      "bbk": 0.63,
-     "babip": null
+     "babip": null,
+     "isod": 0.058,
+     "kpct": 10.4,
+     "bbpct": 6.6,
+     "tto": 18.1,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -4909,7 +5519,12 @@
      "ops": 0.794,
      "iso": 0.123,
      "bbk": 0.66,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 12.8,
+     "bbpct": 8.4,
+     "tto": 22.8,
+     "sbpct": 60.0
     },
     {
      "y": 2018,
@@ -4938,7 +5553,12 @@
      "ops": 0.979,
      "iso": 0.249,
      "bbk": 0.57,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 15.1,
+     "bbpct": 8.6,
+     "tto": 28.1,
+     "sbpct": 100.0
     },
     {
      "y": 2019,
@@ -4967,7 +5587,12 @@
      "ops": 0.697,
      "iso": 0.088,
      "bbk": 0.8,
-     "babip": null
+     "babip": null,
+     "isod": 0.055,
+     "kpct": 10.8,
+     "bbpct": 8.6,
+     "tto": 20.6,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -4996,7 +5621,12 @@
      "ops": 0.839,
      "iso": 0.167,
      "bbk": 0.71,
-     "babip": null
+     "babip": null,
+     "isod": 0.06,
+     "kpct": 11.5,
+     "bbpct": 8.2,
+     "tto": 22.5,
+     "sbpct": 50.0
     },
     {
      "y": 2021,
@@ -5025,7 +5655,12 @@
      "ops": 0.782,
      "iso": 0.173,
      "bbk": 0.63,
-     "babip": null
+     "babip": null,
+     "isod": 0.097,
+     "kpct": 17.9,
+     "bbpct": 11.3,
+     "tto": 33.0,
+     "sbpct": 66.7
     },
     {
      "y": 2022,
@@ -5054,7 +5689,12 @@
      "ops": 0.65,
      "iso": 0.151,
      "bbk": 0.53,
-     "babip": null
+     "babip": null,
+     "isod": 0.077,
+     "kpct": 16.5,
+     "bbpct": 8.7,
+     "tto": 27.9,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -5083,7 +5723,12 @@
      "ops": 0.742,
      "iso": 0.197,
      "bbk": 0.47,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 19.7,
+     "bbpct": 9.2,
+     "tto": 33.1,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -5112,7 +5757,12 @@
      "ops": 0.715,
      "iso": 0.133,
      "bbk": 0.51,
-     "babip": null
+     "babip": null,
+     "isod": 0.068,
+     "kpct": 16.9,
+     "bbpct": 8.6,
+     "tto": 27.9,
+     "sbpct": 0.0
     },
     {
      "y": 2025,
@@ -5141,7 +5791,12 @@
      "ops": 0.755,
      "iso": 0.15,
      "bbk": 0.55,
-     "babip": null
+     "babip": null,
+     "isod": 0.055,
+     "kpct": 13.0,
+     "bbpct": 7.1,
+     "tto": 22.5,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -5173,7 +5828,12 @@
      "ops": 0.64,
      "iso": 0.083,
      "bbk": 0.9,
-     "babip": 0.261
+     "babip": 0.261,
+     "isod": 0.099,
+     "kpct": 13.9,
+     "bbpct": 12.5,
+     "tto": 27.4,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -5197,7 +5857,12 @@
      "ops": 1.071,
      "iso": 0.142,
      "bbk": 1.6,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -5292,7 +5957,12 @@
      "ops": 0.993,
      "iso": 0.111,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.038,
+     "kpct": 12.0,
+     "bbpct": 6.0,
+     "tto": 18.0,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -5321,7 +5991,12 @@
      "ops": 0.643,
      "iso": 0.054,
      "bbk": 0.76,
-     "babip": null
+     "babip": null,
+     "isod": 0.077,
+     "kpct": 11.5,
+     "bbpct": 8.8,
+     "tto": 20.3,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -5350,7 +6025,12 @@
      "ops": 0.414,
      "iso": 0.071,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.057,
+     "kpct": 26.7,
+     "bbpct": 6.7,
+     "tto": 35.6,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -5382,7 +6062,12 @@
      "ops": 0.536,
      "iso": 0.041,
      "bbk": 0.56,
-     "babip": 0.25
+     "babip": 0.25,
+     "isod": 0.087,
+     "kpct": 15.8,
+     "bbpct": 8.8,
+     "tto": 24.6,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -5406,7 +6091,12 @@
      "ops": 0.839,
      "iso": 0.137,
      "bbk": 1.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.112,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -5501,7 +6191,12 @@
      "ops": 0.613,
      "iso": 0.083,
      "bbk": 0.1,
-     "babip": null
+     "babip": null,
+     "isod": 0.03,
+     "kpct": 40.0,
+     "bbpct": 4.0,
+     "tto": 44.0,
+     "sbpct": 0.0
     },
     {
      "y": 2021,
@@ -5530,7 +6225,12 @@
      "ops": 0.399,
      "iso": 0.043,
      "bbk": 0.43,
-     "babip": null
+     "babip": null,
+     "isod": 0.144,
+     "kpct": 37.5,
+     "bbpct": 16.1,
+     "tto": 53.6,
+     "sbpct": 50.0
     },
     {
      "y": 2022,
@@ -5559,7 +6259,12 @@
      "ops": 0.619,
      "iso": 0.062,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.109,
+     "kpct": 31.6,
+     "bbpct": 14.0,
+     "tto": 45.6,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -5588,7 +6293,12 @@
      "ops": 0.359,
      "iso": 0.041,
      "bbk": 0.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 45.6,
+     "bbpct": 8.8,
+     "tto": 54.4,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -5617,7 +6327,12 @@
      "ops": 0.397,
      "iso": 0.041,
      "bbk": 0.59,
-     "babip": null
+     "babip": null,
+     "isod": 0.152,
+     "kpct": 28.8,
+     "bbpct": 16.9,
+     "tto": 45.8,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -5646,7 +6361,12 @@
      "ops": 0.641,
      "iso": 0.105,
      "bbk": 0.42,
-     "babip": null
+     "babip": null,
+     "isod": 0.084,
+     "kpct": 25.4,
+     "bbpct": 10.6,
+     "tto": 37.1,
+     "sbpct": 91.7
     },
     {
      "y": 2026,
@@ -5678,7 +6398,12 @@
      "ops": 0.643,
      "iso": 0.096,
      "bbk": 0.45,
-     "babip": 0.307
+     "babip": 0.307,
+     "isod": 0.123,
+     "kpct": 28.5,
+     "bbpct": 12.9,
+     "tto": 42.5,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -5777,7 +6502,12 @@
      "ops": 0.628,
      "iso": 0.143,
      "bbk": 0.13,
-     "babip": null
+     "babip": null,
+     "isod": 0.063,
+     "kpct": 38.3,
+     "bbpct": 5.1,
+     "tto": 46.9,
+     "sbpct": 0.0
     },
     {
      "y": 2023,
@@ -5806,7 +6536,12 @@
      "ops": 0.529,
      "iso": 0.065,
      "bbk": 0.24,
-     "babip": null
+     "babip": null,
+     "isod": 0.062,
+     "kpct": 24.6,
+     "bbpct": 6.0,
+     "tto": 31.1,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -5838,7 +6573,12 @@
      "ops": 0.712,
      "iso": 0.145,
      "bbk": 0.39,
-     "babip": 0.293
+     "babip": 0.293,
+     "isod": 0.093,
+     "kpct": 25.3,
+     "bbpct": 9.8,
+     "tto": 38.5,
+     "sbpct": 0.0
     }
    ],
    "career": {
@@ -5940,7 +6680,12 @@
      "ops": 0.24,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.176
+     "babip": 0.176,
+     "isod": 0.0,
+     "kpct": 30.8,
+     "bbpct": 0.0,
+     "tto": 30.8,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -5964,7 +6709,12 @@
      "ops": 0.787,
      "iso": 0.162,
      "bbk": 0.32,
-     "babip": null
+     "babip": null,
+     "isod": 0.081,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -6054,7 +6804,12 @@
      "ops": 0.776,
      "iso": 0.151,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -6128,7 +6883,12 @@
      "ops": 0.348,
      "iso": 0.016,
      "bbk": 0.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 30.0,
+     "bbpct": 5.7,
+     "tto": 35.7,
+     "sbpct": 25.0
     },
     {
      "y": 2005,
@@ -6157,7 +6917,12 @@
      "ops": 0.693,
      "iso": 0.087,
      "bbk": 0.61,
-     "babip": null
+     "babip": null,
+     "isod": 0.074,
+     "kpct": 13.4,
+     "bbpct": 8.1,
+     "tto": 22.5,
+     "sbpct": 75.6
     },
     {
      "y": 2006,
@@ -6186,7 +6951,12 @@
      "ops": 0.803,
      "iso": 0.094,
      "bbk": 1.04,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 8.7,
+     "bbpct": 9.1,
+     "tto": 17.9,
+     "sbpct": 77.6
     },
     {
      "y": 2007,
@@ -6215,7 +6985,12 @@
      "ops": 0.699,
      "iso": 0.075,
      "bbk": 0.93,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 8.1,
+     "bbpct": 7.5,
+     "tto": 15.7,
+     "sbpct": 60.7
     },
     {
      "y": 2008,
@@ -6244,7 +7019,12 @@
      "ops": 0.783,
      "iso": 0.086,
      "bbk": 1.27,
-     "babip": null
+     "babip": null,
+     "isod": 0.073,
+     "kpct": 7.8,
+     "bbpct": 9.9,
+     "tto": 17.8,
+     "sbpct": 75.7
     },
     {
      "y": 2009,
@@ -6273,7 +7053,12 @@
      "ops": 0.713,
      "iso": 0.083,
      "bbk": 1.05,
-     "babip": null
+     "babip": null,
+     "isod": 0.098,
+     "kpct": 10.4,
+     "bbpct": 10.9,
+     "tto": 21.4,
+     "sbpct": 71.4
     },
     {
      "y": 2010,
@@ -6302,7 +7087,12 @@
      "ops": 0.769,
      "iso": 0.064,
      "bbk": 1.28,
-     "babip": null
+     "babip": null,
+     "isod": 0.091,
+     "kpct": 9.0,
+     "bbpct": 11.5,
+     "tto": 21.1,
+     "sbpct": 67.6
     },
     {
      "y": 2011,
@@ -6331,7 +7121,12 @@
      "ops": 0.828,
      "iso": 0.068,
      "bbk": 1.91,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": 6.6,
+     "bbpct": 12.5,
+     "tto": 19.7,
+     "sbpct": 83.3
     },
     {
      "y": 2012,
@@ -6360,7 +7155,12 @@
      "ops": 0.709,
      "iso": 0.049,
      "bbk": 1.74,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": 6.6,
+     "bbpct": 11.4,
+     "tto": 18.3,
+     "sbpct": 78.6
     },
     {
      "y": 2013,
@@ -6389,7 +7189,12 @@
      "ops": 0.742,
      "iso": 0.072,
      "bbk": 1.19,
-     "babip": null
+     "babip": null,
+     "isod": 0.08,
+     "kpct": 8.2,
+     "bbpct": 9.7,
+     "tto": 18.3,
+     "sbpct": 70.0
     },
     {
      "y": 2014,
@@ -6418,7 +7223,12 @@
      "ops": 0.729,
      "iso": 0.056,
      "bbk": 1.13,
-     "babip": null
+     "babip": null,
+     "isod": 0.097,
+     "kpct": 11.0,
+     "bbpct": 12.4,
+     "tto": 23.4,
+     "sbpct": 52.2
     },
     {
      "y": 2015,
@@ -6447,7 +7257,12 @@
      "ops": 0.851,
      "iso": 0.083,
      "bbk": 1.51,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 7.7,
+     "bbpct": 11.6,
+     "tto": 20.0,
+     "sbpct": 73.7
     },
     {
      "y": 2016,
@@ -6476,7 +7291,12 @@
      "ops": 0.872,
      "iso": 0.082,
      "bbk": 2.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 5.5,
+     "bbpct": 11.9,
+     "tto": 17.9,
+     "sbpct": 65.6
     },
     {
      "y": 2017,
@@ -6505,7 +7325,12 @@
      "ops": 0.65,
      "iso": 0.055,
      "bbk": 0.85,
-     "babip": null
+     "babip": null,
+     "isod": 0.069,
+     "kpct": 10.0,
+     "bbpct": 8.5,
+     "tto": 18.5,
+     "sbpct": 76.9
     },
     {
      "y": 2018,
@@ -6534,7 +7359,12 @@
      "ops": 0.711,
      "iso": 0.039,
      "bbk": 0.95,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 10.8,
+     "bbpct": 10.3,
+     "tto": 21.2,
+     "sbpct": 73.2
     },
     {
      "y": 2020,
@@ -6563,7 +7393,12 @@
      "ops": 0.718,
      "iso": 0.051,
      "bbk": 1.64,
-     "babip": null
+     "babip": null,
+     "isod": 0.095,
+     "kpct": 7.4,
+     "bbpct": 12.1,
+     "tto": 19.7,
+     "sbpct": 68.0
     },
     {
      "y": 2021,
@@ -6592,7 +7427,12 @@
      "ops": 0.765,
      "iso": 0.077,
      "bbk": 1.54,
-     "babip": null
+     "babip": null,
+     "isod": 0.096,
+     "kpct": 8.4,
+     "bbpct": 13.0,
+     "tto": 21.6,
+     "sbpct": 89.5
     },
     {
      "y": 2022,
@@ -6621,7 +7461,12 @@
      "ops": 0.547,
      "iso": 0.022,
      "bbk": 1.07,
-     "babip": null
+     "babip": null,
+     "isod": 0.127,
+     "kpct": 12.9,
+     "bbpct": 13.8,
+     "tto": 26.7,
+     "sbpct": 85.7
     },
     {
      "y": 2023,
@@ -6650,7 +7495,12 @@
      "ops": 0.591,
      "iso": 0.039,
      "bbk": 0.86,
-     "babip": null
+     "babip": null,
+     "isod": 0.084,
+     "kpct": 12.4,
+     "bbpct": 10.7,
+     "tto": 23.0,
+     "sbpct": 66.7
     },
     {
      "y": 2024,
@@ -6679,7 +7529,12 @@
      "ops": 0.801,
      "iso": 0.066,
      "bbk": 0.94,
-     "babip": null
+     "babip": null,
+     "isod": 0.123,
+     "kpct": 14.5,
+     "bbpct": 13.7,
+     "tto": 28.6,
+     "sbpct": 50.0
     },
     {
      "y": 2025,
@@ -6708,7 +7563,12 @@
      "ops": 0.518,
      "iso": 0.027,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 19.5,
+     "bbpct": 7.3,
+     "tto": 26.8,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -6783,7 +7643,12 @@
      "ops": 0.347,
      "iso": 0.0,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.097,
+     "kpct": 36.8,
+     "bbpct": 5.3,
+     "tto": 42.1,
+     "sbpct": 66.7
     },
     {
      "y": 2023,
@@ -6812,7 +7677,12 @@
      "ops": 0.897,
      "iso": 0.181,
      "bbk": 0.36,
-     "babip": null
+     "babip": null,
+     "isod": 0.064,
+     "kpct": 21.8,
+     "bbpct": 7.8,
+     "tto": 32.1,
+     "sbpct": 75.0
     },
     {
      "y": 2024,
@@ -6841,7 +7711,12 @@
      "ops": 0.754,
      "iso": 0.136,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 22.2,
+     "bbpct": 9.1,
+     "tto": 33.7,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -6870,7 +7745,12 @@
      "ops": 0.705,
      "iso": 0.128,
      "bbk": 0.32,
-     "babip": null
+     "babip": null,
+     "isod": 0.097,
+     "kpct": 22.4,
+     "bbpct": 7.2,
+     "tto": 31.7,
+     "sbpct": 93.8
     },
     {
      "y": 2026,
@@ -6902,7 +7782,12 @@
      "ops": 0.73,
      "iso": 0.181,
      "bbk": 0.24,
-     "babip": 0.296
+     "babip": 0.296,
+     "isod": 0.059,
+     "kpct": 20.4,
+     "bbpct": 4.9,
+     "tto": 27.2,
+     "sbpct": 100.0
     },
     {
      "team": "고양",
@@ -6926,7 +7811,12 @@
      "ops": 1.0,
      "iso": 0.167,
      "bbk": 1.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.167,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -7025,7 +7915,12 @@
      "ops": 0.737,
      "iso": 0.089,
      "bbk": 0.75,
-     "babip": null
+     "babip": null,
+     "isod": 0.084,
+     "kpct": 13.6,
+     "bbpct": 10.2,
+     "tto": 24.5,
+     "sbpct": 100.0
     },
     {
      "y": 2017,
@@ -7054,7 +7949,12 @@
      "ops": 0.736,
      "iso": 0.12,
      "bbk": 0.55,
-     "babip": null
+     "babip": null,
+     "isod": 0.086,
+     "kpct": 16.8,
+     "bbpct": 9.2,
+     "tto": 28.1,
+     "sbpct": 64.7
     },
     {
      "y": 2018,
@@ -7083,7 +7983,12 @@
      "ops": 0.844,
      "iso": 0.151,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.061,
+     "kpct": 16.9,
+     "bbpct": 6.4,
+     "tto": 26.0,
+     "sbpct": 60.0
     },
     {
      "y": 2019,
@@ -7112,7 +8017,12 @@
      "ops": 0.8,
      "iso": 0.156,
      "bbk": 0.54,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": 16.2,
+     "bbpct": 8.7,
+     "tto": 27.6,
+     "sbpct": 54.5
     },
     {
      "y": 2020,
@@ -7141,7 +8051,12 @@
      "ops": 0.915,
      "iso": 0.251,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": 18.9,
+     "bbpct": 8.4,
+     "tto": 32.5,
+     "sbpct": 100.0
     },
     {
      "y": 2021,
@@ -7170,7 +8085,12 @@
      "ops": 0.721,
      "iso": 0.171,
      "bbk": 0.52,
-     "babip": null
+     "babip": null,
+     "isod": 0.114,
+     "kpct": 23.1,
+     "bbpct": 12.1,
+     "tto": 38.8,
+     "sbpct": 75.0
     },
     {
      "y": 2022,
@@ -7199,7 +8119,12 @@
      "ops": 0.644,
      "iso": 0.057,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.059,
+     "kpct": 15.9,
+     "bbpct": 7.9,
+     "tto": 23.8,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -7228,7 +8153,12 @@
      "ops": 0.646,
      "iso": 0.105,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.111,
+     "kpct": 20.9,
+     "bbpct": 10.4,
+     "tto": 32.1,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -7257,7 +8187,12 @@
      "ops": 0.723,
      "iso": 0.147,
      "bbk": 0.81,
-     "babip": null
+     "babip": null,
+     "isod": 0.144,
+     "kpct": 21.4,
+     "bbpct": 17.5,
+     "tto": 42.1,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -7286,7 +8221,12 @@
      "ops": 0.629,
      "iso": 0.129,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.1,
+     "kpct": 26.8,
+     "bbpct": 11.0,
+     "tto": 40.2,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -7318,7 +8258,12 @@
      "ops": 0.644,
      "iso": 0.128,
      "bbk": 0.38,
-     "babip": 0.279
+     "babip": 0.279,
+     "isod": 0.102,
+     "kpct": 29.1,
+     "bbpct": 11.1,
+     "tto": 42.9,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -7417,7 +8362,12 @@
      "ops": 0.653,
      "iso": 0.14,
      "bbk": 0.39,
-     "babip": null
+     "babip": null,
+     "isod": 0.141,
+     "kpct": 44.2,
+     "bbpct": 17.3,
+     "tto": 63.5,
+     "sbpct": 33.3
     },
     {
      "y": 2016,
@@ -7446,7 +8396,12 @@
      "ops": 0.732,
      "iso": 0.159,
      "bbk": 0.3,
-     "babip": null
+     "babip": null,
+     "isod": 0.075,
+     "kpct": 30.9,
+     "bbpct": 9.4,
+     "tto": 43.4,
+     "sbpct": 73.9
     },
     {
      "y": 2017,
@@ -7475,7 +8430,12 @@
      "ops": 0.664,
      "iso": 0.143,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.045,
+     "kpct": 30.4,
+     "bbpct": 6.5,
+     "tto": 39.1,
+     "sbpct": 100.0
     },
     {
      "y": 2018,
@@ -7504,7 +8464,12 @@
      "ops": 0.795,
      "iso": 0.175,
      "bbk": 0.18,
-     "babip": null
+     "babip": null,
+     "isod": 0.034,
+     "kpct": 26.6,
+     "bbpct": 4.9,
+     "tto": 34.5,
+     "sbpct": 84.2
     },
     {
      "y": 2019,
@@ -7533,7 +8498,12 @@
      "ops": 0.619,
      "iso": 0.071,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.062,
+     "kpct": 26.3,
+     "bbpct": 5.5,
+     "tto": 31.7,
+     "sbpct": 83.3
     },
     {
      "y": 2020,
@@ -7562,7 +8532,12 @@
      "ops": 0.719,
      "iso": 0.108,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 24.4,
+     "bbpct": 9.8,
+     "tto": 34.1,
+     "sbpct": 100.0
     },
     {
      "y": 2023,
@@ -7591,7 +8566,12 @@
      "ops": 0.702,
      "iso": 0.149,
      "bbk": 0.13,
-     "babip": null
+     "babip": null,
+     "isod": 0.033,
+     "kpct": 33.6,
+     "bbpct": 4.5,
+     "tto": 40.8,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -7620,7 +8600,12 @@
      "ops": 0.651,
      "iso": 0.138,
      "bbk": 0.12,
-     "babip": null
+     "babip": null,
+     "isod": 0.031,
+     "kpct": 34.8,
+     "bbpct": 4.3,
+     "tto": 42.4,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -7649,7 +8634,12 @@
      "ops": 0.612,
      "iso": 0.12,
      "bbk": 0.15,
-     "babip": null
+     "babip": null,
+     "isod": 0.026,
+     "kpct": 23.6,
+     "bbpct": 3.6,
+     "tto": 28.6,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -7681,7 +8671,12 @@
      "ops": 0.726,
      "iso": 0.178,
      "bbk": 0.16,
-     "babip": 0.333
+     "babip": 0.333,
+     "isod": 0.056,
+     "kpct": 32.2,
+     "bbpct": 5.2,
+     "tto": 41.2,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -7780,7 +8775,12 @@
      "ops": 0.435,
      "iso": 0.067,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.102,
+     "kpct": 38.9,
+     "bbpct": 5.6,
+     "tto": 44.4,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -7809,7 +8809,12 @@
      "ops": 2.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -7838,7 +8843,12 @@
      "ops": 0.387,
      "iso": 0.0,
      "bbk": 0.4,
-     "babip": null
+     "babip": null,
+     "isod": 0.147,
+     "kpct": 33.3,
+     "bbpct": 13.3,
+     "tto": 46.7,
+     "sbpct": 0.0
     },
     {
      "y": 2022,
@@ -7867,7 +8877,12 @@
      "ops": 0.675,
      "iso": 0.069,
      "bbk": 0.23,
-     "babip": null
+     "babip": null,
+     "isod": 0.056,
+     "kpct": 29.1,
+     "bbpct": 6.8,
+     "tto": 36.5,
+     "sbpct": 100.0
     },
     {
      "y": 2023,
@@ -7896,7 +8911,12 @@
      "ops": 0.72,
      "iso": 0.109,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.093,
+     "kpct": 26.0,
+     "bbpct": 11.4,
+     "tto": 39.4,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -7925,7 +8945,12 @@
      "ops": 0.374,
      "iso": 0.061,
      "bbk": 0.44,
-     "babip": null
+     "babip": null,
+     "isod": 0.109,
+     "kpct": 28.1,
+     "bbpct": 12.3,
+     "tto": 42.1,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -7954,7 +8979,12 @@
      "ops": 0.704,
      "iso": 0.138,
      "bbk": 0.38,
-     "babip": null
+     "babip": null,
+     "isod": 0.078,
+     "kpct": 26.6,
+     "bbpct": 10.1,
+     "tto": 39.3,
+     "sbpct": 68.4
     },
     {
      "y": 2026,
@@ -7986,7 +9016,12 @@
      "ops": 0.597,
      "iso": 0.084,
      "bbk": 0.39,
-     "babip": 0.292
+     "babip": 0.292,
+     "isod": 0.097,
+     "kpct": 27.4,
+     "bbpct": 10.7,
+     "tto": 39.3,
+     "sbpct": 33.3
     },
     {
      "team": "고양",
@@ -8010,7 +9045,12 @@
      "ops": 0.918,
      "iso": 0.134,
      "bbk": 1.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.118,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -8105,7 +9145,12 @@
      "ops": 0.5,
      "iso": 0.058,
      "bbk": 0.06,
-     "babip": null
+     "babip": null,
+     "isod": 0.008,
+     "kpct": 25.0,
+     "bbpct": 1.4,
+     "tto": 26.4,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -8134,7 +9179,12 @@
      "ops": 0.552,
      "iso": 0.073,
      "bbk": 0.33,
-     "babip": null
+     "babip": null,
+     "isod": 0.079,
+     "kpct": 29.0,
+     "bbpct": 9.7,
+     "tto": 40.3,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -8163,7 +9213,12 @@
      "ops": 0.63,
      "iso": 0.058,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.072,
+     "kpct": 25.9,
+     "bbpct": 7.5,
+     "tto": 33.9,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -8195,7 +9250,12 @@
      "ops": 0.425,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": 0.2
+     "babip": 0.2,
+     "isod": 0.175,
+     "kpct": 30.0,
+     "bbpct": 15.0,
+     "tto": 45.0,
+     "sbpct": null
     },
     {
      "team": "고양",
@@ -8219,7 +9279,12 @@
      "ops": 0.808,
      "iso": 0.142,
      "bbk": 0.8,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": {
@@ -8314,7 +9379,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -8343,7 +9413,12 @@
      "ops": 0.375,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.125,
+     "kpct": 28.6,
+     "bbpct": 14.3,
+     "tto": 42.9,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -8372,7 +9447,12 @@
      "ops": 0.702,
      "iso": 0.114,
      "bbk": 0.46,
-     "babip": null
+     "babip": null,
+     "isod": 0.084,
+     "kpct": 19.0,
+     "bbpct": 8.7,
+     "tto": 29.3,
+     "sbpct": 57.1
     },
     {
      "y": 2022,
@@ -8401,7 +9481,12 @@
      "ops": 0.611,
      "iso": 0.069,
      "bbk": 0.41,
-     "babip": null
+     "babip": null,
+     "isod": 0.094,
+     "kpct": 25.8,
+     "bbpct": 10.6,
+     "tto": 36.4,
+     "sbpct": 100.0
     },
     {
      "y": 2024,
@@ -8430,7 +9515,12 @@
      "ops": null,
      "iso": null,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": null,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": 100.0
     },
     {
      "y": 2025,
@@ -8459,7 +9549,12 @@
      "ops": 0.58,
      "iso": 0.099,
      "bbk": 0.18,
-     "babip": null
+     "babip": null,
+     "isod": 0.037,
+     "kpct": 19.5,
+     "bbpct": 3.4,
+     "tto": 24.1,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -8491,7 +9586,12 @@
      "ops": 0.735,
      "iso": 0.092,
      "bbk": 0.44,
-     "babip": 0.35
+     "babip": 0.35,
+     "isod": 0.077,
+     "kpct": 19.3,
+     "bbpct": 8.4,
+     "tto": 28.9,
+     "sbpct": 100.0
     }
    ],
    "career": {
@@ -8591,7 +9691,16 @@
      "h9": 12.46,
      "hr9": 2.08,
      "whip": 4.15,
-     "kbb": 0.08
+     "kbb": 0.08,
+     "kpct": 3.2,
+     "bbpct": 38.7,
+     "kbbpct": -35.5,
+     "lob": 43.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -8621,7 +9730,16 @@
      "h9": 27.0,
      "hr9": 0.0,
      "whip": 9.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 50.0,
+     "kbbpct": -50.0,
+     "lob": 33.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -8651,7 +9769,16 @@
      "h9": 14.62,
      "hr9": 2.25,
      "whip": 3.0,
-     "kbb": 0.91
+     "kbb": 0.91,
+     "kpct": 20.4,
+     "bbpct": 22.4,
+     "kbbpct": -2.0,
+     "lob": 61.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -8692,7 +9819,16 @@
      "h9": 15.0,
      "hr9": 0.0,
      "whip": 3.67,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": 19.0,
+     "bbpct": 28.6,
+     "kbbpct": -9.5,
+     "lob": 41.7,
+     "obabip": 0.5,
+     "pip": 30.0,
+     "ppb": 4.3,
+     "qspct": null,
+     "fip": 7.89
     },
     {
      "team": "고양",
@@ -8720,7 +9856,16 @@
      "h9": 11.81,
      "hr9": 0.84,
      "whip": 2.16,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 52.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -8812,7 +9957,16 @@
      "h9": 21.0,
      "hr9": 6.0,
      "whip": 2.67,
-     "kbb": 2.0
+     "kbb": 2.0,
+     "kpct": 12.5,
+     "bbpct": 6.2,
+     "kbbpct": 6.2,
+     "lob": 96.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -8842,7 +9996,16 @@
      "h9": 8.25,
      "hr9": 1.0,
      "whip": 1.08,
-     "kbb": 3.0
+     "kbb": 3.0,
+     "kpct": 12.3,
+     "bbpct": 4.1,
+     "kbbpct": 8.2,
+     "lob": 59.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "team": "고양",
@@ -8870,7 +10033,16 @@
      "h9": 10.8,
      "hr9": 0.0,
      "whip": 1.2,
-     "kbb": null
+     "kbb": null,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 55.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -8960,7 +10132,16 @@
      "h9": 9.67,
      "hr9": 1.21,
      "whip": 1.57,
-     "kbb": 1.64
+     "kbb": 1.64,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 72.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -9033,7 +10214,16 @@
      "h9": 23.62,
      "hr9": 3.38,
      "whip": 3.56,
-     "kbb": 0.8
+     "kbb": 0.8,
+     "kpct": 11.8,
+     "bbpct": 14.7,
+     "kbbpct": -2.9,
+     "lob": 43.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -9074,7 +10264,16 @@
      "h9": 7.27,
      "hr9": 2.08,
      "whip": 1.56,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": 23.1,
+     "bbpct": 16.7,
+     "kbbpct": 6.4,
+     "lob": 71.4,
+     "obabip": 0.238,
+     "pip": 17.9,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 6.9
     },
     {
      "team": "고양",
@@ -9102,7 +10301,16 @@
      "h9": 9.51,
      "hr9": 0.77,
      "whip": 2.26,
-     "kbb": 0.81
+     "kbb": 0.81,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 60.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -9194,7 +10402,16 @@
      "h9": 13.5,
      "hr9": 1.99,
      "whip": 2.21,
-     "kbb": 1.31
+     "kbb": 1.31,
+     "kpct": 17.5,
+     "bbpct": 13.3,
+     "kbbpct": 4.2,
+     "lob": 65.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -9224,7 +10441,16 @@
      "h9": 8.68,
      "hr9": 0.64,
      "whip": 1.29,
-     "kbb": 1.89
+     "kbb": 1.89,
+     "kpct": 13.9,
+     "bbpct": 7.4,
+     "kbbpct": 6.6,
+     "lob": 72.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -9254,7 +10480,16 @@
      "h9": 6.95,
      "hr9": 0.41,
      "whip": 1.14,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": 12.0,
+     "bbpct": 8.7,
+     "kbbpct": 3.3,
+     "lob": 76.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -9284,7 +10519,16 @@
      "h9": 9.87,
      "hr9": 0.93,
      "whip": 1.55,
-     "kbb": 1.14
+     "kbb": 1.14,
+     "kpct": 11.2,
+     "bbpct": 9.8,
+     "kbbpct": 1.3,
+     "lob": 58.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -9314,7 +10558,16 @@
      "h9": 9.57,
      "hr9": 0.25,
      "whip": 1.58,
-     "kbb": 1.58
+     "kbb": 1.58,
+     "kpct": 18.0,
+     "bbpct": 11.4,
+     "kbbpct": 6.6,
+     "lob": 61.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -9344,7 +10597,16 @@
      "h9": 11.54,
      "hr9": 0.41,
      "whip": 1.63,
-     "kbb": 1.93
+     "kbb": 1.93,
+     "kpct": 14.5,
+     "bbpct": 7.5,
+     "kbbpct": 7.0,
+     "lob": 50.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -9374,7 +10636,16 @@
      "h9": 10.73,
      "hr9": 1.53,
      "whip": 1.59,
-     "kbb": 1.43
+     "kbb": 1.43,
+     "kpct": 12.0,
+     "bbpct": 8.4,
+     "kbbpct": 3.6,
+     "lob": 69.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -9404,7 +10675,16 @@
      "h9": 11.08,
      "hr9": 0.69,
      "whip": 1.83,
-     "kbb": 0.91
+     "kbb": 0.91,
+     "kpct": 11.3,
+     "bbpct": 12.3,
+     "kbbpct": -1.0,
+     "lob": 68.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -9445,7 +10725,16 @@
      "h9": 7.56,
      "hr9": 1.44,
      "whip": 1.4,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 12.6,
+     "bbpct": 12.6,
+     "kbbpct": 0.0,
+     "lob": 55.9,
+     "obabip": 0.221,
+     "pip": 17.1,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 6.31
     }
    ],
    "career": {
@@ -9537,7 +10826,16 @@
      "h9": 10.68,
      "hr9": 1.23,
      "whip": 1.64,
-     "kbb": 1.88
+     "kbb": 1.88,
+     "kpct": 18.2,
+     "bbpct": 9.7,
+     "kbbpct": 8.5,
+     "lob": 72.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -9567,7 +10865,16 @@
      "h9": 11.44,
      "hr9": 1.12,
      "whip": 1.71,
-     "kbb": 2.14
+     "kbb": 2.14,
+     "kpct": 19.9,
+     "bbpct": 9.3,
+     "kbbpct": 10.6,
+     "lob": 61.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -9597,7 +10904,16 @@
      "h9": 8.47,
      "hr9": 0.0,
      "whip": 1.14,
-     "kbb": 3.45
+     "kbb": 3.45,
+     "kpct": 16.5,
+     "bbpct": 4.8,
+     "kbbpct": 11.7,
+     "lob": 74.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -9627,7 +10943,16 @@
      "h9": 10.65,
      "hr9": 1.14,
      "whip": 1.69,
-     "kbb": 1.75
+     "kbb": 1.75,
+     "kpct": 18.8,
+     "bbpct": 10.7,
+     "kbbpct": 8.0,
+     "lob": 61.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -9657,7 +10982,16 @@
      "h9": 8.29,
      "hr9": 0.77,
      "whip": 1.67,
-     "kbb": 1.03
+     "kbb": 1.03,
+     "kpct": 16.5,
+     "bbpct": 16.1,
+     "kbbpct": 0.5,
+     "lob": 80.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -9687,7 +11021,16 @@
      "h9": 8.87,
      "hr9": 0.99,
      "whip": 1.36,
-     "kbb": 2.0
+     "kbb": 2.0,
+     "kpct": 18.1,
+     "bbpct": 9.0,
+     "kbbpct": 9.0,
+     "lob": 69.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -9717,7 +11060,16 @@
      "h9": 9.0,
      "hr9": 0.36,
      "whip": 1.52,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": 15.9,
+     "bbpct": 11.5,
+     "kbbpct": 4.4,
+     "lob": 67.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -9758,7 +11110,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 1.4,
-     "kbb": 2.5
+     "kbb": 2.5,
+     "kpct": 20.4,
+     "bbpct": 8.2,
+     "kbbpct": 12.2,
+     "lob": 73.7,
+     "obabip": 0.333,
+     "pip": 19.9,
+     "ppb": 4.1,
+     "qspct": null,
+     "fip": 4.25
     },
     {
      "team": "고양",
@@ -9786,7 +11147,16 @@
      "h9": 9.0,
      "hr9": 0.28,
      "whip": 1.44,
-     "kbb": 1.79
+     "kbb": 1.79,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 68.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -9878,7 +11248,16 @@
      "h9": 8.64,
      "hr9": 0.86,
      "whip": 1.51,
-     "kbb": 1.35
+     "kbb": 1.35,
+     "kpct": 16.5,
+     "bbpct": 12.2,
+     "kbbpct": 4.3,
+     "lob": 57.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -9908,7 +11287,16 @@
      "h9": 12.88,
      "hr9": 1.25,
      "whip": 1.89,
-     "kbb": 1.6
+     "kbb": 1.6,
+     "kpct": 15.2,
+     "bbpct": 9.5,
+     "kbbpct": 5.7,
+     "lob": 47.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -9938,7 +11326,16 @@
      "h9": 8.43,
      "hr9": 0.96,
      "whip": 1.47,
-     "kbb": 1.52
+     "kbb": 1.52,
+     "kpct": 18.3,
+     "bbpct": 12.0,
+     "kbbpct": 6.2,
+     "lob": 81.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -9979,7 +11376,16 @@
      "h9": 12.72,
      "hr9": 0.89,
      "whip": 1.76,
-     "kbb": 1.93
+     "kbb": 1.93,
+     "kpct": 14.4,
+     "bbpct": 7.5,
+     "kbbpct": 7.0,
+     "lob": 63.8,
+     "obabip": 0.387,
+     "pip": 17.6,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 4.69
     }
    ],
    "career": {
@@ -10075,7 +11481,16 @@
      "h9": 9.77,
      "hr9": 1.44,
      "whip": 1.63,
-     "kbb": 1.06
+     "kbb": 1.06,
+     "kpct": 12.2,
+     "bbpct": 11.5,
+     "kbbpct": 0.7,
+     "lob": 65.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -10105,7 +11520,16 @@
      "h9": 11.67,
      "hr9": 1.74,
      "whip": 1.78,
-     "kbb": 1.12
+     "kbb": 1.12,
+     "kpct": 11.2,
+     "bbpct": 10.0,
+     "kbbpct": 1.2,
+     "lob": 69.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -10146,7 +11570,16 @@
      "h9": 20.65,
      "hr9": 0.0,
      "whip": 3.18,
-     "kbb": 0.8
+     "kbb": 0.8,
+     "kpct": 10.5,
+     "bbpct": 13.2,
+     "kbbpct": -2.6,
+     "lob": 26.3,
+     "obabip": 0.464,
+     "pip": 23.8,
+     "ppb": 3.6,
+     "qspct": null,
+     "fip": 5.32
     },
     {
      "team": "고양",
@@ -10174,7 +11607,16 @@
      "h9": 10.54,
      "hr9": 0.0,
      "whip": 1.6,
-     "kbb": 1.07
+     "kbb": 1.07,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 55.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -10264,7 +11706,16 @@
      "h9": 11.91,
      "hr9": 0.4,
      "whip": 1.9,
-     "kbb": 0.69
+     "kbb": 0.69,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 61.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -10337,7 +11788,16 @@
      "h9": 10.59,
      "hr9": 0.68,
      "whip": 1.62,
-     "kbb": 1.23
+     "kbb": 1.23,
+     "kpct": 11.8,
+     "bbpct": 9.6,
+     "kbbpct": 2.2,
+     "lob": 60.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -10367,7 +11827,16 @@
      "h9": 11.56,
      "hr9": 1.64,
      "whip": 1.78,
-     "kbb": 1.18
+     "kbb": 1.18,
+     "kpct": 12.3,
+     "bbpct": 10.4,
+     "kbbpct": 1.9,
+     "lob": 61.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -10408,7 +11877,16 @@
      "h9": 11.71,
      "hr9": 2.6,
      "whip": 1.95,
-     "kbb": 1.17
+     "kbb": 1.17,
+     "kpct": 15.6,
+     "bbpct": 13.3,
+     "kbbpct": 2.2,
+     "lob": 70.1,
+     "obabip": 0.322,
+     "pip": 20.5,
+     "ppb": 4.2,
+     "qspct": null,
+     "fip": 7.75
     }
    ],
    "career": {
@@ -10498,7 +11976,16 @@
      "h9": 10.29,
      "hr9": 1.29,
      "whip": 1.49,
-     "kbb": 2.08
+     "kbb": 2.08,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 60.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -10571,7 +12058,16 @@
      "h9": 9.65,
      "hr9": 1.06,
      "whip": 1.46,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 19.8,
+     "bbpct": 8.9,
+     "kbbpct": 10.9,
+     "lob": 66.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -10601,7 +12097,16 @@
      "h9": 8.27,
      "hr9": 0.84,
      "whip": 1.54,
-     "kbb": 1.42
+     "kbb": 1.42,
+     "kpct": 19.3,
+     "bbpct": 13.6,
+     "kbbpct": 5.8,
+     "lob": 77.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -10631,7 +12136,16 @@
      "h9": 5.6,
      "hr9": 0.57,
      "whip": 1.09,
-     "kbb": 1.93
+     "kbb": 1.93,
+     "kpct": 22.0,
+     "bbpct": 11.4,
+     "kbbpct": 10.6,
+     "lob": 87.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -10661,7 +12175,16 @@
      "h9": 8.45,
      "hr9": 0.3,
      "whip": 1.34,
-     "kbb": 1.92
+     "kbb": 1.92,
+     "kpct": 18.4,
+     "bbpct": 9.6,
+     "kbbpct": 8.8,
+     "lob": 66.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -10691,7 +12214,16 @@
      "h9": 9.13,
      "hr9": 0.76,
      "whip": 1.52,
-     "kbb": 1.58
+     "kbb": 1.58,
+     "kpct": 17.8,
+     "bbpct": 11.2,
+     "kbbpct": 6.5,
+     "lob": 81.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -10732,7 +12264,16 @@
      "h9": 11.95,
      "hr9": 1.77,
      "whip": 1.77,
-     "kbb": 0.78
+     "kbb": 0.78,
+     "kpct": 7.2,
+     "bbpct": 9.3,
+     "kbbpct": -2.1,
+     "lob": 49.3,
+     "obabip": 0.311,
+     "pip": 18.5,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 6.75
     },
     {
      "team": "고양",
@@ -10760,7 +12301,16 @@
      "h9": 8.71,
      "hr9": 0.0,
      "whip": 1.55,
-     "kbb": 1.83
+     "kbb": 1.83,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 87.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -10878,7 +12428,16 @@
      "h9": 17.44,
      "hr9": 1.12,
      "whip": 2.62,
-     "kbb": 0.73
+     "kbb": 0.73,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 62.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -10951,7 +12510,16 @@
      "h9": 6.75,
      "hr9": 2.41,
      "whip": 1.23,
-     "kbb": 1.56
+     "kbb": 1.56,
+     "kpct": 17.3,
+     "bbpct": 11.1,
+     "kbbpct": 6.2,
+     "lob": 68.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -10981,7 +12549,16 @@
      "h9": 9.58,
      "hr9": 1.57,
      "whip": 1.43,
-     "kbb": 2.11
+     "kbb": 2.11,
+     "kpct": 17.7,
+     "bbpct": 8.4,
+     "kbbpct": 9.3,
+     "lob": 70.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -11022,7 +12599,16 @@
      "h9": 10.38,
      "hr9": 2.08,
      "whip": 1.85,
-     "kbb": 0.33
+     "kbb": 0.33,
+     "kpct": 5.0,
+     "bbpct": 15.0,
+     "kbbpct": -10.0,
+     "lob": 65.8,
+     "obabip": 0.286,
+     "pip": 18.0,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 8.86
     },
     {
      "team": "고양",
@@ -11050,7 +12636,16 @@
      "h9": 4.15,
      "hr9": 0.0,
      "whip": 0.46,
-     "kbb": null
+     "kbb": null,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 66.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -11142,7 +12737,16 @@
      "h9": 9.39,
      "hr9": 0.39,
      "whip": 1.91,
-     "kbb": 0.35
+     "kbb": 0.35,
+     "kpct": 6.0,
+     "bbpct": 17.2,
+     "kbbpct": -11.2,
+     "lob": 51.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -11183,7 +12787,16 @@
      "h9": 9.57,
      "hr9": 0.46,
      "whip": 1.68,
-     "kbb": 1.28
+     "kbb": 1.28,
+     "kpct": 16.7,
+     "bbpct": 13.1,
+     "kbbpct": 3.6,
+     "lob": 65.5,
+     "obabip": 0.328,
+     "pip": 18.2,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.86
     }
    ],
    "career": {
@@ -11279,7 +12892,16 @@
      "h9": 15.75,
      "hr9": 2.25,
      "whip": 3.25,
-     "kbb": 0.17
+     "kbb": 0.17,
+     "kpct": 4.0,
+     "bbpct": 24.0,
+     "kbbpct": -20.0,
+     "lob": 60.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -11309,7 +12931,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 2.5,
-     "kbb": 0.33
+     "kbb": 0.33,
+     "kpct": 9.1,
+     "bbpct": 27.3,
+     "kbbpct": -18.2,
+     "lob": 80.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -11339,7 +12970,16 @@
      "h9": 11.78,
      "hr9": 0.49,
      "whip": 1.8,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 13.5,
+     "bbpct": 10.1,
+     "kbbpct": 3.4,
+     "lob": 71.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -11369,7 +13009,16 @@
      "h9": 7.62,
      "hr9": 2.77,
      "whip": 1.38,
-     "kbb": 1.14
+     "kbb": 1.14,
+     "kpct": 13.1,
+     "bbpct": 11.5,
+     "kbbpct": 1.6,
+     "lob": 77.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -11399,7 +13048,16 @@
      "h9": 10.9,
      "hr9": 1.56,
      "whip": 1.52,
-     "kbb": 1.62
+     "kbb": 1.62,
+     "kpct": 11.1,
+     "bbpct": 6.8,
+     "kbbpct": 4.3,
+     "lob": 60.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -11471,7 +13129,16 @@
      "h9": 11.35,
      "hr9": 1.17,
      "whip": 1.87,
-     "kbb": 1.29
+     "kbb": 1.29,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 62.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -11555,7 +13222,16 @@
      "h9": 8.62,
      "hr9": 0.62,
      "whip": 1.79,
-     "kbb": 1.19
+     "kbb": 1.19,
+     "kpct": 21.2,
+     "bbpct": 17.8,
+     "kbbpct": 3.4,
+     "lob": 67.5,
+     "obabip": 0.325,
+     "pip": 19.5,
+     "ppb": 4.2,
+     "qspct": null,
+     "fip": 4.99
     }
    ],
    "career": {
@@ -11662,7 +13338,16 @@
      "h9": 8.81,
      "hr9": 1.53,
      "whip": 1.49,
-     "kbb": 1.29
+     "kbb": 1.29,
+     "kpct": 14.6,
+     "bbpct": 11.3,
+     "kbbpct": 3.3,
+     "lob": 73.2,
+     "obabip": 0.26,
+     "pip": 17.9,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 6.23
     }
    ],
    "career": {
@@ -11754,7 +13439,16 @@
      "h9": 13.5,
      "hr9": 0.0,
      "whip": 1.5,
-     "kbb": null
+     "kbb": null,
+     "kpct": 16.7,
+     "bbpct": 0.0,
+     "kbbpct": 16.7,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -11784,7 +13478,16 @@
      "h9": 9.77,
      "hr9": 0.87,
      "whip": 1.67,
-     "kbb": 1.44
+     "kbb": 1.44,
+     "kpct": 17.8,
+     "bbpct": 12.3,
+     "kbbpct": 5.5,
+     "lob": 66.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -11814,7 +13517,16 @@
      "h9": 9.0,
      "hr9": 0.82,
      "whip": 1.53,
-     "kbb": 2.02
+     "kbb": 2.02,
+     "kpct": 24.3,
+     "bbpct": 12.0,
+     "kbbpct": 12.3,
+     "lob": 68.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -11844,7 +13556,16 @@
      "h9": 15.92,
      "hr9": 0.69,
      "whip": 2.38,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": 15.9,
+     "bbpct": 11.6,
+     "kbbpct": 4.3,
+     "lob": 65.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -11874,7 +13595,16 @@
      "h9": 8.93,
      "hr9": 1.34,
      "whip": 1.26,
-     "kbb": 3.64
+     "kbb": 3.64,
+     "kpct": 23.7,
+     "bbpct": 6.5,
+     "kbbpct": 17.2,
+     "lob": 75.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -11904,7 +13634,16 @@
      "h9": 11.81,
      "hr9": 1.48,
      "whip": 1.62,
-     "kbb": 3.85
+     "kbb": 3.85,
+     "kpct": 25.8,
+     "bbpct": 6.7,
+     "kbbpct": 19.1,
+     "lob": 72.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -11934,7 +13673,16 @@
      "h9": 14.06,
      "hr9": 0.56,
      "whip": 2.19,
-     "kbb": 2.3
+     "kbb": 2.3,
+     "kpct": 28.4,
+     "bbpct": 12.3,
+     "kbbpct": 16.0,
+     "lob": 62.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -11964,7 +13712,16 @@
      "h9": 8.53,
      "hr9": 0.0,
      "whip": 1.11,
-     "kbb": 4.0
+     "kbb": 4.0,
+     "kpct": 16.7,
+     "bbpct": 4.2,
+     "kbbpct": 12.5,
+     "lob": 62.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -11994,7 +13751,16 @@
      "h9": 15.19,
      "hr9": 1.69,
      "whip": 2.25,
-     "kbb": 1.67
+     "kbb": 1.67,
+     "kpct": 17.2,
+     "bbpct": 10.3,
+     "kbbpct": 6.9,
+     "lob": 47.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12035,7 +13801,16 @@
      "h9": 9.4,
      "hr9": 0.48,
      "whip": 1.5,
-     "kbb": 1.65
+     "kbb": 1.65,
+     "kpct": 16.9,
+     "bbpct": 10.2,
+     "kbbpct": 6.6,
+     "lob": 75.2,
+     "obabip": 0.327,
+     "pip": 17.1,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.44
     }
    ],
    "career": {
@@ -12131,7 +13906,16 @@
      "h9": 8.05,
      "hr9": 0.71,
      "whip": 1.55,
-     "kbb": 1.04
+     "kbb": 1.04,
+     "kpct": 14.7,
+     "bbpct": 14.1,
+     "kbbpct": 0.6,
+     "lob": 71.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12172,7 +13956,16 @@
      "h9": 12.67,
      "hr9": 0.88,
      "whip": 1.69,
-     "kbb": 2.87
+     "kbb": 2.87,
+     "kpct": 17.3,
+     "bbpct": 6.0,
+     "kbbpct": 11.3,
+     "lob": 61.6,
+     "obabip": 0.384,
+     "pip": 17.9,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 4.17
     },
     {
      "team": "고양",
@@ -12200,7 +13993,16 @@
      "h9": 7.82,
      "hr9": 0.0,
      "whip": 1.11,
-     "kbb": 3.0
+     "kbb": 3.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 71.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -12294,7 +14096,16 @@
      "h9": 13.79,
      "hr9": 0.57,
      "whip": 2.74,
-     "kbb": 0.68
+     "kbb": 0.68,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 58.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -12365,7 +14176,16 @@
      "h9": 15.88,
      "hr9": 1.59,
      "whip": 3.18,
-     "kbb": 0.62
+     "kbb": 0.62,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -12436,7 +14256,16 @@
      "h9": 9.0,
      "hr9": 0.26,
      "whip": 1.4,
-     "kbb": 2.93
+     "kbb": 2.93,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 62.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -12509,7 +14338,16 @@
      "h9": 10.02,
      "hr9": 1.31,
      "whip": 1.79,
-     "kbb": 1.64
+     "kbb": 1.64,
+     "kpct": 23.2,
+     "bbpct": 14.1,
+     "kbbpct": 9.1,
+     "lob": 61.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -12539,7 +14377,16 @@
      "h9": 9.88,
      "hr9": 0.82,
      "whip": 1.51,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 20.3,
+     "bbpct": 9.1,
+     "kbbpct": 11.1,
+     "lob": 64.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -12569,7 +14416,16 @@
      "h9": 5.0,
      "hr9": 0.75,
      "whip": 1.03,
-     "kbb": 2.41
+     "kbb": 2.41,
+     "kpct": 28.7,
+     "bbpct": 11.9,
+     "kbbpct": 16.8,
+     "lob": 76.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -12599,7 +14455,16 @@
      "h9": 7.36,
      "hr9": 1.09,
      "whip": 1.2,
-     "kbb": 2.68
+     "kbb": 2.68,
+     "kpct": 24.4,
+     "bbpct": 9.1,
+     "kbbpct": 15.3,
+     "lob": 75.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -12629,7 +14494,16 @@
      "h9": 6.02,
      "hr9": 0.18,
      "whip": 0.95,
-     "kbb": 4.07
+     "kbb": 4.07,
+     "kpct": 29.2,
+     "bbpct": 7.2,
+     "kbbpct": 22.1,
+     "lob": 75.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -12659,7 +14533,16 @@
      "h9": 7.23,
      "hr9": 0.3,
      "whip": 1.06,
-     "kbb": 4.32
+     "kbb": 4.32,
+     "kpct": 27.0,
+     "bbpct": 6.2,
+     "kbbpct": 20.7,
+     "lob": 75.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12700,7 +14583,16 @@
      "h9": 8.36,
      "hr9": 0.64,
      "whip": 1.28,
-     "kbb": 3.38
+     "kbb": 3.38,
+     "kpct": 27.3,
+     "bbpct": 8.1,
+     "kbbpct": 19.3,
+     "lob": 74.7,
+     "obabip": 0.327,
+     "pip": 16.8,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 3.33
     }
    ],
    "career": {
@@ -12796,7 +14688,16 @@
      "h9": 9.85,
      "hr9": 0.78,
      "whip": 1.25,
-     "kbb": 3.7
+     "kbb": 3.7,
+     "kpct": 13.8,
+     "bbpct": 3.7,
+     "kbbpct": 10.1,
+     "lob": 70.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -12826,7 +14727,16 @@
      "h9": 7.88,
      "hr9": 0.54,
      "whip": 1.03,
-     "kbb": 6.07
+     "kbb": 6.07,
+     "kpct": 22.9,
+     "bbpct": 3.8,
+     "kbbpct": 19.1,
+     "lob": 79.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -12856,7 +14766,16 @@
      "h9": 8.02,
      "hr9": 0.75,
      "whip": 1.07,
-     "kbb": 4.63
+     "kbb": 4.63,
+     "kpct": 20.8,
+     "bbpct": 4.5,
+     "kbbpct": 16.3,
+     "lob": 76.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -12886,7 +14805,16 @@
      "h9": 8.11,
      "hr9": 1.4,
      "whip": 1.24,
-     "kbb": 1.55
+     "kbb": 1.55,
+     "kpct": 12.6,
+     "bbpct": 8.1,
+     "kbbpct": 4.4,
+     "lob": 69.1,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -12916,7 +14844,16 @@
      "h9": 9.3,
      "hr9": 0.82,
      "whip": 1.12,
-     "kbb": 9.2
+     "kbb": 9.2,
+     "kpct": 18.7,
+     "bbpct": 2.0,
+     "kbbpct": 16.7,
+     "lob": 72.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -12957,7 +14894,16 @@
      "h9": 8.9,
      "hr9": 1.1,
      "whip": 1.11,
-     "kbb": 7.21
+     "kbb": 7.21,
+     "kpct": 21.5,
+     "bbpct": 3.0,
+     "kbbpct": 18.6,
+     "lob": 72.8,
+     "obabip": 0.301,
+     "pip": 14.7,
+     "ppb": 3.6,
+     "qspct": null,
+     "fip": 3.86
     }
    ],
    "career": {
@@ -13051,7 +14997,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -13124,7 +15079,16 @@
      "h9": 10.8,
      "hr9": 3.6,
      "whip": 1.8,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 16.7,
+     "bbpct": 12.5,
+     "kbbpct": 4.2,
+     "lob": 96.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -13154,7 +15118,16 @@
      "h9": 9.72,
      "hr9": 0.0,
      "whip": 1.8,
-     "kbb": 1.17
+     "kbb": 1.17,
+     "kpct": 18.4,
+     "bbpct": 15.8,
+     "kbbpct": 2.6,
+     "lob": 60.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -13184,7 +15157,16 @@
      "h9": 9.82,
      "hr9": 2.45,
      "whip": 1.09,
-     "kbb": null
+     "kbb": null,
+     "kpct": 13.3,
+     "bbpct": 0.0,
+     "kbbpct": 13.3,
+     "lob": 115.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -13214,7 +15196,16 @@
      "h9": 10.8,
      "hr9": 1.8,
      "whip": 1.5,
-     "kbb": 3.67
+     "kbb": 3.67,
+     "kpct": 25.0,
+     "bbpct": 6.8,
+     "kbbpct": 18.2,
+     "lob": 65.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -13244,7 +15235,16 @@
      "h9": 14.82,
      "hr9": 0.0,
      "whip": 2.29,
-     "kbb": 1.45
+     "kbb": 1.45,
+     "kpct": 17.4,
+     "bbpct": 12.0,
+     "kbbpct": 5.4,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -13274,7 +15274,16 @@
      "h9": 8.02,
      "hr9": 0.62,
      "whip": 1.39,
-     "kbb": 1.52
+     "kbb": 1.52,
+     "kpct": 17.5,
+     "bbpct": 11.5,
+     "kbbpct": 6.0,
+     "lob": 77.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -13315,7 +15324,16 @@
      "h9": 9.85,
      "hr9": 0.0,
      "whip": 1.86,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 15.3,
+     "bbpct": 15.3,
+     "kbbpct": 0.0,
+     "lob": 67.3,
+     "obabip": 0.338,
+     "pip": 19.8,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 4.69
     },
     {
      "team": "고양",
@@ -13343,7 +15361,16 @@
      "h9": 14.02,
      "hr9": 0.52,
      "whip": 1.85,
-     "kbb": 3.2
+     "kbb": 3.2,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 39.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -13433,7 +15460,16 @@
      "h9": 13.5,
      "hr9": 0.0,
      "whip": 1.95,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -13506,7 +15542,16 @@
      "h9": 7.86,
      "hr9": 0.89,
      "whip": 1.31,
-     "kbb": 2.35
+     "kbb": 2.35,
+     "kpct": 23.5,
+     "bbpct": 10.0,
+     "kbbpct": 13.5,
+     "lob": 71.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -13536,7 +15581,16 @@
      "h9": 6.5,
      "hr9": 0.51,
      "whip": 0.98,
-     "kbb": 4.17
+     "kbb": 4.17,
+     "kpct": 26.5,
+     "bbpct": 6.4,
+     "kbbpct": 20.1,
+     "lob": 69.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -13566,7 +15620,16 @@
      "h9": 9.68,
      "hr9": 0.45,
      "whip": 1.31,
-     "kbb": 3.63
+     "kbb": 3.63,
+     "kpct": 19.9,
+     "bbpct": 5.5,
+     "kbbpct": 14.5,
+     "lob": 63.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -13596,7 +15659,16 @@
      "h9": 10.91,
      "hr9": 0.98,
      "whip": 1.55,
-     "kbb": 1.64
+     "kbb": 1.64,
+     "kpct": 13.1,
+     "bbpct": 8.0,
+     "kbbpct": 5.1,
+     "lob": 69.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2019,
@@ -13626,7 +15698,16 @@
      "h9": 9.3,
      "hr9": 0.6,
      "whip": 1.32,
-     "kbb": 3.47
+     "kbb": 3.47,
+     "kpct": 23.0,
+     "bbpct": 6.6,
+     "kbbpct": 16.4,
+     "lob": 66.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -13656,7 +15737,16 @@
      "h9": 8.84,
      "hr9": 0.63,
      "whip": 1.33,
-     "kbb": 2.05
+     "kbb": 2.05,
+     "kpct": 16.7,
+     "bbpct": 8.2,
+     "kbbpct": 8.6,
+     "lob": 66.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -13686,7 +15776,16 @@
      "h9": 11.38,
      "hr9": 0.85,
      "whip": 1.7,
-     "kbb": 1.96
+     "kbb": 1.96,
+     "kpct": 18.4,
+     "bbpct": 9.4,
+     "kbbpct": 9.0,
+     "lob": 76.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -13716,7 +15815,16 @@
      "h9": 7.82,
      "hr9": 0.71,
      "whip": 1.14,
-     "kbb": 2.94
+     "kbb": 2.94,
+     "kpct": 19.2,
+     "bbpct": 6.5,
+     "kbbpct": 12.7,
+     "lob": 77.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -13746,7 +15854,16 @@
      "h9": 11.57,
      "hr9": 1.45,
      "whip": 1.55,
-     "kbb": 3.4
+     "kbb": 3.4,
+     "kpct": 19.5,
+     "bbpct": 5.7,
+     "kbbpct": 13.8,
+     "lob": 54.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -13776,7 +15893,16 @@
      "h9": 9.82,
      "hr9": 0.0,
      "whip": 1.91,
-     "kbb": 1.33
+     "kbb": 1.33,
+     "kpct": 22.2,
+     "bbpct": 16.7,
+     "kbbpct": 5.6,
+     "lob": 71.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -13806,7 +15932,16 @@
      "h9": 11.26,
      "hr9": 0.83,
      "whip": 1.58,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": 16.1,
+     "bbpct": 7.3,
+     "kbbpct": 8.9,
+     "lob": 57.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -13847,7 +15982,16 @@
      "h9": 11.25,
      "hr9": 0.56,
      "whip": 1.58,
-     "kbb": 2.19
+     "kbb": 2.19,
+     "kpct": 16.0,
+     "bbpct": 7.3,
+     "kbbpct": 8.7,
+     "lob": 56.3,
+     "obabip": 0.365,
+     "pip": 17.6,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 3.97
     },
     {
      "team": "고양",
@@ -13875,7 +16019,16 @@
      "h9": 13.5,
      "hr9": 2.25,
      "whip": 2.0,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 90.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -13971,7 +16124,16 @@
      "h9": 10.88,
      "hr9": 0.75,
      "whip": 1.54,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 7.3,
+     "bbpct": 7.3,
+     "kbbpct": 0.0,
+     "lob": 58.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -14001,7 +16163,16 @@
      "h9": 16.1,
      "hr9": 1.56,
      "whip": 2.19,
-     "kbb": 0.14
+     "kbb": 0.14,
+     "kpct": 1.1,
+     "bbpct": 8.0,
+     "kbbpct": -6.8,
+     "lob": 44.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -14031,7 +16202,16 @@
      "h9": 9.88,
      "hr9": 0.72,
      "whip": 1.42,
-     "kbb": 2.25
+     "kbb": 2.25,
+     "kpct": 16.9,
+     "bbpct": 7.5,
+     "kbbpct": 9.4,
+     "lob": 63.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14072,7 +16252,16 @@
      "h9": 12.79,
      "hr9": 1.42,
      "whip": 1.63,
-     "kbb": 4.5
+     "kbb": 4.5,
+     "kpct": 20.9,
+     "bbpct": 4.7,
+     "kbbpct": 16.3,
+     "lob": 48.5,
+     "obabip": 0.393,
+     "pip": 19.0,
+     "ppb": 4.2,
+     "qspct": null,
+     "fip": 4.34
     }
    ],
    "career": {
@@ -14162,7 +16351,16 @@
      "h9": 5.14,
      "hr9": 2.57,
      "whip": 2.14,
-     "kbb": 0.55
+     "kbb": 0.55,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 61.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14235,7 +16433,16 @@
      "h9": 14.29,
      "hr9": 1.59,
      "whip": 2.47,
-     "kbb": 0.6
+     "kbb": 0.6,
+     "kpct": 9.1,
+     "bbpct": 15.2,
+     "kbbpct": -6.1,
+     "lob": 83.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -14265,7 +16472,16 @@
      "h9": 11.88,
      "hr9": 1.08,
      "whip": 2.88,
-     "kbb": 0.31
+     "kbb": 0.31,
+     "kpct": 8.3,
+     "bbpct": 27.1,
+     "kbbpct": -18.8,
+     "lob": 61.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -14295,7 +16511,16 @@
      "h9": 8.38,
      "hr9": 0.93,
      "whip": 3.0,
-     "kbb": 0.3
+     "kbb": 0.3,
+     "kpct": 10.5,
+     "bbpct": 35.1,
+     "kbbpct": -24.6,
+     "lob": 65.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -14325,7 +16550,16 @@
      "h9": 10.58,
      "hr9": 1.09,
      "whip": 1.86,
-     "kbb": 1.53
+     "kbb": 1.53,
+     "kpct": 21.8,
+     "bbpct": 14.3,
+     "kbbpct": 7.6,
+     "lob": 59.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14366,7 +16600,16 @@
      "h9": 10.97,
      "hr9": 0.84,
      "whip": 2.06,
-     "kbb": 1.11
+     "kbb": 1.11,
+     "kpct": 18.5,
+     "bbpct": 16.7,
+     "kbbpct": 1.9,
+     "lob": 72.0,
+     "obabip": 0.387,
+     "pip": 21.3,
+     "ppb": 4.2,
+     "qspct": null,
+     "fip": 6.27
     },
     {
      "team": "고양",
@@ -14394,7 +16637,16 @@
      "h9": 18.0,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": null
+     "kbb": null,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14484,7 +16736,16 @@
      "h9": 12.02,
      "hr9": 0.52,
      "whip": 1.65,
-     "kbb": 1.38
+     "kbb": 1.38,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 66.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14555,7 +16816,16 @@
      "h9": 10.8,
      "hr9": 0.72,
      "whip": 1.56,
-     "kbb": 2.22
+     "kbb": 2.22,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 63.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14626,7 +16896,16 @@
      "h9": 11.79,
      "hr9": 0.62,
      "whip": 2.07,
-     "kbb": 0.68
+     "kbb": 0.68,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 61.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -14699,7 +16978,16 @@
      "h9": 14.48,
      "hr9": 2.35,
      "whip": 2.13,
-     "kbb": 1.83
+     "kbb": 1.83,
+     "kpct": 18.6,
+     "bbpct": 10.2,
+     "kbbpct": 8.5,
+     "lob": 64.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -14740,7 +17028,16 @@
      "h9": 13.5,
      "hr9": 0.0,
      "whip": 2.5,
-     "kbb": 0.88
+     "kbb": 0.88,
+     "kpct": 16.7,
+     "bbpct": 19.0,
+     "kbbpct": -2.4,
+     "lob": 52.4,
+     "obabip": 0.48,
+     "pip": 21.5,
+     "ppb": 4.1,
+     "qspct": null,
+     "fip": 5.18
     },
     {
      "team": "고양",
@@ -14768,7 +17065,16 @@
      "h9": 7.33,
      "hr9": 0.39,
      "whip": 1.29,
-     "kbb": 1.27
+     "kbb": 1.27,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 69.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14871,7 +17177,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 2.0,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": 0.0,
+     "bbpct": 16.7,
+     "kbbpct": -16.7,
+     "lob": 75.0,
+     "obabip": 0.333,
+     "pip": 18.0,
+     "ppb": 3.0,
+     "qspct": null,
+     "fip": 12.55
     },
     {
      "team": "고양",
@@ -14899,7 +17214,16 @@
      "h9": 6.75,
      "hr9": 0.45,
      "whip": 1.7,
-     "kbb": 0.89
+     "kbb": 0.89,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 53.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -14989,7 +17313,16 @@
      "h9": 10.54,
      "hr9": 0.99,
      "whip": 2.09,
-     "kbb": 0.84
+     "kbb": 0.84,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 63.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -15062,7 +17395,16 @@
      "h9": 24.55,
      "hr9": 0.0,
      "whip": 4.09,
-     "kbb": 0.6
+     "kbb": 0.6,
+     "kpct": 10.7,
+     "bbpct": 17.9,
+     "kbbpct": -7.1,
+     "lob": 31.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15103,7 +17445,16 @@
      "h9": 8.53,
      "hr9": 0.0,
      "whip": 2.05,
-     "kbb": 0.86
+     "kbb": 0.86,
+     "kpct": 19.4,
+     "bbpct": 22.6,
+     "kbbpct": -3.2,
+     "lob": 69.2,
+     "obabip": 0.333,
+     "pip": 20.2,
+     "ppb": 4.1,
+     "qspct": null,
+     "fip": 4.97
     }
    ],
    "career": {
@@ -15195,7 +17546,16 @@
      "h9": 11.39,
      "hr9": 1.3,
      "whip": 1.99,
-     "kbb": 0.9
+     "kbb": 0.9,
+     "kpct": 12.5,
+     "bbpct": 13.9,
+     "kbbpct": -1.4,
+     "lob": 58.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -15225,7 +17585,16 @@
      "h9": 14.61,
      "hr9": 0.89,
      "whip": 2.56,
-     "kbb": 0.79
+     "kbb": 0.79,
+     "kpct": 13.2,
+     "bbpct": 16.7,
+     "kbbpct": -3.5,
+     "lob": 63.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15266,7 +17635,16 @@
      "h9": 8.86,
      "hr9": 0.69,
      "whip": 1.69,
-     "kbb": 0.8
+     "kbb": 0.8,
+     "kpct": 11.9,
+     "bbpct": 14.7,
+     "kbbpct": -2.9,
+     "lob": 69.9,
+     "obabip": 0.276,
+     "pip": 19.3,
+     "ppb": 4.0,
+     "qspct": null,
+     "fip": 6.0
     },
     {
      "team": "고양",
@@ -15294,7 +17672,16 @@
      "h9": 7.93,
      "hr9": 0.21,
      "whip": 1.45,
-     "kbb": 1.92
+     "kbb": 1.92,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 76.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -15397,7 +17784,16 @@
      "h9": 11.25,
      "hr9": 1.61,
      "whip": 1.96,
-     "kbb": 0.75
+     "kbb": 0.75,
+     "kpct": 10.9,
+     "bbpct": 14.6,
+     "kbbpct": -3.6,
+     "lob": 76.5,
+     "obabip": 0.326,
+     "pip": 19.2,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 7.27
     }
    ],
    "career": {
@@ -15487,7 +17883,16 @@
      "h9": 9.82,
      "hr9": 0.0,
      "whip": 1.91,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 53.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -15560,7 +17965,16 @@
      "h9": 30.38,
      "hr9": 0.0,
      "whip": 4.88,
-     "kbb": 0.5
+     "kbb": 0.5,
+     "kpct": 9.1,
+     "bbpct": 18.2,
+     "kbbpct": -9.1,
+     "lob": 53.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15601,7 +18015,16 @@
      "h9": 14.73,
      "hr9": 1.84,
      "whip": 2.05,
-     "kbb": 0.67
+     "kbb": 0.67,
+     "kpct": 5.3,
+     "bbpct": 7.9,
+     "kbbpct": -2.6,
+     "lob": 44.8,
+     "obabip": 0.356,
+     "pip": 18.3,
+     "ppb": 3.5,
+     "qspct": null,
+     "fip": 7.1
     },
     {
      "team": "고양",
@@ -15629,7 +18052,16 @@
      "h9": 10.91,
      "hr9": 1.44,
      "whip": 1.76,
-     "kbb": 1.29
+     "kbb": 1.29,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 66.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -15721,7 +18153,16 @@
      "h9": 10.18,
      "hr9": 0.89,
      "whip": 1.72,
-     "kbb": 1.15
+     "kbb": 1.15,
+     "kpct": 14.3,
+     "bbpct": 12.5,
+     "kbbpct": 1.8,
+     "lob": 61.6,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -15762,7 +18203,16 @@
      "h9": 12.6,
      "hr9": 2.25,
      "whip": 1.9,
-     "kbb": 1.0
+     "kbb": 1.0,
+     "kpct": 10.1,
+     "bbpct": 10.1,
+     "kbbpct": 0.0,
+     "lob": 51.5,
+     "obabip": 0.333,
+     "pip": 19.2,
+     "ppb": 3.9,
+     "qspct": null,
+     "fip": 7.6
     },
     {
      "team": "고양",
@@ -15790,7 +18240,16 @@
      "h9": 11.25,
      "hr9": 0.75,
      "whip": 1.67,
-     "kbb": 1.2
+     "kbb": 1.2,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 66.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": {
@@ -15882,7 +18341,16 @@
      "h9": 81.0,
      "hr9": 0.0,
      "whip": 18.0,
-     "kbb": 0.33
+     "kbb": 0.33,
+     "kpct": 14.3,
+     "bbpct": 42.9,
+     "kbbpct": -28.6,
+     "lob": 50.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2020,
@@ -15912,7 +18380,16 @@
      "h9": 9.54,
      "hr9": 1.62,
      "whip": 1.67,
-     "kbb": 0.85
+     "kbb": 0.85,
+     "kpct": 11.1,
+     "bbpct": 13.0,
+     "kbbpct": -1.9,
+     "lob": 71.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2021,
@@ -15942,7 +18419,16 @@
      "h9": 9.0,
      "hr9": 0.0,
      "whip": 3.0,
-     "kbb": 1.5
+     "kbb": 1.5,
+     "kpct": 50.0,
+     "bbpct": 33.3,
+     "kbbpct": 16.7,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -15972,7 +18458,16 @@
      "h9": 5.87,
      "hr9": 0.0,
      "whip": 0.91,
-     "kbb": 3.5
+     "kbb": 3.5,
+     "kpct": 25.9,
+     "bbpct": 7.4,
+     "kbbpct": 18.5,
+     "lob": 100.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -16002,7 +18497,16 @@
      "h9": 11.67,
      "hr9": 1.6,
      "whip": 1.91,
-     "kbb": 1.29
+     "kbb": 1.29,
+     "kpct": 15.7,
+     "bbpct": 12.2,
+     "kbbpct": 3.6,
+     "lob": 55.9,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -16032,7 +18536,16 @@
      "h9": 9.73,
      "hr9": 1.39,
      "whip": 1.57,
-     "kbb": 1.24
+     "kbb": 1.24,
+     "kpct": 13.3,
+     "bbpct": 10.8,
+     "kbbpct": 2.5,
+     "lob": 68.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -16073,7 +18586,16 @@
      "h9": 9.43,
      "hr9": 1.5,
      "whip": 1.31,
-     "kbb": 2.82
+     "kbb": 2.82,
+     "kpct": 17.0,
+     "bbpct": 6.0,
+     "kbbpct": 11.0,
+     "lob": 71.1,
+     "obabip": 0.291,
+     "pip": 15.7,
+     "ppb": 3.6,
+     "qspct": null,
+     "fip": 5.31
     }
    ],
    "career": {
@@ -16191,7 +18713,16 @@
      "h9": null,
      "hr9": null,
      "whip": null,
-     "kbb": 0.0
+     "kbb": 0.0,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 33.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -16275,7 +18806,16 @@
      "h9": 13.5,
      "hr9": 3.68,
      "whip": 2.18,
-     "kbb": 0.8
+     "kbb": 0.8,
+     "kpct": 10.8,
+     "bbpct": 13.5,
+     "kbbpct": -2.7,
+     "lob": 59.3,
+     "obabip": 0.32,
+     "pip": 22.0,
+     "ppb": 4.4,
+     "qspct": null,
+     "fip": 9.83
     }
    ],
    "career": {
@@ -16367,7 +18907,16 @@
      "h9": 12.13,
      "hr9": 1.3,
      "whip": 1.8,
-     "kbb": 1.54
+     "kbb": 1.54,
+     "kpct": 14.9,
+     "bbpct": 9.7,
+     "kbbpct": 5.2,
+     "lob": 60.4,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2015,
@@ -16397,7 +18946,16 @@
      "h9": 12.46,
      "hr9": 1.82,
      "whip": 1.73,
-     "kbb": 2.08
+     "kbb": 2.08,
+     "kpct": 15.7,
+     "bbpct": 7.5,
+     "kbbpct": 8.2,
+     "lob": 61.3,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2016,
@@ -16427,7 +18985,16 @@
      "h9": 10.36,
      "hr9": 0.63,
      "whip": 1.47,
-     "kbb": 1.67
+     "kbb": 1.67,
+     "kpct": 12.4,
+     "bbpct": 7.4,
+     "kbbpct": 5.0,
+     "lob": 77.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2017,
@@ -16457,7 +19024,16 @@
      "h9": 9.73,
      "hr9": 0.99,
      "whip": 1.74,
-     "kbb": 0.77
+     "kbb": 0.77,
+     "kpct": 11.2,
+     "bbpct": 14.6,
+     "kbbpct": -3.4,
+     "lob": 76.7,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2018,
@@ -16487,7 +19063,16 @@
      "h9": 16.53,
      "hr9": 1.65,
      "whip": 2.27,
-     "kbb": 1.43
+     "kbb": 1.43,
+     "kpct": 11.2,
+     "bbpct": 7.9,
+     "kbbpct": 3.4,
+     "lob": 59.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2022,
@@ -16517,7 +19102,16 @@
      "h9": 8.01,
      "hr9": 0.92,
      "whip": 1.42,
-     "kbb": 1.1
+     "kbb": 1.1,
+     "kpct": 12.9,
+     "bbpct": 11.8,
+     "kbbpct": 1.1,
+     "lob": 57.5,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2023,
@@ -16547,7 +19141,16 @@
      "h9": 11.52,
      "hr9": 0.69,
      "whip": 1.76,
-     "kbb": 2.04
+     "kbb": 2.04,
+     "kpct": 20.6,
+     "bbpct": 10.1,
+     "kbbpct": 10.5,
+     "lob": 65.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2024,
@@ -16577,7 +19180,16 @@
      "h9": 10.06,
      "hr9": 0.48,
      "whip": 1.5,
-     "kbb": 1.74
+     "kbb": 1.74,
+     "kpct": 15.1,
+     "bbpct": 8.6,
+     "kbbpct": 6.4,
+     "lob": 67.8,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2025,
@@ -16607,7 +19219,16 @@
      "h9": 9.92,
      "hr9": 0.76,
      "whip": 1.37,
-     "kbb": 3.27
+     "kbb": 3.27,
+     "kpct": 20.0,
+     "bbpct": 6.1,
+     "kbbpct": 13.9,
+     "lob": 64.2,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     },
     {
      "y": 2026,
@@ -16648,7 +19269,16 @@
      "h9": 9.74,
      "hr9": 0.67,
      "whip": 1.42,
-     "kbb": 2.56
+     "kbb": 2.56,
+     "kpct": 19.4,
+     "bbpct": 7.6,
+     "kbbpct": 11.8,
+     "lob": 67.4,
+     "obabip": 0.331,
+     "pip": 16.8,
+     "ppb": 3.8,
+     "qspct": null,
+     "fip": 3.99
     }
    ],
    "career": {
@@ -16742,7 +19372,16 @@
      "h9": 9.77,
      "hr9": 1.15,
      "whip": 2.68,
-     "kbb": 0.36
+     "kbb": 0.36,
+     "kpct": null,
+     "bbpct": null,
+     "kbbpct": null,
+     "lob": 64.0,
+     "obabip": null,
+     "pip": null,
+     "ppb": null,
+     "qspct": null,
+     "fip": null
     }
    ],
    "career": null,
@@ -16814,7 +19453,12 @@
      "ops": 0.49,
      "iso": 0.0,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.126,
+     "kpct": 30.8,
+     "bbpct": 15.4,
+     "tto": 46.2,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -16843,7 +19487,12 @@
      "ops": 0.718,
      "iso": 0.161,
      "bbk": 0.22,
-     "babip": null
+     "babip": null,
+     "isod": 0.043,
+     "kpct": 29.0,
+     "bbpct": 6.4,
+     "tto": 38.5,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -16872,7 +19521,12 @@
      "ops": 0.615,
      "iso": 0.103,
      "bbk": 0.13,
-     "babip": null
+     "babip": null,
+     "isod": 0.028,
+     "kpct": 29.7,
+     "bbpct": 3.8,
+     "tto": 34.3,
+     "sbpct": 66.7
     },
     {
      "y": 2026,
@@ -16904,7 +19558,12 @@
      "ops": 0.715,
      "iso": 0.124,
      "bbk": 0.3,
-     "babip": 0.347
+     "babip": 0.347,
+     "isod": 0.055,
+     "kpct": 25.1,
+     "bbpct": 7.6,
+     "tto": 34.6,
+     "sbpct": null
     }
    ],
    "career": {
@@ -17003,7 +19662,12 @@
      "ops": 0.631,
      "iso": 0.071,
      "bbk": 0.31,
-     "babip": null
+     "babip": null,
+     "isod": 0.076,
+     "kpct": 22.7,
+     "bbpct": 7.0,
+     "tto": 30.6,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -17032,7 +19696,12 @@
      "ops": 0.629,
      "iso": 0.0,
      "bbk": null,
-     "babip": null
+     "babip": null,
+     "isod": 0.229,
+     "kpct": 0.0,
+     "bbpct": 14.3,
+     "tto": 14.3,
+     "sbpct": null
     },
     {
      "y": 2025,
@@ -17061,7 +19730,12 @@
      "ops": 0.635,
      "iso": 0.037,
      "bbk": 0.3,
-     "babip": null
+     "babip": null,
+     "isod": 0.062,
+     "kpct": 25.3,
+     "bbpct": 7.7,
+     "tto": 33.0,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -17093,7 +19767,12 @@
      "ops": 0.604,
      "iso": 0.129,
      "bbk": 0.35,
-     "babip": 0.237
+     "babip": 0.237,
+     "isod": 0.079,
+     "kpct": 20.4,
+     "bbpct": 7.1,
+     "tto": 29.2,
+     "sbpct": null
     }
    ],
    "career": {
@@ -17183,7 +19862,12 @@
      "ops": 0.166,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -17257,7 +19941,12 @@
      "ops": 0.237,
      "iso": 0.0,
      "bbk": 0.12,
-     "babip": null
+     "babip": null,
+     "isod": 0.071,
+     "kpct": 57.1,
+     "bbpct": 7.1,
+     "tto": 64.3,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -17286,7 +19975,12 @@
      "ops": 0.517,
      "iso": 0.013,
      "bbk": 0.17,
-     "babip": null
+     "babip": null,
+     "isod": 0.056,
+     "kpct": 22.0,
+     "bbpct": 3.7,
+     "tto": 25.6,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -17315,7 +20009,12 @@
      "ops": 0.286,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 14.3,
+     "bbpct": 0.0,
+     "tto": 14.3,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -17347,7 +20046,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": null,
-     "babip": 0.0
+     "babip": 0.0,
+     "isod": 0.0,
+     "kpct": 0.0,
+     "bbpct": 0.0,
+     "tto": 0.0,
+     "sbpct": null
     }
    ],
    "career": {
@@ -17442,7 +20146,12 @@
      "ops": 0.644,
      "iso": 0.092,
      "bbk": 0.13,
-     "babip": null
+     "babip": null,
+     "isod": 0.028,
+     "kpct": 21.1,
+     "bbpct": 2.8,
+     "tto": 25.4,
+     "sbpct": null
     },
     {
      "y": 2016,
@@ -17471,7 +20180,12 @@
      "ops": 0.471,
      "iso": 0.027,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.082,
+     "kpct": 17.1,
+     "bbpct": 8.5,
+     "tto": 25.6,
+     "sbpct": null
     },
     {
      "y": 2017,
@@ -17500,7 +20214,12 @@
      "ops": 0.467,
      "iso": 0.095,
      "bbk": 0.11,
-     "babip": null
+     "babip": null,
+     "isod": 0.038,
+     "kpct": 30.7,
+     "bbpct": 3.4,
+     "tto": 36.4,
+     "sbpct": null
     },
     {
      "y": 2018,
@@ -17529,7 +20248,12 @@
      "ops": 0.6,
      "iso": 0.079,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.065,
+     "kpct": 24.8,
+     "bbpct": 5.1,
+     "tto": 31.2,
+     "sbpct": null
     },
     {
      "y": 2020,
@@ -17558,7 +20282,12 @@
      "ops": 0.0,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 66.7,
+     "bbpct": 0.0,
+     "tto": 66.7,
+     "sbpct": null
     },
     {
      "y": 2021,
@@ -17587,7 +20316,12 @@
      "ops": 0.635,
      "iso": 0.153,
      "bbk": 0.25,
-     "babip": null
+     "babip": null,
+     "isod": 0.048,
+     "kpct": 23.5,
+     "bbpct": 5.9,
+     "tto": 29.4,
+     "sbpct": 0.0
     },
     {
      "y": 2022,
@@ -17616,7 +20350,12 @@
      "ops": 0.526,
      "iso": 0.086,
      "bbk": 0.11,
-     "babip": null
+     "babip": null,
+     "isod": 0.026,
+     "kpct": 21.6,
+     "bbpct": 2.3,
+     "tto": 25.0,
+     "sbpct": null
     },
     {
      "y": 2023,
@@ -17645,7 +20384,12 @@
      "ops": 0.222,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": null
+     "babip": null,
+     "isod": 0.0,
+     "kpct": 30.0,
+     "bbpct": 0.0,
+     "tto": 30.0,
+     "sbpct": null
     },
     {
      "y": 2024,
@@ -17674,7 +20418,12 @@
      "ops": 0.578,
      "iso": 0.038,
      "bbk": 0.22,
-     "babip": null
+     "babip": null,
+     "isod": 0.054,
+     "kpct": 19.3,
+     "bbpct": 4.3,
+     "tto": 23.6,
+     "sbpct": 50.0
     },
     {
      "y": 2025,
@@ -17703,7 +20452,12 @@
      "ops": 0.484,
      "iso": 0.042,
      "bbk": 0.03,
-     "babip": null
+     "babip": null,
+     "isod": 0.026,
+     "kpct": 24.2,
+     "bbpct": 0.8,
+     "tto": 25.0,
+     "sbpct": 100.0
     },
     {
      "y": 2026,
@@ -17735,7 +20489,12 @@
      "ops": 0.819,
      "iso": 0.189,
      "bbk": 0.09,
-     "babip": 0.375
+     "babip": 0.375,
+     "isod": 0.036,
+     "kpct": 27.5,
+     "bbpct": 2.5,
+     "tto": 35.0,
+     "sbpct": null
     }
    ],
    "career": {
@@ -17825,7 +20584,12 @@
      "ops": 0.615,
      "iso": 0.082,
      "bbk": 0.21,
-     "babip": null
+     "babip": null,
+     "isod": 0.107,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -17894,7 +20658,12 @@
      "ops": 0.655,
      "iso": 0.14,
      "bbk": 0.29,
-     "babip": null
+     "babip": null,
+     "isod": 0.077,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
@@ -17968,7 +20737,12 @@
      "ops": 0.697,
      "iso": 0.111,
      "bbk": 0.5,
-     "babip": null
+     "babip": null,
+     "isod": 0.142,
+     "kpct": 18.2,
+     "bbpct": 9.1,
+     "tto": 27.3,
+     "sbpct": null
     },
     {
      "y": 2026,
@@ -18000,7 +20774,12 @@
      "ops": 0.285,
      "iso": 0.0,
      "bbk": 0.0,
-     "babip": 0.2
+     "babip": 0.2,
+     "isod": 0.035,
+     "kpct": 36.0,
+     "bbpct": 0.0,
+     "tto": 36.0,
+     "sbpct": null
     }
    ],
    "career": {
@@ -18090,7 +20869,12 @@
      "ops": 0.205,
      "iso": 0.052,
      "bbk": 0.14,
-     "babip": null
+     "babip": null,
+     "isod": 0.047,
+     "kpct": null,
+     "bbpct": null,
+     "tto": null,
+     "sbpct": null
     }
    ],
    "career": null,
