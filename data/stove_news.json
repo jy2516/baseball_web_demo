@@ -1,7 +1,115 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-18T20:01+09:00",
+ "updated": "2026-12-18T23:01+09:00",
  "items": [
+  {
+   "time": "2026-12-18T22:10+09:00",
+   "press": "KBS",
+   "title": "프로야구NC, 투수 알렉산더 영입…‘MLB 통산 7승’",
+   "desc": "프로야구 NC다이노스가 미국 메이저리그 출신의 우완 투수 제이슨 알렉산더를 영입했습니다. 계약 규모는 계약금 14만 달러, 연봉 56만 달러 등을 합쳐 우리 돈 약 12억 원으로, 알렉산더는 메이저리그 통산 40경기에...",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8743099&ref=A",
+   "naver": "https://m.sports.naver.com/kbaseball/article/056/0012316477",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T21:56+09:00",
+   "press": "뉴스핌",
+   "title": "[프로야구] '두산 잔류' 정수빈 \"유니폼 벗을 때까지 투혼, 허슬 보여드...",
+   "desc": "베어스에서 야구 인생을 마무리하고 싶은지, 또 왜 두산 베어스에 남아야만 하는지 다시 한번 알게 됐다\"라고 털어놨다. [서울=뉴스핌] 두산은 18일 \"FA 외야수 정수빈과 4년 총액 44억원(계약금 20억, 연봉 총액 12억...",
+   "url": "https://www.newspim.com/news/view/20261218001184",
+   "naver": "https://www.newspim.com/news/view/20261218001184",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T21:38+09:00",
+   "press": "뉴시스",
+   "title": "'44억원에 두산 잔류' 정수빈 \"유니폼 벗는 날까지 투혼·허슬 보여주겠...",
+   "desc": "프로야구 두산 베어스와 프리에이전트(FA) 계약을 맺고 잔류한 외야수 정수빈이 팬들에게 진심 어린 메시지를 전했다. 정수빈은 18일 자신의 사회관계망서비스(SNS)에 자필 편지를 올렸다. 그는 \"이렇게 다시 두산...",
+   "url": "https://www.newsis.com/view/NISX20261218_0003915710",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014393436",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T21:37+09:00",
+   "press": "중앙일보",
+   "title": "삼성, 오른손 파이어볼러 마타 영입…외국인 선수 구성 완료",
+   "desc": "앞서 미국 마이너리그와 일본 프로야구(NPB) 무대를 거쳤다. 지난 2016년 만 17세의 나이로 국제 계약을 통해 미국 메이저리그(MLB) 보스턴 레드삭스에 입단한 뒤 산하 마이너리그에서 통산 150경기(선발 101경기)에...",
+   "url": "https://www.joongang.co.kr/article/25488900",
+   "naver": "https://m.sports.naver.com/kbaseball/article/025/0003573681",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:55+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "'한화 이글스 떠나 404억 대박' 韓 MVP 다시 시동 걸었다!…단 1경기 만...",
+   "desc": "86의 성적만을 남겼고, 2022시즌을 앞두고 일본프로야구(NPB) 닛폰햄 파이터스에 입단했다. 첫해 폰세는... 이런 활약 속에 폰세는 토론토와 3년 3000만 달러(약 404억원)에 계약을 맺고 메이저리그 무대에 복귀했다....",
+   "url": "https://www.xportsnews.com/article/2230258",
+   "naver": "https://m.sports.naver.com/wbaseball/article/311/0002091184",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:54+09:00",
+   "press": "jemin.com",
+   "title": "삼성 라이온즈 브라이언 마타 영입, 160㎞ 강속구로 페덱 빈자리 메운다",
+   "desc": "2016년 만 17세에 국제 계약으로 미국프로야구 보스턴 레드삭스에 입단했지만 메이저리그 마운드는 밟지 못했고, 마이너리그에서 통산 150경기 515이닝을 던지며 32승 30패 평균자책점 3.67, 탈삼진 553개를 기록했다. 다만...",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=852959",
+   "naver": "https://www.jemin.com/news/articleView.html?idxno=852959",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:44+09:00",
+   "press": "JTBC",
+   "title": "두산 \"정수빈과 4년 더\" 44억 계약…홍창기 내준 LG, 박민 지명",
+   "desc": "4년 최대 44억 원에 두 번째 FA 계약을 발표했습니다. 서울 라이벌, LG도 오늘 새 소식을 꺼냈는데요. KIA로... 선수단 개편이 차차 마무리되는 연말, 내년 프로야구 일정도 나왔습니다. 역대 가장 이른 시기인 내년 3월...",
+   "url": "https://news.jtbc.co.kr/article/NB12333735?influxDiv=NAVER",
+   "naver": "https://m.sports.naver.com/kbaseball/article/437/0000526340",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:37+09:00",
+   "press": "MBC",
+   "title": "'4년 최대 44억' 종신 두산 정수빈‥\"남은 야구 인생 갈아 넣어‥\"",
+   "desc": "◀ 앵커 ▶ 프로야구 두산에서만 열여덟 시즌을 뛴 프랜차이즈 스타 정수빈 선수가 4년 최대 44억 원에 FA 재계약을 체결했습니다. ◀ 리포트 ▶ 2009년 데뷔 후 두산의 중견수 자리를 책임지며 이른바 '잠실 아이돌'로...",
+   "url": "https://imnews.imbc.com/replay/2026/nwdesk/article/10001688_37004.html",
+   "naver": "https://m.sports.naver.com/kbaseball/article/214/0001543153",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:22+09:00",
+   "press": "OSEN",
+   "title": "44홈런 타점왕도, ERA 2.13 에이스도 한국 남았다…美 매체 \"놀라운 선택...",
+   "desc": "\"그리 놀라운 선택은 아니다.\" 프로야구 KT 위즈는 지난 4일 외국인 타자 샘, 투수 데이비스 대니엘과의 재계약을 공식발표했다. 힐리어드가 총액 150만 달러(계약금 30만 달러, 연봉 115만 달러, 옵션 5만 달러)...",
+   "url": "http://www.osen.co.kr/article/G1112925056",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655100",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:12+09:00",
+   "press": "mediapen.com",
+   "title": "페덱 떠난 삼성, 새 외국인투수 브라이언 마타 90만달러 영입…외국인 ...",
+   "desc": "재계약을 추진했던 크리스 페덱이 일본 지바 롯데 마린스로 떠나자 대신 일본 요미우리 자이언츠에서 뛰었던 마타를 영입했다. 마타는 일본프로야구(NPB) 경험을 갖춘 투수로 키 190cm 몸무게 101kg 체격을 갖췄다....",
+   "url": "https://www.mediapen.com/news/view/1145890",
+   "naver": "https://www.mediapen.com/news/view/1145890",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:10+09:00",
+   "press": "ftimes.kr",
+   "title": "LG, 홍창기 FA 보상선수로 KIA 박민 지명",
+   "desc": "프로야구 LG 트윈스가 KIA 타이거즈로 이적한 외야수 홍창기의 자유계약선수(FA) 보상선수로 내야수 박민을 선택했다. 최근 세 차례 FA 보상선수 지명에서 모두 투수를 영입했던 LG는 이번에는 내야진의 선수층을...",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41767",
+   "naver": "https://www.ftimes.kr/news/articleView.html?idxno=41767",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T20:01+09:00",
+   "press": "파이낸셜뉴스",
+   "title": "박민을 내준 것은 너무 아깝지만… 100억 홍창기를 얻은 KIA, 그래도 이 ...",
+   "desc": "4년 100억 원을 투자해 '출루왕' 홍창기를 데려오며 치러야 했던 보상선수 출혈이라는 점을 감안하면, KIA로서는 나름 선방을 해냈다. LG 트윈스는 18일 자유계약선수(FA) 자격을 얻어 KIA로 이적한 홍창기의 보상선수로...",
+   "url": "https://www.fnnews.com/news/202612181802365797",
+   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005621587",
+   "query": "보상선수"
+  },
   {
    "time": "2026-12-18T19:54+09:00",
    "press": "ftimes.kr",
@@ -426,6 +534,15 @@
    "query": "프로야구 계약"
   },
   {
+   "time": "2026-12-18T16:59+09:00",
+   "press": "스포츠월드",
+   "title": "‘NPB 경험’ 투수 마타, 삼성 유니폼 입는다… 총액 90만달러",
+   "desc": "일본프로야구(NPB)를 경험한 외국인 투수 브라이언 마타(27)를 영입했다. 삼성은 18일 “베네수엘라 출신 오른손 투수 마타와 계약했다”고 전했다. 마타는 계약금 10만달러, 연봉 65만달러, 인센티브 15만달러 등...",
+   "url": "https://www.sportsworldi.com/newsView/20261218512674",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000764098",
+   "query": "프로야구 계약"
+  },
+  {
    "time": "2026-12-18T16:50+09:00",
    "press": "SBS",
    "title": "삼성, '최고 시속 161km' 투수 마타 영입",
@@ -525,6 +642,15 @@
    "query": "프로야구 트레이드"
   },
   {
+   "time": "2026-12-18T16:35+09:00",
+   "press": "연합뉴스TV",
+   "title": "프로야구 삼성, NPB 출신 마타 영입…외인 구성 완료",
+   "desc": "라이온즈에서 뛰게 돼 기분 좋고 기대된다\"며 \"내년에도 우승할 수 있도록 기여하고 싶다\"고 소감을 밝혔습니다. #마타 #삼성라이온즈 #프로야구 #외국인선수 #계약",
+   "url": "http://www.yonhapnewstv.co.kr/news/AKR20261218163457kdw",
+   "naver": "https://m.sports.naver.com/kbaseball/article/422/0000937706",
+   "query": "프로야구 계약"
+  },
+  {
    "time": "2026-12-18T16:34+09:00",
    "press": "spochoo.com",
    "title": "일본에 뺏긴 페덱 대체자, 일본에서 찾았다! 삼성, '164km' 광속 우완 마...",
@@ -585,6 +711,15 @@
    "desc": "2017년 미국프로야구(MLB) 로스앤젤레스(LA) 에인절스와 계약하며 프로 생활을 시작했다. 평균 구속 147km, 최고 구속 152km의 직구를 비롯해 투심, 커터, 스위퍼, 체인지업 등 다양한 구종을 구사하는 선발 투수다....",
    "url": "https://www.knnews.co.kr/news/articleView.php?idxno=1557833",
    "naver": "https://www.knnews.co.kr/news/articleView.php?idxno=1557833",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T16:24+09:00",
+   "press": "topstarnews.net",
+   "title": "삼성 라이온즈, NPB 출신 오른손 투수 브라이언 마타 영입…외국인 구상...",
+   "desc": "계약 총액 최대 90만달러…요미우리 시절 1군 평균자책점 2.65. 프로야구 삼성 라이온즈가 베네수엘라 출신 오른손 투수 브라이언 마타(27)를 영입하며 2025시즌 외국인 선수 구성을 마무리했다. 삼성 구단은 18일...",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16304117",
+   "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16304117",
    "query": "프로야구 계약"
   },
   {
@@ -7165,24 +7300,6 @@
    "url": "http://www.osen.co.kr/article/G1112922394",
    "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652470",
    "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-11T20:31+09:00",
-   "press": "파이낸셜뉴스",
-   "title": "\"2+2년 총액 27억, 옵션만 10억\"… 한화, '10년 원클럽맨' 박상원 잡으며...",
-   "desc": "체결했다고 공식 발표했다. 세부 조건은 계약금 4억 원, 연봉 13억 원, 옵션 10억 원이다. 2017년 한화 유니폼을 입고 프로에 데뷔한 박상원은 줄곧 대전 마운드만 지켜온 대표적인 '원클럽맨'이다. KBO리그 통산 474경기에...",
-   "url": "https://www.fnnews.com/news/202612111855195145",
-   "naver": "https://m.sports.naver.com/kbaseball/article/014/0005618040",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-11T20:21+09:00",
-   "press": "OSEN",
-   "title": "‘창기 트윈스’와 작별, 진심 가득 담은 ‘삐뚤빼뚤’ 손편지…LG팬들...",
-   "desc": "프로야구 LG 트윈스를 떠나 KIA 타이거즈로 이적한 홍창기가 LG팬들에게 진심이 가득한 작별 인사를... 체결했다고 공식발표했다. 정규시즌 4위, 준플레이오프에서 KIA에 3연패로 무기력하게 탈락한 LG는 FA 시장에서...",
-   "url": "http://www.osen.co.kr/article/G1112922201",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652403",
-   "query": "프로야구 공식발표"
   }
  ]
 }
