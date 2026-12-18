@@ -1,5 +1,6 @@
 /* [REC-10] 리그 백분위 막대 (선수 상세 맨 위) — 빼려면 index.html의 이 파일 줄 하나만 지우면 돼요.
- * 비교 대상: 그 시즌 규정타석·규정이닝 선수 (KBO 공식 기록실 규정 충족 목록, data/leaders.json)
+ * 비교 대상: 올해는 Baseball Savant 기준 [REC-23·24] (타자 경기 수 × 2.1타석, 투수 경기 수 × 1.25타자 이상, 투수는 선발·불펜 따로, leaders.json의 wide).
+ *   그 밖의 시즌·역할 없는 투수는 규정타석·규정이닝 선수 (KBO 공식 기록실 규정 충족 목록, data/leaders.json)
  * 백분위 = (나보다 못한 선수 + 같은 값 선수의 절반) ÷ (비교 선수 − 1) × 100, 1~100
  * 투수 HR(KBO 표 'HR')은 맞은 홈런이라 '피홈런'으로 표기.
  * 낮을수록 좋은 항목은 뒤집어서 언제나 오른쪽이 좋음. 규정 미달이면 막대 대신 진행도만.
@@ -51,21 +52,25 @@
   function html(p){
     const kind=p.pos==='투수'?'pitcher':'hitter', yr=LEADERS.season;
     // [REC-23] 타자 막대는 Baseball Savant 기준(경기 수 × 2.1타석 이상, leaders.json의 wide)으로 비교. 규정타석(공식)은 카드 맨 위 한 줄로
-    const wide=kind==='hitter'&&LEADERS.wide?.season===yr?LEADERS.wide:null, pool=(wide?wide.hitter:LEADERS[kind])||{};
-    const unit=kind==='pitcher'?'이닝':'타석', id=esc(p.id);
-    const head=wide?`<h2 style="margin-top:0">${yr} 리그 백분위 <span class="muted pct-q">${wide.min_pa}타석 이상 ${Object.keys(pool).length}명 중</span></h2>`
-      :`<h2 style="margin-top:0">${yr} 리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${id}">규정${unit} ${Object.keys(pool).length}명 중<i>›</i></a></h2>`;
+    // [REC-24] 투수도 같은 방식: 경기 수 × 1.25타자 이상, 선발끼리 / 불펜(마무리·중간 계투)끼리. 역할(p.role)은 calc.py가 선발 경기·세이브·홀드로 나눈 값
+    const W=LEADERS.wide?.season===yr?LEADERS.wide:null, grp=kind==='pitcher'&&p.role?(p.role==='선발'?'선발':'불펜'):null;
+    const wide=W&&(kind==='hitter'?W.hitter:grp&&W.pitcher)?W:null;
+    const pool=wide?(kind==='hitter'?wide.hitter:Object.fromEntries(Object.entries(wide.pitcher).filter(([,r])=>(r.role==='선발')===(grp==='선발')))):(LEADERS[kind]||{});
+    const unit=kind==='pitcher'?'이닝':'타석', id=esc(p.id), cnt=Object.keys(pool).length;
+    const min=kind==='pitcher'?`${wide?.min_tbf}타자`:`${wide?.min_pa}타석`;
+    const head=wide?`<h2 style="margin-top:0">${yr} ${grp?grp+' 투수':'리그'} 백분위 <span class="muted pct-q">${min} 이상 ${cnt}명 중</span></h2>`
+      :`<h2 style="margin-top:0">${yr} 리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${id}">규정${unit} ${cnt}명 중<i>›</i></a></h2>`;
     const me=pool[p.id];
     const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
     const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
     const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0), shown=kind==='pitcher'?(s.IP||'0'):have;
     const prog=`<div class="pct-qual"><span>규정${unit}</span><b>${shown}</b><span>/ ${need}</span><span class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></span></div>`;
-    const qual=!wide?'':LEADERS.hitter?.[p.id]?`<a class="pct-qual ok" href="#/records/qual/hitter/${id}">✓ 규정타석 충족<span>${have}타석</span><i>›</i></a>`:prog;
+    const qual=!wide?'':LEADERS[kind]?.[p.id]?`<a class="pct-qual ok" href="#/records/qual/${kind}/${id}">✓ 규정${unit} 충족<span>${shown}${unit}</span><i>›</i></a>`:prog;
     if(!me){ // 비교군에 못 듦: 진행도만 (강점·약점 줄도 없음)
       return head+`<div class="pct-prog">${prog}
-        <div class="note" style="margin-top:6px">${wide?`${wide.min_pa}타석(경기 수 × 2.1)을 넘으면 막대로 비교`:'규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음'}</div></div>`;
+        <div class="note" style="margin-top:6px">${wide?`${min}(경기 수 × ${kind==='pitcher'?'1.25':'2.1'})${kind==='pitcher'?'를':'을'} 넘으면 막대로 비교`:'규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음'}</div></div>`;
     }
-    const n=Object.keys(pool).length, rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
+    const n=cnt, rows=ITEMS[kind].filter(([,lab])=>!(grp==='불펜'&&lab==='이닝')).map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
       return {grp,lab,dir,n,pc,v:fmt(v,d,me),rk:v==null?null:1+all.filter(x=>(x-v)*dir>0).length}});
     const groups=[...new Set(rows.map(r=>r.grp))].map(g=>`<div class="pct-g"><div class="pct-gh">${g}</div>${rows.filter(r=>r.grp===g).map(r=>`<div class="pct-row"><span class="pct-l">${r.lab}</span>

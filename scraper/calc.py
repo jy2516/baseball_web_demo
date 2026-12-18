@@ -203,6 +203,50 @@ def build_wide(team_players, season, games):
     return {"season": season, "games": games, "min_pa": need, "hitter": rows}
 
 
+# ---------- 투수 역할·비교군 [REC-24] ----------
+#   역할(올해 1군, 선발 경기 수 GS가 있을 때만): 선발 경기가 출전 경기의 절반 이상 → 선발,
+#   아니면 세이브 10개 이상이고 홀드보다 많거나 같음 → 마무리, 나머지 → 중간 계투.
+#   KBO 공식 기록의 역할 구분이 아니라 큐런이 선발 경기·세이브·홀드로 나눈 값. 선수 줄의 p["role"]에 저장
+#   비교군: Baseball Savant 기준(팀 경기 수 × 1.25 상대 타자) 이상, 선발 / 불펜(마무리·중간 계투) 따로
+WIDE_TBF = 1.25
+WIDE_P_KEYS = ("TBF", "IP", "ip", "ERA", "whip", "k9", "bb9", "hr9", "G", "GS", "W", "SV", "HLD", "SO")
+
+
+def pitcher_role(s):
+    G, GS = s.get("G") or 0, s.get("GS")
+    if GS is None or not G:
+        return None
+    if GS * 2 >= G:
+        return "선발"
+    sv, hld = s.get("SV") or 0, s.get("HLD") or 0
+    return "마무리" if sv >= 10 and sv >= hld else "중간 계투"
+
+
+def attach_role(players, season):
+    for p in players:
+        p.pop("role", None)
+        if p.get("pos") != "투수":
+            continue
+        cur = [s for s in p.get("seasons") or [] if s.get("y") == season and s.get("level") == "1군"]
+        role = pitcher_role(cur[0]) if len(cur) == 1 else None
+        if role:
+            p["role"] = role
+
+
+def build_wide_pitcher(team_players, season, games):
+    need = math.ceil(WIDE_TBF * games - 1e-9)
+    rows = {}
+    for t, players in team_players.items():
+        for p in players:
+            if not p.get("role"):
+                continue
+            cur = [s for s in p.get("seasons") or [] if s.get("y") == season and s.get("level") == "1군"]
+            if len(cur) != 1 or (cur[0].get("TBF") or 0) < need:
+                continue
+            rows[p["id"]] = {"name": p["name"], "team": t, "role": p["role"], **{k: cur[0].get(k) for k in WIDE_P_KEYS}}
+    return need, rows
+
+
 def finish_leaders(leaders):
     """규정 충족 목록(leaders.json) 줄에도 같은 계산 값을 더해요 (리그 백분위 막대가 이 값을 써요)."""
     for kind in ("hitter", "pitcher"):
@@ -236,6 +280,7 @@ def recalc(out):
             continue
         finish_players(data["players"], season, fip, detail)
         attach_defense(data["players"], defense, season)
+        attach_role(data["players"], season)
         team_players[d.name] = data["players"]
         if _save(path, data):
             changed.append(f"teams/{d.name}/players.json")
@@ -245,6 +290,7 @@ def recalc(out):
         games = max((r.get("g") or 0 for r in (league.get("standings") or {}).get(str(season), [])), default=0)
         if games:
             leaders["wide"] = build_wide(team_players, season, games)
+            leaders["wide"]["min_tbf"], leaders["wide"]["pitcher"] = build_wide_pitcher(team_players, season, games)
         if _save(out / "leaders.json", leaders):
             changed.append("leaders.json")
     return changed
