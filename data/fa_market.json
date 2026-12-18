@@ -8,7 +8,7 @@
   {"id": "64166", "name": "배정대", "from": "kt", "pos": "외야수", "grade": "A"},
   {"id": "64004", "name": "김민혁", "from": "kt", "pos": "외야수", "grade": "A"},
   {"id": "79365", "name": "박동원", "from": "lg", "pos": "포수", "grade": "B"},
-  {"id": "79231", "name": "정수빈", "from": "doosan", "pos": "외야수", "grade": "B"},
+  {"id": "79231", "name": "정수빈", "from": "doosan", "pos": "외야수", "grade": "B", "signed": {"to": "doosan", "term": "4년 최대 44억", "date": "2026-12-18"}},
   {"id": "78288", "name": "최재훈", "from": "hanwha", "pos": "포수", "grade": "B"},
   {"id": "63963", "name": "권희동", "from": "nc", "pos": "외야수", "grade": "B"},
   {"id": "67266", "name": "박치국", "from": "doosan", "pos": "투수", "grade": "B"},
