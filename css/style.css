@@ -830,10 +830,10 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-c.a,.ts-c.h{cursor:pointer}
 .ts-c.a{border-color:var(--line);background:#fff}
 .ts-c.a i,.ts-c.h i{color:#111;font-weight:700}
-.ts-c.h{background:color-mix(in srgb,var(--team,#111) 14%,#fff);border-color:color-mix(in srgb,var(--team,#111) 30%,#fff)}
+.ts-c.h{background:color-mix(in srgb,var(--team,#111) 9%,#fff);border-color:color-mix(in srgb,var(--team,#111) 35%,#fff)}
 .ts-c .tlogo{width:24px;height:24px;margin:1px 0}
 .ts-c small{font-size:10px;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
-.ts-c small.r{font-weight:800}.ts-c small.w{color:#111}.ts-c small.l,.ts-c small.d{color:#9a9a9a}
+.ts-c small.r{font-weight:800}.ts-c small.w{color:#111}.ts-c small.l,.ts-c small.d{color:#8c8c8c}
 .ts-c.cx{background:#fff;border:1px dashed #d6d6d6}
 .ts-c.cx>*{opacity:.45}
 .ts-c .ps{position:absolute;top:2px;right:3px;font-style:normal;font-size:8px;font-weight:800;color:var(--team,#111)}
@@ -842,7 +842,7 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-c.sel{outline:2px solid #111;outline-offset:1px}
 .ts-lg{display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--sub);margin:10px 0 2px}
 .ts-lg u{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-1px;margin-right:4px}
-.ts-lg u.h{background:color-mix(in srgb,var(--team,#111) 14%,#fff);border-color:color-mix(in srgb,var(--team,#111) 30%,#fff)}
+.ts-lg u.h{background:color-mix(in srgb,var(--team,#111) 9%,#fff);border-color:color-mix(in srgb,var(--team,#111) 35%,#fff)}
 .ts-lg u.nx{border:2px solid var(--team,#111)}
 .ts-dt{border-top:1px solid var(--line);margin-top:10px;padding:10px 4px 0;font-size:14px}
 .ts-dt>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}

@@ -1426,9 +1426,8 @@ function teamSched(c,y){
   const reg=list.filter(o=>!o.cx&&!o.ps),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
   if(TS.c!==c||TS.y!==y){TS.c=c;TS.y=y;TS.sel=(nx||list[0]).d;TS.m=TS.sel.slice(0,7)}
   const home=reg.filter(o=>o.h).length,done=reg.filter(o=>o.r),wl=['승','패','무'].map(k=>done.filter(o=>o.r===k).length);
-  const ac='';
-  page(`${t.name} ${y} 일정`,`<div class="card ts-cal" id="ts-cal" ${ac}></div>
-    <div class="card ts-sum${done.length?'':' n3'}" ${ac}><div><b>${reg.length}</b><span>정규시즌</span></div><div><b class="h">${home}</b><span>홈</span></div><div><b>${reg.length-home}</b><span>원정</span></div>
+  page(`${t.name} ${y} 일정`,`<div class="card ts-cal" id="ts-cal"></div>
+    <div class="card ts-sum${done.length?'':' n3'}"><div><b>${reg.length}</b><span>정규시즌</span></div><div><b class="h">${home}</b><span>홈</span></div><div><b>${reg.length-home}</b><span>원정</span></div>
       ${done.length?`<div><b>${wl[0]}-${wl[1]}${wl[2]?'-'+wl[2]:''}</b><span>승-패${wl[2]?'-무':''}</span></div>`:''}</div>
     ${reg.length<144?`<p class="note">KBO 발표 일정 기준 · 남은 ${144-reg.length}경기는 KBO가 시즌 중 따로 발표</p>`:''}
 `,{tab:'home',back:true,teamCode:c});
