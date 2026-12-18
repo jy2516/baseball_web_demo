@@ -833,7 +833,7 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-c.h{background:color-mix(in srgb,var(--team,#111) 14%,#fff);border-color:color-mix(in srgb,var(--team,#111) 30%,#fff)}
 .ts-c .tlogo{width:24px;height:24px;margin:1px 0}
 .ts-c small{font-size:10px;color:var(--sub);letter-spacing:-.3px;white-space:nowrap}
-.ts-c small.r{font-weight:800}.ts-c small.w{color:#1a7f37}.ts-c small.l{color:#c62828}.ts-c small.d{color:#666}
+.ts-c small.r{font-weight:800}.ts-c small.w{color:#111}.ts-c small.l,.ts-c small.d{color:#9a9a9a}
 .ts-c.cx{opacity:.45}
 .ts-c .ps{position:absolute;top:2px;right:3px;font-style:normal;font-size:8px;font-weight:800;color:var(--team,#111)}
 .ts-c.td i{background:#111;color:#fff;border-radius:999px;padding:0 4px}
@@ -851,4 +851,4 @@ a.fo-box,.fo-link{display:block;color:inherit}
 .ts-ha{font-style:normal;font-size:10px;border-radius:4px;padding:1px 5px;border:1px solid var(--line);color:var(--sub)}
 .ts-ha.h{background:var(--team,#111);color:var(--team-fg,#fff);border-color:transparent}
 .ts-w{font-style:normal;font-weight:800;font-size:12px;border-radius:4px;padding:1px 5px;color:#fff}
-.ts-w.w{background:#1a7f37}.ts-w.l{background:#c62828}.ts-w.d{background:#888}
+.ts-w.w{background:#111}.ts-w.l,.ts-w.d{background:#9a9a9a}
