@@ -165,7 +165,7 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         return '제외 키워드'
     if has(t, JAPAN) and not has(t, KBO_SIGN) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
         return '일본 야구'
-    if mlb or is_mlb(t, players):
+    if (mlb or is_mlb(t, players)) and 'KBO' not in t:  # 'KBO행 확정…이정후 전 동료' 같은 KBO 영입 기사는 KBO 기사로 봄
         if not has(t, players):
             return '메이저리그(한국 선수 아님)'
         if has(t, MLB_GAME):
