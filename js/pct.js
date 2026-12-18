@@ -71,7 +71,7 @@
         ${PREV_TOP?`<div class="rk-top" style="justify-content:flex-end">${seasonSw(prev,v=>`QUAL_PREV=${v}?'${kind}':null;qualPage('${kind}',${hl?`'${esc(hl)}'`:'null'})`)}</div>`:''}
         <p class="rk-desc">${L.season} 정규시즌에 ${kind==='pitcher'?'규정이닝(팀 경기 수 × 1이닝)':'규정타석(팀 경기 수 × 3.1타석)'}을 채운 ${kind==='pitcher'?'투수':'타자'} ${rows.length}명. 선수 화면의 리그 백분위는 이 선수들끼리 비교한 값.${pl&&!me?` <b>${esc(pl.name)}</b> 선수는 아직 규정을 채우지 못해 명단에 없음`:''}</p>
         <div class="card scroll qual"><table><tr><th>#</th><th>선수</th>${th}</tr>${tr||`<tr><td class="muted" colspan="${cols.length+2}">아직 규정을 채운 선수 없음</td></tr>`}</table></div>
-        <div class="note">머리글을 누르면 그 기록 순으로 정렬. KBO 공식 기록실 규정 충족 목록 · 매일 새벽 갱신.</div>`,{tab:'records',back:true});
+        <div class="note">KBO 공식 기록실 규정 충족 목록 · 매일 새벽 갱신.</div>`,{tab:'records',back:true});
       document.querySelector('.qual tr.me')?.scrollIntoView({block:'center'});
     });
   };

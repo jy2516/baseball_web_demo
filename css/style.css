@@ -296,7 +296,6 @@ a.tn{color:inherit}
 .more-rk{display:block;margin:8px auto 6px}
 /* [SEARCH-03] 선수 페이지 올해 기록 숫자 → 순위 */
 .rk-num{display:inline-flex;align-items:center;gap:1px;font-weight:700;padding:2px 4px;margin:-2px -4px;border-radius:6px}.rk-num i{font-style:normal;color:#aaa;font-size:13px}.rk-num:active{background:#ececec}
-.rk-hint{font-size:12px;color:var(--sub2);margin:0 0 6px}
 .tn-go{font-style:normal;color:#aaa;margin-left:1px}
 .rrow .no-team{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#333}
 .chart.compact .hit{cursor:pointer}.chart.tipping .val{display:none}
@@ -741,8 +740,8 @@ body.fa .ldr-g small{color:#111}
 .off-note{margin:4px 0 0;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;color:#333}.off-note b{font-size:14px}
 /* [UX-06] 누르는 곳 넓히기. 손가락 기준 최소 44px(Apple HIG)·48dp(Material)에 가깝게.
    보이는 크기는 그대로 두고, 눈에 안 보이는 ::before로 누르는 범위만 넓힘 */
-.to-p,.rk-num,.hb,.p-pay,.more-link,.mg-av,.fx-info summary,.hx-cap a,.rk-hint a,a.muted,a.term,.ldr-h a{position:relative}
-.to-p::before,.rk-num::before,.p-pay::before,.mg-av::before,.hx-cap a::before,.rk-hint a::before,a.muted::before,a.term::before,.ldr-h a::before{content:"";position:absolute;inset:-7px -4px}
+.to-p,.rk-num,.hb,.p-pay,.more-link,.mg-av,.fx-info summary,.hx-cap a,a.muted,a.term,.ldr-h a{position:relative}
+.to-p::before,.rk-num::before,.p-pay::before,.mg-av::before,.hx-cap a::before,a.muted::before,a.term::before,.ldr-h a::before{content:"";position:absolute;inset:-7px -4px}
 .hb::before{content:"";position:absolute;inset:-5px -2px}
 .more-link::before,.fx-info summary::before{content:"";position:absolute;inset:-12px 0}
 .chip{min-height:34px}
