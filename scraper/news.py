@@ -11,11 +11,12 @@ GitHub Actions(.github/workflows/news.yml)가 한국 시간 낮(8시~23시)에 �
     제목은 잘려 와서('…곧 빅리...') 제목만으로는 못 거름. 그래서 네이버가 같이 주는 본문 요약(description)도 봄
       · 제목에 KBO 표시가 없고 요약에 다른 리그 말(메이저리그·일본 프로야구 등)이 있으면 뺌
       · 제목·요약 어디에도 KBO 표시(KBO, 10개 구단 이름, 퓨처스 등)가 없으면 뺌
+      · 구단 이름(KT·LG·삼성 등)은 회사 이름이기도 해서, 야구 말(야구·투수·홈런 등)이나 선수 이름이 없으면 뺌
       · 현재 KBO 선수 이름(data/teams/*/players.json, 세 글자 이상)도 KBO 표시로 봄.
         제목이 메이저리그 이야기여도 KBO 선수에 대한 기사면 남김 (정연, 2026-12-12)
   - 메이저리그 기사: 한국 선수(news_mlb_players.txt) 이름이 있고 부상·이적·복귀 같은 주요 소식일 때만.
     경기 기사(홈런·안타·등판 등)는 뺌
-  - 같은 일을 여러 언론사가 쓴 기사는 제목이 비슷하면 먼저 나온 하나만
+  - 같은 일을 여러 언론사가 쓴 기사는 제목이 비슷하거나 같은 KBO 선수 이야기면 점수 높은 하나만
   - 사건·사고 기사는 빼지 않음
 사이트에는 제목·언론사·시간·원문 링크만 보여 줘요(본문·사진은 저장하지 않음).
 
@@ -61,6 +62,13 @@ KBO_TEAM = ['롯데', 'KIA', '기아', '한화', '삼성', 'LG', '두산', 'SSG'
 OTHER_LEAGUE = MLB_MARK + ['미국 프로야구', '일본 프로야구', '일본프로야구', 'NPB', '대만 프로야구', '대만프로야구', 'CPBL']
 # KBO 기사라는 표시. 제목이나 요약에 하나는 있어야 남김
 KBO_SIGN = ['KBO', '퓨처스', '2군'] + KBO_TEAM + ['트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈']
+# 야구 기사라는 표시. 'KT·LG·삼성·한화' 같은 구단 이름은 회사 이름이기도 해서(e스포츠·배구·기업 기사)
+# 구단 이름만으로는 야구 기사로 보지 않고, 제목·요약에 이 말이나 현재 KBO 선수 이름이 하나는 있어야 남김 (2026-12-18)
+BASEBALL = ['야구', 'KBO', '퓨처스', '트윈스', '베어스', '랜더스', '다이노스', '위즈', '히어로즈', '라이온즈', '이글스', '타이거즈',
+            '자이언츠', '투수', '타자', '포수', '내야수', '외야수', '유격수', '루수', '홈런', '타율', '타점', '안타', '이닝',
+            '마운드', '불펜', '선발', '마무리', '외국인 선수', '외인', '골든글러브', '스토브리그', '스프링캠프', '샐러리캡',
+            'FA', '키움', '신인왕', 'ERA', '탈삼진', '경쟁균형세', '2군', '용병', '중견수', '좌완', '우완']
+JAPAN = ['NPB', '일본프로야구', '일본 프로야구']
 # 메이저리그 기사 중 남길 주요 소식
 MLB_MAJOR = ['부상', '수술', '복귀', '이적', '트레이드', '방출', 'FA']  # 정말 중요한 소식만: 부상·복귀·이적 (정연, 2026-12-11)
 # 메이저리그 경기 기사로 보는 말 (주요 소식 말이 있어도 이 말이 있으면 경기 기사로 봄)
@@ -155,7 +163,9 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         return '제휴 언론사 아님'
     if has(no_exclude_ok(t), exclude):
         return '제외 키워드'
-    if mlb or is_mlb(t, players):
+    if has(t, JAPAN) and not has(t, KBO_SIGN) and not has(t, kbo):  # 'NPB 경험 투수, 삼성 입단' 같은 KBO 기사는 남김
+        return '일본 야구'
+    if (mlb or is_mlb(t, players)) and 'KBO' not in t:  # 'KBO행 확정…이정후 전 동료' 같은 KBO 영입 기사는 KBO 기사로 봄
         if not has(t, players):
             return '메이저리그(한국 선수 아님)'
         if has(t, MLB_GAME):
@@ -165,6 +175,8 @@ def keep(item, exclude, players, mlb=False, kbo=()):
         return None
     if not has(t, KBO_SIGN) and not has(t, kbo) and has(no_kbo_team(d), OTHER_LEAGUE):
         return '다른 리그(요약문으로 판단)'
+    if not has(t + ' ' + d, BASEBALL) and not has(t + ' ' + d, kbo):
+        return '야구 기사 아님'
     if not has(t + ' ' + d, KBO_SIGN) and not has(t + ' ' + d, kbo):
         return 'KBO 표시 없음'
     return None
@@ -182,8 +194,9 @@ FIRST = ['단독', '공식발표', '오피셜', '[공식]']
 MLB_PENALTY = 4  # KBO 뉴스가 먼저: 메이저리그 기사는 점수를 깎아서 KBO 기사가 모자랄 때만 들어옴
 
 
-def score(title, press, hours):
+def score(title, press, hours, kbo=()):
     s = 3 if press in MAJOR_PRESS else 0
+    s += 1 if has(title, KBO_SIGN) or has(title, kbo) else 0  # 제목만 봐도 KBO 기사인 것 먼저 (2026-12-18)
     s += 2 if has(title, BIG_NEWS) else 0
     s += 1 if has(title, FIRST) else 0
     return s - hours * 0.1
@@ -192,6 +205,11 @@ def score(title, press, hours):
 def norm(t):
     t = re.sub(r'\[[^\]]*\]|\([^)]*\)|<[^>]*>', ' ', t)
     return re.sub(r'[^0-9A-Za-z가-힣]', '', t)
+
+
+def same_player(a, b, kbo):
+    """같은 선수 이야기인지. 제목이 달라도 같은 소식을 여러 언론사가 쓴 경우가 많아서, 선수 한 명당 한 기사만 (2026-12-18)"""
+    return any(n in a and n in b for n in kbo)
 
 
 def similar(a, b):
@@ -261,20 +279,20 @@ def main():
         press = press_of(item['url'])
         mlb = bool(it.get('_mlb')) or is_mlb(item['title'], players)
         cand.append({'title': item['title'], 'press': press, 'url': item['url'], 'time': when.isoformat(timespec='minutes'),
-                     '_score': score(item['title'], press, (now - when).total_seconds() / 3600) - (MLB_PENALTY if mlb else 0)})
+                     '_score': score(item['title'], press, (now - when).total_seconds() / 3600, kbo) - (MLB_PENALTY if mlb else 0)})
 
     # 점수 높은 순으로 고르고, 비슷한 기사는 점수 높은 하나만 (홈에도 이 순서대로 보여 줌)
     cand.sort(key=lambda x: (x['_score'], x['time']), reverse=True)
     out = []
     for c in cand:
-        if any(similar(c['title'], o['title']) for o in out):
+        if any(similar(c['title'], o['title']) or same_player(c['title'], o['title'], kbo) for o in out):
             why.setdefault('비슷한 기사 있음', []).append(c['title'])
             continue
         out.append(c)
         if len(out) >= KEEP:
             break
     if a.verbose:
-        print('-- 점수 (주요 언론사 +3, 중요한 소식 +2, 단독·공식발표 +1, 1시간 지날 때마다 -0.1, 메이저리그 -4)')
+        print('-- 점수 (주요 언론사 +3, 중요한 소식 +2, 단독·공식발표 +1, 제목에 KBO 표시 +1, 1시간 지날 때마다 -0.1, 메이저리그 -4)')
     for o in out:
         if a.verbose:
             print(f"    {o['_score']:.1f} {o['press']} | {o['title']}")
