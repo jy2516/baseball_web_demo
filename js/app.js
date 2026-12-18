@@ -1164,7 +1164,8 @@ function playerDetail(id,sub='basic'){
   if(sub==='basic'){ // [REC-06]
     const cols=isP?[['g','경기'],['w','승'],['era',term('era','ERA')],['ip',term('ip','이닝')],['so','탈삼진']]:[['g','경기'],['avg',term('avg','타율')],['h','안타'],['hr',term('hr','홈런')],['rbi','타점']];
     body=`<div class="card"><table><tr><th>연도</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
-      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${cols.map(c=>{const v=c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-');return `<td>${rkLink(s,c[0],v,id)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록 없음</td></tr>`}</table></div>`;
+      ${[...p.seasons].reverse().map(s=>`<tr><td>${s.y}${seasonTag(s,t)}</td>${cols.map(c=>{const v=c[0]==='avg'?fx(s.avg,3):c[0]==='era'?fx(s.era,2):c[0]==='ip'&&s.IP?s.IP:(s[c[0]]??'-');return `<td>${rkLink(s,c[0],v,id)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length+1}" class="muted">아직 기록 없음</td></tr>`}
+      ${careerRow(p,cols)}</table></div>`;
     // [MET-01] 계산 값은 수집 때 scraper/calc.py가 저장해요. 화면은 js/metrics.js 목록대로 보여 주기만 해요
     const kind=isP?'pitcher':'hitter', M=METRICS[kind], L=METRICS.layout[kind];
     const tabs=L.tabs, ti=Math.min(detTab[kind]||0,tabs.length-1), keys=tabs[ti].keys;
@@ -1224,7 +1225,8 @@ function playerDetail(id,sub='basic'){
   }
   page(fullName(id,p.name),`
     ${playerHero(p,t,isP,id,on)}
-    <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
+    <section class="feature" id="pctbox" hidden></section> <!-- [REC-10] 강점·약점 두 줄 + 리그 백분위 막대 (pct.js가 채움, 없으면 숨김) -->
+    ${playerMeta(p)}
     ${(()=>{const fh=featureHtml(p,isP);return fh?`<section class="feature"> <!-- [REC-05] 최근 흐름: KBO 공식 기록으로 자동 작성 -->
       <h2 style="margin-top:0">최근 흐름</h2>
       ${fh}
@@ -1238,7 +1240,7 @@ function playerDetail(id,sub='basic'){
   showHonorFocus();
 }
 
-/* [REC-18] 선수 화면 맨 위 '올해 요약판': 이름 줄 → 한 줄 요약 → 핵심 숫자 4칸(리그 순위) → 수상·이력·신체는 흰 줄로.
+/* [REC-18] 선수 화면 첫 화면: 이름 줄 → 올해 핵심 숫자 표(리그 순위) → 강점·약점 두 줄과 백분위 막대(pct.js) → 수상·이력·신체. 통산은 기본 기록 표 맨 아래.
    숫자는 올해 1군 기록(없으면 가장 최근 1군 시즌), 순위는 data/ranks/<기록>.json (비율 기록은 규정 충족 선수 중 순위) */
 function heroSeason(p){
   const S=(p.seasons||[]).filter(s=>s.level==='1군').sort((a,b)=>a.y-b.y);
@@ -1255,34 +1257,37 @@ function playerHero(p,t,isP,id,on){
   const sub=p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`;
   const mil=(milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:'')
     +(inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:'');
-  const note=p.features?.note&&p.features.note!=='없음'?p.features.note.replace(/^\d{4}\s*/,''):''; // 한 줄 요약의 뒤쪽 (예: 통산 1000타점까지 16개). 앞쪽 리그 순위는 heroRanks가 채움
-  const strip=cols.length?`<div class="hx-strip">${cols.map(([k,l,v])=>{const inner=`<b>${v}</b><small>${l}</small><em data-rk="${k}">&nbsp;</em>`;
-      return now&&v!=='-'?`<a href="#/records/rank/${k}/${esc(id)}">${inner}</a>`:`<div>${inner}</div>`}).join('')}</div>
-    <div class="hx-cap">${s.y} ${s.level}</div>`:'';
-  const b=p.birthday?p.birthday.split('-').map(Number):null;
-  const body=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean).join(' · ');
-  const path=careerPath(p).replace(/^<div class="p-path">|<\/div>$/g,''), pay=payLine(p), hb=honorBadges(p);
-  const row=(k,v)=>v?`<div class="r"><span class="k">${k}</span><div class="v">${v}</div></div>`:'';
+  const lab=s?`${s.y}${s.level!=='1군'?`<small>${esc(s.level)}</small>`:''}`:'';
+  const tbl=cols.length?`<div class="hx-tbl" id="hx-tbl"><div class="h"><span></span>${cols.map(([,l])=>`<span>${l}</span>`).join('')}</div>
+    <div class="d"><span class="y">${lab}</span>${cols.map(([k,l,v])=>{const inner=`<b>${v}</b><em data-rk="${k}">&nbsp;</em>`;
+      return now&&v!=='-'?`<a href="#/records/rank/${k}/${esc(id)}" aria-label="${l} ${v}">${inner}</a>`:`<div>${inner}</div>`}).join('')}</div></div>`:'';
   return `<div class="hero hx">
       <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
         <div class="hx-id"><div class="hx-nm">${esc(fullName(p.id,p.name))}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
         <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'✓ 관심':'+ 관심'}</button></div>
-      <div class="hx-say" id="hx-say"${note?'':' hidden'}><i>${s?s.y:''}</i><span data-say>${esc(note)}</span></div>
-      ${strip}
-    </div>
-    <div class="hx-meta">${row('수상',hb)}${row('이력',[path,pay].filter(Boolean).join(' · '))}${row('신체',body?esc(body):'')}</div>`;
+      ${tbl}
+    </div>`;
 }
-async function heroRanks(p,isP){ // 숫자 아래 리그 순위 + 한 줄 요약 앞쪽 ('타율 리그 1위')
+function playerMeta(p){ // 수상·이력·신체 (라벨과 값은 같은 글자 크기 기준선에 맞춤)
+  const b=p.birthday?p.birthday.split('-').map(Number):null;
+  const body=[b&&b.length===3?`${b[0]}.${b[1]}.${b[2]}`:'',...(p.body?p.body.split(/,\s*/):[])].filter(Boolean).join(' · ');
+  const path=careerPath(p).replace(/^<div class="p-path">|<\/div>$/g,''), pay=payLine(p), hb=honorBadges(p);
+  const row=(k,v)=>v?`<div class="r"><span class="k">${k}</span><div class="v">${v}</div></div>`:'';
+  return `<div class="hx-meta">${row('수상',hb)}${row('이력',[path,pay].filter(Boolean).join(' · '))}${row('신체',body?esc(body):'')}</div>`;
+}
+function careerRow(p,cols){ // [REC-06] 기본 기록 표 맨 아래 통산 (KBO 공식 통산 기록, 1군)
+  const c=p.career; if(!c||c.G==null) return '';
+  const val={g:c.G,w:c.W,era:fx(c.ERA,2),ip:c.IP,so:c.SO,avg:fx(c.AVG,3),h:c.H,hr:c.HR,rbi:c.RBI};
+  return `<tr class="tot"><td>통산</td>${cols.map(([k])=>`<td>${val[k]??'-'}</td>`).join('')}</tr>`;
+}
+async function heroRanks(p,isP){ // 맨 위 표 숫자 아래 리그 순위 (비율 기록은 규정 충족 선수 중)
   const s=heroSeason(p); if(!s||s.level!=='1군'||s.y!==(TOP?.season||REAL?.league?.season)) return;
-  const cols=heroCols(p,isP,s), id=String(p.id), got=[], say=document.getElementById('hx-say'); // 불러오는 사이 화면이 다시 그려지면 그 화면 것만 손대요
-  await Promise.all(cols.map(async([k,l])=>{
+  const cols=heroCols(p,isP,s), id=String(p.id), box=document.getElementById('hx-tbl'); // 불러오는 사이 화면이 다시 그려지면 그 화면 것만 손대요
+  await Promise.all(cols.map(async([k])=>{
     try{const d=RANKS[k]||(RANKS[k]=await getJSON('ranks/'+k+'.json'));if(d.season!==s.y)return;
       const r=(d.rate?d.qualified:d.all).find(x=>x.id===id);
-      const el=say?.parentNode.querySelector(`.hx-strip [data-rk="${k}"]`);if(!r||!el)return;
-      el.textContent=`${r.r}위`;got.push([r.r,l]);}catch(e){}}));
-  const best=got.sort((a,b)=>a[0]-b[0])[0];
-  if(!best||best[0]>10||!say?.isConnected) return; // 리그 10위 안일 때만 요약에 올림
-  const sp=say.querySelector('[data-say]');sp.textContent=`${best[1]} 리그 ${best[0]}위`+(sp.textContent?' · '+sp.textContent:'');say.hidden=false;
+      const el=box?.isConnected&&box.querySelector(`[data-rk="${k}"]`);if(!r||!el)return;
+      el.textContent=`${r.r}위`;}catch(e){}}));
 }
 
 // 다가오는 기록 기준: scraper/calc.py의 HITTER_GOALS·PITCHER_GOALS와 같아야 해요 (이름, 단위, 목표, 얼마나 남았을 때 보여줄지)
