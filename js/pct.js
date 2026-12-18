@@ -63,8 +63,9 @@
     const me=pool[p.id];
     const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
     const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
-    const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0), shown=kind==='pitcher'?(s.IP||'0'):have;
-    const prog=`<div class="pct-qual"><span>규정${unit}</span><b>${shown}</b><span>/ ${need}</span><span class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></span></div>`;
+    const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0), shown=kind==='pitcher'?String(s.IP||'0').replace(/\s*1\/3/,'⅓').replace(/\s*2\/3/,'⅔'):have;
+    // [REC-25] 규정 진행 막대: 왼쪽 위 = 내 이닝·타석, 오른쪽 끝 = 규정 (슬래시 없이 단위로 읽힘)
+    const prog=`<div class="pct-qual pct-qd"><div class="t"><b>${shown}${unit}</b><span>규정 ${need}${unit}</span></div><span class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></span></div>`;
     const qual=!wide?'':LEADERS[kind]?.[p.id]?`<a class="pct-qual ok" href="#/records/qual/${kind}/${id}">✓ 규정${unit} 충족<span>${shown}${unit}</span><i>›</i></a>`:prog;
     if(!me){ // 비교군에 못 듦: 진행도만 (강점·약점 줄도 없음)
       return head+`<div class="pct-prog">${prog}
