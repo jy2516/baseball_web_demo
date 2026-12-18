@@ -117,7 +117,6 @@ const PLAYBOOK = {
     {name:'무작위성·안정화·회귀 (Randomness, Stabilization, & Regression)', head:'표본이 적은 선수의 기록은 리그 평균 쪽으로 보정해서 읽기', src:'FanGraphs · 2013', ic:'≈', rank:3, url:'https://blogs.fangraphs.com/randomness-stabilization-regression', desc:'기록이 안정되는 타석 수를 세 가지 방법으로 구해 비교하고, 적은 표본을 평균 쪽으로 당겨 읽는 회귀를 설명한 글 (영문)'},
     {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 막대, 큐런 선수 화면 막대의 기준', src:'Baseball Savant', ic:'▮', rank:1, url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 큐런의 백분위 막대도 이 방식(팀 경기 수 × 2.1타석·1.25타자 이상)을 따름 (영문)'},
     {name:'FBref 스카우팅 리포트 설명 (Scouting Reports Explained)', head:'축구는 출전 시간이 적은 선수를 어떻게 비교할까', src:'FBref', ic:'◇', rank:4, url:'https://fbref.com/en/about/scouting-reports-explained', desc:'같은 포지션끼리 비교하고, 450분 이상이면 리포트를 보여 주되 비교 대상은 1,350분 이상 선수로만 정하는 방식 (영문)'},
-    {name:'Basketball-Reference 기록 최소 기준 (Rate Statistic Requirements)', head:'농구 순위표에 들어가는 최소 경기 수', src:'Basketball-Reference', ic:'○', rank:5, url:'https://www.basketball-reference.com/about/rate_stat_req.html', desc:'NBA 경기당 기록은 58경기, 야투율은 300개 성공처럼 기록마다 다른 최소 기준을 정리한 표 (영문)'},
   ]},
 };
 
