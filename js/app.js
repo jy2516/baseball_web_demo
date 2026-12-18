@@ -288,7 +288,7 @@ function favSlotHtml(c){
   if((opening&&today>=opening)||(lastPrev&&today<=lastPrev)){
     const d=days.find(d=>d>=today&&mine(d));if(!d)return'';
     const x=mine(d),op=x.home===c?x.away:x.home,wd='일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
-    return`<a class="fb-off" href="#/games"><span class="fo-lbl">${d===today?'오늘 경기':'다음 경기'}</span>
+    return`<a class="fb-off" href="#/games/team/${c}/${d.slice(0,4)}"><span class="fo-lbl">${d===today?'오늘 경기':'다음 경기'}</span><span class="fo-all">전체 일정 ›</span>
       <div class="fo-game"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
       <span class="r"><b>${x.score&&d===today?esc(x.score):esc(x.time||'')}</b><small>${d===today?'':mdDot(d)+' ('+wd+') · '}${esc(x.stadium||'')}</small></span></div></a>`;
   }
@@ -302,15 +302,15 @@ function favSlotHtml(c){
       gm=`<a class="fo-game" href="#/games"><span class="t">${lg(c)}${nm(c)} <span class="muted">vs</span> ${nm(op)}${lg(op)}</span>
       <span class="r"><b>${x.score&&d===today?esc(x.score):esc(x.note||x.time||'')}</b><small>${esc(x.stadium||'')} · ${d===today?'오늘':mdDot(d)+' ('+wdOf(d)+')'}</small></span></a>`;}
     const op1=xp.opening&&mine(xp.opening),oop=op1&&(op1.home===c?op1.away:op1.home);
-    const dd=xp.opening?`<div class="fo-box fo-wide"><span><span class="k">정규시즌 개막까지</span><span class="v">D-${Math.round((new Date(xp.opening)-new Date(today))/864e5)}</span></span>
-      <span class="vs">${oop?`${lg(oop)}<b>${nm(oop)}</b>· ${esc(op1.stadium||'')} · `:''}${mdDot(xp.opening)} (${wdOf(xp.opening)})</span></div>`:'';
+    const dd=xp.opening?`<a class="fo-box fo-wide fo-link" href="#/games/team/${c}/${xp.opening.slice(0,4)}"><span><span class="k">정규시즌 개막까지</span><span class="v">D-${Math.round((new Date(xp.opening)-new Date(today))/864e5)}</span></span>
+      <span class="vs">${oop?`${lg(oop)}<b>${nm(oop)}</b>· ${esc(op1.stadium||'')} · `:''}${mdDot(xp.opening)} (${wdOf(xp.opening)}) ›</span></a>`:'';
     return`<div class="fb-off"><span class="fo-lbl">시범경기</span>${gm}${dd}</div>`;
   }
   // 비시즌: 개막 D-day + 스프링캠프
   let open;
   if(opening){const x=mine(opening)||mine(days.find(d=>d.startsWith(season+'-')&&mine(d))),op=x&&(x.home===c?x.away:x.home);
     const n=Math.round((new Date(opening)-new Date(today))/864e5);
-    open=`<div class="fo-box"><span class="k">${season} 개막까지</span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</div>`;
+    open=`<a class="fo-box fo-link" href="#/games/team/${c}/${season}"><span class="k">${season} 개막까지<i>전체 일정 ›</i></span><span class="v">D-${n}</span>${op?`<span class="vs">${lg(op)}<b>${nm(op)}</b>· ${esc(x.stadium||'')}</span>`:`<small>${mdDot(opening)} 개막</small>`}</a>`;
   }else open=`<div class="fo-box"><span class="k">${season} 개막</span><span class="v sm">일정 발표 전</span><small>KBO 발표 후 D-day 표시</small></div>`;
   const cp=O?.camps?.[c],place=x=>String(x).replace(/^\S+ /,''); // 1차·2차 둘 다면 나라 이름은 빼고 도시만 (칸이 좁아서)
   const camp=`<div class="fo-box"><span class="k">스프링캠프</span>${cp?`<span class="v sm">${cp.second&&cp.second!==cp.first?esc(place(cp.first))+((place(cp.first)+place(cp.second)).length>9?'<br>→ ':' → ')+esc(place(cp.second)):esc(cp.first)}</span>
@@ -1402,6 +1402,59 @@ function games(){
     ${h2hHtml()}
     ${legendHtml()}`,{tab:'games'});
 }
+/* [GAME-05] 관심 구단 한 시즌 일정 (달력): 홈 관심 구단 카드(개막 D-day·다음 경기 칸)를 누르면 열려요. 경기 탭·구단 기록 화면에는 입구 없음.
+   schedule.json(KBO 일정)에서 그 구단 경기만 골라 한 달씩 달력으로. 색칠한 칸은 홈, 흰 칸은 원정. 날짜를 누르면 아래에 그날 경기 자세히.
+   끝난 경기는 이 구단 기준 승·패·무, 취소는 KBO 표기 그대로(경기 수에서는 뺌). 올스타전은 뺌.
+   정규시즌은 구단마다 144경기라서, 취소 빼고 145번째 경기부터는 포스트시즌으로 표시.
+   KBO는 잔여 경기를 시즌 중에 따로 발표해서, 공개된 정규시즌 경기가 144경기보다 적으면 그 사실만 알려요 */
+const TS={};
+function tsData(c,y){
+  const g=REAL.schedule.games||{};let n=0;
+  return Object.keys(g).sort().filter(d=>d.startsWith(y+'-')).flatMap(d=>(g[d]||[]).filter(x=>x.home===c||x.away===c).map(x=>{
+    const o={d,x,h:x.home===c,op:x.home===c?x.away:x.home,cx:!!x.note&&!x.score};
+    if(!o.cx){n++;o.ps=n>144}
+    const m=/^(\d+)\s*:\s*(\d+)$/.exec(x.score||'');
+    if(m){const [a,h]=[+m[1],+m[2]];o.me=o.h?h:a;o.ot=o.h?a:h;o.r=o.me>o.ot?'승':o.me<o.ot?'패':'무'}
+    return o}));
+}
+function teamSched(c,y){
+  const t=team(c);if(!t||t.fa){location.hash='#/home';return}
+  y=y||String(nextSeason());
+  if(!dataOk()){page(`${t.name} ${y} 일정`,`<div class="card">${dataMsg('경기 일정')}</div>`,{tab:'home',back:true,teamCode:c});return}
+  const list=tsData(c,y),today=kstToday();
+  if(!list.length){page(`${t.name} ${y} 일정`,`<div class="card"><p class="muted" style="margin:0">${y} 일정 발표 전</p></div>`,{tab:'home',back:true,teamCode:c});return}
+  const reg=list.filter(o=>!o.cx&&!o.ps),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
+  if(TS.c!==c||TS.y!==y){TS.c=c;TS.y=y;TS.sel=(nx||list[0]).d;TS.m=TS.sel.slice(0,7)}
+  const home=reg.filter(o=>o.h).length,done=reg.filter(o=>o.r),wl=['승','패','무'].map(k=>done.filter(o=>o.r===k).length);
+  page(`${t.name} ${y} 일정`,`<div class="card ts-cal" id="ts-cal"></div>
+    <div class="card ts-sum${done.length?'':' n3'}"><div><b>${reg.length}</b><span>정규시즌</span></div><div><b class="h">${home}</b><span>홈</span></div><div><b>${reg.length-home}</b><span>원정</span></div>
+      ${done.length?`<div><b>${wl[0]}-${wl[1]}${wl[2]?'-'+wl[2]:''}</b><span>승-패${wl[2]?'-무':''}</span></div>`:''}</div>
+    ${reg.length<144?`<p class="note">KBO 발표 일정 기준 · 남은 ${144-reg.length}경기는 KBO가 시즌 중 따로 발표</p>`:''}
+`,{tab:'home',back:true,teamCode:c});
+  tsDraw();
+}
+function tsMove(n){const ms=[...new Set(tsData(TS.c,TS.y).map(o=>o.d.slice(0,7)))],i=ms.indexOf(TS.m)+n;if(ms[i]){TS.m=ms[i];tsDraw()}}
+function tsPick(d){TS.sel=d;tsDraw()}
+function tsDraw(){
+  const box=document.getElementById('ts-cal');if(!box)return;
+  const c=TS.c,list=tsData(c,TS.y),today=kstToday(),ms=[...new Set(list.map(o=>o.d.slice(0,7)))],i=ms.indexOf(TS.m);
+  const [Y,M]=TS.m.split('-').map(Number),first=new Date(Date.UTC(Y,M-1,1)).getUTCDay(),last=new Date(Date.UTC(Y,M,0)).getUTCDate();
+  const on=d=>list.filter(o=>o.d===d),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
+  const cell=n=>{const d=`${TS.m}-${String(n).padStart(2,'0')}`,os=on(d),o=os.find(o=>!o.cx)||os[0];
+    const cls=['ts-c',o?(o.h?'h':'a'):'',o?.cx?'cx':'',d===today?'td':'',d===TS.sel?'sel':'',nx&&nx.d===d?'nx':''].filter(Boolean).join(' ');
+    if(!o)return`<div class="${cls}"><i>${n}</i></div>`;
+    const bot=o.cx?'<small>취소</small>':o.r?`<small class="r ${o.r==='승'?'w':o.r==='패'?'l':'d'}">${o.r} ${o.me}:${o.ot}</small>`:`<small>${esc(o.x.time||'')}</small>`;
+    return`<button type="button" class="${cls}" onclick="tsPick('${d}')"><i>${n}</i>${o.ps?'<em class="ps">PS</em>':''}${tlogo(o.op)}${bot}</button>`};
+  const gs=list.filter(o=>o.d.startsWith(TS.m)&&!o.cx),hm=gs.filter(o=>o.h).length;
+  const sel=on(TS.sel),wd=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
+  box.innerHTML=`<div class="ts-nav"><button onclick="tsMove(-1)" aria-label="이전 달"${i>0?'':' disabled'}>‹</button><b>${Y}년 ${M}월</b><button onclick="tsMove(1)" aria-label="다음 달"${i<ms.length-1?'':' disabled'}>›</button></div>
+    <div class="ts-ms">${gs.length}경기 · 홈 ${hm} · 원정 ${gs.length-hm}</div>
+    <div class="ts-g">${[...'일월화수목금토'].map((w,k)=>`<span class="w${k===0?' su':k===6?' sa':''}">${w}</span>`).join('')}${'<div class="ts-c e"></div>'.repeat(first)}${Array.from({length:last},(_,k)=>cell(k+1)).join('')}</div>
+    <div class="ts-lg"><span><u class="h"></u>홈</span><span><u></u>원정</span><span><u class="nx"></u>다음 경기</span></div>
+    ${sel.length&&TS.sel.startsWith(TS.m)?`<div class="ts-dt">${sel.map(o=>`<div><b>${mdDot(o.d)} (${wd(o.d)})</b> <i class="ts-ha ${o.h?'h':'a'}">${o.h?'홈':'원정'}</i>${o.ps?'<i class="ts-ha">포스트시즌</i>':''}
+      <span class="op">vs ${tlogo(o.op)}<b>${esc(team(o.op)?.name||o.op)}</b></span>
+      <span class="rt">${o.r?`<em class="ts-w ${o.r==='승'?'w':o.r==='패'?'l':'d'}">${o.r}</em> ${o.me}:${o.ot}`:o.cx?esc(o.x.note):esc(o.x.time||'')} · ${esc(o.x.stadium||'')}</span></div>`).join('')}</div>`:''}`;
+}
 /* [GAME-04] 구장 날씨: GitHub Actions(scraper/weather.py)가 기상청 단기예보 조회서비스로 받아 둔 data/weather.json.
    시즌 중 낮에는 매시간, 그 밖에는 3시간마다 갱신. 경기 탭을 열 때만 불러와요.
    - 구장 날씨 카드: 홈 구장 9곳의 지금 날씨 (기온·바람은 초단기실황, 하늘·강수확률은 이번 시간 예보)
@@ -1533,7 +1586,7 @@ function route(){
   const y=subY;subY=null;
   window.scrollTo(0,0);
   if(a==='home') home();
-  else if(a==='games') games();
+  else if(a==='games') b==='team'?teamSched(c,d):games();
   else if(a==='playbook') playbook(b,c);
   else if(a==='records'){
     if(!b) recordsHome();
