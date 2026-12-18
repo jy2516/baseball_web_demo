@@ -117,6 +117,7 @@ function home(){ // [HOME-01]
       :`<h2>내 관심 구단·선수 <a class="h-edit" href="#/more/fav">편집</a></h2><div class="fav-board">${favHtml}</div>`}
     <h2 id="sec-news">주요 뉴스</h2> <!-- [HOME-08] 네이버 검색 API 뉴스: 한 장씩 옆으로 넘기는 카드 -->
     <div class="news-sl">${newsCards()}</div>
+    ${faMarketHtml()} <!-- [HOME-06] 비시즌(FA 기간)엔 주요 뉴스 바로 아래. FA 기간이 아니면 빈 칸 -->
     ${xs?`<h2 id="sec-standings">${xs.season} 시범경기 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>무</th><th>승률</th></tr>
       ${xs.rows.map(s=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${s.rank}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${s.pct.toFixed(3)}</td></tr>`).join('')}
@@ -126,7 +127,6 @@ function home(){ // [HOME-01]
     </table></div>`}
     <h2 id="sec-race">순위 레이스 <span class="rc-yr" id="race-yr">${raceData()?.season||''}</span></h2>
     <div class="card" id="race-box">${raceHtml()}</div>
-    ${faMarketHtml()}
     ${TOP?`<h2 id="sec-top">선수 순위 ${PREV_TOP?'':`<span class="muted">${TOP.season} 정규시즌</span>`}</h2>
     <div class="card rk" id="rk-pitcher">${rankHtml('pitcher')}</div>
     <div class="card rk" id="rk-hitter">${rankHtml('hitter')}</div>`:''}
