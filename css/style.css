@@ -895,3 +895,6 @@ body.fa .hx-tbl .h .c,body.fa .hx-tbl .d .c b{color:#111}
 .pct-qual b{font-weight:800;color:#222}.pct-qual .pct-track{flex:1;margin-left:4px}
 .pct-qual.ok{color:var(--team);font-weight:800}.pct-qual.ok span{color:#555;font-weight:400}.pct-qual.ok i{font-style:normal;color:#999;margin-left:auto}
 body.fa .pct-qual.ok{color:#111}
+/* [REC-25] 규정 진행 막대: 양 끝에 내 기록·규정 */
+.pct-qual.pct-qd{display:block}.pct-qd .t{display:flex;justify-content:space-between;align-items:baseline}
+.pct-qd .pct-track{display:block;height:6px;border-radius:3px;margin:6px 0 0}
