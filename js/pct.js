@@ -27,7 +27,7 @@
   const tone=p=>p>=67?'hi':p>=34?'mid':'lo';
   /* [REC-20] 강점·약점 두 줄: 백분위 막대와 같은 항목·같은 비교 대상(규정 충족 선수)으로 고름. OPS는 종합 지표라 후보에서 뺌.
    *   강점 = 백분위 67 이상 중 가장 높은 항목, 약점 = 33 이하 중 가장 낮은 항목 (67·33은 막대 색이 바뀌는 기준과 같음)
-   *   가장 높은 항목이 67 미만이면 그 항목을 '보통'으로, 약점 기준에 드는 항목이 없으면 가장 낮은 항목을 '보통'으로. 가장 낮은 항목도 67 이상이면 강점 한 줄만
+   *   기준에 드는 쪽만 보여 줌 ('보통'은 없음). 둘 다 없으면 칸째 숨김
    *   같은 백분위면 PICK 순서(익숙한 기록 먼저). '데뷔 후 최다·최고·최저'는 그 선수 1군 시즌(타자 100타석·투수 30이닝 이상)끼리 비교해 올해가 가장 좋을 때만 */
   const PICK={hitter:['홈런','타율','출루율','장타율','볼넷 비율','삼진 비율'],pitcher:['평균자책점','9이닝당 탈삼진','WHIP','이닝','9이닝당 볼넷','9이닝당 피홈런']};
   const SKEY={'홈런':'HR','타율':'AVG','출루율':'OBP','장타율':'SLG','볼넷 비율':'bbpct','삼진 비율':'kpct','평균자책점':'ERA','WHIP':'whip','9이닝당 탈삼진':'k9','9이닝당 볼넷':'bb9','9이닝당 피홈런':'hr9','이닝':'ip'};
@@ -44,8 +44,8 @@
     const hi=c.reduce((a,b)=>b.pc>a.pc?b:a), lo=c.filter(r=>r!==hi).reduce((a,b)=>b.pc<a.pc?b:a);
     const line=(cls,tag,r,more)=>`<div class="say-r"><span class="say-t ${cls}">${tag}</span><span><b>${r.lab} ${r.v}${r.lab==='홈런'?'개':''}</b><small>${n}명 중 ${r.rk}위${more?' · '+more:''}</small></span></div>`;
     const out=[];
-    out.push(hi.pc>=67?line('s','강점',hi,best(p,kind,yr,hi.lab,hi.dir)):line('m','보통',hi,'')); // 가장 나은 항목은 늘 보여 줌 (67 미만이면 보통)
-    if(lo.pc<=33) out.push(line('w','약점',lo,''));else if(lo.pc<67) out.push(line('m','보통',lo,''));
+    if(hi.pc>=67) out.push(line('s','강점',hi,best(p,kind,yr,hi.lab,hi.dir)));
+    if(lo.pc<=33) out.push(line('w','약점',lo,''));
     return out.length?`<div class="card say">${out.join('')}</div>`:'';
   }
   function html(p){

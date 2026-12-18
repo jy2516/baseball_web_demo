@@ -872,7 +872,7 @@ body.fa .hx-tbl em{color:#111}
 .say-r+.say-r{border-top:1px solid #eee}
 .say-r b{font-size:14px;font-weight:700;margin-right:6px}.say-r small{font-size:12px;color:var(--sub2);white-space:nowrap}
 .say-t{font-size:11px;font-weight:800;text-align:center;border-radius:6px;line-height:22px}
-.say-t.s{background:var(--team);color:var(--team-fg)}.say-t.m{background:#eceae4;color:#555}.say-t.w{background:#fff;color:#555;box-shadow:inset 0 0 0 1.5px #888}
+.say-t.s{background:var(--team);color:var(--team-fg)}.say-t.w{background:#fff;color:#555;box-shadow:inset 0 0 0 1.5px #888}
 body.fa .say-t.s{background:#111;color:#fff}
 /* [REC-10] 백분위 막대: 능력별로 묶음 */
 .card.pct-card{padding:2px 14px}
