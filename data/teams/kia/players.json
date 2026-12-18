@@ -253,7 +253,14 @@
      "kpct": 21.0,
      "bbpct": 8.7,
      "tto": 29.7,
-     "sbpct": 80.0
+     "sbpct": 80.0,
+     "XR": 18.9,
+     "GPA": 0.207,
+     "GW RBI": 2,
+     "P/PA": 3.79,
+     "GO": 54,
+     "AO": 51,
+     "GO/AO": 1.06
     }
    ],
    "career": {
@@ -496,7 +503,14 @@
      "kpct": 17.4,
      "bbpct": 14.3,
      "tto": 39.3,
-     "sbpct": 91.7
+     "sbpct": 91.7,
+     "XR": 125.4,
+     "GPA": 0.348,
+     "GW RBI": 14,
+     "P/PA": 3.71,
+     "GO": 109,
+     "AO": 136,
+     "GO/AO": 0.8
     }
    ],
    "career": {
@@ -1181,7 +1195,14 @@
      "kpct": 9.3,
      "bbpct": 12.8,
      "tto": 22.3,
-     "sbpct": 100.0
+     "sbpct": 100.0,
+     "XR": 64.6,
+     "GPA": 0.26,
+     "GW RBI": 4,
+     "P/PA": 4.23,
+     "GO": 176,
+     "AO": 101,
+     "GO/AO": 1.74
     }
    ],
    "career": {
@@ -1532,7 +1553,14 @@
      "kpct": 16.5,
      "bbpct": 7.3,
      "tto": 25.2,
-     "sbpct": 83.3
+     "sbpct": 83.3,
+     "XR": 12.6,
+     "GPA": 0.186,
+     "GW RBI": 0,
+     "P/PA": 3.85,
+     "GO": 49,
+     "AO": 64,
+     "GO/AO": 0.77
     }
    ],
    "career": {
@@ -1639,7 +1667,14 @@
      "kpct": 29.6,
      "bbpct": 14.1,
      "tto": 46.5,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 19.9,
+     "GPA": 0.271,
+     "GW RBI": 2,
+     "P/PA": 4.1,
+     "GO": 20,
+     "AO": 26,
+     "GO/AO": 0.77
     },
     {
      "team": "KIA",
@@ -2015,7 +2050,14 @@
      "kpct": 30.3,
      "bbpct": 5.6,
      "tto": 39.3,
-     "sbpct": 100.0
+     "sbpct": 100.0,
+     "XR": 6.7,
+     "GPA": 0.196,
+     "GW RBI": 2,
+     "P/PA": 3.91,
+     "GO": 15,
+     "AO": 24,
+     "GO/AO": 0.63
     }
    ],
    "career": {
@@ -2192,7 +2234,14 @@
      "kpct": null,
      "bbpct": null,
      "tto": null,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 0.0,
+     "GPA": 0.0,
+     "GW RBI": 0,
+     "P/PA": null,
+     "GO": 0,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KIA",
@@ -2528,7 +2577,14 @@
      "kpct": 25.9,
      "bbpct": 11.8,
      "tto": 41.2,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 10.1,
+     "GPA": 0.242,
+     "GW RBI": 1,
+     "P/PA": 4.33,
+     "GO": 20,
+     "AO": 16,
+     "GO/AO": 1.25
     },
     {
      "team": "KIA",
@@ -3012,7 +3068,14 @@
      "kpct": 23.7,
      "bbpct": 11.8,
      "tto": 36.8,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 7.8,
+     "GPA": 0.246,
+     "GW RBI": 1,
+     "P/PA": 3.74,
+     "GO": 15,
+     "AO": 16,
+     "GO/AO": 0.94
     }
    ],
    "career": {
@@ -3223,7 +3286,14 @@
      "kpct": 38.0,
      "bbpct": 6.5,
      "tto": 44.6,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 3.3,
+     "GPA": 0.159,
+     "GW RBI": 1,
+     "P/PA": 3.99,
+     "GO": 23,
+     "AO": 11,
+     "GO/AO": 2.09
     }
    ],
    "career": {
@@ -4243,7 +4313,14 @@
      "kpct": 25.4,
      "bbpct": 4.8,
      "tto": 31.9,
-     "sbpct": 0.0
+     "sbpct": 0.0,
+     "XR": 23.4,
+     "GPA": 0.223,
+     "GW RBI": 2,
+     "P/PA": 3.72,
+     "GO": 66,
+     "AO": 41,
+     "GO/AO": 1.61
     }
    ],
    "career": {
@@ -4862,7 +4939,14 @@
      "kpct": 26.3,
      "bbpct": 10.5,
      "tto": 36.8,
-     "sbpct": 100.0
+     "sbpct": 100.0,
+     "XR": 0.7,
+     "GPA": 0.118,
+     "GW RBI": 0,
+     "P/PA": 4.18,
+     "GO": 11,
+     "AO": 9,
+     "GO/AO": 1.22
     },
     {
      "team": "KIA",
@@ -5068,7 +5152,14 @@
      "kpct": 30.2,
      "bbpct": 3.8,
      "tto": 34.0,
-     "sbpct": 88.2
+     "sbpct": 88.2,
+     "XR": 7.5,
+     "GPA": 0.241,
+     "GW RBI": 0,
+     "P/PA": 3.87,
+     "GO": 14,
+     "AO": 6,
+     "GO/AO": 2.33
     }
    ],
    "career": {
@@ -5956,7 +6047,14 @@
      "kpct": 27.2,
      "bbpct": 10.0,
      "tto": 42.5,
-     "sbpct": 0.0
+     "sbpct": 0.0,
+     "XR": 99.3,
+     "GPA": 0.306,
+     "GW RBI": 8,
+     "P/PA": 3.87,
+     "GO": 95,
+     "AO": 108,
+     "GO/AO": 0.88
     }
    ],
    "career": {
@@ -6097,7 +6195,14 @@
      "kpct": 19.4,
      "bbpct": 5.2,
      "tto": 28.1,
-     "sbpct": 84.0
+     "sbpct": 84.0,
+     "XR": 79.6,
+     "GPA": 0.267,
+     "GW RBI": 9,
+     "P/PA": 3.57,
+     "GO": 123,
+     "AO": 134,
+     "GO/AO": 0.92
     }
    ],
    "career": {
@@ -6374,7 +6479,14 @@
      "kpct": 18.5,
      "bbpct": 12.1,
      "tto": 30.6,
-     "sbpct": 75.0
+     "sbpct": 75.0,
+     "XR": 20.4,
+     "GPA": 0.268,
+     "GW RBI": 2,
+     "P/PA": 3.96,
+     "GO": 40,
+     "AO": 23,
+     "GO/AO": 1.74
     }
    ],
    "career": {
@@ -6965,7 +7077,14 @@
      "kpct": 50.0,
      "bbpct": 0.0,
      "tto": 50.0,
-     "sbpct": null
+     "sbpct": null,
+     "XR": -0.7,
+     "GPA": 0.0,
+     "GW RBI": 0,
+     "P/PA": 5.5,
+     "GO": 2,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KIA",
@@ -7300,7 +7419,14 @@
      "kpct": 14.6,
      "bbpct": 4.6,
      "tto": 24.1,
-     "sbpct": 100.0
+     "sbpct": 100.0,
+     "XR": 74.8,
+     "GPA": 0.305,
+     "GW RBI": 10,
+     "P/PA": 3.65,
+     "GO": 96,
+     "AO": 115,
+     "GO/AO": 0.83
     }
    ],
    "career": {
@@ -7407,7 +7533,14 @@
      "kpct": 30.6,
      "bbpct": 13.9,
      "tto": 47.2,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 5.0,
+     "GPA": 0.27,
+     "GW RBI": 0,
+     "P/PA": 4.44,
+     "GO": 3,
+     "AO": 8,
+     "GO/AO": 0.38
     },
     {
      "team": "KIA",
@@ -7845,7 +7978,14 @@
      "kpct": 20.8,
      "bbpct": 15.1,
      "tto": 35.9,
-     "sbpct": 60.0
+     "sbpct": 60.0,
+     "XR": 54.0,
+     "GPA": 0.24,
+     "GW RBI": 4,
+     "P/PA": 4.51,
+     "GO": 135,
+     "AO": 78,
+     "GO/AO": 1.73
     }
    ],
    "career": {
@@ -8380,7 +8520,12 @@
      "pip": 17.5,
      "ppb": 4.0,
      "qspct": null,
-     "fip": 3.8
+     "fip": 3.8,
+     "GS": 0,
+     "SVO": 19,
+     "GO": 28,
+     "AO": 29,
+     "GO/AO": 0.97
     }
    ],
    "career": {
@@ -8808,7 +8953,12 @@
      "pip": 19.6,
      "ppb": 3.8,
      "qspct": null,
-     "fip": 6.38
+     "fip": 6.38,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 5,
+     "AO": 7,
+     "GO/AO": 0.71
     },
     {
      "team": "KIA",
@@ -9271,7 +9421,12 @@
      "pip": 26.4,
      "ppb": 5.5,
      "qspct": null,
-     "fip": 9.55
+     "fip": 9.55,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 0,
+     "AO": 3,
+     "GO/AO": 0.0
     },
     {
      "team": "KIA",
@@ -10577,7 +10732,12 @@
      "pip": 19.7,
      "ppb": 4.0,
      "qspct": null,
-     "fip": 5.25
+     "fip": 5.25,
+     "GS": 0,
+     "SVO": 20,
+     "GO": 40,
+     "AO": 37,
+     "GO/AO": 1.08
     }
    ],
    "career": {
@@ -11247,7 +11407,12 @@
      "pip": 19.5,
      "ppb": 3.9,
      "qspct": null,
-     "fip": 4.3
+     "fip": 4.3,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 4,
+     "AO": 4,
+     "GO/AO": 1.0
     },
     {
      "team": "KIA",
@@ -11756,8 +11921,13 @@
      "obabip": 0.311,
      "pip": 18.0,
      "ppb": 3.9,
-     "qspct": null,
-     "fip": 5.56
+     "qspct": 15.0,
+     "fip": 5.56,
+     "GS": 13,
+     "SVO": 0,
+     "GO": 98,
+     "AO": 79,
+     "GO/AO": 1.24
     }
    ],
    "career": {
@@ -12103,7 +12273,12 @@
      "pip": 19.5,
      "ppb": 4.3,
      "qspct": null,
-     "fip": 3.05
+     "fip": 3.05,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 0,
+     "AO": 4,
+     "GO/AO": 0.0
     }
    ],
    "career": {
@@ -12452,8 +12627,13 @@
      "obabip": 0.306,
      "pip": 15.6,
      "ppb": 3.7,
-     "qspct": null,
-     "fip": 3.67
+     "qspct": 65.0,
+     "fip": 3.67,
+     "GS": 31,
+     "SVO": 0,
+     "GO": 212,
+     "AO": 156,
+     "GO/AO": 1.36
     }
    ],
    "career": {
@@ -12632,7 +12812,12 @@
      "pip": 15.5,
      "ppb": 3.6,
      "qspct": null,
-     "fip": 4.2
+     "fip": 4.2,
+     "GS": 0,
+     "SVO": 20,
+     "GO": 68,
+     "AO": 56,
+     "GO/AO": 1.21
     }
    ],
    "career": {
@@ -12786,8 +12971,13 @@
      "obabip": 0.261,
      "pip": 18.1,
      "ppb": 4.2,
-     "qspct": null,
-     "fip": 5.03
+     "qspct": 12.0,
+     "fip": 5.03,
+     "GS": 17,
+     "SVO": 0,
+     "GO": 87,
+     "AO": 86,
+     "GO/AO": 1.01
     }
    ],
    "career": {
@@ -13604,8 +13794,13 @@
      "obabip": 0.274,
      "pip": 17.3,
      "ppb": 3.9,
-     "qspct": null,
-     "fip": 5.22
+     "qspct": 8.0,
+     "fip": 5.22,
+     "GS": 26,
+     "SVO": 0,
+     "GO": 125,
+     "AO": 158,
+     "GO/AO": 0.79
     }
    ],
    "career": {
@@ -13783,8 +13978,13 @@
      "obabip": 0.26,
      "pip": 15.8,
      "ppb": 3.9,
-     "qspct": null,
-     "fip": 3.73
+     "qspct": 63.0,
+     "fip": 3.73,
+     "GS": 30,
+     "SVO": 0,
+     "GO": 146,
+     "AO": 184,
+     "GO/AO": 0.79
     }
    ],
    "career": {
@@ -15161,8 +15361,13 @@
      "obabip": 0.331,
      "pip": 20.8,
      "ppb": 4.3,
-     "qspct": null,
-     "fip": 6.05
+     "qspct": 0.0,
+     "fip": 6.05,
+     "GS": 10,
+     "SVO": 10,
+     "GO": 39,
+     "AO": 70,
+     "GO/AO": 0.56
     }
    ],
    "career": {
@@ -16196,7 +16401,12 @@
      "pip": 15.7,
      "ppb": 3.8,
      "qspct": null,
-     "fip": 3.64
+     "fip": 3.64,
+     "GS": 0,
+     "SVO": 3,
+     "GO": 29,
+     "AO": 46,
+     "GO/AO": 0.63
     }
    ],
    "career": {
@@ -16529,7 +16739,12 @@
      "pip": 18.3,
      "ppb": 3.8,
      "qspct": null,
-     "fip": 4.39
+     "fip": 4.39,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 7,
+     "AO": 5,
+     "GO/AO": 1.4
     },
     {
      "team": "KIA",
@@ -17029,7 +17244,12 @@
      "pip": 13.9,
      "ppb": 3.7,
      "qspct": null,
-     "fip": 3.68
+     "fip": 3.68,
+     "GS": 0,
+     "SVO": 20,
+     "GO": 40,
+     "AO": 54,
+     "GO/AO": 0.74
     }
    ],
    "career": {
@@ -17719,7 +17939,12 @@
      "pip": 16.9,
      "ppb": 3.9,
      "qspct": null,
-     "fip": 4.55
+     "fip": 4.55,
+     "GS": 0,
+     "SVO": 26,
+     "GO": 45,
+     "AO": 87,
+     "GO/AO": 0.52
     }
    ],
    "career": {
@@ -17835,7 +18060,12 @@
      "pip": 20.5,
      "ppb": 3.9,
      "qspct": null,
-     "fip": 11.8
+     "fip": 11.8,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 7,
+     "AO": 4,
+     "GO/AO": 1.75
     },
     {
      "team": "KIA",
@@ -18300,7 +18530,12 @@
      "pip": 19.5,
      "ppb": 3.9,
      "qspct": null,
-     "fip": 6.23
+     "fip": 6.23,
+     "GS": 0,
+     "SVO": 4,
+     "GO": 39,
+     "AO": 38,
+     "GO/AO": 1.03
     }
    ],
    "career": {
@@ -18904,7 +19139,12 @@
      "pip": 19.8,
      "ppb": 4.2,
      "qspct": null,
-     "fip": 6.55
+     "fip": 6.55,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 4,
+     "AO": 7,
+     "GO/AO": 0.57
     },
     {
      "team": "KIA",
@@ -19855,7 +20095,14 @@
      "kpct": 10.4,
      "bbpct": 6.0,
      "tto": 18.9,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 26.5,
+     "GPA": 0.243,
+     "GW RBI": 3,
+     "P/PA": 3.84,
+     "GO": 65,
+     "AO": 71,
+     "GO/AO": 0.92
     }
    ],
    "career": {
@@ -20344,7 +20591,14 @@
      "kpct": 25.0,
      "bbpct": 8.3,
      "tto": 33.3,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 1.6,
+     "GPA": 0.188,
+     "GW RBI": 0,
+     "P/PA": 3.79,
+     "GO": 10,
+     "AO": 1,
+     "GO/AO": 10.0
     }
    ],
    "career": {
@@ -20583,7 +20837,14 @@
      "kpct": 15.6,
      "bbpct": 14.4,
      "tto": 31.8,
-     "sbpct": 0.0
+     "sbpct": 0.0,
+     "XR": 53.4,
+     "GPA": 0.286,
+     "GW RBI": 6,
+     "P/PA": 4.17,
+     "GO": 69,
+     "AO": 101,
+     "GO/AO": 0.68
     }
    ],
    "career": {

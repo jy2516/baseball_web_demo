@@ -151,7 +151,14 @@
      "kpct": 0.0,
      "bbpct": 0.0,
      "tto": 0.0,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 0.2,
+     "GPA": 0.175,
+     "GW RBI": 1,
+     "P/PA": 2.0,
+     "GO": 1,
+     "AO": 2,
+     "GO/AO": 0.5
     },
     {
      "team": "KT",
@@ -419,7 +426,14 @@
      "kpct": 29.5,
      "bbpct": 10.0,
      "tto": 40.6,
-     "sbpct": 75.0
+     "sbpct": 75.0,
+     "XR": 32.0,
+     "GPA": 0.255,
+     "GW RBI": 4,
+     "P/PA": 4.2,
+     "GO": 45,
+     "AO": 46,
+     "GO/AO": 0.98
     }
    ],
    "career": {
@@ -1178,7 +1192,14 @@
      "kpct": 12.3,
      "bbpct": 11.2,
      "tto": 23.7,
-     "sbpct": 20.0
+     "sbpct": 20.0,
+     "XR": 52.9,
+     "GPA": 0.252,
+     "GW RBI": 7,
+     "P/PA": 4.09,
+     "GO": 114,
+     "AO": 121,
+     "GO/AO": 0.94
     }
    ],
    "career": {
@@ -1319,7 +1340,14 @@
      "kpct": 16.4,
      "bbpct": 7.1,
      "tto": 23.9,
-     "sbpct": 75.0
+     "sbpct": 75.0,
+     "XR": 34.9,
+     "GPA": 0.282,
+     "GW RBI": 5,
+     "P/PA": 3.74,
+     "GO": 48,
+     "AO": 57,
+     "GO/AO": 0.84
     }
    ],
    "career": {
@@ -1732,7 +1760,14 @@
      "kpct": 25.0,
      "bbpct": 0.0,
      "tto": 37.5,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 1.4,
+     "GPA": 0.269,
+     "GW RBI": 0,
+     "P/PA": 4.38,
+     "GO": 0,
+     "AO": 4,
+     "GO/AO": 0.0
     }
    ],
    "career": {
@@ -1943,7 +1978,14 @@
      "kpct": 25.0,
      "bbpct": 0.0,
      "tto": 25.0,
-     "sbpct": null
+     "sbpct": null,
+     "XR": -0.5,
+     "GPA": 0.058,
+     "GW RBI": 0,
+     "P/PA": 3.75,
+     "GO": 3,
+     "AO": 5,
+     "GO/AO": 0.6
     }
    ],
    "career": {
@@ -2114,7 +2156,14 @@
      "kpct": 50.0,
      "bbpct": 0.0,
      "tto": 50.0,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 0.4,
+     "GPA": 0.35,
+     "GW RBI": 0,
+     "P/PA": 5.5,
+     "GO": 0,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KT",
@@ -2280,7 +2329,14 @@
      "kpct": 0.0,
      "bbpct": 0.0,
      "tto": 0.0,
-     "sbpct": null
+     "sbpct": null,
+     "XR": -0.5,
+     "GPA": 0.0,
+     "GW RBI": 0,
+     "P/PA": 2.0,
+     "GO": 1,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KT",
@@ -2412,7 +2468,14 @@
      "kpct": 25.8,
      "bbpct": 4.9,
      "tto": 30.7,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 4.8,
+     "GPA": 0.152,
+     "GW RBI": 1,
+     "P/PA": 3.79,
+     "GO": 48,
+     "AO": 34,
+     "GO/AO": 1.41
     }
    ],
    "career": {
@@ -3043,7 +3106,14 @@
      "kpct": 23.5,
      "bbpct": 12.7,
      "tto": 40.4,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 17.1,
+     "GPA": 0.24,
+     "GW RBI": 2,
+     "P/PA": 3.85,
+     "GO": 39,
+     "AO": 31,
+     "GO/AO": 1.26
     }
    ],
    "career": {
@@ -3626,7 +3696,14 @@
      "kpct": 8.6,
      "bbpct": 7.6,
      "tto": 17.2,
-     "sbpct": 33.3
+     "sbpct": 33.3,
+     "XR": 55.9,
+     "GPA": 0.284,
+     "GW RBI": 3,
+     "P/PA": 3.8,
+     "GO": 92,
+     "AO": 112,
+     "GO/AO": 0.82
     }
    ],
    "career": {
@@ -4419,7 +4496,14 @@
      "kpct": 11.3,
      "bbpct": 9.3,
      "tto": 22.8,
-     "sbpct": 0.0
+     "sbpct": 0.0,
+     "XR": 79.4,
+     "GPA": 0.266,
+     "GW RBI": 11,
+     "P/PA": 3.78,
+     "GO": 161,
+     "AO": 169,
+     "GO/AO": 0.95
     }
    ],
    "career": {
@@ -4844,7 +4928,14 @@
      "kpct": 66.7,
      "bbpct": 16.7,
      "tto": 83.3,
-     "sbpct": null
+     "sbpct": null,
+     "XR": -0.1,
+     "GPA": 0.075,
+     "GW RBI": 0,
+     "P/PA": 4.5,
+     "GO": 1,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KT",
@@ -5044,7 +5135,14 @@
      "kpct": 21.6,
      "bbpct": 15.3,
      "tto": 40.3,
-     "sbpct": 83.3
+     "sbpct": 83.3,
+     "XR": 74.1,
+     "GPA": 0.325,
+     "GW RBI": 8,
+     "P/PA": 4.44,
+     "GO": 62,
+     "AO": 81,
+     "GO/AO": 0.77
     }
    ],
    "career": {
@@ -5219,7 +5317,14 @@
      "kpct": 25.0,
      "bbpct": 10.9,
      "tto": 35.9,
-     "sbpct": 57.1
+     "sbpct": 57.1,
+     "XR": 7.7,
+     "GPA": 0.264,
+     "GW RBI": 1,
+     "P/PA": 3.84,
+     "GO": 10,
+     "AO": 11,
+     "GO/AO": 0.91
     }
    ],
    "career": {
@@ -5326,7 +5431,14 @@
      "kpct": 14.3,
      "bbpct": 0.0,
      "tto": 28.6,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 2.0,
+     "GPA": 0.379,
+     "GW RBI": 0,
+     "P/PA": 3.0,
+     "GO": 2,
+     "AO": 2,
+     "GO/AO": 1.0
     },
     {
      "team": "KT",
@@ -5594,7 +5706,14 @@
      "kpct": 18.2,
      "bbpct": 4.5,
      "tto": 22.7,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 1.5,
+     "GPA": 0.165,
+     "GW RBI": 0,
+     "P/PA": 3.86,
+     "GO": 9,
+     "AO": 4,
+     "GO/AO": 2.25
     },
     {
      "team": "KT",
@@ -5998,7 +6117,14 @@
      "kpct": 13.0,
      "bbpct": 17.4,
      "tto": 31.5,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 12.9,
+     "GPA": 0.274,
+     "GW RBI": 1,
+     "P/PA": 3.87,
+     "GO": 19,
+     "AO": 22,
+     "GO/AO": 0.86
     }
    ],
    "career": {
@@ -6339,7 +6465,14 @@
      "kpct": 28.4,
      "bbpct": 13.4,
      "tto": 46.3,
-     "sbpct": 20.0
+     "sbpct": 20.0,
+     "XR": 11.4,
+     "GPA": 0.317,
+     "GW RBI": 1,
+     "P/PA": 4.01,
+     "GO": 8,
+     "AO": 14,
+     "GO/AO": 0.57
     }
    ],
    "career": {
@@ -6584,7 +6717,14 @@
      "kpct": null,
      "bbpct": null,
      "tto": null,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 0.0,
+     "GPA": 0.0,
+     "GW RBI": 0,
+     "P/PA": null,
+     "GO": 0,
+     "AO": 0,
+     "GO/AO": null
     },
     {
      "team": "KT",
@@ -7225,7 +7365,14 @@
      "kpct": 12.7,
      "bbpct": 11.2,
      "tto": 25.3,
-     "sbpct": 70.0
+     "sbpct": 70.0,
+     "XR": 119.3,
+     "GPA": 0.317,
+     "GW RBI": 9,
+     "P/PA": 3.8,
+     "GO": 148,
+     "AO": 147,
+     "GO/AO": 1.01
     }
    ],
    "career": {
@@ -7985,8 +8132,13 @@
      "obabip": 0.316,
      "pip": 15.4,
      "ppb": 3.8,
-     "qspct": null,
-     "fip": 3.21
+     "qspct": 62.0,
+     "fip": 3.21,
+     "GS": 29,
+     "SVO": 0,
+     "GO": 195,
+     "AO": 125,
+     "GO/AO": 1.56
     }
    ],
    "career": {
@@ -8592,7 +8744,12 @@
      "pip": 17.8,
      "ppb": 4.1,
      "qspct": null,
-     "fip": 4.55
+     "fip": 4.55,
+     "GS": 0,
+     "SVO": 8,
+     "GO": 23,
+     "AO": 26,
+     "GO/AO": 0.88
     }
    ],
    "career": {
@@ -8867,8 +9024,13 @@
      "obabip": 0.314,
      "pip": 17.2,
      "ppb": 4.1,
-     "qspct": null,
-     "fip": 2.61
+     "qspct": 60.0,
+     "fip": 2.61,
+     "GS": 10,
+     "SVO": 0,
+     "GO": 45,
+     "AO": 49,
+     "GO/AO": 0.92
     }
    ],
    "career": {
@@ -9178,8 +9340,13 @@
      "obabip": 0.34,
      "pip": 19.3,
      "ppb": 4.0,
-     "qspct": null,
-     "fip": 5.7
+     "qspct": 0.0,
+     "fip": 5.7,
+     "GS": 2,
+     "SVO": 0,
+     "GO": 16,
+     "AO": 17,
+     "GO/AO": 0.94
     },
     {
      "team": "KT",
@@ -9622,7 +9789,12 @@
      "pip": 18.0,
      "ppb": 4.2,
      "qspct": null,
-     "fip": 4.19
+     "fip": 4.19,
+     "GS": 0,
+     "SVO": 34,
+     "GO": 40,
+     "AO": 80,
+     "GO/AO": 0.5
     }
    ],
    "career": {
@@ -9818,7 +9990,12 @@
      "pip": 23.2,
      "ppb": 3.6,
      "qspct": null,
-     "fip": 11.8
+     "fip": 11.8,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 2,
+     "AO": 3,
+     "GO/AO": 0.67
     }
    ],
    "career": {
@@ -10241,8 +10418,13 @@
      "obabip": 0.315,
      "pip": 17.2,
      "ppb": 3.9,
-     "qspct": null,
-     "fip": 4.12
+     "qspct": 21.0,
+     "fip": 4.12,
+     "GS": 14,
+     "SVO": 2,
+     "GO": 75,
+     "AO": 77,
+     "GO/AO": 0.97
     }
    ],
    "career": {
@@ -10591,8 +10773,13 @@
      "obabip": 0.312,
      "pip": 15.8,
      "ppb": 3.8,
-     "qspct": null,
-     "fip": 3.59
+     "qspct": 61.0,
+     "fip": 3.59,
+     "GS": 23,
+     "SVO": 0,
+     "GO": 168,
+     "AO": 105,
+     "GO/AO": 1.6
     }
    ],
    "career": {
@@ -10903,7 +11090,12 @@
      "pip": 16.6,
      "ppb": 4.0,
      "qspct": null,
-     "fip": 4.92
+     "fip": 4.92,
+     "GS": 0,
+     "SVO": 25,
+     "GO": 43,
+     "AO": 80,
+     "GO/AO": 0.54
     }
    ],
    "career": {
@@ -11252,8 +11444,13 @@
      "obabip": 0.357,
      "pip": 17.5,
      "ppb": 4.0,
-     "qspct": null,
-     "fip": 3.98
+     "qspct": 28.0,
+     "fip": 3.98,
+     "GS": 18,
+     "SVO": 4,
+     "GO": 107,
+     "AO": 84,
+     "GO/AO": 1.27
     }
    ],
    "career": {
@@ -12149,7 +12346,12 @@
      "pip": 15.2,
      "ppb": 3.6,
      "qspct": null,
-     "fip": 4.72
+     "fip": 4.72,
+     "GS": 0,
+     "SVO": 8,
+     "GO": 46,
+     "AO": 49,
+     "GO/AO": 0.94
     }
    ],
    "career": {
@@ -12748,7 +12950,12 @@
      "pip": 16.2,
      "ppb": 3.8,
      "qspct": null,
-     "fip": 6.64
+     "fip": 6.64,
+     "GS": 0,
+     "SVO": 8,
+     "GO": 23,
+     "AO": 28,
+     "GO/AO": 0.82
     }
    ],
    "career": {
@@ -13238,7 +13445,12 @@
      "pip": 20.0,
      "ppb": 4.0,
      "qspct": null,
-     "fip": 5.05
+     "fip": 5.05,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 5,
+     "AO": 5,
+     "GO/AO": 1.0
     },
     {
      "team": "KT",
@@ -13997,7 +14209,12 @@
      "pip": 19.0,
      "ppb": 2.7,
      "qspct": null,
-     "fip": 1.55
+     "fip": 1.55,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 0,
+     "AO": 1,
+     "GO/AO": 0.0
     },
     {
      "team": "KT",
@@ -14146,7 +14363,12 @@
      "pip": 21.4,
      "ppb": 3.6,
      "qspct": null,
-     "fip": 9.55
+     "fip": 9.55,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 4,
+     "AO": 1,
+     "GO/AO": 4.0
     },
     {
      "team": "KT",
@@ -14451,7 +14673,12 @@
      "pip": 17.5,
      "ppb": 3.9,
      "qspct": null,
-     "fip": 4.44
+     "fip": 4.44,
+     "GS": 0,
+     "SVO": 17,
+     "GO": 54,
+     "AO": 27,
+     "GO/AO": 2.0
     },
     {
      "team": "KT",
@@ -15628,7 +15855,12 @@
      "pip": 15.3,
      "ppb": 3.6,
      "qspct": null,
-     "fip": 5.06
+     "fip": 5.06,
+     "GS": 0,
+     "SVO": 2,
+     "GO": 81,
+     "AO": 40,
+     "GO/AO": 2.03
     }
    ],
    "career": {
@@ -16645,7 +16877,12 @@
      "pip": 28.5,
      "ppb": 4.2,
      "qspct": null,
-     "fip": 8.43
+     "fip": 8.43,
+     "GS": 0,
+     "SVO": 0,
+     "GO": 2,
+     "AO": 4,
+     "GO/AO": 0.5
     },
     {
      "team": "KT",
@@ -16990,8 +17227,13 @@
      "obabip": 0.433,
      "pip": 20.9,
      "ppb": 3.9,
-     "qspct": null,
-     "fip": 7.36
+     "qspct": 0.0,
+     "fip": 7.36,
+     "GS": 1,
+     "SVO": 0,
+     "GO": 11,
+     "AO": 6,
+     "GO/AO": 1.83
     },
     {
      "team": "KT",
@@ -17263,7 +17505,14 @@
      "kpct": 25.0,
      "bbpct": 18.8,
      "tto": 43.8,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 1.6,
+     "GPA": 0.179,
+     "GW RBI": 0,
+     "P/PA": 4.63,
+     "GO": 9,
+     "AO": 5,
+     "GO/AO": 1.8
     }
    ],
    "career": {
@@ -17400,7 +17649,14 @@
      "kpct": 0.0,
      "bbpct": 33.3,
      "tto": 33.3,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 0.2,
+     "GPA": 0.15,
+     "GW RBI": 0,
+     "P/PA": 3.0,
+     "GO": 1,
+     "AO": 1,
+     "GO/AO": 1.0
     },
     {
      "team": "KT",
@@ -18254,7 +18510,14 @@
      "kpct": 24.5,
      "bbpct": 18.2,
      "tto": 47.2,
-     "sbpct": 100.0
+     "sbpct": 100.0,
+     "XR": 33.7,
+     "GPA": 0.265,
+     "GW RBI": 5,
+     "P/PA": 4.33,
+     "GO": 54,
+     "AO": 54,
+     "GO/AO": 1.0
     }
    ],
    "career": {
@@ -18463,7 +18726,14 @@
      "kpct": 18.2,
      "bbpct": 9.1,
      "tto": 28.8,
-     "sbpct": null
+     "sbpct": null,
+     "XR": 7.8,
+     "GPA": 0.256,
+     "GW RBI": 2,
+     "P/PA": 4.05,
+     "GO": 12,
+     "AO": 17,
+     "GO/AO": 0.71
     }
    ],
    "career": {
@@ -18940,7 +19210,14 @@
      "kpct": 22.7,
      "bbpct": 7.9,
      "tto": 31.5,
-     "sbpct": 0.0
+     "sbpct": 0.0,
+     "XR": 30.1,
+     "GPA": 0.21,
+     "GW RBI": 2,
+     "P/PA": 4.09,
+     "GO": 83,
+     "AO": 77,
+     "GO/AO": 1.08
     }
    ],
    "career": {
