@@ -110,8 +110,14 @@ const PLAYBOOK = {
     {id:'lob',   name:'LOB% (잔루 처리율)', formula:'(피안타 + 볼넷 + 몸에 맞는 공 − 실점) ÷ (피안타 + 볼넷 + 몸에 맞는 공 − 1.4 × 피홈런) × 100', tip:'내보낸 주자 중 홈에 들이지 않은 비율. 위기 관리 능력과 운이 함께 섞인 값이다.', body:'투수가 내보낸 주자 중 점수를 주지 않고 남겨 둔 비율이다. 높을수록 위기를 잘 막았다는 뜻이지만, 해마다 크게 오르내려서 운의 영향도 크다. 평균자책점이 FIP보다 많이 낮을 때 이 값이 높은 경우가 많다.'},
     {id:'xr',    name:'XR (추정 득점)', formula:'0.50×단타 + 0.72×2루타 + 1.04×3루타 + 1.44×홈런 + 0.34×(몸에 맞는 공 + 볼넷 − 고의4구) + 0.25×고의4구 + 0.18×도루 − 0.32×도루 실패 − 0.090×(타수 − 안타 − 삼진) − 0.098×삼진 − 0.37×병살 + 0.37×희생플라이 + 0.04×희생번트', tip:'타자가 한 일마다 득점 가치를 곱해 더한, 혼자 만들어 낸 점수 추정치. KBO 공식 기록실 값.', body:'안타 종류·볼넷·도루처럼 타자가 한 일 하나하나에 평균 득점 가치를 곱해 더한 값이다. 타석이 많을수록 커지는 누적 기록이라, 많이 뛴 좋은 타자일수록 높다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
     {id:'gpa',   name:'GPA', formula:'(1.8 × 출루율 + 장타율) ÷ 4', tip:'출루율에 더 큰 무게를 둔 OPS. 타율과 비슷한 눈금이라 읽기 쉽다. KBO 공식 기록실 값.', body:'OPS는 출루율과 장타율을 그냥 더해서 출루의 가치를 덜 쳐준다. GPA는 출루율에 1.8배 무게를 두고 4로 나눠, 타율처럼 읽히는 눈금으로 만든 값이다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
-  ], links:[ // 기사·자료는 정연이 추가 예정
+  ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
     {name:'Baseball Savant 일러스트레이터 (Savant Illustrator)', head:'MLB 공식 데이터로 나만의 야구 차트 만들기', src:'Baseball Savant', ic:'◎', url:'https://baseballsavant.mlb.com/illustrator', desc:'30여 가지 차트 틀에 Statcast 데이터를 넣어 직접 시각화하고 무료로 내보낼 수 있는 도구 (영문)'},
+    // 2026-12-18 추가: 규정 미달 선수를 어떻게 비교하나 (선수 화면 백분위 막대 기준을 정할 때 참고한 글). 링크를 열어 내용 확인함
+    {name:'FanGraphs 표본 크기 (Sample Size)', head:'기록은 몇 타석부터 믿을 만할까', src:'FanGraphs', ic:'∑', url:'https://library.fangraphs.com/principles/sample-size', desc:'삼진 비율은 60타석, 볼넷 비율은 120타석, 출루율은 460타석쯤 지나야 안정된다는 기준과, 표본이 쌓일수록 조금씩 믿을 만해진다는 설명 (영문)'},
+    {name:'무작위성·안정화·회귀 (Randomness, Stabilization, & Regression)', head:'표본이 적은 선수의 기록은 리그 평균 쪽으로 보정해서 읽기', src:'FanGraphs · 2013', ic:'≈', url:'https://blogs.fangraphs.com/randomness-stabilization-regression', desc:'기록이 안정되는 타석 수를 세 가지 방법으로 구해 비교하고, 적은 표본을 평균 쪽으로 당겨 읽는 회귀를 설명한 글 (영문)'},
+    {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 막대, 큐런 선수 화면 막대의 기준', src:'Baseball Savant', ic:'▮', url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 큐런의 백분위 막대도 이 방식(팀 경기 수 × 2.1타석·1.25타자 이상)을 따름 (영문)'},
+    {name:'FBref 스카우팅 리포트 설명 (Scouting Reports Explained)', head:'축구는 출전 시간이 적은 선수를 어떻게 비교할까', src:'FBref', ic:'◇', url:'https://fbref.com/en/about/scouting-reports-explained', desc:'같은 포지션끼리 비교하고, 450분 이상이면 리포트를 보여 주되 비교 대상은 1,350분 이상 선수로만 정하는 방식 (영문)'},
+    {name:'Basketball-Reference 기록 최소 기준 (Rate Statistic Requirements)', head:'농구 순위표에 들어가는 최소 경기 수', src:'Basketball-Reference', ic:'○', url:'https://www.basketball-reference.com/about/rate_stat_req.html', desc:'NBA 경기당 기록은 58경기, 야투율은 300개 성공처럼 기록마다 다른 최소 기준을 정리한 표 (영문)'},
   ]},
 };
 
