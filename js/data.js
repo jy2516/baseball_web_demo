@@ -115,7 +115,7 @@ const PLAYBOOK = {
     // 2026-12-18 추가: 규정 미달 선수를 어떻게 비교하나 (선수 화면 백분위 막대 기준을 정할 때 참고한 글). 링크를 열어 내용 확인함
     {name:'FanGraphs 표본 크기 (Sample Size)', head:'기록은 몇 타석부터 믿을 만할까', src:'FanGraphs', ic:'∑', rank:2, url:'https://library.fangraphs.com/principles/sample-size', desc:'삼진 비율은 60타석, 볼넷 비율은 120타석, 출루율은 460타석쯤 지나야 안정된다는 기준과, 표본이 쌓일수록 조금씩 믿을 만해진다는 설명 (영문)'},
     {name:'무작위성·안정화·회귀 (Randomness, Stabilization, & Regression)', head:'표본이 적은 선수의 기록은 리그 평균 쪽으로 보정해서 읽기', src:'FanGraphs · 2013', ic:'≈', rank:3, url:'https://blogs.fangraphs.com/randomness-stabilization-regression', desc:'기록이 안정되는 타석 수를 세 가지 방법으로 구해 비교하고, 적은 표본을 평균 쪽으로 당겨 읽는 회귀를 설명한 글 (영문)'},
-    {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 막대, 큐런 선수 화면 막대의 기준', src:'Baseball Savant', ic:'▮', rank:1, url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 큐런의 백분위 막대도 이 방식(팀 경기 수 × 2.1타석·1.25타자 이상)을 따름 (영문)'},
+    {name:'Baseball Savant 백분위 순위 (Percentile Rankings)', head:'MLB 공식 백분위 순위표와 들어가는 기준', src:'Baseball Savant', ic:'▮', rank:1, url:'https://baseballsavant.mlb.com/leaderboard/percentile-rankings', desc:'타자·투수의 주요 기록을 리그 백분위로 보여 주는 MLB 공식 순위표. 팀 경기 수 × 2.1타석(투수는 1.25타자) 이상이면 들어감 (영문)'},
     {name:'FBref 스카우팅 리포트 설명 (Scouting Reports Explained)', head:'축구는 출전 시간이 적은 선수를 어떻게 비교할까', src:'FBref', ic:'◇', rank:4, url:'https://fbref.com/en/about/scouting-reports-explained', desc:'같은 포지션끼리 비교하고, 450분 이상이면 리포트를 보여 주되 비교 대상은 1,350분 이상 선수로만 정하는 방식 (영문)'},
   ]},
 };
