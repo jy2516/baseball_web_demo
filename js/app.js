@@ -1408,8 +1408,6 @@ function games(){
    정규시즌은 구단마다 144경기라서, 취소 빼고 145번째 경기부터는 포스트시즌으로 표시.
    KBO는 잔여 경기를 시즌 중에 따로 발표해서, 공개된 정규시즌 경기가 144경기보다 적으면 그 사실만 알려요 */
 const TS={};
-// 달력 칸·홈 숫자 색: 구단 상징색. KT는 상징색이 검정이라 회색 홈 칸이 취소 칸·패 글씨와 안 구분돼서 로고 빨강(엠블럼에서 뽑은 색)을 씀
-const CAL_ACCENT={kt:'#da0019'};
 function tsData(c,y){
   const g=REAL.schedule.games||{};let n=0;
   return Object.keys(g).sort().filter(d=>d.startsWith(y+'-')).flatMap(d=>(g[d]||[]).filter(x=>x.home===c||x.away===c).map(x=>{
@@ -1428,7 +1426,7 @@ function teamSched(c,y){
   const reg=list.filter(o=>!o.cx&&!o.ps),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
   if(TS.c!==c||TS.y!==y){TS.c=c;TS.y=y;TS.sel=(nx||list[0]).d;TS.m=TS.sel.slice(0,7)}
   const home=reg.filter(o=>o.h).length,done=reg.filter(o=>o.r),wl=['승','패','무'].map(k=>done.filter(o=>o.r===k).length);
-  const ac=`style="--cal:${CAL_ACCENT[c]||t.color}"`;
+  const ac='';
   page(`${t.name} ${y} 일정`,`<div class="card ts-cal" id="ts-cal" ${ac}></div>
     <div class="card ts-sum${done.length?'':' n3'}" ${ac}><div><b>${reg.length}</b><span>정규시즌</span></div><div><b class="h">${home}</b><span>홈</span></div><div><b>${reg.length-home}</b><span>원정</span></div>
       ${done.length?`<div><b>${wl[0]}-${wl[1]}${wl[2]?'-'+wl[2]:''}</b><span>승-패${wl[2]?'-무':''}</span></div>`:''}</div>
