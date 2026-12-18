@@ -207,6 +207,13 @@ def main():
         under = [h.get("name") for h in (wide.get("hitter") or {}).values() if (h.get("PA") or 0) < (wide.get("min_pa") or 0)]
         if under:
             problems.append(f"leaders.json: 비교 명단에 기준 타석({wide.get('min_pa')}) 미만 타자 {len(under)}명")
+        # [REC-24] 투수 비교 명단: 기준 상대 타자 수 미만이 섞였는지, 역할 이름이 정해진 셋 중 하나인지
+        p_under = [r.get("name") for r in (wide.get("pitcher") or {}).values() if (r.get("TBF") or 0) < (wide.get("min_tbf") or 0)]
+        p_role = [r.get("name") for r in (wide.get("pitcher") or {}).values() if r.get("role") not in ("선발", "마무리", "중간 계투")]
+        if p_under or p_role:
+            problems.append(f"leaders.json: 투수 비교 명단 이상 (기준 미만 {len(p_under)}명, 역할 이름 이상 {len(p_role)}명)")
+        if wide.get("season") == wide_old.get("season") and dropped(len(wide_old.get("pitcher") or {}), len(wide.get("pitcher") or {})):
+            problems.append(f"leaders.json: 투수 비교 명단 급감 {len(wide_old.get('pitcher') or {})} → {len(wide.get('pitcher') or {})}")
         if wide.get("season") == wide_old.get("season") and dropped(len(wide_old.get("hitter") or {}), len(wide.get("hitter") or {})):
             problems.append(f"leaders.json: 타자 비교 명단 급감 {len(wide_old.get('hitter') or {})} → {len(wide.get('hitter') or {})}")
     elif wide_old:

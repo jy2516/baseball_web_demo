@@ -1248,7 +1248,10 @@ function heroSeason(p){
 }
 function heroCols(p,isP,s){ // [순위 파일 키, 이름, 값]
   if(!s) return [];
-  if(isP){const sv=s.SV||0,hd=s.HLD||0,w=s.W||0, mid=sv+hd>w?(sv>=hd?['SV','세이브',sv]:['HLD','홀드',hd]):['W','승',w];
+  // [REC-24] 투수: 둘째 칸은 역할(p.role: 선발→승, 마무리→세이브, 중간 계투→홀드)에 맞는 기록, 구단 색. 역할이 없는 시즌은 셋 중 많은 것
+  if(isP){const sv=s.SV||0,hd=s.HLD||0,w=s.W||0, cur=s.level==='1군'&&s.y===(TOP?.season||REAL?.league?.season), role=cur?p.role:null;
+    const by={'선발':['W','승',w],'마무리':['SV','세이브',sv],'중간 계투':['HLD','홀드',hd]};
+    const mid=role?[...by[role],true]:sv+hd>w?(sv>=hd?['SV','세이브',sv]:['HLD','홀드',hd]):['W','승',w];
     return [['ERA','평균자책점',fx(s.ERA??s.era,2)],mid,['SO','탈삼진',s.SO??s.so??'-'],['WHIP','WHIP',fx(s.whip,2)]]}
   // [REC-21] 타자: 타율·OPS는 고정, 가운데 2칸은 홈런·도루·안타·타점 중 올해 리그 순위가 높은 2개 (구단 색). 순위 파일을 못 읽으면 홈런·타점
   const val={HR:s.HR??s.hr,SB:s.SB,H:s.H,RBI:s.RBI??s.rbi}, name={HR:'홈런',SB:'도루',H:'안타',RBI:'타점'}, id=String(p.id);
@@ -1273,7 +1276,7 @@ function playerHero(p,t,isP,id,on){
     +(inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:'');
   const tbl=heroTable(p,isP,s,id);
   // [REC-22] 타자 이름 옆 수비 포지션: KBO 수비 기록에서 올해 가장 많이 맡은 포지션 (없으면 내야수·외야수 같은 등록 포지션을 흐리게)
-  const fp=!isP&&p.fpos?.[0]?.[0], posChip=isP?'':fp?`<span class="hx-pos">${esc(fp)}</span>`:p.pos?`<span class="hx-pos na">${esc(p.pos)}</span>`:'';
+  const fp=!isP&&p.fpos?.[0]?.[0], posChip=isP?(p.role&&now?`<span class="hx-pos">${esc(p.role)}</span>`:''):fp?`<span class="hx-pos">${esc(fp)}</span>`:p.pos?`<span class="hx-pos na">${esc(p.pos)}</span>`:'';
   const sub2=isP?sub:sub.replace(' · '+p.pos,'');
   return `<div class="hero hx">
       <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
