@@ -25,11 +25,34 @@
     return Math.max(1,Math.round((worse+same/2)/(n-1)*100));
   }
   const tone=p=>p>=67?'hi':p>=34?'mid':'lo';
+  /* [REC-20] 강점·약점 두 줄: 백분위 막대와 같은 항목·같은 비교 대상(규정 충족 선수)으로 고름. OPS는 종합 지표라 후보에서 뺌.
+   *   강점 = 백분위 67 이상 중 가장 높은 항목, 약점 = 33 이하 중 가장 낮은 항목 (67·33은 막대 색이 바뀌는 기준과 같음)
+   *   가장 높은 항목이 67 미만이면 그 항목을 '보통'으로, 약점 기준에 드는 항목이 없으면 가장 낮은 항목을 '보통'으로. 가장 낮은 항목도 67 이상이면 강점 한 줄만
+   *   같은 백분위면 PICK 순서(익숙한 기록 먼저). '데뷔 후 최다·최고·최저'는 그 선수 1군 시즌(타자 100타석·투수 30이닝 이상)끼리 비교해 올해가 가장 좋을 때만 */
+  const PICK={hitter:['홈런','타율','출루율','장타율','볼넷 비율','삼진 비율'],pitcher:['평균자책점','9이닝당 탈삼진','WHIP','이닝','9이닝당 볼넷','9이닝당 피홈런']};
+  const SKEY={'홈런':'HR','타율':'AVG','출루율':'OBP','장타율':'SLG','볼넷 비율':'bbpct','삼진 비율':'kpct','평균자책점':'ERA','WHIP':'whip','9이닝당 탈삼진':'k9','9이닝당 볼넷':'bb9','9이닝당 피홈런':'hr9','이닝':'ip'};
+  const COUNT=new Set(['홈런','이닝']);
+  function best(p,kind,yr,lab,dir){ // 데뷔 후 최고인지
+    const k=SKEY[lab], ok=s=>s.level==='1군'&&typeof s[k]==='number'&&(kind==='pitcher'?(s.ip||0)>=30:(s.PA||0)>=100);
+    const S=(p.seasons||[]).filter(ok), me=S.find(s=>s.y===yr), past=S.filter(s=>s.y<yr);
+    if(!me||!past.length||!past.every(s=>(me[k]-s[k])*dir>0)) return '';
+    return dir<0?'데뷔 후 최저':COUNT.has(lab)?'데뷔 후 최다':'데뷔 후 최고';
+  }
+  function sayHtml(p,kind,yr,rows){ // rows: [{lab,v,pc,rk,dir}]
+    const n=rows[0]?.n, order=PICK[kind], c=rows.filter(r=>r.pc!=null&&order.includes(r.lab)).sort((a,b)=>order.indexOf(a.lab)-order.indexOf(b.lab));
+    if(c.length<2) return '';
+    const hi=c.reduce((a,b)=>b.pc>a.pc?b:a), lo=c.filter(r=>r!==hi).reduce((a,b)=>b.pc<a.pc?b:a);
+    const line=(cls,tag,r,more)=>`<div class="say-r"><span class="say-t ${cls}">${tag}</span><span><b>${r.lab} ${r.v}${r.lab==='홈런'?'개':''}</b><small>${n}명 중 ${r.rk}위${more?' · '+more:''}</small></span></div>`;
+    const out=[];
+    out.push(hi.pc>=67?line('s','강점',hi,best(p,kind,yr,hi.lab,hi.dir)):line('m','보통',hi,'')); // 가장 나은 항목은 늘 보여 줌 (67 미만이면 보통)
+    if(lo.pc<=33) out.push(line('w','약점',lo,''));else if(lo.pc<67) out.push(line('m','보통',lo,''));
+    return out.length?`<div class="card say">${out.join('')}</div>`:'';
+  }
   function html(p){
     const kind=p.pos==='투수'?'pitcher':'hitter', yr=LEADERS.season, pool=LEADERS[kind]||{};
-    const head=`<h2 style="margin-top:0">리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${esc(p.id)}">${yr} 규정${kind==='pitcher'?'이닝':'타석'} ${Object.keys(pool).length}명 중<i>›</i></a></h2>`;
+    const head=`<h2 style="margin-top:0">${yr} 리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${esc(p.id)}">규정${kind==='pitcher'?'이닝':'타석'} ${Object.keys(pool).length}명 중<i>›</i></a></h2>`;
     const me=pool[p.id];
-    if(!me){ // 규정 미달: 진행도만
+    if(!me){ // 규정 미달: 진행도만 (강점·약점 줄도 없음)
       const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
       const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
       const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0);
@@ -38,12 +61,13 @@
         <div class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></div>
         <div class="note" style="margin-top:6px">규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음</div></div>`;
     }
-    const rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
+    const n=Object.keys(pool).length, rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
-      return `<div class="pct-row"><span class="pct-l">${lab}</span>
-        <span class="pct-bar"><i class="${pc==null?'':tone(pc)}" style="width:${pc??0}%"></i><b class="${pc==null?'':tone(pc)}" style="left:${pc??0}%">${pc??'-'}</b></span>
-        <span class="pct-v">${fmt(v,d,me)}</span></div>`}).join('');
-    return head+`<div class="pct-rows">${rows}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
+      return {grp,lab,dir,n,pc,v:fmt(v,d,me),rk:v==null?null:1+all.filter(x=>(x-v)*dir>0).length}});
+    const groups=[...new Set(rows.map(r=>r.grp))].map(g=>`<div class="pct-g"><div class="pct-gh">${g}</div>${rows.filter(r=>r.grp===g).map(r=>`<div class="pct-row"><span class="pct-l">${r.lab}</span>
+        <span class="pct-bar"><i class="${r.pc==null?'':tone(r.pc)}" style="width:${r.pc??0}%"></i><b class="${r.pc==null?'':tone(r.pc)}" style="left:${r.pc??0}%">${r.pc??'-'}</b></span>
+        <span class="pct-v">${r.v}</span></div>`).join('')}</div>`).join('');
+    return sayHtml(p,kind,yr,rows)+head+`<div class="card pct-card">${groups}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
   }
   /* [REC-13] 규정 충족 선수 명단: 백분위 비교 대상이 누구인지 보여줘요. 머리글을 누르면 그 기록 순으로 정렬 */
   const QCOLS={
