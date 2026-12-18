@@ -200,6 +200,27 @@ def main():
             if b.get(key) and not n.get(key):
                 problems.append(f"{rel}: {what}({key})가 비어 있음")
 
+    # 6-1. [REC-23] 타자 백분위 비교 명단(타석 = 팀 경기 수 × 2.1 이상): 기준 타석이 경기 수와 맞는지, 지난번보다 급감했는지
+    lead = new(out, f"{a.out}/leaders.json") or {}
+    wide, wide_old = lead.get("wide") or {}, (old(a.base, f"{a.out}/leaders.json") or {}).get("wide") or {}
+    if wide:
+        under = [h.get("name") for h in (wide.get("hitter") or {}).values() if (h.get("PA") or 0) < (wide.get("min_pa") or 0)]
+        if under:
+            problems.append(f"leaders.json: 비교 명단에 기준 타석({wide.get('min_pa')}) 미만 타자 {len(under)}명")
+        if wide.get("season") == wide_old.get("season") and dropped(len(wide_old.get("hitter") or {}), len(wide.get("hitter") or {})):
+            problems.append(f"leaders.json: 타자 비교 명단 급감 {len(wide_old.get('hitter') or {})} → {len(wide.get('hitter') or {})}")
+    elif wide_old:
+        problems.append("leaders.json: 타자 비교 명단(wide)이 비어 있음")
+
+    # 6-2. 수비 기록(KBO 수비 기록 페이지): 선수 수 급감, 수비 이닝이 음수거나 한 시즌 최대(약 1,300이닝)를 넘는지
+    dfn, dfn_old = new(out, f"{a.out}/defense.json") or {}, old(a.base, f"{a.out}/defense.json") or {}
+    if dfn.get("season") == dfn_old.get("season") and dropped(len(dfn_old.get("players") or {}), len(dfn.get("players") or {})):
+        problems.append(f"defense.json: 수비 기록 급감 {len(dfn_old.get('players') or {})} → {len(dfn.get('players') or {})}")
+    bad = sum(1 for t in KBO_TEAMS for p in ((new(out, f"{a.out}/teams/{t}/players.json") or {}).get("players") or [])
+              for f in (p.get("fpos") or []) if not (0 <= (f[1] or 0) <= 1400))
+    if bad:
+        problems.append(f"선수 수비 포지션 이닝 값이 이상함 {bad}건")
+
     # 7. FA 시장 (직접 적는 파일): 등급은 A/B/C, 보상(comp)은 다른 구단으로 옮긴 선수에만, 선수나 보상금 중 하나는 있어야 함
     fa = new(out, f"{a.out}/fa_market.json") or {}
     for p in fa.get("players", []):

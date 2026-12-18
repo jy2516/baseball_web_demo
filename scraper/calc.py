@@ -17,6 +17,7 @@
 데이터를 다시 계산만 하려면 (수집 없이): python scraper/calc.py --recalc data
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -165,6 +166,43 @@ def finish_players(players, season, fip, detail):
                 add_fip(s, fip)
 
 
+# ---------- KBO 공식 수비 기록 (data/defense.json) → 선수 수비 포지션 ----------
+#   p["fpos"] = 올해 수비한 포지션 목록 [[포지션, 수비 이닝, 경기]] 이닝 많은 순. 화면은 맨 앞(주 포지션)을 이름 옆에 보여 줘요.
+#   지명타자로만 나온 선수는 수비 기록이 없어서 fpos가 없어요.
+def attach_defense(players, defense, season):
+    if not defense or defense.get("season") != season:
+        return
+    table = defense.get("players") or {}
+    for p in players:
+        rows = [r for r in table.get(p["id"], []) if r.get("POS")]
+        if not rows:
+            p.pop("fpos", None)
+            continue
+        rows.sort(key=lambda r: -(innings(r.get("IP")) or 0))
+        p["fpos"] = [[r["POS"], round(innings(r.get("IP")) or 0, 1), r.get("G")] for r in rows]
+
+
+# ---------- 넓은 비교군 (leaders.json 의 "wide") ----------
+#   규정타석(경기 수 × 3.1)을 못 채워도 Baseball Savant 기준(경기 수 × 2.1타석)을 넘으면 리그 백분위 막대에 넣어요.
+#   leaders.json["wide"]["hitter"] = {선수 id: 올해 1군 기록 줄}. 규정 목록과 같은 값(타율·출루율·장타율·OPS·홈런·K%·BB%)
+WIDE_PA = 2.1
+WIDE_KEYS = ("PA", "AVG", "OBP", "SLG", "ops", "HR", "SB", "H", "RBI", "kpct", "bbpct")
+
+
+def build_wide(team_players, season, games):
+    need = math.ceil(WIDE_PA * games - 1e-9)
+    rows = {}
+    for t, players in team_players.items():
+        for p in players:
+            if p.get("pos") == "투수":
+                continue
+            cur = [s for s in p.get("seasons") or [] if s.get("y") == season and s.get("level") == "1군"]
+            if len(cur) != 1 or (cur[0].get("PA") or 0) < need:
+                continue
+            rows[p["id"]] = {"name": p["name"], "team": t, **{k: cur[0].get(k) for k in WIDE_KEYS}}
+    return {"season": season, "games": games, "min_pa": need, "hitter": rows}
+
+
 def finish_leaders(leaders):
     """규정 충족 목록(leaders.json) 줄에도 같은 계산 값을 더해요 (리그 백분위 막대가 이 값을 써요)."""
     for kind in ("hitter", "pitcher"):
@@ -188,20 +226,25 @@ def _save(path, data):
 def recalc(out):
     """data/ 폴더의 선수·규정 목록 파일에 계산 값을 다시 맞춰요 (수집 없이). 바뀐 파일 목록."""
     out = Path(out)
-    league, detail = _load(out / "league.json"), _load(out / "detail.json")
+    league, detail, defense = _load(out / "league.json"), _load(out / "detail.json"), _load(out / "defense.json")
     season, fip = league.get("season"), league.get("fip")
-    changed = []
+    changed, team_players = [], {}
     for d in sorted((out / "teams").iterdir()):
         path = d / "players.json"
         data = _load(path)
         if not data.get("players"):
             continue
         finish_players(data["players"], season, fip, detail)
+        attach_defense(data["players"], defense, season)
+        team_players[d.name] = data["players"]
         if _save(path, data):
             changed.append(f"teams/{d.name}/players.json")
     leaders = _load(out / "leaders.json")
     if leaders:
         finish_leaders(leaders)
+        games = max((r.get("g") or 0 for r in (league.get("standings") or {}).get(str(season), [])), default=0)
+        if games:
+            leaders["wide"] = build_wide(team_players, season, games)
         if _save(out / "leaders.json", leaders):
             changed.append("leaders.json")
     return changed

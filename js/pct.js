@@ -49,17 +49,21 @@
     return out.length?`<div class="card say">${out.join('')}</div>`:'';
   }
   function html(p){
-    const kind=p.pos==='투수'?'pitcher':'hitter', yr=LEADERS.season, pool=LEADERS[kind]||{};
-    const head=`<h2 style="margin-top:0">${yr} 리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${esc(p.id)}">규정${kind==='pitcher'?'이닝':'타석'} ${Object.keys(pool).length}명 중<i>›</i></a></h2>`;
+    const kind=p.pos==='투수'?'pitcher':'hitter', yr=LEADERS.season;
+    // [REC-23] 타자 막대는 Baseball Savant 기준(경기 수 × 2.1타석 이상, leaders.json의 wide)으로 비교. 규정타석(공식)은 카드 맨 위 한 줄로
+    const wide=kind==='hitter'&&LEADERS.wide?.season===yr?LEADERS.wide:null, pool=(wide?wide.hitter:LEADERS[kind])||{};
+    const unit=kind==='pitcher'?'이닝':'타석', id=esc(p.id);
+    const head=wide?`<h2 style="margin-top:0">${yr} 리그 백분위 <span class="muted pct-q">${wide.min_pa}타석 이상 ${Object.keys(pool).length}명 중</span></h2>`
+      :`<h2 style="margin-top:0">${yr} 리그 백분위 <a class="muted pct-q" href="#/records/qual/${kind}/${id}">규정${unit} ${Object.keys(pool).length}명 중<i>›</i></a></h2>`;
     const me=pool[p.id];
-    if(!me){ // 규정 미달: 진행도만 (강점·약점 줄도 없음)
-      const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
-      const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
-      const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0);
-      const shown=kind==='pitcher'?(s.IP||'0'):have;
-      return head+`<div class="pct-prog"><div class="pct-prog-t">규정${kind==='pitcher'?'이닝':'타석'} <b>${shown}</b> / ${need}${kind==='pitcher'?'이닝':'타석'}</div>
-        <div class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></div>
-        <div class="note" style="margin-top:6px">규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음</div></div>`;
+    const s=(p.seasons||[]).find(x=>x.y===yr&&x.level!=='퓨처스')||{};
+    const g=(REAL?.league?.standings?.[String(yr)]||[]).find(x=>x.team===(p.club||p.team))?.g||144;
+    const need=kind==='pitcher'?g:Math.floor(g*3.1), have=kind==='pitcher'?(ipOf(s)||0):(s.PA||0), shown=kind==='pitcher'?(s.IP||'0'):have;
+    const prog=`<div class="pct-qual"><span>규정${unit}</span><b>${shown}</b><span>/ ${need}</span><span class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></span></div>`;
+    const qual=!wide?'':LEADERS.hitter?.[p.id]?`<a class="pct-qual ok" href="#/records/qual/hitter/${id}">✓ 규정타석 충족<span>${have}타석</span><i>›</i></a>`:prog;
+    if(!me){ // 비교군에 못 듦: 진행도만 (강점·약점 줄도 없음)
+      return head+`<div class="pct-prog">${prog}
+        <div class="note" style="margin-top:6px">${wide?`${wide.min_pa}타석(경기 수 × 2.1)을 넘으면 막대로 비교`:'규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음'}</div></div>`;
     }
     const n=Object.keys(pool).length, rows=ITEMS[kind].map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
@@ -67,7 +71,7 @@
     const groups=[...new Set(rows.map(r=>r.grp))].map(g=>`<div class="pct-g"><div class="pct-gh">${g}</div>${rows.filter(r=>r.grp===g).map(r=>`<div class="pct-row"><span class="pct-l">${r.lab}</span>
         <span class="pct-bar"><i class="${r.pc==null?'':tone(r.pc)}" style="width:${r.pc??0}%"></i><b class="${r.pc==null?'':tone(r.pc)}" style="left:${r.pc??0}%">${r.pc??'-'}</b></span>
         <span class="pct-v">${r.v}</span></div>`).join('')}</div>`).join('');
-    return sayHtml(p,kind,yr,rows)+head+`<div class="card pct-card">${groups}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
+    return sayHtml(p,kind,yr,rows)+head+`<div class="card pct-card">${qual}${groups}</div><div class="note" style="margin-top:6px">오른쪽일수록 좋음. 점선은 리그 중간(50). KBO 공식 기록으로 계산</div>`;
   }
   /* [REC-13] 규정 충족 선수 명단: 백분위 비교 대상이 누구인지 보여줘요. 머리글을 누르면 그 기록 순으로 정렬 */
   const QCOLS={

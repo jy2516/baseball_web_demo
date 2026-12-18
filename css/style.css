@@ -881,3 +881,17 @@ body.fa .say-t.s{background:#111;color:#fff}
 .pct-card .pct-row{padding:5px 0;grid-template-columns:100px 1fr 50px}.pct-card .pct-l{white-space:nowrap}
 /* [REC-06] 기본 기록 표 맨 아래 통산 줄 */
 tr.tot td{font-weight:800;border-top:2px solid #111;background:color-mix(in srgb,var(--team) 7%,#fff)}
+/* [REC-21] 맨 위 표: 순위가 높은 기록 칸은 구단 색, 규정 미달은 흐리게 */
+.hx-tbl .h .c{color:var(--team);font-weight:800}
+.hx-tbl .d .c b{color:var(--team)}
+.hx-tbl em.no{color:#999;font-weight:400}
+body.fa .hx-tbl .h .c,body.fa .hx-tbl .d .c b{color:#111}
+/* [REC-22] 이름 옆 수비 포지션 */
+.hx-pos{display:inline-block;font-size:12px;font-weight:700;color:#444;background:#eceae4;border-radius:6px;padding:0 7px;line-height:20px;margin-left:6px;vertical-align:3px;letter-spacing:0}
+.hx-pos.na{color:#999;background:#f2f0ea;font-weight:400}
+/* [REC-23] 백분위 카드 맨 위 규정타석 한 줄 */
+.pct-qual{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;padding:9px 0 8px;border-bottom:1px solid #eee;text-decoration:none;line-height:1.4}
+.pct-prog .pct-qual{border:0;padding-top:0}
+.pct-qual b{font-weight:800;color:#222}.pct-qual .pct-track{flex:1;margin-left:4px}
+.pct-qual.ok{color:var(--team);font-weight:800}.pct-qual.ok span{color:#555;font-weight:400}.pct-qual.ok i{font-style:normal;color:#999;margin-left:auto}
+body.fa .pct-qual.ok{color:#111}
