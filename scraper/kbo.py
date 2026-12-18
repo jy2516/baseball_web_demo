@@ -1514,7 +1514,7 @@ def main():
         try:
             d = collect_defense(k, this_year)
             if d["players"]:
-                save(out / DEFENSE, d)
+                save(out / DEFENSE, {**d, "final": season_over})
         except Exception as e:  # 수비 기록이 실패해도 세부기록은 저장
             print(f"  ! 수비 기록 수집 실패: {e}")
         print("선수 파일에 세부기록 붙이기:", ", ".join(calc.recalc(out)) or "바뀐 것 없음")
@@ -1602,6 +1602,15 @@ def main():
             print(f"  ! 세부기록 수집 실패: {e}")
     if detail and save(out / DETAIL, detail):
         changed.append(DETAIL)
+    old_def = load(out / DEFENSE)
+    if not (season_over and old_def.get("season") == this_year and old_def.get("final")):  # 끝난 시즌 수비 기록은 다시 받지 않아요
+        print("수비 기록 수집")
+        try:
+            d = collect_defense(k, this_year)
+            if d["players"] and save(out / DEFENSE, {**d, "final": season_over}):
+                changed.append(DEFENSE)
+        except Exception as e:  # 실패하면 지난번 값을 그대로 둬요
+            print(f"  ! 수비 기록 수집 실패: {e}")
 
     # 처음 받는 구단은 한 번에 max_new개까지만 (KBO 서버 부담을 나누려고요). 나머지는 다음 실행 때.
     new = [t for t in teams if not (out / "teams" / t / "players.json").exists()]

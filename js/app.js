@@ -1250,20 +1250,34 @@ function heroCols(p,isP,s){ // [순위 파일 키, 이름, 값]
   if(!s) return [];
   if(isP){const sv=s.SV||0,hd=s.HLD||0,w=s.W||0, mid=sv+hd>w?(sv>=hd?['SV','세이브',sv]:['HLD','홀드',hd]):['W','승',w];
     return [['ERA','평균자책점',fx(s.ERA??s.era,2)],mid,['SO','탈삼진',s.SO??s.so??'-'],['WHIP','WHIP',fx(s.whip,2)]]}
-  return [['AVG','타율',fx(s.AVG??s.avg,3)],['HR','홈런',s.HR??s.hr??'-'],['RBI','타점',s.RBI??s.rbi??'-'],['OPS','OPS',fx(s.ops,3)]];
+  // [REC-21] 타자: 타율·OPS는 고정, 가운데 2칸은 홈런·도루·안타·타점 중 올해 리그 순위가 높은 2개 (구단 색). 순위 파일을 못 읽으면 홈런·타점
+  const val={HR:s.HR??s.hr,SB:s.SB,H:s.H,RBI:s.RBI??s.rbi}, name={HR:'홈런',SB:'도루',H:'안타',RBI:'타점'}, id=String(p.id);
+  const rk=k=>{const d=RANKS[k];if(!d||d.season!==s.y)return null;const r=d.all.find(x=>x.id===id);return r?r.r:null};
+  const ks=['HR','SB','H','RBI'], got=ks.map(k=>[k,rk(k)]).filter(([,r])=>r!=null);
+  const pick=got.length===ks.length?got.sort((a,b)=>a[1]-b[1]||ks.indexOf(a[0])-ks.indexOf(b[0])).slice(0,2).map(([k])=>k).sort((a,b)=>ks.indexOf(a)-ks.indexOf(b)):null;
+  return [['AVG','타율',fx(s.AVG??s.avg,3)],...(pick||['HR','RBI']).map(k=>[k,name[k],val[k]??'-',!!pick]),['OPS','OPS',fx(s.ops,3)]];
+}
+const HERO_SPEC=['HR','SB','H','RBI']; // [REC-21] 타자 가운데 2칸을 고를 때 읽는 순위 파일
+function heroTable(p,isP,s,id){ // 맨 위 표 (기록 이름 줄 + 연도 | 숫자·순위). 순위가 높은 기록 칸(c)은 구단 색
+  const cols=heroCols(p,isP,s), now=s&&s.level==='1군'&&s.y===(TOP?.season||REAL?.league?.season);
+  if(!cols.length) return '';
+  const lab=`${s.y}${s.level!=='1군'?`<small>${esc(s.level)}</small>`:''}`;
+  return `<div class="hx-tbl" id="hx-tbl"><div class="h"><span></span>${cols.map(([,l,,c])=>`<span class="${c?'c':''}">${l}</span>`).join('')}</div>
+    <div class="d"><span class="y">${lab}</span>${cols.map(([k,l,v,c])=>{const inner=`<b>${v}</b><em data-rk="${k}">&nbsp;</em>`;
+      return now&&v!=='-'?`<a class="${c?'c':''}" href="#/records/rank/${k}/${esc(id)}" aria-label="${l} ${v}">${inner}</a>`:`<div class="${c?'c':''}">${inner}</div>`}).join('')}</div></div>`;
 }
 function playerHero(p,t,isP,id,on){
   const s=heroSeason(p), cols=heroCols(p,isP,s), now=s&&s.level==='1군'&&s.y===(TOP?.season||REAL?.league?.season);
   const sub=p.team==='fa'||(p.fa&&(p.no==null||p.no==='-'))?`${t.full} · ${p.pos}`:inSangmu(p)?`${SANGMU_TEAM.full} · 퓨처스 · ${p.pos} · No.${p.no}`:milDone(p)?`${t.full} · 2군 · ${p.pos}`:`${t.full} · ${p.squad} · ${p.pos} · No.${p.no}`;
   const mil=(milDone(p)?`<div class="mil-badges"><span class="mil-until">${untilOf(p)?untilOf(p)+' ':''}상무 전역</span></div>`:'')
     +(inSangmu(p)?`<div class="mil-badges"><span class="mil-on">${milPast(p)?'상무 전역':'상무 복무 중'}</span>${untilOf(p)?`<span class="mil-until">${untilOf(p)}${milPast(p)?' · 구단 복귀 전':' 전역 예정'}</span>`:''}</div>${team(p.club)?`<a class="mil-club" href="#/records/team/${p.club}">원소속 <b>${esc(team(p.club).full)}</b> ›</a>`:''}`:'');
-  const lab=s?`${s.y}${s.level!=='1군'?`<small>${esc(s.level)}</small>`:''}`:'';
-  const tbl=cols.length?`<div class="hx-tbl" id="hx-tbl"><div class="h"><span></span>${cols.map(([,l])=>`<span>${l}</span>`).join('')}</div>
-    <div class="d"><span class="y">${lab}</span>${cols.map(([k,l,v])=>{const inner=`<b>${v}</b><em data-rk="${k}">&nbsp;</em>`;
-      return now&&v!=='-'?`<a href="#/records/rank/${k}/${esc(id)}" aria-label="${l} ${v}">${inner}</a>`:`<div>${inner}</div>`}).join('')}</div></div>`:'';
+  const tbl=heroTable(p,isP,s,id);
+  // [REC-22] 타자 이름 옆 수비 포지션: KBO 수비 기록에서 올해 가장 많이 맡은 포지션 (없으면 내야수·외야수 같은 등록 포지션을 흐리게)
+  const fp=!isP&&p.fpos?.[0]?.[0], posChip=isP?'':fp?`<span class="hx-pos">${esc(fp)}</span>`:p.pos?`<span class="hx-pos na">${esc(p.pos)}</span>`:'';
+  const sub2=isP?sub:sub.replace(' · '+p.pos,'');
   return `<div class="hero hx">
       <div class="hx-top"><div class="hx-ph">${faceHtml(p)}</div>
-        <div class="hx-id"><div class="hx-nm">${esc(fullName(p.id,p.name))}</div><div class="hx-sub">${sub}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
+        <div class="hx-id"><div class="hx-nm">${esc(fullName(p.id,p.name))}${posChip}</div><div class="hx-sub">${sub2}${p.hand?' · '+esc(p.hand):''}</div>${mil}</div>
         <button class="hx-fav${on?' on':''}" aria-label="${on?'관심 선수 해제':'관심 선수로'}" onclick="fav.toggle('players','${id}');route()">${on?'✓ 관심':'+ 관심'}</button></div>
       ${tbl}
     </div>`;
@@ -1280,14 +1294,18 @@ function careerRow(p,cols){ // [REC-06] 기본 기록 표 맨 아래 통산 (KBO
   const val={g:c.G,w:c.W,era:fx(c.ERA,2),ip:c.IP,so:c.SO,avg:fx(c.AVG,3),h:c.H,hr:c.HR,rbi:c.RBI};
   return `<tr class="tot"><td>통산</td>${cols.map(([k])=>`<td>${val[k]??'-'}</td>`).join('')}</tr>`;
 }
-async function heroRanks(p,isP){ // 맨 위 표 숫자 아래 리그 순위 (비율 기록은 규정 충족 선수 중)
+async function heroRanks(p,isP){ // 맨 위 표 숫자 아래 리그 순위 (비율 기록은 규정 충족 선수 중, 못 채우면 '규정 미달')
   const s=heroSeason(p); if(!s||s.level!=='1군'||s.y!==(TOP?.season||REAL?.league?.season)) return;
-  const cols=heroCols(p,isP,s), id=String(p.id), box=document.getElementById('hx-tbl'); // 불러오는 사이 화면이 다시 그려지면 그 화면 것만 손대요
-  await Promise.all(cols.map(async([k])=>{
-    try{const d=RANKS[k]||(RANKS[k]=await getJSON('ranks/'+k+'.json'));if(d.season!==s.y)return;
-      const r=(d.rate?d.qualified:d.all).find(x=>x.id===id);
-      const el=box?.isConnected&&box.querySelector(`[data-rk="${k}"]`);if(!r||!el)return;
-      el.textContent=`${r.r}위`;}catch(e){}}));
+  const id=String(p.id), load=async k=>{try{return RANKS[k]||(RANKS[k]=await getJSON('ranks/'+k+'.json'))}catch(e){return null}};
+  if(!isP){await Promise.all(HERO_SPEC.map(load)); // 가운데 2칸을 순위로 다시 고른 표로 바꿔 끼움
+    const old=document.getElementById('hx-tbl');if(!old?.isConnected)return;
+    const tmp=document.createElement('div');tmp.innerHTML=heroTable(p,isP,s,id);if(tmp.firstElementChild)old.replaceWith(tmp.firstElementChild)}
+  const box=document.getElementById('hx-tbl'); // 불러오는 사이 화면이 다시 그려지면 그 화면 것만 손대요
+  await Promise.all(heroCols(p,isP,s).map(async([k])=>{
+    const d=await load(k); if(!d||d.season!==s.y) return;
+    const r=(d.rate?d.qualified:d.all).find(x=>x.id===id);
+    const el=box?.isConnected&&box.querySelector(`[data-rk="${k}"]`);if(!el)return;
+    if(r) el.textContent=`${r.r}위`; else if(d.rate){el.textContent='규정 미달';el.classList.add('no')}}));
 }
 
 // 다가오는 기록 기준: scraper/calc.py의 HITTER_GOALS·PITCHER_GOALS와 같아야 해요 (이름, 단위, 목표, 얼마나 남았을 때 보여줄지)
