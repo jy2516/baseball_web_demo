@@ -1,7 +1,232 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-18T08:01+09:00",
+ "updated": "2026-12-18T11:01+09:00",
  "items": [
+  {
+   "time": "2026-12-18T10:57+09:00",
+   "press": "SBS",
+   "title": "프로야구 NC, 우완 투수 알렉산더 영입…MLB 통산 7승 경력",
+   "desc": "▲ NC의 새로운 외국인 투수 알렉산더 프로야구 NC 다이노스가 2027년 마운드에 설 새 외국인 우완 투수 제이슨 알렉산더(33)를 영입했습니다. NC 구단은 18일 알렉산더와 계약금 14만 달러, 연봉 56만 달러, 옵션 20만...",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008899247&plink=ORI&cooper=NAVER",
+   "naver": "https://m.sports.naver.com/general/article/055/0001411442",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:56+09:00",
+   "press": "etoday.co.kr",
+   "title": "NC, 90만달러에 알렉산더 영입⋯\"KBO 응원 문화 경험하고 싶었다\"",
+   "desc": "이투데이=노희주 기자 | 프로야구 NC 다이노스가 미국 메이저리그(MLB)에서 통산 7승을 거둔 오른손 투수 제이슨 알렉산더(33)를 영입해 2027시즌 선발진을 보강했다. NC는 알렉산더와 계약금 14만달러, 연봉...",
+   "url": "https://www.etoday.co.kr/news/view/2662638",
+   "naver": "https://www.etoday.co.kr/news/view/2662638",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:56+09:00",
+   "press": "incheontoday.com",
+   "title": "SSG랜더스, '벤치코치' 신설··· 홍세완 타격코치 영입·봉중근 1군행",
+   "desc": "인천투데이=인투아이(INTO-AI)·김윤정 기자│인천 연고 프로야구단 SSG랜더스(대표이사 기인주)가 1군에... 이번 겨울엔 자유계약선수(FA) 구자욱과 8년 총액 308억원에 계약하고 외국인 타자도 바꾸며 전력을 보강했다....",
+   "url": "https://www.incheontoday.com/news/articleView.html?idxno=328002",
+   "naver": "https://www.incheontoday.com/news/articleView.html?idxno=328002",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:54+09:00",
+   "press": "이데일리",
+   "title": "NC, 빅리그 7승 알렉산더 영입…형은 테임즈와 대학서 한솥밥",
+   "desc": "프로야구 NC다이노스가 미국프로야구 메이저리그(MLB)에서 7승을 거둔 오른손 투수 제이슨 알렉산더(33)를 영입했다. NC는 18일 알렉산더와 계약금 14만 달러, 연봉 56만 달러, 옵션 20만 달러 등 총액 최대 90만 달러에...",
+   "url": "https://www.edaily.co.kr/News/Read?newsId=02620726645679832&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+   "naver": "https://m.sports.naver.com/kbaseball/article/018/0006427548",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:54+09:00",
+   "press": "뉴시스",
+   "title": "라일리 떠난 NC, 새 외국인 투수 알렉산더 영입…총액 90만 달러",
+   "desc": "프로야구 NC 다이노스가 새 시즌 첫 외국인 선수로 미국 출신 오른손 투수 제이슨 알렉산더(33)를 영입했다. NC는 18일 알렉산더와 계약금 14만 달러, 연봉 56만 달러, 옵션 20만 달러 등 총액 90만 달러(약 12억원)에...",
+   "url": "https://www.newsis.com/view/NISX20261218_0003914574",
+   "naver": "https://m.sports.naver.com/kbaseball/article/003/0014392136",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:52+09:00",
+   "press": "topstarnews.net",
+   "title": "NC 다이노스, 우완 투수 제이슨 알렉산더 영입…총 90만달러 계약",
+   "desc": "프로야구 NC 다이노스가 2027시즌 마운드를 책임질 새로운 외국인 선발 자원으로 우완 투수 제이슨 알렉산더(33)를 영입했다. NC 구단은 18일 알렉산더와 계약금 14만달러, 연봉 56만달러, 옵션 20만달러를 포함해 총액...",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16303858",
+   "naver": "https://www.topstarnews.net/news/articleView.html?idxno=16303858",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:52+09:00",
+   "press": "뉴스1",
+   "title": "프로야구 NC, 새 외인 투수로 'MLB 통산 7승' 알렉산더 영입",
+   "desc": "프로야구 NC 다이노스가 새 외국인 투수로 메이저리그(MLB) 통산 7승을 거둔 제이슨 알렉산더(33·미국)를 영입했다. NC는 18일 우완 알렉산더와 총액 90만 달러(계약금 14만 달러·연봉 56만 달러·옵션 20만 달러)...",
+   "url": "https://www.news1.kr/sports/baseball/6391377",
+   "naver": "https://m.sports.naver.com/kbaseball/article/421/0009352725",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:48+09:00",
+   "press": "노컷뉴스",
+   "title": "원태인·라일리 놓친 NC, 새 우완 알렉산더와 12억 계약…최고 구속 152k...",
+   "desc": "프로야구 NC가 새 외국인 투수를 영입했다. NC는 18일 \"미국 국적의 우완 제이슨 알렉산더(1993년생)과 총액 90만 달러(계약금 14만 달러 연봉 56만 달러, 옵션 20만 달러)에 계약했다\"고 밝혔다. 188cm, 102kg의 당당한...",
+   "url": "https://www.nocutnews.co.kr/news/6623914?utm_source=naver&utm_medium=article&utm_campaign=20261218104800",
+   "naver": "https://m.sports.naver.com/kbaseball/article/079/0004221697",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:39+09:00",
+   "press": "연합뉴스",
+   "title": "프로야구 NC, 우완 투수 알렉산더 영입…MLB 통산 7승 경력",
+   "desc": "프로야구 NC 다이노스가 2027년 마운드에 설 새 외국인 우완 투수 제이슨 알렉산더(33)를 영입했다. NC 구단은 18일 알렉산더와 계약금 14만달러, 연봉 56만달러, 옵션 20만달러를 합쳐 90만달러(약 12억1천만원)에...",
+   "url": "https://www.yna.co.kr/view/AKR20261218063500007?input=1195m",
+   "naver": "https://m.sports.naver.com/kbaseball/article/001/0016507167",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:34+09:00",
+   "press": "스타뉴스",
+   "title": "'FA 큰손' KT가 이렇게 조용하다니... 6명 중 이제 1명 계약, 크리스마스...",
+   "desc": "KT의 남은 FA 5명 모두 보상선수가 발생하는 A, B등급이라는 점에서 고려할 만한 선택지다. 더욱이 상당수가 전성기 때보다 입지가 좁아진 채 시장에 나왔다. 배정대는 2020년부터 3년 연속 144경기 전 경기에 출장하며...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121810291468432",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496210",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-18T10:32+09:00",
+   "press": "mhnse.com",
+   "title": "‘바보가 아닌 이상 누가 이 계약 내용을 믿을까’ 삼성 디아즈, 3할 타...",
+   "desc": "한국프로야구 삼성 외국인 타자 르윈 디아즈(30) 이야기다. 삼성은 하루 전인 17일, 외국인 투수 아리엘 후라도와 외국인 타자 디아즈의 재계약을 공식 발표했다. 후라도는 보장액 160만 달러, 인센티브 10만 달러 등 총액...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1741390",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499324",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:32+09:00",
+   "press": "스타뉴스",
+   "title": "[오피셜] '메츠행' 라일리 대체자는 페디 아닌 알렉산더, \"안정적 제구+...",
+   "desc": "NC 다이노스가 미국프로야구 메이저리그(MLB) 경험을 두루 갖춘 우완 선발 자원을 품에 안았다. NC는 18일 미국 출신 오른손 투수 제이슨 알렉산더(33)와 총액 90만 달러(계약금 14만 달러·연봉 56만 달러·옵션 20만...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121810124645367",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496208",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:24+09:00",
+   "press": "OSEN",
+   "title": "[공식발표] '대권 도전' SSG 파격 변화! 봉중근-홍세완 1군 합류, 벤치코...",
+   "desc": "프로야구 SSG 랜더스가 2027시즌을 앞두고 코칭스태프 구성을 마무리했다. SSG는 18일 1군의 투·타 균형과 경기 운영 효율성을 높이고, 1·2군 간 유기적인 전력 연계를 강화하는 데 중점을 둔 코칭스태프 개편을 단행했다고...",
+   "url": "http://www.osen.co.kr/article/G1112924947",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654978",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-18T10:18+09:00",
+   "press": "kukinews.com",
+   "title": "NC, 새 외국인 투수 알렉산더 영입…총액 90만 달러",
+   "desc": "2017년 LA 에인절스와 계약하며 프로에 입문했고 2022년 밀워키 브루어스에서 미국프로야구 메이저리그(MLB)에 데뷔했다. 이후 애슬레틱스와 휴스턴 애스트로스 등을 거쳤다. 지난해 휴스턴 소속으로 14경기(선발...",
+   "url": "https://www.kukinews.com/article/view/kuk202612180044?mtm_campaign=naver",
+   "naver": "https://www.kukinews.com/article/view/kuk202612180044?mtm_campaign=naver",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:17+09:00",
+   "press": "스포츠월드",
+   "title": "라일리 빈자리 채울까…NC, 메이저리그 출신 우완 알렉산더 품었다",
+   "desc": "프로야구 NC 알렉산더. 사진=NC다이노스 제공 “다가오는 시즌 위해 철저히 준비하고 있습니다.” NC는 18일 “미국 국적의 오른손 투수 제이슨 알렉산더를 총액 90만 달러(계약금 14만 달러 연봉 56만 달러, 옵션...",
+   "url": "https://www.sportsworldi.com/newsView/20261218505403",
+   "naver": "https://m.sports.naver.com/kbaseball/article/396/0000764070",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:14+09:00",
+   "press": "OSEN",
+   "title": "188cm 102kg 거구에 최고 152km 쾅! NC, 빅리그 7승 출신 우완 90만 달러에...",
+   "desc": "프로야구 NC 다이노스가 빅리그 통산 7승을 거둔 오른손 투수 제이슨 알렉산더를 영입하며 선발진을 보강했다. NC는 18일 알렉산더와 계약금 14만 달러, 연봉 56만 달러, 옵션 20만 달러 등 최대 총액 90만 달러에...",
+   "url": "http://www.osen.co.kr/article/G1112924944",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654975",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T10:08+09:00",
+   "press": "매일경제",
+   "title": "“안정적 제구력+땅볼 유도 능력 좋아”…NC, 새 외국인 투수로 알렉산...",
+   "desc": "2017년 LA 에인절스와 계약하며 프로 생활을 시작한 그는 미국프로야구 메이저리그(MLB) 통산 40경기(167.1이닝·선발 26경기)에서 7승 6패 평균자책점 5.54를 기록했다. 마이너리그에서는 통산 165경기(701이닝·선발...",
+   "url": "https://www.mk.co.kr/article/12237550",
+   "naver": "https://m.sports.naver.com/kbaseball/article/410/0001150561",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T09:49+09:00",
+   "press": "스타뉴스",
+   "title": "보상선수 세 번 모두 상위지명 출신 투수였다! '100억 FA' 홍창기 떠난 ...",
+   "desc": "LG는 보호선수 20인 외 선수 한 명과 보상금 10억 4000만 원을 받거나 보상선수 없이 15억 6000만 원을 받을 수 있다. 최근 LG의 보상선수 지명에서 눈에 띄는 건 선수들의 면면이다. 지난 5년간 세 차례 보상선수를...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121809342315273",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496196",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-18T09:46+09:00",
+   "press": "OSEN",
+   "title": "삼성 협상력 이 정도였나…‘오타니 킬러’ 연봉 동결→50홈런 슬러거 ...",
+   "desc": "일본 언론이 ‘오타니 킬러’ 아리엘 후라도와 재계약한 프로야구 삼성 라이온즈의 협상력에 주목했다. 일본 스포츠 매체 ‘풀카운트’는 지난 17일 ‘오타니 쇼헤이 킬러의 연봉 동결, 일본에 에이스를 빼앗긴 한국...",
+   "url": "http://www.osen.co.kr/article/G1112924934",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654969",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T09:27+09:00",
+   "press": "OSEN",
+   "title": "한화에선 슈퍼 에이스였는데…‘빅리그 복귀전 2⅓이닝 만에 무릎 부상...",
+   "desc": "지난해 프로야구 한화 이글스의 슈퍼 에이스로 활약하며 KBO리그를 평정했으나 메이저리그 복귀 후 단... KBO리그에서 최고의 한 해를 보내고 토론토와 3년 총액 3000만 달러에 계약하며 빅리그 복귀의 꿈을 이뤘으나 뜻하지...",
+   "url": "http://www.osen.co.kr/article/G1112924932",
+   "naver": "https://m.sports.naver.com/wbaseball/article/109/0005654964",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T09:18+09:00",
+   "press": "일간스포츠",
+   "title": "최근 세 번 모두 투수였다, '홍창기 보상선수' LG의 이번 선택은",
+   "desc": "홍창기(33·KIA 타이거즈)를 떠나보낸 LG 트윈스가 보상선수 지명을 앞두고 있다. 최근 세 차례 자유계약선수(FA) 이적에 따른 보상선수로 모두 투수를 데려온 LG가 이번에도 같은 선택을 할지 관심이 쏠린다. KIA는...",
+   "url": "https://isplus.com/article/view/isp202612180013",
+   "naver": "https://m.sports.naver.com/kbaseball/article/241/0003547368",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-18T09:17+09:00",
+   "press": "스포츠조선",
+   "title": "'역대급 명곡' 홍창기 응원가는 어떻게 되나? 원곡자 \"팬분들 생각이 중...",
+   "desc": "프로야구 응원가 중 명곡으로 꼽히는 홍창기 응원가는 어떻게 될까. 원곡자 홍경민은 팬들의 생각이 중요할... KIA는 지난 10일 홍창기 영입을 공식 발표했다. 이제 더이상 줄무늬 유니폼을 입은 홍창기를 볼 수 없게 된만큼...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-18/202612180100106990008204",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004476208",
+   "query": "프로야구 공식발표"
+  },
+  {
+   "time": "2026-12-18T08:37+09:00",
+   "press": "경향신문",
+   "title": "‘푸른 피 에이스’ 원태인 에세이 단숨에 3위···연말에도 하루키는...",
+   "desc": "이어 프로야구 삼성 라이온즈 원태인 선수를 다룬 에세이 <라이온즈 블루 그 자체>는 3위로 진입했다. 이 책은 삼성이 지난 6일 자유계약선수(FA) 원태인과 4년 총액 195억원에 계약했다는 소식과 함께 소셜미디어에서...",
+   "url": "https://www.khan.co.kr/article/202612180837001",
+   "naver": "https://n.news.naver.com/mnews/article/032/0003489813?sid=103",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T08:14+09:00",
+   "press": "OSEN",
+   "title": "'아무리 GG 포수 있다지만' FA 최재훈, 장기전 불가피? 한화도 베테랑은...",
+   "desc": "프로야구 한화 이글스의 안방을 지켜온 베테랑 포수 최재훈의 두 번째 FA 계약이 좀처럼 속도를 내지 못하고 있다. 2017년 트레이드를 통해 한화 유니폼을 입은 최재훈은 2021시즌 종료 후 첫 FA 자격을 얻었다. 계약기간 5년...",
+   "url": "http://www.osen.co.kr/article/G1112924900",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005654942",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-18T08:01+09:00",
+   "press": "노컷뉴스",
+   "title": "삼성 원태인 에세이 단숨에 3위…하루키 '가호' 8주째 정상[베스트셀러...",
+   "desc": "무라카미 하루키의 소설 '가호'가 8주 연속 베스트셀러 정상을 지킨 가운데 프로야구 삼성 라이온즈 투수... 성장하기까지의 야구 인생과 내면을 담은 에세이다. 원태인의 자유계약선수(FA) 계약 소식과 맞물려...",
+   "url": "https://www.nocutnews.co.kr/news/6623779?utm_source=naver&utm_medium=article&utm_campaign=20261218080059",
+   "naver": "https://n.news.naver.com/mnews/article/079/0004221621?sid=103",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-18T08:00+09:00",
    "press": "뉴시스",
@@ -28,6 +253,15 @@
    "url": "https://www.newsis.com/view/NISX20261217_0003913997",
    "naver": "https://m.sports.naver.com/kbaseball/article/003/0014391608",
    "query": "보상선수"
+  },
+  {
+   "time": "2026-12-18T08:00+09:00",
+   "press": "연합뉴스",
+   "title": "[베스트셀러] 하루키 '가호'·정재승 '서늘한 대화', 양강 구도",
+   "desc": "이어 프로야구 삼성 라이온즈 원태인 선수를 다룬 에세이 '라이온즈 블루 그 자체'가 3위로 진입했다. 이 책은 삼성이 지난 6일 자유계약선수(FA) 원태인과 4년 총액 195억원에 계약했다는 소식과 함께 소셜미디어에서...",
+   "url": "https://www.yna.co.kr/view/AKR20261217138800005?input=1195m",
+   "naver": "https://n.news.naver.com/mnews/article/001/0016506781?sid=103",
+   "query": "프로야구 계약"
   },
   {
    "time": "2026-12-18T07:42+09:00",
@@ -5581,24 +5815,6 @@
    "url": "http://www.osen.co.kr/article/G1112922149",
    "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652245",
    "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-11T10:06+09:00",
-   "press": "스포츠경향",
-   "title": "“타격 보강” 외친 두산, 구자욱·홍창기 영입 무산…대안 있나",
-   "desc": "프로야구 두산이 내년 시즌 타격 보강을 위한 가장 확실한 해법으로 외부 FA 영입을 추진했으나 무산됐다. 구자욱과 홍창기를 모두 놓친 두산은 외국인 타자 영입과 트레이드를 통한 타선 반등을 노린다는 방침이다. 두산...",
-   "url": "https://sports.khan.co.kr/article/202612111004013?pt=nv",
-   "naver": "https://m.sports.naver.com/kbaseball/article/144/0001154462",
-   "query": "프로야구 트레이드"
-  },
-  {
-   "time": "2026-12-11T09:43+09:00",
-   "press": "OSEN",
-   "title": "‘100억’ 홍창기 떠난 LG 외야 수비 괜찮나요, 박해민의 솔직 심정…“...",
-   "desc": "프로야구 LG 트윈스는 FA 홍창기를 떠나보냈다. LG는 홍창기의 공백이 공수에서 드러날 것이다. KIA... 체결했다고 공식발표했다. 올해 FA 시장에서 구자욱(SSG 8년 308억 원), 원태인(삼성, 4년 195억 원)에 이어 3번째 100억대...",
-   "url": "http://www.osen.co.kr/article/G1112922115",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652226",
-   "query": "프로야구 공식발표"
   }
  ]
 }
