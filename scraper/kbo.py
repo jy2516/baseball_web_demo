@@ -1041,6 +1041,42 @@ def collect_detail(k, this_year):
     return out
 
 
+# ---------- KBO 공식 수비 기록 (data/defense.json) ----------
+#   기록실 수비 기록 표: 선수마다 맡은 포지션별로 한 줄씩 (포지션·경기·선발·수비 이닝·실책 등, 머리글은 KBO 표 그대로 저장)
+#   구단 10개 × 1~2쪽. 같은 선수가 여러 포지션을 맡았으면 줄을 모두 모아요.
+DEFENSE = "defense.json"
+DEFENSE_PAGE = "/Record/Player/Defense/Basic.aspx"
+
+
+def collect_defense(k, this_year):
+    first = k.get(DEFENSE_PAGE)
+    doc = soup(first)
+    season = doc.select_one("select[name$='ddlSeason'] option[selected]")
+    if season and num(season.get("value")) != this_year:
+        raise RuntimeError(f"수비 기록 시즌이 {season.get('value')}년이에요 (올해 {this_year}년)")
+    selects = [sel.get("name", "").replace(P, "") for sel in doc.select("form select")]
+    table = doc.find("table")
+    head = [th.get_text(strip=True) for th in table.find("thead").find_all("th")] if table and table.find("thead") else []
+    out, seen = {}, set()
+    for code, (kbo_code, _) in TEAMS.items():
+        html = k.postback(DEFENSE_PAGE, first, {"__EVENTTARGET": P + "ddlTeam$ddlTeam", P + "ddlTeam$ddlTeam": kbo_code})
+        pages = 0
+        while True:
+            rows, nxt = parse_detail(html)
+            for pid, rec in rows:
+                key = (pid, rec.get("POS"), rec.get("team"))
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.setdefault(pid, []).append(rec)
+            pages += 1
+            if not nxt or pages >= 5:
+                break
+            html = k.postback(DEFENSE_PAGE, html, {"__EVENTTARGET": P + f"ucPager$btnNo{nxt}"})
+    print(f"  수비 기록 {len(out)}명 (머리글: {' '.join(head)})")
+    return {"season": this_year, "head": head, "selects": selects, "players": out, "source": BASE + DEFENSE_PAGE}
+
+
 # 홈 화면 순위표. 누적 기록(승·홈런·도루)은 KBO가 전체 선수로 매긴 순위를 그대로,
 # 비율 기록(평균자책·OPS·9이닝당 탈삼진)은 규정 충족 선수만으로 순위를 매겨요 (KBO 방식과 같아요).
 TOP_N = 10
@@ -1441,6 +1477,8 @@ def main():
     ap.add_argument("--park-budget", type=int, default=1500, help="구장별 기록: 한 번 실행에 보낼 최대 요청 수")
     ap.add_argument("--park-minutes", type=int, default=25, help="구장별 기록: 한 번 실행에 쓸 최대 시간(분)")
     ap.add_argument("--parks-only", action="store_true", help="구장별 기록만 모아요 (저장해 둔 선수·일정 파일 기준)")
+    ap.add_argument("--extra-only", action="store_true",
+                    help="세부기록(XR·GPA·선발 등)과 수비 기록만 받아 저장해 둔 선수 파일에 붙여요 (선수 기록은 다시 받지 않아요)")
     args = ap.parse_args()
     teams = args.team or ["lg"]
     for t in teams:
@@ -1459,6 +1497,27 @@ def main():
                               for d, day in games.items() if d.startswith(str(this_year)))
         print("구장별 기록 수집", "(비시즌)" if season_over else "(시즌 중)")
         collect_parks(k, out, this_year, season_over, now, args.park_budget, args.park_minutes)
+        return
+
+    if args.extra_only:  # 요청 30~40번 안팎: 세부기록 표 2종 + 수비 기록 표, 구단별로
+        this_year = load(out / "league.json").get("season") or now.year
+        today = now.date().isoformat()
+        games = load(out / "schedule.json").get("games", {})
+        season_over = not any(d >= today and any(g["score"] is None and g["note"] is None for g in day)
+                              for d, day in games.items() if d.startswith(str(this_year)))
+        print("세부기록 수집 (세부기록·수비만)")
+        got = collect_detail(k, this_year)
+        if got["hitter"] or got["pitcher"]:
+            save(out / DETAIL, {"season": this_year, "final": season_over, **got,
+                                "source": {kind: BASE + path for kind, path in DETAIL_PAGES.items()}})
+        print("수비 기록 수집")
+        try:
+            d = collect_defense(k, this_year)
+            if d["players"]:
+                save(out / DEFENSE, d)
+        except Exception as e:  # 수비 기록이 실패해도 세부기록은 저장
+            print(f"  ! 수비 기록 수집 실패: {e}")
+        print("선수 파일에 세부기록 붙이기:", ", ".join(calc.recalc(out)) or "바뀐 것 없음")
         return
 
     print("순위 수집")
