@@ -1,7 +1,52 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-19T20:01+09:00",
+ "updated": "2026-12-19T23:01+09:00",
  "items": [
+  {
+   "time": "2026-12-19T22:41+09:00",
+   "press": "마이데일리",
+   "title": "홍창기만 LG 떠나는 게 아니다? '韓 최초' 명곡도 KIA 향할까…대만도 궁...",
+   "desc": "홍창기는 지난 10일 KIA와 4년 총액 100억원의 FA 계약을 맺었다. LG 트윈스는 보상선수로 내야수 박민을... 프로야구 선수 응원가 중 최초로 노래방에 등록됐다. 단순히 등록을 넘어 3주 만에 10만회 이상 재생될 만큼 많은...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121915395197498",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004134499",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T22:12+09:00",
+   "press": "jemin.com",
+   "title": "'MLB 172승' 카라스코·클레빈저, KBO 떠나 대만 CPBL행 추진…LG·NC 외인...",
+   "desc": "출처: LG 트윈스 올해 KBO리그에서 뛰었던 메이저리그 출신 우완 투수 두 명이 대만프로야구(CPBL) 진출을... 구단과 계약 논의가 합의에 근접했다고 전했다. 협상 상대는 웨이취안 드래곤스로 알려졌다. 클레빈저 역시...",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=853336",
+   "naver": "https://www.jemin.com/news/articleView.html?idxno=853336",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T21:40+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "'잠실구장 항공샷→땡큐 LG!' 작별인사 낭만적이었는데→아시아에 다시...",
+   "desc": "구단과 계약 조건을 논의하고 있으며, 협상은 합의에 근접한 것으로 알려졌다\"며 \"네티즌들은 카라스코의 SNS 계정을 찾아냈는데, 그가 대만프로야구 웨이취안 드래곤스 공식 인스타그램 계정을 팔로우하고 있는...",
+   "url": "https://www.xportsnews.com/article/2230436",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002091370",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T21:05+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "연봉 3억인데 용돈 고작 '월 83만원'…日 야구 신성, 500% 인상률 찍고 ...",
+   "desc": "일본프로야구(NPB) 세이부 라이온즈의 20세 유망주 시노하라 히비키가 일본 야구의 전설 마쓰자카... 일본 매체 '닛칸스포츠'는 19일(한국시간) \"세이부가 18일 소속 선수 전원과 계약 갱신을 마쳤다\"라며 \"고졸 2년...",
+   "url": "https://www.xportsnews.com/article/2230461",
+   "naver": "https://m.sports.naver.com/wbaseball/article/311/0002091366",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T20:41+09:00",
+   "press": "OSEN",
+   "title": "\"'RESPECT' 문신으로 가치관 표현, 성실하다\" 日 매체도 칭찬 일색...'페...",
+   "desc": "일본프로야구 지바롯데 마린스와 총액 250만 달러 규모(현지 추정)의 거액의 계약을 체결했다. 일본프로야구에서도 인정 받은 성실성이다. 삼성으로서는 마타의 부상 리스크가 걱정이지만 워크에식, 인성 등에서는...",
+   "url": "http://www.osen.co.kr/article/G1112925342",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655397",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-19T19:30+09:00",
    "press": "마이데일리",
