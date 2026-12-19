@@ -13,6 +13,7 @@
         FIP·피BABIP(obabip)·이닝당/타자당 투구수(pip·ppb)·QS 비율(qspct)  ← 올해 1군만
   KBO 공식 세부기록 값(XR·GPA·땅볼/뜬공 등, metrics.js의 src "kbo")은 계산하지 않고 그대로 옮겨 와요 (merge_detail)
   다가오는 기록 남은 수 = 목표 − 공식 통산 기록
+  [PB-09] 구장 득점 파크팩터(pf_r) = 최근 3시즌 정규시즌 경기 결과로 (park_factors)
 
 데이터를 다시 계산만 하려면 (수집 없이): python scraper/calc.py --recalc data
 """
@@ -443,3 +444,60 @@ if __name__ == "__main__":
         print("바뀐 파일:", ", ".join(recalc(sys.argv[2])) or "없음")
     else:
         sys.exit("사용: python scraper/calc.py --recalc data")
+
+
+# ---------- [PB-09] 구장 득점 파크팩터 ----------
+# 식(js/metrics.js park.pf_r): (이 구장 경기의 경기당 양 팀 득점) ÷ (이 구장 홈팀의 원정경기 경기당 양 팀 득점) × 100
+# 참고: 이영재·박성희(2022, 한국체육과학회지 31(4)) 논문의 ESPN식 파크팩터. 기준값은 100 (MLB 사이트들과 같게, 정연 결정 2026-12-19)
+# 논문의 '다섯 지표 평균'과 3루타 파크팩터는 쓰지 않아요 (표본이 적어 크게 튀어요).
+PF_YEARS = 3
+# 구장이 새로 지어졌거나 크기가 바뀐 해. 그 전 시즌은 섞지 않아요 (대전: 한화생명볼파크 개장, 사직: 담장 높이·거리 변경)
+PARK_SINCE = {"대전": 2025, "사직": 2022}
+TEAM_CODES = {"lg", "doosan", "kia", "samsung", "lotte", "hanwha", "ssg", "nc", "kt", "kiwoom"}
+
+
+def _runs(score):
+    a, b = score.split(":")
+    return int(a) + int(b)
+
+
+def park_factors(seasons, this_year):
+    """seasons: {"2024": {"games": {날짜: [[away, home, score, stadium], …]}}, …} (kbo.collect_park_games)
+    구단마다 그 시즌 홈경기를 가장 많이 한 구장을 홈구장으로 봐요 (청주·울산·포항 같은 제2구장 경기는 빼요).
+    올해 홈구장인 구장만 내보내요 (옛 대전 '한밭' 같은 구장은 빼요)."""
+    per_year = {}
+    for y, sd in seasons.items():
+        games = [g for day in sd.get("games", {}).values() for g in day
+                 if g[2] and g[0] in TEAM_CODES and g[1] in TEAM_CODES]
+        cnt = {}
+        for a, h, sc, st in games:
+            cnt.setdefault(h, {}).setdefault(st, 0)
+            cnt[h][st] += 1
+        main = {t: max(c, key=c.get) for t, c in cnt.items()}
+        parks = {}
+        for t, p in main.items():
+            parks.setdefault(p, set()).add(t)
+        rows = {}
+        for p, teams in parks.items():
+            home = [g for g in games if g[3] == p and g[1] in teams]
+            road = [g for g in games if g[0] in teams and g[3] != p]
+            rows[p] = {"teams": sorted(teams), "hg": len(home), "hr": sum(_runs(g[2]) for g in home),
+                       "rg": len(road), "rr": sum(_runs(g[2]) for g in road)}
+        per_year[int(y)] = {"games": len(games), "parks": rows}
+    latest = max((y for y in per_year if per_year[y]["parks"]), default=None)
+    out = {"season": this_year, "years": sorted(per_year), "games": {str(y): v["games"] for y, v in sorted(per_year.items())},
+           "parks": {}}
+    if latest is None:
+        return out
+    for p, cur in per_year[latest]["parks"].items():
+        ys = [y for y in sorted(per_year) if p in per_year[y]["parks"] and y >= PARK_SINCE.get(p, 0)
+              and per_year[y]["parks"][p]["hg"] and per_year[y]["parks"][p]["rg"]]
+        if not ys:
+            continue
+        t = {k: sum(per_year[y]["parks"][p][k] for y in ys) for k in ("hg", "hr", "rg", "rr")}
+        pf = lambda r: round(r["hr"] / r["hg"] / (r["rr"] / r["rg"]) * 100)
+        out["parks"][p] = {"teams": cur["teams"], "years": ys, "pf_r": pf(t),
+                           "per": {str(y): pf(per_year[y]["parks"][p]) for y in ys},
+                           "home_rpg": round(t["hr"] / t["hg"], 2), "road_rpg": round(t["rr"] / t["rg"], 2),
+                           "home_g": t["hg"], "road_g": t["rg"]}
+    return out
