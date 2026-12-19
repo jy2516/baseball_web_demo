@@ -67,9 +67,9 @@
     // [REC-25] 규정 진행 막대: 왼쪽 위 = 내 이닝·타석, 오른쪽 끝 = 규정 (슬래시 없이 단위로 읽힘)
     const prog=`<div class="pct-qual pct-qd"><div class="t"><b>${shown}${unit}</b><span>규정 ${need}${unit}</span></div><span class="pct-track"><i style="width:${Math.min(100,have/need*100)}%"></i></span></div>`;
     const qual=!wide?'':LEADERS[kind]?.[p.id]?`<a class="pct-qual ok" href="#/records/qual/${kind}/${id}">✓ 규정${unit} 충족<span>${shown}${unit}</span><i>›</i></a>`:prog;
-    if(!me){ // 비교군에 못 듦: 진행도만 (강점·약점 줄도 없음)
-      return head+`<div class="pct-prog">${prog}
-        <div class="note" style="margin-top:6px">${wide?`${min}(경기 수 × ${kind==='pitcher'?'1.25':'2.1'})${kind==='pitcher'?'를':'을'} 넘으면 막대로 비교`:'규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음'}</div></div>`;
+    if(!me){ // 비교군에 못 듦: 진행도만 (강점·약점 줄도 없음). 막대가 없으니 '리그 백분위' 제목 줄도 빼요 (2026-12-19 정연)
+      return `<div class="pct-prog">${prog}
+        <div class="note" style="margin-top:6px">${wide?`${min}(경기 수 × ${kind==='pitcher'?'1.25':'2.1'})${kind==='pitcher'?'를':'을'} 넘으면 리그 백분위 막대로 비교`:'리그 백분위는 규정을 채운 선수끼리만 비교해서, 규정 미달 선수는 막대 없음'}</div></div>`;
     }
     const n=cnt, rows=ITEMS[kind].filter(([,lab])=>!(grp==='불펜'&&lab==='이닝')).map(([grp,lab,get,dir,d])=>{
       const all=Object.values(pool).map(get).filter(v=>v!=null), v=get(me), pc=pctile(v,all,dir);
