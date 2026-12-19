@@ -1,7 +1,142 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-19T08:00+09:00",
+ "updated": "2026-12-19T11:01+09:00",
  "items": [
+  {
+   "time": "2026-12-19T11:00+09:00",
+   "press": "sisajournal.com",
+   "title": "'효자 용병' 붙잡아라…비상 걸린 구단들",
+   "desc": "올해 삼성의 한국시리즈 우승을 도운 크리스 페덱이 일본프로야구 지바 롯데로 떠난 게 한 예다. 빅리그 계약을 기다리던 선수가 직장폐쇄 탓에 아시아로 눈을 돌리면 영입 기회도 생긴다. 2021년 메이저리그...",
+   "url": "https://www.sisajournal.com/news/articleView.html?idxno=397804",
+   "naver": "https://m.sports.naver.com/general/article/586/0000144709",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T11:00+09:00",
+   "press": "스포츠조선",
+   "title": "손가락을 포기한 프랜차이즈 스타, 총액 100억 확실히 대우했다...강속 ...",
+   "desc": "선수가 원하던 4년 계약을 채워줬고, 금액도 기록 대비 섭섭지 않게 대우했다. 옵션이 12억원 있다고 하지만... FA B등급으로 보상이 있으니, 그에게 관심있는 팀이 있더라도 선뜻 손을 내밀지 못하고 있다. 결국 두산 잔류...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-19/202612190100110760008500",
+   "naver": "https://m.sports.naver.com/general/article/076/0004476414",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T10:41+09:00",
+   "press": "OSEN",
+   "title": "日 1군 ERA 2.65 찍은 27세 우완, 왜 요미우리 대신 삼성 선택했을까",
+   "desc": "일본 프로야구에서 활약한 외국인 투수 브라이언 마타를 새 식구로 맞이했다. 원소속 구단인 요미우리 자이언츠도 재계약을 추진했던 투수다. 일본 스포츠 매체 ‘스포니치 아넥스’는 19일 마타의 삼성행 소식을...",
+   "url": "http://www.osen.co.kr/article/G1112925175",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655218",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T10:06+09:00",
+   "press": "jemin.com",
+   "title": "'ML 7승' 알렉산더·'30홈런' 줄리엔…NC, 2027 외국인 투타 듀오 영입",
+   "desc": "NC 다이노스와 입단 계약을 체결한 제이슨 알렉산더(왼쪽)와 에드워드 줄리엔. 출처: NC 다이노스 프로야구 NC 다이노스가 2027시즌을 함께할 새 외국인 투수와 내야수를 하루에 모두 확정했다. NC는 18일 미국...",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=853158",
+   "naver": "https://www.jemin.com/news/articleView.html?idxno=853158",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:58+09:00",
+   "press": "엑스포츠뉴스",
+   "title": "마타 부상 리스크, 삼성도 알고 있다…이종열 단장 \"메디컬 문제 없어,...",
+   "desc": "일본프로야구(NPB)에서 경쟁력을 인정받은 구위가 충분히 KBO리그에서 통할 것으로 기대 중이다. 일각에서 우려하는 인저리 프론 역시 큰 문제가 없을 것으로 보고 있다. 삼성은 지난 18일 마타와 계약금 10만달러, 연봉...",
+   "url": "https://www.xportsnews.com/article/2230368",
+   "naver": "https://m.sports.naver.com/kbaseball/article/311/0002091288",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:49+09:00",
+   "press": "mhnse.com",
+   "title": "美도 주목한 삼성 디아즈 계약, 전 경기 출전에 129타점인데 ‘20만 달러...",
+   "desc": "메이저리그(MLB) 이적시장 소식을 전문적으로 다루는 미국 매체 ‘MLB 트레이드 루머스’는 19일(한국시간) 삼성의 두 외국인 선수 재계약 소식을 전하며 이들의 미국 시절 이력과 한국프로야구에서의 성공을...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1742484",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499510",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:41+09:00",
+   "press": "OSEN",
+   "title": "꽃감독이 아낀 1R 내야수, 보상선수로 LG행...슈퍼스타 3루수 대안 사라...",
+   "desc": "KIA 타이거즈 내야수 박민(26)이 보상선수로 LG 유니폼을 입는다. LG는 지난 18일 KIA와 4년 100억 원에 계약한 FA 홍창기의 보상선수로 내야수 박민을 낙점했다고 공식발표했다. 마땅한 투수가 없자 내야수 가운데 가장...",
+   "url": "http://www.osen.co.kr/article/G1112925161",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655204",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T09:41+09:00",
+   "press": "마이데일리",
+   "title": "이래서 평생 못 펴는 손가락 감수했나, 종신 두산으로 남은 사나이의 진...",
+   "desc": "팬들에게 의미가 큰 선수다. 소위 90즈라 불리는 허경민, 박건우는 팀을 떠났다. 양의지마저 한때 NC... 미래는 알 수 없지만, 보상금 규모와 현실적인 추세를 고려할 때 두산에서 유니폼을 벗을 것으로 보인다. 계약이...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121908590241831",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004134407",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T09:11+09:00",
+   "press": "OSEN",
+   "title": "KBO에서 얼마나 잘했으면…50홈런 158타점 괴물 타자, 美 언론도 빅리그...",
+   "desc": "미국 스포츠 매체 ‘스포팅 뉴스’는 19일(이하 한국시간) 프로야구 삼성과 네 번째 시즌을 함께하게 된 디아즈의 재계약 소식을 전하며 KBO리그에서 거둔 성과를 집중 조명했다. 2020년부터 2022년까지 마이애미...",
+   "url": "http://www.osen.co.kr/article/G1112925172",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655196",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:10+09:00",
+   "press": "데일리안",
+   "title": "메이저리그 멈춰 세운 샐러리캡…한국 스포츠는 얼마까지 쓰나",
+   "desc": "프로야구는 2023년 경쟁균형세를 도입했다. 외국인과 신인 선수를 제외한 연봉 상위 40명이 산정 대상이며 계약금과 옵션도 반영된다. 제재를 감수하면 상한액을 넘길 수 있다는 점에서 하드캡과 다르다. 올해 KBO리그...",
+   "url": "https://www.dailian.co.kr/news/view/1729310/?sc=Naver",
+   "naver": "https://m.sports.naver.com/general/article/119/0003168259",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:10+09:00",
+   "press": "jemin.com",
+   "title": "FA 총액 879억 원…사상 첫 '1,000억 시대' 눈앞",
+   "desc": "SSG 랜더스와 8년 308억 원에 계약한 구자욱이 10일 인천에서 열린 입단 기자회견에서 포즈를 취하고 있다. 출처: SSG 랜더스 프로야구 FA 시장이 사상 첫 '1,000억 원 시대'를 눈앞에 뒀다. 18일 두산 베어스가...",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=853141",
+   "naver": "https://www.jemin.com/news/articleView.html?idxno=853141",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T09:04+09:00",
+   "press": "스타뉴스",
+   "title": "37세 박해민에게 '또' 맡길 수만은 없다... 홍창기 보상선수까지 결정한...",
+   "desc": "LG는 18일 프리에이전트(FA) 자격을 얻어 KIA 타이거즈로 이적한 홍창기(33)의 보상선수로 내야수 박민(25)을 지명했다. 최근 세 차례 FA 보상선수로 모두 투수를 택했던 LG가 이번에는 내야 수비 강화에 초점을 맞췄다....",
+   "url": "https://www.starnewskorea.com/sports/2026/12/19/2026121814443735783",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496395",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T08:43+09:00",
+   "press": "스타뉴스",
+   "title": "'타율 0.259 vs 0.234' 그래도 김혜성 탈락? 美 매체 \"다저스, 수비 상위...",
+   "desc": "또한 김혜성은 한국프로야구(KBO) 시절 2루수와 유격수와 2루수에서 모두 골든글러브를 수상한 선수이고... 다저스가 2027시즌 종료 후 김혜성의 2년 구단 옵션 행사 여부를 결정해야 하기 때문에 사실상 '계약 마지막 해...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/19/2026121908390680725",
+   "naver": "https://m.sports.naver.com/wbaseball/article/108/0003496392",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T08:12+09:00",
+   "press": "mhnse.com",
+   "title": "박진만 감독 \"최형우·강민호 은퇴? 생각해 본 적 없다\"…삼성 왕조의 ...",
+   "desc": "오히려 현재의 계약 기간이 끝난 뒤에도 두 선수가 삼성 유니폼을 입고 있었으면 하는 바람을 갖고 있다.... 아무리 좋은 성적을 내더라도 나이 많은 선수의 미래까지 보장해 주지 않는 한국 프로야구의 현실을 누구보다 잘...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1742444",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499497",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T08:10+09:00",
+   "press": "마이데일리",
+   "title": "박민 사라진 KIA 내야, 김도영도 3년 더 뛰면 ML행…이대호가 극찬했던...",
+   "desc": "LG 트윈스의 홍창기 보상선수는 내야수 박민(25)이다. 박민의 LG행은, KIA의 유격수 1번 백업이 사라지는 걸 의미한다. 이범호 감독은 올 시즌을 치르면서 유격수 백업으로 박민을 가장 많이 활용했다. 경기 후반 지키는...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121904141540925",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004134393",
+   "query": "보상선수"
+  },
   {
    "time": "2026-12-19T08:00+09:00",
    "press": "뉴시스",
@@ -7551,15 +7686,6 @@
    "desc": "재계약했다고 공식 발표했다. 앞서 빅터 레이예스(32), 아시아쿼터 투수 이이무라 쇼타(28)와 각각 180만... 최근 미국프로야구 메이저리그(MLB)의 직장폐쇄(락아웃)로 불확실성이 커진 것도 한몫했다. 이택근 단장은 11일...",
    "url": "https://www.starnewskorea.com/sports/2026/12/12/2026121214561999859",
    "naver": "https://m.sports.naver.com/kbaseball/article/108/0003494963",
-   "query": "프로야구 공식발표"
-  },
-  {
-   "time": "2026-12-12T08:13+09:00",
-   "press": "OSEN",
-   "title": "구자욱 308억 이적 이런 후폭풍이! 아끼던 후배와 생이별 날벼락→삼성...",
-   "desc": "프로야구 삼성 라이온즈는 지난 11일 저녁 “FA 계약을 통해 SSG로 이적한 구자욱의 보상선수로 왼손투수 박시후(25)를 선택했다”라고 공식 발표했다. 삼성은 박시후와 함께 구자욱의 직전 시즌 연봉(5억 원)의 200%인...",
-   "url": "http://www.osen.co.kr/article/G1112922408",
-   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005652496",
    "query": "프로야구 공식발표"
   }
  ]
