@@ -29,7 +29,10 @@ const seasonTag=(s,t)=>s.level==='퓨처스'?' <small class="muted">퓨처스</s
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
 const clubOf=p=>p&&(p.club||p.team);
 /* [DATA-00] 실제 데이터가 없을 때 빈 칸에 쓰는 안내 (가짜 값은 절대 채우지 않음). DATA_STATE는 real.js */
-const dataMsg=what=>`<p class="muted data-msg">${typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?`${what} 불러오지 못함 · 새로고침 해 보기`:`${what} 불러오는 중…`}</p>`;
+// [UX-11] 불러오지 못함: 문구는 가운데, 그 아래에 '다시 불러오기' · '홈으로 가기' 두 버튼 (2026-12-19 정연)
+// inline = 홈 화면 안의 한 칸(순위·순위 레이스). 칸마다 같은 버튼이 되풀이되지 않게 문구만 (맨 위 배지가 '불러오기 실패'를 알려요)
+const failMsg=(what,inline)=>inline?`<p class="muted data-msg inline">${what}</p>`:`<div class="data-msg fail"><p class="muted">${what}</p><div class="fail-act"><button type="button" class="btn-retry" onclick="location.reload()">다시 불러오기</button><a class="btn-home" href="#/home">홈으로 가기</a></div></div>`;
+const dataMsg=(what,inline)=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?failMsg(what+' 불러오지 못함',inline):`<p class="muted data-msg${inline?' inline':''}">${what} 불러오는 중…</p>`;
 const dataOk=()=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='ok';
 const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
 const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
@@ -84,7 +87,25 @@ function page(title,html,{tab,back=false,teamCode=null,menu=false}={}){
   setTheme(teamCode);
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
 }
-$back.onclick=()=>history.back();
+// [UX-11] ‹ 버튼: 큐런 안에서 들어온 화면이면 뒤로가기, 공유 링크 등으로 바로 들어온 화면이면 한 단계 위 화면으로 (사이트 밖으로 나가지 않게)
+// navD = 이 탭에서 큐런 안으로 몇 번 들어왔는지. 방문 기록(history.state)에 같이 적어 두고, 뒤로·앞으로 갈 때 그 값을 다시 읽어요
+let navD=history.state?.d??0, navLen=history.length;
+if(history.state?.d==null) history.replaceState({...history.state,d:0},'');
+function navTrack(){
+  if(history.state?.d!=null) navD=history.state.d;          // 뒤로·앞으로: 적어 둔 값
+  else{ if(history.length>navLen) navD++;                     // 새 화면으로 들어옴 (location.replace는 기록 수가 그대로라 그대로 둠)
+    history.replaceState({...history.state,d:navD},'') }
+  navLen=history.length;
+}
+function upHash(){ // 한 단계 위 화면
+  const [, a, b, c]=(location.hash||'#/home').split('/');
+  if(a==='records') return '#/records';
+  if(a==='playbook') return b&&c&&b!=='at'?'#/playbook/'+b:'#/playbook';
+  if(a==='games') return '#/games';
+  if(a==='more') return '#/more';
+  return '#/home';
+}
+$back.onclick=()=>navD>0?history.back():location.replace(upHash());
 
 /* ---------- 홈 ---------- */
 /* [UX-01] 첫 화면 설정 카드: 구단 엠블럼을 바로 깔아 두고, 누르면 페이지 이동 없이 그 자리에서 관심 보드로 바뀜. 순서는 ABC → 가나다 */
@@ -121,7 +142,7 @@ function home(){ // [HOME-01]
     ${xs?`<h2 id="sec-standings">${xs.season} 시범경기 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>무</th><th>승률</th></tr>
       ${xs.rows.map(s=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${s.rank}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${s.pct.toFixed(3)}</td></tr>`).join('')}
-    </table></div>`:!STANDINGS.length?`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위')}</div>`:`<h2 id="sec-standings">KBO 순위</h2>
+    </table></div>`:!STANDINGS.length?`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위',true)}</div>`:`<h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>`}
@@ -245,7 +266,7 @@ function raceData(){
 }
 function raceHtml(){
   const R=raceData();
-  if(!R||RACE===undefined)return dataMsg('순위');
+  if(!R||RACE===undefined)return dataMsg('순위',true);
   if(!R.pts.length)return `<p class="muted rc-empty">개막일부터 출발!</p>`;
   const last=R.pts.at(-1).rows,codes=TEAMS.filter(t=>!t.fa&&last.some(r=>r.team===t.code)).map(t=>t.code);
   const favs=fav.get().teams.filter(c=>codes.includes(c));
@@ -675,13 +696,25 @@ const rmeta=k=>RANK_META.find(m=>m[0]===k);
 const recIc=m=>`<span class="rec-ic" aria-hidden="true">${m[0].replace('C_','').slice(0,3)}</span>`;
 const SEARCH_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';
 let searchQ='';
+// [UX-11] 추천 검색어: 누르면 바로 결과가 나오는 말만 (데이터가 있어야 걸리는 말은 그 데이터가 있을 때만)
+function suggestQ(){
+  return ['홈런','타율','평균자책점',...(milOf().length?['상무']:[]),...(capYear()?['연봉']:[]),'일정','플레이북'];
+}
+const suggestHtml=()=>`<div class="s-sug"><div class="sub-h">추천 검색어</div><div class="qchips">${suggestQ().map(q=>`<button type="button" class="chip" onclick="searchGo('${q}')">${q}</button>`).join('')}</div></div>`;
+function searchGo(q){searchQ=q;const i=document.getElementById('sq');if(i){i.value=q;searchAll()}else location.hash='#/records'}
+// SEARCH_NOTE: 다른 화면에서 못 찾고 검색 화면으로 넘어올 때 한 번만 띄우는 말 (예: 이 선수의 기록을 찾지 못함)
+let SEARCH_NOTE=null;
+function toSearch(note){SEARCH_NOTE=note;searchQ='';location.replace('#/records')}
 function recordsHome(){
+  const note=SEARCH_NOTE;SEARCH_NOTE=null;
   page('검색',`<div class="sbox"><div class="in">${SEARCH_IC}<input id="sq" type="search" placeholder="선수·구단·기록·용어·등번호 검색" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" value="${esc(searchQ)}" oninput="searchQ=this.value;searchAll()"></div></div>
+    ${note?`<div id="s-note"><p class="muted s-note">${esc(note)}</p>${suggestHtml()}</div>`:''}
     <div id="sresults"></div>`,{tab:'records',menu:true});
   searchAll();
 }
 function searchAll(){
   const box=document.getElementById('sresults'), raw=searchQ.trim(), q=raw.replace(/\s+/g,'').toLowerCase();
+  if(q) document.getElementById('s-note')?.remove(); // 다시 검색하면 안내는 치움
   if(!q){ // 검색 전 화면
     // [SEARCH-05] 왼쪽 메뉴(☰)와 같은 항목·순서: 구단 선택 → 시즌 → 통산 → 다가오는 기록
     box.innerHTML=`<div class="s-br">둘러보기</div><div class="sub-h">구단 선택</div>
@@ -726,7 +759,7 @@ function searchAll(){
     +awards.map(a=>grp(`${a.name} 수상`,`현역 ${a.list.length}명`,a.list.slice(0,8).map(({p,ys})=>`<a class="rrow" href="#/records/player/${esc(p.id)}/honors"><i class="ps-face">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i><span><span class="nm"><b>${esc(p.name)}</b><i>›</i></span><small>${esc(team(clubOf(p))?.name||'')} · ${esc(p.pos)}</small></span><span class="rv">${ys.length}회 · ${ys.slice(-3).join(', ')}</span></a>`).join('')
       +(a.list.length>8?`<div class="ps-more">${a.list.length-8}명 더</div>`:''))).join('')
     +(pbItems.length?grp('플레이북','용어 설명',pbItems.map(i=>srow({t:i.name,s:i.secT,h:`#/playbook/${i.sec}/${i.id}`})).join('')):'')
-    ||'<p class="muted" style="text-align:center;margin-top:24px">찾는 결과 없음</p>';
+    ||`<p class="muted s-note">'${esc(raw)}' 찾는 결과 없음</p>${suggestHtml()}`;
 }
 /* [SEARCH-08] 화면 검색: 사이트에 있는 화면·데이터를 '연봉', '샐러리캡', 'FA', '일정', '골든글러브', '상무' 같은 말로 찾기.
    k = 찾는 말(띄어쓰기로 나눔). 찾는 말이 검색어를 품거나(샐러리캡 ⊃ 샐러), 검색어가 두 글자 이상 한글 낱말을 품으면(연봉순위 ⊃ 연봉) 걸림.
@@ -778,7 +811,7 @@ async function rankPage(key,hl,mode){
   page(m[1]+' 순위','<p class="muted">순위 불러오는 중…</p>',{tab:'records',back:true});
   const prev=RANK_PREV===key&&!!PREV_TOP, C=prev?PRANKS:RANKS;
   let d=C[key];
-  if(!d){try{d=C[key]=await getJSON((prev?'prev/':'')+'ranks/'+key+'.json')}catch(e){$view.innerHTML=prev?'<p class="muted">지난 시즌 순위 파일 없음</p>':'<p class="muted">순위 파일이 아직 없음. 다음 수집 때 생성</p>';return}}
+  if(!d){try{d=C[key]=await getJSON((prev?'prev/':'')+'ranks/'+key+'.json')}catch(e){$view.innerHTML=(prev?'<p class="muted">지난 시즌 순위 파일 없음</p>':'<p class="muted">순위 파일이 아직 없음. 다음 수집 때 생성</p>')+'<a class="more-link" href="#/records">기록 검색으로 ›</a>';return}}
   if(!location.hash.startsWith('#/records/rank/'+key))return; // 불러오는 사이 다른 화면으로 갔으면 그만
   const inQ=d.rate&&hl&&d.qualified.some(r=>r.id===hl);
   if(!mode) mode=d.rate&&(!hl||inQ)?'q':'a';
@@ -1075,7 +1108,7 @@ async function offRosterPlayer(id){
   try{LEADERS_ALL=LEADERS_ALL||await getJSON('leaders.json')}catch(e){}
   if(!location.hash.startsWith('#/records/player/'+id))return;
   const kind=LEADERS_ALL?.pitcher?.[id]?'pitcher':LEADERS_ALL?.hitter?.[id]?'hitter':null, r=kind&&LEADERS_ALL[kind][id];
-  if(!r){page('선수','<p class="muted">이 선수의 기록을 찾지 못함</p>',{tab:'records',back:true});return}
+  if(!r){toSearch('이 선수의 기록을 찾지 못함');return} // [UX-11] 따로 화면을 두지 않고 검색 화면 + 추천 검색어로
   const isP=kind==='pitcher', f3=v=>typeof v==='number'?v.toFixed(3):'-';
   const cols=isP?[['경기',r.G],['승',r.W],['패',r.L],['세이브',r.SV],['홀드',r.HLD],['이닝',r.IP],['평균자책점',fx(r.ERA,2)],['탈삼진',r.SO],['볼넷',r.BB],['WHIP',fx(r.WHIP,2)]]
     :[['경기',r.G],['타석',r.PA],['타율',f3(r.AVG)],['안타',r.H],['홈런',r.HR],['타점',r.RBI],['득점',r.R],['볼넷',r.BB],['출루율',f3(r.OBP)],['OPS',f3(r.OPS)]];
@@ -1404,7 +1437,7 @@ function mdPage(title,file,unit,empty,chart){
   fetch(file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 // [MORE-07] 개발 기록 화면: 맨 위 그래프는 CHANGELOG.md(PR마다 자동으로 붙는 줄)로 날짜별 업데이트 수를 세고,
 // 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요
@@ -1419,7 +1452,7 @@ function logPage(){
   Promise.all([get('CHANGELOG.md'),get('UPDATE.md'),get('README.md').catch(()=>'')]).then(([log,up,rd])=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 // [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
 function aboutPage(){
@@ -1429,7 +1462,7 @@ function aboutPage(){
     const body=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').trim();
     box.innerHTML=body?mdHtml(body):'<p class="muted">소개 글 없음</p>';
     abSlider(box);
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.textContent='불러오지 못함. 잠시 뒤 다시 열기'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
 /* [UX-03] 비시즌: 앞으로 7일 안에 경기가 없으면 (일정 발표 전이거나 개막이 멀었으면) 맨 위에 한 줄 안내(개막 D-day 또는 일정 발표 전)만.
@@ -1446,7 +1479,7 @@ function offSeasonNote(){
 }
 function games(){
   loadWx();
-  if(!dataOk()){page('경기',`<h2>경기 일정</h2><div class="card">${dataMsg('경기 일정')}</div>`,{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
+  if(!dataOk()){page('경기',dataMsg('경기 일정'),{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
   const off=isOffSeason();
   page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
@@ -1471,7 +1504,7 @@ function tsData(c,y){
 function teamSched(c,y){
   const t=team(c);if(!t||t.fa){location.hash='#/home';return}
   y=y||String(nextSeason());
-  if(!dataOk()){page(`${t.name} ${y} 일정`,`<div class="card">${dataMsg('경기 일정')}</div>`,{tab:'home',back:true,teamCode:c});return}
+  if(!dataOk()){page(`${t.name} ${y} 일정`,dataMsg('경기 일정'),{tab:'home',back:true,teamCode:c});return}
   const list=tsData(c,y),today=kstToday();
   if(!list.length){page(`${t.name} ${y} 일정`,`<div class="card"><p class="muted" style="margin:0">${y} 일정 발표 전</p></div>`,{tab:'home',back:true,teamCode:c});return}
   const reg=list.filter(o=>!o.cx&&!o.ps),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
@@ -1616,9 +1649,7 @@ function more(sub,arg){
     aboutPage();
   }else if(sub==='log'){ // [MORE-07] 개발 기록: 그래프는 CHANGELOG.md(PR마다 자동), 목록은 UPDATE.md(주요 업데이트, 직접 적음), 맨 아래는 README의 데이터 수집·연결된 서비스 [MORE-10]
     logPage();
-  }else{ // 관련 사이트 단독 화면(더보기에서 바로 펼쳐 보여서 지금은 안 씀)
-    page('관련 사이트',`<div class="card list">${LINKS.map(l=>`<a class="row" href="${l.url}" target="_blank" rel="noopener"><span>${l.name}</span></a>`).join('')}</div>`,{tab:'more',back:true});
-  }
+  }else notFound(); // 예전 '관련 사이트' 단독 화면은 더보기에 바로 펼쳐 보여서 뺐어요
 }
 
 /* [REC-15] 상무 복무 선수 전체: 원소속 구단별 (기록검색 → 상무 바로가기) */
@@ -1630,24 +1661,39 @@ function sangmuAll(){
     ${all.length?'':'<p class="muted">지금 상무 복무 선수 정보 없음</p>'}`,{tab:'records',back:true,teamCode:'sangmu'});
 }
 
+/* [UX-11] 찾는 화면 없음: 없는 주소, 화면 오류, 사이트 밖 없는 파일(404.html이 이리로 보냄) 모두 이 화면 하나.
+   큐런 로고 + 검색창 + 홈으로 가기만. 검색창은 검색 탭과 같은 모양이고, 검색하면 검색 탭으로 넘어가요 */
+function notFound(){
+  page('찾는 화면 없음',`<div class="lost"><img class="lost-logo" src="assets/qrun-wordmark.svg" alt="Qrun">
+    <form class="sbox" onsubmit="event.preventDefault();searchQ=this.q.value;location.hash='#/records'"><div class="in">${SEARCH_IC}<input name="q" type="search" placeholder="선수·구단·기록·용어·등번호 검색" autocomplete="off" aria-label="팀, 선수, 기록, 화면 검색" enterkeyhint="search"></div></form>
+    <a class="btn-ok" href="#/home">홈으로 가기</a></div>`,{back:true});
+}
 /* ---------- 라우터 ---------- */
 function route(){
   const [, a='home', b, c, d, e]=(location.hash||'#/home').split('/');
   const y=subY;subY=null;
   window.scrollTo(0,0);
+  try{ // [UX-11] 없는 주소·화면 오류는 빈 화면 대신 '찾는 화면 없음'으로 (오류가 바깥까지 번지면 맨 위 배지가 '불러오기 실패'로 잘못 바뀌어요)
   if(a==='home') home();
   else if(a==='games') b==='team'?teamSched(c,d):games();
-  else if(a==='playbook') playbook(b,c);
+  else if(a==='playbook') b&&b!=='at'&&!PLAYBOOK[b]?notFound():playbook(b,c);
   else if(a==='records'){
     if(!b) recordsHome();
-    else if(b==='team') d==='pay'?teamPay(c):teamDetail(c);
+    else if(b==='team'){
+      if(!team(c)) notFound();
+      else if(team(c).fa) location.replace('#/home'); // FA 미계약은 구단 화면이 없어요 (선수만 따로 모은 묶음)
+      else d==='pay'?teamPay(c):teamDetail(c);
+    }
     else if(b==='player') playerDetail(c,d);
     else if(b==='upcoming') upcomingAll();
     else if(b==='sangmu') sangmuAll();
     else if(b==='rank') rankPage(c,d&&d!=='-'?d:null,e);
     else if(b==='qual'&&window.qualPage) qualPage(c,d||null);
+    else notFound();
   }
   else if(a==='more') more(b,c);
+  else notFound();
+  }catch(err){console.error(err);notFound()}
   if(y!=null) window.scrollTo(0,y==='tab'?(subTopY()??0):y);
   if(JUMP){const el=document.getElementById(JUMP);JUMP=null;if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-60)} // [SEARCH-08] 검색 결과에서 고른 자리로
 }
@@ -1658,7 +1704,7 @@ const subTopY=()=>{const m=document.getElementById('subtop');return m?Math.max(0
 function keepSubY(){const t=subTopY();subY=t==null?null:window.scrollY>=t?'tab':window.scrollY}
 // [UX-10] 탭·페이지를 옮기면 항상 맨 위부터. 브라우저가 예전 스크롤을 되살리거나, 휴대폰 관성 스크롤이 남는 경우까지 그린 뒤 한 번 더 맨 위로
 if('scrollRestoration' in history) history.scrollRestoration='manual';
-window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/records/team'))demoSeason=null;
+window.addEventListener('hashchange',()=>{navTrack();if(!location.hash.startsWith('#/records/team'))demoSeason=null;
   for(const k in RK_PREV)delete RK_PREV[k]; // 시즌 스위치는 그 화면에서만: 다른 화면으로 가면 다시 올해
   if(RANK_PREV&&!location.hash.startsWith('#/records/rank/'+RANK_PREV+'/')&&location.hash!=='#/records/rank/'+RANK_PREV)RANK_PREV=null;
   if(window.QUAL_PREV&&!location.hash.startsWith('#/records/qual/'+window.QUAL_PREV))window.QUAL_PREV=null;
