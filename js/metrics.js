@@ -5,6 +5,7 @@
  *   - scripts/check_data.py : 정상 범위(range)·빠진 값·KBO 공식 값과 계산 값 대조 (이상하면 커밋을 막아요)
  *   - js/app.js          : 선수 화면의 '추가 기록' 칸과 '세부 지표' 표 (layout), 이름·자리수·용어 설명 연결
  *   - js/pct.js          : 리그 백분위 막대의 값
+ *   park(구장 지표)는 data/park_factors.json에 저장되고, 플레이북 '구장 분석' 화면이 읽어요 ([PB-09])
  *
  * 규칙
  *   1. 아래 { } 안은 JSON 형식으로만 써요 (큰따옴표, 끝에 쉼표 금지, 주석 금지). 파이썬이 그대로 읽어요.
@@ -17,6 +18,7 @@
  *   name 화면 이름 · src "calc"(공식 기록으로 계산) / "kbo"(KBO 공식 세부기록 값 그대로)
  *   formula 식(calc만) · digits 소수점 자리 · unit "%"면 백분율 숫자(14.3 = 14.3%)
  *   years "all"(모든 시즌 계산 가능) / "now"(올해 1군만: 필요한 공식 기록이 올해 것만 있음)
+ *         / "recent3"(구장 지표: 최근 3시즌 정규시즌을 합쳐 계산. 구장이 바뀐 해부터만, calc.PARK_SINCE)
  *   range [최소, 최대] 이 밖이면 계산이 잘못된 것으로 봐요 (null = 검사 안 함)
  *   term 용어 설명 (js/data.js PLAYBOOK의 '구역:id')
  */
@@ -61,6 +63,9 @@ window.METRICS =
   "GO":     {"name": "땅볼 아웃", "src": "kbo", "digits": 0, "years": "now", "range": [0, 1000]},
   "AO":     {"name": "뜬공 아웃", "src": "kbo", "digits": 0, "years": "now", "range": [0, 1000]},
   "GO/AO":  {"name": "땅볼/뜬공", "src": "kbo", "digits": 2, "years": "now", "range": [0, 100], "term": "concept:goao"}
+ },
+ "park": {
+  "pf_r":   {"name": "득점 파크팩터", "src": "calc", "formula": "(이 구장 경기의 경기당 양 팀 득점) ÷ (이 구장 홈팀의 원정경기 경기당 양 팀 득점) × 100", "digits": 0, "years": "recent3", "range": [50, 200], "term": "saber:pf"}
  },
  "layout": {
   "hitter": {

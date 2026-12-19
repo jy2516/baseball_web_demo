@@ -244,6 +244,26 @@ def main():
         if g == "C" and c.get("name"):
             problems.append(f"fa_market.json: {p.get('id')} C등급인데 보상선수가 있음")
 
+    # 9. [PB-09] 구장 분석: 끝난 시즌은 정규시즌 720경기(10구단 × 144경기 ÷ 2), 홈구장 9곳, 파크팩터가 정상 범위 안
+    pg = new(out, f"{a.out}/park_games.json") or {}
+    for y, sd in (pg.get("seasons") or {}).items():
+        if len(sd.get("final_months") or []) < 9:
+            continue  # 아직 진행 중인 시즌
+        n = sum(1 for day in (sd.get("games") or {}).values() for g in day if g[2])
+        if n != 720:
+            problems.append(f"park_games.json: {y} 정규시즌 경기 수 {n} (720이어야 함)")
+    pfj, pfj_old = new(out, f"{a.out}/park_factors.json") or {}, old(a.base, f"{a.out}/park_factors.json") or {}
+    if pfj_old.get("parks") and not pfj.get("parks"):
+        problems.append("park_factors.json: 구장 파크팩터가 비어 있음")
+    if pfj.get("parks"):
+        if len(pfj["parks"]) != 9:
+            problems.append(f"park_factors.json: 구장 {len(pfj['parks'])}곳 (홈구장 9곳이어야 함)")
+        lo, hi = calc.METRICS["park"]["pf_r"]["range"]
+        for name, v in pfj["parks"].items():
+            vals = [v.get("pf_r")] + list((v.get("per") or {}).values())
+            if any(not isinstance(x, (int, float)) or not lo <= x <= hi for x in vals):
+                problems.append(f"park_factors.json: {name} 득점 파크팩터가 정상 범위({lo}~{hi}) 밖 {vals}")
+
     # 8. [MET-01] 지표: 목록(js/metrics.js)·저장된 값·KBO 공식 값이 서로 맞는지
     check_metrics(out, a.out)
 

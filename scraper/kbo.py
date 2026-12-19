@@ -12,6 +12,8 @@
   data/teams/<팀>/players.json  1군·2군 선수 명단 + 데뷔 이후 연도별 기록 + 사진 주소
   data/teams/sangmu/players.json 상무 복무 선수 (원소속 구단·전역 예정 달)
   data/detail.json          올해 KBO 공식 세부기록 (XR·GPA·땅볼/뜬공 등, 선수 화면 '추가 기록')
+  data/park_games.json      최근 3시즌 정규시즌 경기 결과 (수집용, 사이트에는 안 올림) ← 구장 분석
+  data/park_factors.json    구장별 득점 파크팩터 (calc.park_factors)        ← 구장 분석
   data/meta.json            마지막 확인 시각, 마지막 변경 시각
 
 사용법:
@@ -269,7 +271,11 @@ def parse_schedule(year, rows):
     return games
 
 
-def collect_schedule(k, year, today, old):
+SR_ALL = "0,9,6,3,4,5,7"   # 경기 종류: 정규시즌(0·9·6) + 포스트시즌(3·4·5·7). 시범경기는 1
+SR_REGULAR = "0,9,6"       # 정규시즌만 (파크팩터 계산용)
+
+
+def collect_schedule(k, year, today, old, sr=SR_ALL):
     """끝난 달(모든 경기에 결과나 취소 표시가 있는 달)은 다시 받지 않아요."""
     games, final = {}, set(old.get("final_months", []))
     old_games = old.get("games", {})
@@ -279,7 +285,7 @@ def collect_schedule(k, year, today, old):
         if key in final:
             games.update({d: g for d, g in old_games.items() if d.startswith(key)})
             continue
-        res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": "0,9,6,3,4,5,7", "seasonId": str(year),
+        res = k.ws(SCHEDULE_WS, {"leId": "1", "srIdList": sr, "seasonId": str(year),
                                  "gameMonth": f"{m:02d}", "teamId": ""})
         got = parse_schedule(year, res.get("rows", []))
         games.update(got)
@@ -1235,6 +1241,35 @@ def collect_parks(k, out, this_year, season_over, now, budget=1500, minutes=25):
     return changed
 
 
+# ---------- [PB-09] 구장 분석: 최근 3시즌 정규시즌 경기 결과 (득점 파크팩터 계산용) ----------
+# data/park_games.json  최근 3시즌 정규시즌 경기 결과 (수집용 저장소. 사이트에는 올리지 않음: scripts/slim_data.py)
+# data/park_factors.json  구장별 득점 파크팩터 (calc.park_factors). 화면은 이 파일만 읽어요
+# 끝난 달은 다시 받지 않아서, 처음 한 번만 3시즌 × 9달 = 요청 27번, 그 뒤로는 시즌 중 하루 1~2번이에요.
+PARK_GAMES = "park_games.json"
+PARK_FACTORS = "park_factors.json"
+
+
+def _pack_games(games):
+    """{날짜: [{away, home, score, stadium, …}]} → {날짜: [[away, home, score, stadium], …]} (파일 크기를 줄여요)"""
+    return {d: [[g["away"], g["home"], g["score"], g["stadium"]] for g in day] for d, day in games.items()}
+
+
+def _unpack_games(games):
+    return {d: [{"away": a, "home": h, "score": sc, "stadium": st, "note": None} for a, h, sc, st in day]
+            for d, day in games.items()}
+
+
+def collect_park_games(k, out, this_year, today):
+    old = load(out / PARK_GAMES).get("seasons", {})
+    seasons = {}
+    for y in range(this_year - calc.PF_YEARS + 1, this_year + 1):
+        prev = old.get(str(y), {})
+        games, final = collect_schedule(k, y, today, {"games": _unpack_games(prev.get("games", {})),
+                                                       "final_months": prev.get("final_months", [])}, sr=SR_REGULAR)
+        seasons[str(y)] = {"games": _pack_games(games), "final_months": final}
+    return {"seasons": seasons, "source": BASE + "/Schedule/Schedule.aspx"}
+
+
 # ---------- 저장 ----------
 
 def save(path, data):
@@ -1571,6 +1606,17 @@ def main():
     print("  비시즌(남은 경기 없음)" if season_over else "  시즌 중")
     if update_race(out, this_year, standings.get(str(this_year)), games, today, old_league):
         changed.append("race.json")
+
+    print("구장 분석: 최근 3시즌 정규시즌 경기 결과")  # [PB-09] 실패하면 지난번 파일을 그대로 둬요
+    try:
+        pg = collect_park_games(k, out, this_year, now.date())
+        if save(out / PARK_GAMES, pg):
+            changed.append(PARK_GAMES)
+        pf = calc.park_factors(pg["seasons"], this_year)
+        if pf["parks"] and save(out / PARK_FACTORS, {**pf, "source": pg["source"]}):
+            changed.append(PARK_FACTORS)
+    except Exception as e:
+        print(f"  ! 구장 분석 수집 실패: {e}")
 
     print("기록순위 수집")
     changed += archive_prev_season(out, this_year)  # 새 시즌 첫 수집이면 직전 시즌 순위를 먼저 보관해요

@@ -31,6 +31,31 @@ const TEAM_DATA = {};
 /* 다가오는 기록: 실제 데이터(index.json)로만 채움 */
 const UPCOMING = [];
 
+/* [PB-09] 구장 분석: 홈구장 규격·위치. 값마다 출처를 적고, 확인하지 못한 값은 null로 비워 둬요 (지어내지 않기).
+   d: 홈플레이트에서 담장까지 [좌, 좌중간, 중앙, 우중간, 우] (m) · fh: 담장 높이 · at: [위도, 경도] (scraper/weather.py와 같음)
+   o: 지도에서 로고를 놓을 자리 (assets/korea-map.svg 좌표, 300×439). 수도권처럼 붙어 있으면 옆으로 빼고 선으로 이어요
+   2026-12-19 출처를 열어 값 확인함. 수원은 KT 홈페이지 점검 중이라 비워 둠 (기사·블로그 값이 서로 달라 쓰지 않음) */
+const PARK_INFO = [
+  {n:'잠실', full:'잠실야구장', t:['lg','doosan'], at:[37.5122,127.0719], o:[178,58], d:[100,120,125,120,100], fh:null,
+   f:'국내에서 가장 큰 구장. 외야가 넓어 홈런이 잘 나오지 않는다.', src:{n:'연합뉴스 (2024.10)', url:'https://www.koreatimes.co.kr/sports/20241016/kbo-postseason-series-shifts-from-bandbox-to-cavernous-stadium-dominated-by-home-runs'}},
+  {n:'대구', full:'삼성라이온즈파크', t:['samsung'], at:[35.8411,128.6815], o:[250,200], d:[99.5,107,122.5,107,99.5], fh:null,
+   f:'외야가 각진 팔각형 구장. 좌중간·우중간이 107m로 짧아 홈런이 많이 나온다.', src:{n:'연합뉴스 (2024.10)', url:'https://www.koreatimes.co.kr/sports/20241016/kbo-postseason-series-shifts-from-bandbox-to-cavernous-stadium-dominated-by-home-runs'}},
+  {n:'대전', full:'대전 한화생명볼파크', t:['hanwha'], at:[36.3166,127.4293], o:[160,170], d:[99,115,122,112,95], fh:'우측 8m (몬스터월)',
+   f:'2025년 문을 연 국내 첫 좌우 비대칭 구장. 우측이 95m로 짧은 대신 높이 8m, 길이 32m 담장이 막는다.', src:{n:'OSEN (2025.03)', url:'https://osen.co.kr/article/G1112507978'}},
+  {n:'창원', full:'창원NC파크', t:['nc'], at:[35.2225,128.5822], o:[205,300], d:[101,123,122,123,101], fh:'3.3m',
+   f:null, src:{n:'NC 다이노스 공식 홈페이지', url:'https://www.ncdinos.com/dinos/stadium.do'}},
+  {n:'사직', full:'사직야구장', t:['lotte'], at:[35.1940,129.0615], o:[272,255], d:[95.8,null,120.5,null,95.8], fh:'6m',
+   f:'2022년 홈플레이트를 2.884m 뒤로 옮기고 담장을 4.8m에서 6m로 높였다.', src:{n:'부산일보 (2022.03)', url:'https://www.busan.com/view/busan/view.php?code=20220307000032'}},
+  {n:'고척', full:'고척스카이돔', t:['kiwoom'], at:[37.4982,126.8673], o:[88,52], d:[99,null,122,null,99], fh:'4m',
+   f:'국내 하나뿐인 돔구장. 비가 와도 경기를 한다.', src:{n:'키움 히어로즈 공식 홈페이지', url:'https://heroesbaseball.co.kr/heroes/stadium/skydome.do'}},
+  {n:'문학', full:'인천SSG랜더스필드', t:['ssg'], at:[37.4370,126.6932], o:[55,102], d:[95,null,120,null,95], fh:null,
+   f:null, src:{n:'SSG 랜더스 공식 홈페이지', url:'https://www.ssglanders.com/stadium/info'}},
+  {n:'수원', full:'수원KT위즈파크', t:['kt'], at:[37.2997,127.0097], o:[168,118], d:[null,null,null,null,null], fh:null,
+   f:null, src:null},
+  {n:'광주', full:'광주-기아 챔피언스필드', t:['kia'], at:[35.1682,126.8891], o:[115,268], d:[99,null,121,null,99], fh:null,
+   f:null, src:{n:'KIA 타이거즈 공식 홈페이지', url:'https://tigers.co.kr/tigers/champions-field/team-guide'}},
+];
+
 /* 플레이북: id는 기록 탭 용어 링크의 목적지 */
 const PLAYBOOK = {
   pitch: {title:'구종 분석', items:[
@@ -110,6 +135,7 @@ const PLAYBOOK = {
     {id:'lob',   name:'LOB% (잔루 처리율)', formula:'(피안타 + 볼넷 + 몸에 맞는 공 − 실점) ÷ (피안타 + 볼넷 + 몸에 맞는 공 − 1.4 × 피홈런) × 100', tip:'내보낸 주자 중 홈에 들이지 않은 비율. 위기 관리 능력과 운이 함께 섞인 값이다.', body:'투수가 내보낸 주자 중 점수를 주지 않고 남겨 둔 비율이다. 높을수록 위기를 잘 막았다는 뜻이지만, 해마다 크게 오르내려서 운의 영향도 크다. 평균자책점이 FIP보다 많이 낮을 때 이 값이 높은 경우가 많다.'},
     {id:'xr',    name:'XR (추정 득점)', formula:'0.50×단타 + 0.72×2루타 + 1.04×3루타 + 1.44×홈런 + 0.34×(몸에 맞는 공 + 볼넷 − 고의4구) + 0.25×고의4구 + 0.18×도루 − 0.32×도루 실패 − 0.090×(타수 − 안타 − 삼진) − 0.098×삼진 − 0.37×병살 + 0.37×희생플라이 + 0.04×희생번트', tip:'타자가 한 일마다 득점 가치를 곱해 더한, 혼자 만들어 낸 점수 추정치. KBO 공식 기록실 값.', body:'안타 종류·볼넷·도루처럼 타자가 한 일 하나하나에 평균 득점 가치를 곱해 더한 값이다. 타석이 많을수록 커지는 누적 기록이라, 많이 뛴 좋은 타자일수록 높다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
     {id:'gpa',   name:'GPA', formula:'(1.8 × 출루율 + 장타율) ÷ 4', tip:'출루율에 더 큰 무게를 둔 OPS. 타율과 비슷한 눈금이라 읽기 쉽다. KBO 공식 기록실 값.', body:'OPS는 출루율과 장타율을 그냥 더해서 출루의 가치를 덜 쳐준다. GPA는 출루율에 1.8배 무게를 두고 4로 나눠, 타율처럼 읽히는 눈금으로 만든 값이다. 큐런은 KBO 공식 기록실 값을 그대로 보여준다.'},
+    {id:'pf',    name:'파크팩터 (Park Factor)', formula:'(이 구장 경기의 경기당 양 팀 득점) ÷ (이 구장 홈팀의 원정경기 경기당 양 팀 득점) × 100', tip:'구장이 점수를 얼마나 잘 나게 하는지. 100이 리그 평균이고, 크면 타자에게, 작으면 투수에게 유리한 구장이다.', body:'같은 팀이 홈과 원정에서 낸 점수(실점 포함)를 견줘 구장 효과만 남긴 값. 100이 평균이고, 110이면 그 구장에서 평균보다 점수가 10% 더 난다는 뜻이다. 한 시즌만 보면 크게 흔들려서 최근 3시즌을 합쳐 계산한다. 구장을 새로 짓거나 담장을 바꾼 해부터만 센다. 큐런 계산값이라 스탯티즈 등 보정식을 쓰는 곳과 조금 다를 수 있다.'},
   ], links:[ // 볼만한 외부 자료 (새 창으로 열림)
     {name:'Baseball Savant 일러스트레이터 (Savant Illustrator)', head:'MLB 공식 데이터로 나만의 야구 차트 만들기', src:'Baseball Savant', ic:'◎', rank:6, url:'https://baseballsavant.mlb.com/illustrator', desc:'30여 가지 차트 틀에 Statcast 데이터를 넣어 직접 시각화하고 무료로 내보낼 수 있는 도구 (영문)'},
     // 2026-12-18 추가: 규정 미달 선수를 어떻게 비교하나 (선수 화면 백분위 막대 기준을 정할 때 참고한 글). 링크를 열어 내용 확인함

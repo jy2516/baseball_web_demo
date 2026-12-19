@@ -10,6 +10,9 @@ import json
 import sys
 from pathlib import Path
 
+# 사이트에 올리지 않는 파일 (화면에서 읽지 않는 수집용 저장소). [PB-09] park_games.json: 파크팩터 계산용 경기 결과
+SKIP = {"park_games.json"}
+
 # 파일별로 빼는 최상위 값 (사이트 js에서 읽지 않음, 다음 수집 때 쓰는 상태 값)
 DROP_TOP = {
     "meta.json": {"changed"},
@@ -30,6 +33,8 @@ def main(src, dst):
     src, dst = Path(src), Path(dst)
     before = after = 0
     for f in sorted(src.rglob("*.json")):
+        if f.name in SKIP:
+            continue
         data = clean(json.loads(f.read_text(encoding="utf-8")))
         if isinstance(data, dict):
             for k in DROP_TOP.get(f.name, ()):

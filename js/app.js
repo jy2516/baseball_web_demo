@@ -580,8 +580,91 @@ function pbGroups(items,card,item){
 function pbSpotPage(k){
   const o=PB_SPOTS.find(x=>x.k===k);if(!o){location.hash='#/playbook';return}
   const part=(sec,lab)=>{const a=PLAYBOOK[sec].items.filter(i=>i.at===k);return a.length?`<h2 class="pb-gh">${lab}</h2>`+a.map(i=>pbCard(i)).join(''):''};
+  if(k==='park'){loadPF();page('구장 분석',parkHtml()+part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});return}
   page(o.t,part('tactic','작전')+part('rare','이럴 땐 어떻게? 예외 상황'),{tab:'playbook',back:true});
 }
+/* [PB-09] 구장 분석 (플레이북 야구장 그림의 '구장' 이름표 → #/playbook/at/park)
+   - 홈구장 지도: assets/korea-map.svg 위에 구장 위치(점)와 구단 로고. 로고를 누르면 아래에서 규격 창이 올라옴
+   - 담장 거리 겹쳐 보기: 구장을 골라 [좌, 좌중간, 중앙, 우중간, 우] 거리를 겹쳐 그림. 좌·중·우만 공개된 구장은 점선
+   - 득점 파크팩터: data/park_factors.json (scraper/calc.py park_factors, 식은 js/metrics.js park.pf_r). 화면은 저장된 값만 보여 줌
+   규격 값은 js/data.js PARK_INFO (출처 포함, 모르는 값은 null → '–' / '확인 중') */
+let PF=null; // null: 불러오는 중, false: 불러오지 못함
+function loadPF(){
+  if(loadPF.p)return;
+  loadPF.p=getJSON('park_factors.json').then(d=>{PF=d&&d.parks&&Object.keys(d.parks).length?d:false}).catch(()=>{PF=false})
+    .finally(()=>{if(location.hash.startsWith('#/playbook/at/park')){const y=scrollY;route();scrollTo(0,y)}});
+}
+const PK_MAP={w:300,h:439,lon0:125,lat1:38.65,k:Math.cos(36.2*Math.PI/180)}; // assets/korea-map.svg와 같은 투영
+PK_MAP.s=PK_MAP.w/((129.7-PK_MAP.lon0)*PK_MAP.k);
+const pkXY=([la,lo])=>[(lo-PK_MAP.lon0)*PK_MAP.k*PK_MAP.s,(PK_MAP.lat1-la)*PK_MAP.s];
+const PK_DIR=['좌','좌중','중','우중','우'];
+const pkColor=p=>(TEAMS.find(t=>t.code===p.t[0])||{}).color||'#111';
+const pkCan=p=>!!(p.d[0]&&p.d[2]&&p.d[4]); // 겹쳐 보기: 좌·중·우 거리는 있어야 그림
+let PK_SEL=['잠실','대구'];
+function pkBar(v,c){
+  const w=v==null?0:Math.min(50,Math.abs(v-100)); // 막대 반쪽 = 50점 차이
+  return `<span class="pk-bar"><i class="pk-mid"></i>${v==null?'':`<i class="pk-v" style="${v>=100?'left':'right'}:50%;width:${w}%;background:${c}"></i>`}</span>`;
+}
+function pkMapHtml(){
+  let g='';
+  for(const p of PARK_INFO){const [x,y]=pkXY(p.at),[ox,oy]=p.o;
+    g+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ox}" y2="${oy}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`}
+  const btn=p=>`<button type="button" class="pk-mb" style="left:${p.o[0]/PK_MAP.w*100}%;top:${p.o[1]/PK_MAP.h*100}%" onclick="pkOpen('${p.n}')" aria-label="${p.n} ${p.full} 규격 보기">${p.t.map(tlogo).join('')}<span>${p.n}</span></button>`;
+  return `<div class="pk-map"><img src="assets/korea-map.svg" alt="" width="${PK_MAP.w}" height="${PK_MAP.h}"><svg class="pk-pins" viewBox="0 0 ${PK_MAP.w} ${PK_MAP.h}" aria-hidden="true">${g}</svg>${PARK_INFO.map(btn).join('')}</div>`;
+}
+function pkFanHtml(){
+  const ox=160,oy=236,s=1.55,ang=[-45,-22.5,0,22.5,45].map(a=>a*Math.PI/180),pt=(m,a)=>[ox+Math.sin(a)*m*s,oy-Math.cos(a)*m*s];
+  const P=xy=>xy.map(v=>v.toFixed(1)).join(',');
+  let g=`<path class="pk-fl" d="M${P(pt(130,ang[0]))} L${ox},${oy} L${P(pt(130,ang[4]))}"/>`;
+  for(const r of [100,120]){const a=pt(r,ang[0]),b=pt(r,ang[4]);g+=`<path class="pk-arc" d="M${P(a)} A${r*s},${r*s} 0 0 1 ${P(b)}"/><text class="pk-rl" x="${(ox-r*s*.707-4).toFixed(1)}" y="${(oy-r*s*.707-4).toFixed(1)}">${r}m</text>`}
+  const bb=27.43*s*.707;g+=`<path class="pk-dia" d="M${ox},${oy} l${bb.toFixed(1)},${-bb.toFixed(1)} l${-bb.toFixed(1)},${-bb.toFixed(1)} l${-bb.toFixed(1)},${bb.toFixed(1)}z"/>`;
+  for(const n of PK_SEL){const p=PARK_INFO.find(x=>x.n===n);if(!p||!pkCan(p))continue;
+    const idx=p.d.map((m,i)=>m?i:-1).filter(i=>i>=0),pts=idx.map(i=>P(pt(p.d[i],ang[i]))),all=idx.length===5,c=pkColor(p);
+    g+=`<polyline points="${pts.join(' ')}" stroke="${c}" class="pk-line${all?'':' part'}"/>`+(all?'':pts.map(q=>`<circle cx="${q.split(',')[0]}" cy="${q.split(',')[1]}" r="3.2" fill="${c}"/>`).join(''))}
+  const chip=p=>{const on=PK_SEL.includes(p.n),c=pkColor(p);
+    return pkCan(p)?`<button type="button" class="pk-chip${on?' on':''}" aria-pressed="${on}" style="${on?`background:${c};border-color:${c}`:''}" onclick="pkToggle('${p.n}')">${p.n}</button>`
+      :`<button type="button" class="pk-chip off" disabled title="담장 거리 확인 중">${p.n}</button>`};
+  return `<div class="card" id="pk-fan"><div class="pk-chips">${PARK_INFO.map(chip).join('')}</div>
+    <svg class="pk-fan" viewBox="0 0 320 250" role="img" aria-label="고른 구장의 담장 거리 겹쳐 보기">${g}</svg>
+    <p class="muted pk-cap">실선: 다섯 곳 거리 공개 · 점선: 좌·중·우만 공개 (좌중간·우중간 거리 모름) · 흐린 버튼: 담장 거리 확인 중 · 다섯 곳을 곧게 이은 그림이라 실제 담장 곡선과 조금 다름</p></div>`;
+}
+function pkToggle(n){
+  PK_SEL=PK_SEL.includes(n)?PK_SEL.filter(x=>x!==n):[...PK_SEL,n];
+  const el=document.getElementById('pk-fan');if(el)el.outerHTML=pkFanHtml();
+}
+function pkPfHtml(){
+  if(PF===null) return '<p class="muted">파크팩터 불러오는 중…</p>';
+  if(PF===false) return '<p class="muted">파크팩터 불러오지 못함</p>';
+  const rows=PARK_INFO.filter(p=>PF.parks[p.n]).sort((a,b)=>PF.parks[b.n].pf_r-PF.parks[a.n].pf_r);
+  const short=rows.filter(p=>PF.parks[p.n].years.length<PF.years.length);
+  return `<div class="card">${rows.map(p=>{const v=PF.parks[p.n];return `<button type="button" class="pk-rk" onclick="pkOpen('${p.n}')"><span class="pk-rn">${p.n}${v.years.length<PF.years.length?'<sup>*</sup>':''}</span>${pkBar(v.pf_r,pkColor(p))}<b>${v.pf_r}</b></button>`}).join('')}
+    <p class="muted pk-cap">100 = 리그 평균 · 크면 점수가 많이 나는 구장, 작으면 적게 나는 구장${short.map(p=>{const y=PF.parks[p.n].years;return ` · * ${p.n}: ${y[0]}년부터 ${y.length}시즌 (구장이 바뀐 해부터)`}).join('')}</p></div>`;
+}
+function parkHtml(){
+  const yrs=PF&&PF.years?` <span class="pk-sub">${PF.years[0]}~${PF.years.at(-1)} 정규시즌</span>`:'';
+  return `<p class="pb-intro">구장마다 담장 거리와 높이가 달라, 같은 타구도 어떤 구장에서는 홈런이 되고 어떤 구장에서는 뜬공으로 잡힌다. 지도에서 구단 로고를 누르면 그 구장 규격과 기록이 나온다.</p>
+    <h2 class="pb-gh">홈구장 지도</h2><div class="card">${pkMapHtml()}<p class="muted pk-cap">로고 누르면 구장 규격 보기 · 수도권 4곳은 선으로 위치 표시</p></div>
+    <h2 class="pb-gh">담장 거리 겹쳐 보기</h2>${pkFanHtml()}
+    <h2 class="pb-gh">${sterm('pf','득점 파크팩터')}${yrs}</h2>${pkPfHtml()}`;
+}
+function pkOpen(n){
+  const p=PARK_INFO.find(x=>x.n===n);if(!p)return;pkClose();
+  const v=PF&&PF.parks?PF.parks[n]:null,c=pkColor(p);
+  const pf=v?`${pkBar(v.pf_r,c)}<b>${v.pf_r}</b></div><p class="muted pk-n">${v.years[0]}~${v.years.at(-1)} 정규시즌 ${v.years.length}시즌 · 이 구장 경기당 양 팀 ${v.home_rpg}점 ÷ 원정경기 ${v.road_rpg}점<br>시즌별 ${Object.entries(v.per).map(([y,x])=>y+' '+x).join(' · ')}</p>`
+    :`${pkBar(null)}<b class="muted">${PF===null?'불러오는 중…':'없음'}</b></div>`;
+  document.body.insertAdjacentHTML('beforeend',`<div class="pk-dim" onclick="pkClose()"></div><div class="pk-sheet" role="dialog" aria-modal="true" aria-label="${p.n} 구장 규격">
+    <div class="pk-grip"></div><button type="button" class="pk-x" onclick="pkClose()" aria-label="닫기">×</button>
+    <div class="pk-h"><b>${p.n}</b> <span class="muted">${p.full}</span><span class="pk-tm">${p.t.map(tlogo).join('')}</span></div>
+    <div class="pk-dim5">${p.d.map((x,i)=>`<span><i>${PK_DIR[i]}</i><b>${x??'–'}</b></span>`).join('')}</div>
+    <div class="pk-fh"><span class="muted">담장 높이</span> <b>${p.fh??'확인 중'}</b> <span class="muted">· 단위 m</span></div>
+    ${p.f?`<p class="pk-f">${p.f}</p>`:''}
+    <div class="pk-pf"><span class="pk-l">득점 파크팩터</span>${pf}
+    <p class="muted pk-src">${p.src?`규격 출처 <a href="${p.src.url}" target="_blank" rel="noopener">${p.src.n}</a> · `:'규격: 구단 공식 값 확인 중 · '}파크팩터는 큐런 계산값 (100 = 리그 평균)</p></div>`);
+  document.querySelector('.pk-sheet .pk-x').focus();
+}
+function pkClose(){document.querySelectorAll('.pk-dim,.pk-sheet').forEach(e=>e.remove())}
+addEventListener('keydown',e=>{if(e.key==='Escape')pkClose()});
+addEventListener('hashchange',pkClose);
 // [PB-08] 내 키로 보는 스트라이크존: KBO ABS는 타자 키에 비례해 존 위·아래를 정함 (좌우는 키와 상관없이 같음)
 // 2026 시즌 값(2025년과 같음): 위 = 키의 55.75%, 아래 = 키의 27.04%, 좌우 폭 47.18cm(홈플레이트 43.18cm + 양쪽 2cm)
 // 판정: 홈플레이트 중간면과 끝면 두 곳에서 모두 존을 지나야 스트라이크
@@ -785,6 +868,7 @@ function screenList(){
   add('다가오는 기록 모아보기',`달성이 코앞인 통산 기록 ${UPCOMING.length}개`,'#/records/upcoming','다가오는기록 대기록 달성 임박 마일스톤 기록달성');
   if(milOf().length) add('상무 복무 선수','원소속 구단별 · 전역 빠른 순','#/records/sangmu','상무 군대 군복무 전역 입대 국군체육부대 군인');
   add('플레이북','볼만한 자료 · 용어·개념 정리','#/playbook','용어 야구용어 사전 규칙 자료 영상 공부');
+  add('구장 분석','플레이북 · 홈구장 지도 · 담장 거리 · 파크팩터','#/playbook/at/park','구장 야구장 경기장 파크팩터 담장 펜스 규격 홈구장 지도 잠실 고척 문학 수원 대전 대구 광주 창원 사직');
   for(const [k,v] of Object.entries(PLAYBOOK)) add(v.title,'플레이북','#/playbook/'+k,'');
   add('관심 구단·선수 설정','더보기','#/more/fav','관심 즐겨찾기 응원팀 내팀 관심구단 관심선수');
   add('아바타 설정','더보기','#/more/avatar','아바타 캐릭터');
