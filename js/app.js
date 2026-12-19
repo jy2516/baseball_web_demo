@@ -29,8 +29,10 @@ const seasonTag=(s,t)=>s.level==='퓨처스'?' <small class="muted">퓨처스</s
 // 선수의 보여줄 소속: 명단 밖 선수(데이터는 'fa' 묶음)는 club(마지막 소속팀)이 있으면 그 구단, 없으면 공시된 FA
 const clubOf=p=>p&&(p.club||p.team);
 /* [DATA-00] 실제 데이터가 없을 때 빈 칸에 쓰는 안내 (가짜 값은 절대 채우지 않음). DATA_STATE는 real.js */
-const RETRY='<button type="button" class="btn-retry" onclick="location.reload()">다시 불러오기</button>'; // [UX-11] 불러오지 못한 칸엔 누를 곳을 같이
-const dataMsg=what=>`<p class="muted data-msg">${typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?`${what} 불러오지 못함${RETRY}`:`${what} 불러오는 중…`}</p>`;
+// [UX-11] 불러오지 못함: 문구는 가운데, 그 아래에 '다시 불러오기' · '홈으로 가기' 두 버튼 (2026-12-19 정연)
+// inline = 홈 화면 안의 한 칸(순위·순위 레이스). 칸마다 같은 버튼이 되풀이되지 않게 문구만 (맨 위 배지가 '불러오기 실패'를 알려요)
+const failMsg=(what,inline)=>inline?`<p class="muted data-msg inline">${what}</p>`:`<div class="data-msg fail"><p class="muted">${what}</p><div class="fail-act"><button type="button" class="btn-retry" onclick="location.reload()">다시 불러오기</button><a class="btn-home" href="#/home">홈으로 가기</a></div></div>`;
+const dataMsg=(what,inline)=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='fail'?failMsg(what+' 불러오지 못함',inline):`<p class="muted data-msg${inline?' inline':''}">${what} 불러오는 중…</p>`;
 const dataOk=()=>typeof DATA_STATE!=='undefined'&&DATA_STATE==='ok';
 const findPlayer=id=>{for(const k in TEAM_DATA){const p=TEAM_DATA[k].players.find(p=>p.id===id);if(p)return p}};
 const fav={get(){try{return JSON.parse(localStorage.getItem('fav'))||{teams:[],players:[]}}catch(e){return{teams:[],players:[]}}},
@@ -140,7 +142,7 @@ function home(){ // [HOME-01]
     ${xs?`<h2 id="sec-standings">${xs.season} 시범경기 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>무</th><th>승률</th></tr>
       ${xs.rows.map(s=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${s.rank}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${s.d}</td><td>${s.pct.toFixed(3)}</td></tr>`).join('')}
-    </table></div>`:!STANDINGS.length?`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위')}</div>`:`<h2 id="sec-standings">KBO 순위</h2>
+    </table></div>`:!STANDINGS.length?`<h2 id="sec-standings">KBO 순위</h2><div class="card">${dataMsg('순위',true)}</div>`:`<h2 id="sec-standings">KBO 순위</h2>
     <div class="card"><table><tr><th>순위</th><th>팀</th><th>승</th><th>패</th><th>승률</th><th>게임차</th></tr>
       ${STANDINGS.map((s,i)=>`<tr class="st-row${f.teams.includes(s.code)?' me':''}" onclick="location.hash='#/records/team/${s.code}'"><td>${i+1}</td><td><a class="tn" href="#/records/team/${s.code}">${tlogo(s.code)}${team(s.code).name}<i class="tn-go">›</i></a></td><td>${s.w}</td><td>${s.l}</td><td>${fx(s.pct,3)}</td><td>${s.gb!==undefined?(s.gb||'-'):i?(((STANDINGS[0].w-s.w)+(s.l-STANDINGS[0].l))/2).toFixed(1):'-'}</td></tr>`).join('')}
     </table></div>`}
@@ -264,7 +266,7 @@ function raceData(){
 }
 function raceHtml(){
   const R=raceData();
-  if(!R||RACE===undefined)return dataMsg('순위');
+  if(!R||RACE===undefined)return dataMsg('순위',true);
   if(!R.pts.length)return `<p class="muted rc-empty">개막일부터 출발!</p>`;
   const last=R.pts.at(-1).rows,codes=TEAMS.filter(t=>!t.fa&&last.some(r=>r.team===t.code)).map(t=>t.code);
   const favs=fav.get().teams.filter(c=>codes.includes(c));
@@ -1435,7 +1437,7 @@ function mdPage(title,file,unit,empty,chart){
   fetch(file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     box.innerHTML=/^## /m.test(t)?(chart?prChart(t):'')+mdFold(t,unit):`<p class="muted">${empty}</p>`;
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML='<p class="muted data-msg">불러오지 못함'+RETRY+'</p>'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 // [MORE-07] 개발 기록 화면: 맨 위 그래프는 CHANGELOG.md(PR마다 자동으로 붙는 줄)로 날짜별 업데이트 수를 세고,
 // 아래 목록은 UPDATE.md(날짜별 주요 업데이트만 직접 적는 파일)를 보여줘요
@@ -1450,7 +1452,7 @@ function logPage(){
   Promise.all([get('CHANGELOG.md'),get('UPDATE.md'),get('README.md').catch(()=>'')]).then(([log,up,rd])=>{
     const box=$view.querySelector('.md');if(!box)return;box.classList.remove('muted');
     box.innerHTML=prChart(log)+'<h2 class="log-info">주요 업데이트 내용</h2>'+(/^## /m.test(up)?mdFold(up):'<p class="muted">아직 기록 없음</p>')+readmeInfo(rd);
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML='<p class="muted data-msg">불러오지 못함'+RETRY+'</p>'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 // [MORE-13] 서비스 소개: NOTICES.md 한 글을 그대로 보여줘요 (예전 공지사항 목록 대신). 저장소에서 파일을 고치면 바로 반영돼요
 function aboutPage(){
@@ -1460,7 +1462,7 @@ function aboutPage(){
     const body=t.replace(/<!--[\s\S]*?-->/g,'').replace(/^# .*\n/,'').trim();
     box.innerHTML=body?mdHtml(body):'<p class="muted">소개 글 없음</p>';
     abSlider(box);
-  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML='<p class="muted data-msg">불러오지 못함'+RETRY+'</p>'});
+  }).catch(()=>{const box=$view.querySelector('.md');if(box)box.innerHTML=failMsg('불러오지 못함')});
 }
 /* [GAME-01] 경기 탭: 경기 일정(홈에서 옮겨 옴) + 상대전적 + 레전드 경기 */
 /* [UX-03] 비시즌: 앞으로 7일 안에 경기가 없으면 (일정 발표 전이거나 개막이 멀었으면) 맨 위에 한 줄 안내(개막 D-day 또는 일정 발표 전)만.
@@ -1477,7 +1479,7 @@ function offSeasonNote(){
 }
 function games(){
   loadWx();
-  if(!dataOk()){page('경기',`<h2>경기 일정</h2><div class="card">${dataMsg('경기 일정')}</div>`,{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
+  if(!dataOk()){page('경기',dataMsg('경기 일정'),{tab:'games'});return} // [DATA-00] 일정이 오기 전엔 '경기 없는 날'·'비시즌'이라고 단정하지 않음
   const off=isOffSeason();
   page('경기',`${off?offSeasonNote():''}<h2>${off?'지난 시즌 경기':'경기 일정'}</h2> <!-- [HOME-03] -->
     <div class="card" id="sched">${scheduleHtml()}</div>
@@ -1502,7 +1504,7 @@ function tsData(c,y){
 function teamSched(c,y){
   const t=team(c);if(!t||t.fa){location.hash='#/home';return}
   y=y||String(nextSeason());
-  if(!dataOk()){page(`${t.name} ${y} 일정`,`<div class="card">${dataMsg('경기 일정')}</div>`,{tab:'home',back:true,teamCode:c});return}
+  if(!dataOk()){page(`${t.name} ${y} 일정`,dataMsg('경기 일정'),{tab:'home',back:true,teamCode:c});return}
   const list=tsData(c,y),today=kstToday();
   if(!list.length){page(`${t.name} ${y} 일정`,`<div class="card"><p class="muted" style="margin:0">${y} 일정 발표 전</p></div>`,{tab:'home',back:true,teamCode:c});return}
   const reg=list.filter(o=>!o.cx&&!o.ps),nx=list.find(o=>o.d>=today&&!o.x.score&&!o.cx);
