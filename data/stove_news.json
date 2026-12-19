@@ -1,7 +1,115 @@
 {
  "_note": "스토브리그 점검용(화면에 안 씀). scraper/stove_news.py가 씀",
- "updated": "2026-12-19T11:01+09:00",
+ "updated": "2026-12-19T14:01+09:00",
  "items": [
+  {
+   "time": "2026-12-19T13:52+09:00",
+   "press": "오마이뉴스",
+   "title": "삼성, 160㎞ 강속구 우완 마타 영입… 페덱 공백 메울까",
+   "desc": "재계약을 마쳤다. 여기에 마타까지 합류하면서 2027시즌 외국인 선수 구성을 완료했다. 한국시리즈 우승 과정에서 중요한 역할을 했던 크리스 페덱이 일본프로야구 지바 롯데 마린스로 떠난 가운데, 마타가 그 공백을...",
+   "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003295689&CMPT_CD=P0010&utm_source=naver&utm_medium=newsearch&utm_campaign=naver_news",
+   "naver": "https://m.sports.naver.com/general/article/047/0002540082",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T13:51+09:00",
+   "press": "스포티비뉴스",
+   "title": "삼성 초대박? 후라도-디아즈, ML 복귀 가능성 있다고 하는데…\"과거 왕...",
+   "desc": "'카우보이' 크리스 페덱은 한국시리즈 5차전에서 헹가래 투수가 됐지만 지금은 일본프로야구 지바 롯데... 재계약을 맺은 소식을 전하면서 두 선수 모두 향후 메이저리그로 복귀할 가능성이 있는 선수들이라고...",
+   "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025873",
+   "naver": "https://m.sports.naver.com/kbaseball/article/477/0000644413",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T13:08+09:00",
+   "press": "wikitree.co.kr",
+   "title": "KT 위즈, 환아·소방관 가족에 4000만 원 후원…다승왕 고영표는 소아병...",
+   "desc": "수원 지역 저소득층 환아와 소방공무원 가족을 돕기 위해 프로야구 KT 위즈가 연말을 맞아 총 4000만 원을... 같은 매체는 고영표가 지난해 5년 107억 원 규모의 비FA 다년계약을 체결해 수원에 남았다고 전했다. 비FA...",
+   "url": "https://www.wikitree.co.kr/articles/1184622",
+   "naver": "https://www.wikitree.co.kr/articles/1184622",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T13:07+09:00",
+   "press": "스포츠조선",
+   "title": "구본혁과 완전히 겹치는데...LG는 도대체 왜, 1할대 박민을 데려왔을까",
+   "desc": "'100억원 FA' 홍창기의 보상선수로 결정됐다. 위에서 언급한 것처럼 내야 수비력은 특급이다. 심지어 전포지션이 가능하다. 여기에 군대까지 다녀왔다. 그런데 LG팬들중 왜 박민인가 하는 의견도 있을 것이다. 일단...",
+   "url": "https://www.sportschosun.com/baseball/2026-12-19/202612190100111080008520",
+   "naver": "https://m.sports.naver.com/kbaseball/article/076/0004476430",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T12:12+09:00",
+   "press": "스타뉴스",
+   "title": "초대박! 日3개 구단도 탐낸 164km 파이어볼러, 삼성은 대체 어떻게 데려...",
+   "desc": "일본프로야구(NPB) 복수 구단의 구애를 받던 최고 시속 164㎞의 강속구 투수 브라이언 마타(27)가 삼성... 데려왔는지 야구계의 관심이 쏠린다. 삼성은 18일 \"베네수엘라 출신 우완 투수 브라이언 마타와 계약금 10만 달러...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/19/2026121911502477902",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496415",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T12:01+09:00",
+   "press": "스포탈코리아",
+   "title": "'13억 공중분해' 1년도 안 지났는데, 삼성 이번에도 '리스크' 감수했다…...",
+   "desc": "삼성은 18일 새 외국인 투수로 우완 브라이언 마타를 총액 90만 달러(계약금 10만 달러, 연봉 65만 달러... 지난해에는 일본프로야구(NPB) 요미우리 자이언츠에서 활약했다. NPB에서는 평균 153km/h, 최고 157km/h의 구속을...",
+   "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553790272",
+   "naver": "https://m.sports.naver.com/kbaseball/article/139/0002257633",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T12:00+09:00",
+   "press": "mhnse.com",
+   "title": "마타가 164km? 이제 그 정도는 안 나온다…그러나 도쿄돔 견뎠다면 라팍...",
+   "desc": "일본 프로야구 경험을 바탕으로 KBO리그에도 비교적 빠르게 적응할 수 있을 것으로 기대하고 있다. 계약을 마친 마타는 \"안녕하세요. 마타입니다. 감사합니다\"라는 한국어 인사로 삼성 팬들에게 첫인사를 건넸다. 이어...",
+   "url": "https://mhnse.com/news/articleView.html?idxno=1742526",
+   "naver": "https://m.sports.naver.com/kbaseball/article/445/0000499520",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T11:47+09:00",
+   "press": "스타뉴스",
+   "title": "'최지훈 76억-정수빈 44억' 김호령은 50억대? '34세 C등급 중견수' KIA가...",
+   "desc": "FA 명단이 공개되며 김호령이 보상선수 부담이 없는 C등급으로 분류돼 가치가 뛰어오를 것으로 보였지만 정작 행선지가 하나씩 줄어들고 있는 상황이라 거취에 대한 궁금증이 더욱 커지고 있다. 김호령은 올해...",
+   "url": "https://www.starnewskorea.com/sports/2026/12/19/2026121909265192124",
+   "naver": "https://m.sports.naver.com/kbaseball/article/108/0003496412",
+   "query": "보상선수"
+  },
+  {
+   "time": "2026-12-19T11:41+09:00",
+   "press": "마이데일리",
+   "title": "삼성, 마타 공식 발표 왜 오래 걸렸나→매닝 사태 재현 막는다…이종열...",
+   "desc": "지난 15일 중남미 및 일본프로야구(NPB)에 정통한 에드윈 에르난데스 주니어는 \"마타가 신체검사를 받기 위해 한국으로 향하고 있으며, KBO 구단과 계약을 최종 확정할 것으로 예상된다\"고 전했다. 삼성은 매우 빡빡한...",
+   "url": "https://www.mydaily.co.kr/page/view/2026121909251296545",
+   "naver": "https://m.sports.naver.com/kbaseball/article/117/0004134420",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T11:36+09:00",
+   "press": "newscj.com",
+   "title": "[야구] 삼성, 오른팔 투수 마타 영입… 최대 90만달러, 외국인 구성 완료",
+   "desc": "프로야구 삼성 라이온즈가 베네수엘라 출신 오른팔 투수 브라이언 마타(27)를 영입했다. 삼성은 마타와 계약금 10만달러, 연봉 65만달러, 인센티브 15만달러 등 최대 총액 90만달러에 계약했다고 18일 밝혔다....",
+   "url": "https://www.newscj.com/news/articleView.html?idxno=3458782",
+   "naver": "https://www.newscj.com/news/articleView.html?idxno=3458782",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T11:24+09:00",
+   "press": "newscj.com",
+   "title": "[야구] 두산, 프랜차이즈 스타 정수빈과 4년 최대 44억원 계약",
+   "desc": "프로야구 두산 베어스가 자유계약선수(FA) 외야수 정수빈(36)과 재계약을 맺었다. 두산은 정수빈과 계약기간 4년, 계약금 20억원, 연봉 총액 12억원, 인센티브 12억원 등 최대 총액 44억원에 계약했다고 18일 발표했다....",
+   "url": "https://www.newscj.com/news/articleView.html?idxno=3458780",
+   "naver": "https://www.newscj.com/news/articleView.html?idxno=3458780",
+   "query": "프로야구 계약"
+  },
+  {
+   "time": "2026-12-19T11:12+09:00",
+   "press": "OSEN",
+   "title": "두산 계획 발표! 39살+36살 베테랑에 99억 투자→87홀드 원클럽맨도 무조...",
+   "desc": "프로야구 두산 베어스는 지난 18일 오후 “FA 외야수 정수빈(36)과 4년 총액 44억 원에 계약했다. 계약 조건은 계약금 20억·연봉 총액 12억·인센티브 12억 원이다”라고 공식 발표했다. 유신고 출신 정수빈은 2009년...",
+   "url": "http://www.osen.co.kr/article/G1112925174",
+   "naver": "https://m.sports.naver.com/kbaseball/article/109/0005655227",
+   "query": "프로야구 계약"
+  },
   {
    "time": "2026-12-19T11:00+09:00",
    "press": "sisajournal.com",
